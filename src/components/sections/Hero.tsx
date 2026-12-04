@@ -6,10 +6,15 @@ import { Heading } from '../ui/Heading';
 import { Text } from '../ui/Text';
 
 const quickLinks = [
+  { label: 'Emergency hotlines', to: '/hotlines' },
+  { label: 'Barangay hub', to: '/barangays' },
+  { label: 'Ports & airport', to: '/gateways' },
   { label: 'Find a school', to: '/services/education/find-school' },
   { label: 'Hospitals', to: '/services/health/hospitals' },
-  { label: 'Police stations', to: '/services/public-safety/police-stations' },
-  { label: 'Local records', to: '/data' },
+  {
+    label: 'Flights & transit',
+    to: '/services/tourism/airport-and-regional-transit',
+  },
 ];
 
 export default function Hero() {
@@ -40,7 +45,7 @@ export default function Hero() {
                 htmlFor="hero-search"
                 className="block text-sm font-medium text-white mb-2"
               >
-                Search services, schools, or local records
+                Search services, hotlines, schools, barangays, or transit
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <div className="relative flex-grow">
@@ -54,7 +59,7 @@ export default function Hero() {
                     value={query}
                     maxLength={120}
                     onChange={e => setQuery(e.target.value)}
-                    placeholder="e.g. PhilHealth, birth certificate, Lazi"
+                    placeholder="e.g. brownout, hospital, Lazi, ferry, airport"
                     className="w-full rounded-md bg-white text-gray-900 placeholder:text-gray-500 pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-white"
                   />
                 </div>

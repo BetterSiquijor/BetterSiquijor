@@ -2,29 +2,29 @@ description: Government services and information for Siquijor.
 categories:
   - category: Health
     slug: health
-    description: Find hospitals, contact health offices, and manage your PhilHealth membership.
+    description: Find hospitals and Rural Health Units, contact health offices, and manage PhilHealth.
     icon: Heart
   - category: Education
     slug: education
-    description: Enroll in school, request records, and explore college courses.
+    description: Find schools, explore college courses, enroll in basic education, and request records.
     icon: GraduationCap
   - category: Civil Documents
     slug: civil-documents
-    description: Get PSA certificates and register for your National ID.
+    description: Get PSA certificates, register for your National ID, and check civil registry steps.
     icon: FileText
   - category: Tourism
     slug: tourism
-    description: Explore destinations and plan your visit to Siquijor.
+    description: Explore destinations, check ports and flights, and plan transit around Siquijor.
     icon: MapPin
   - category: Business and Livelihood
     slug: business
-    description: Register your business, understand tax registration, and find work.
+    description: Apply for business permits, register taxes, pay property tax, or find work.
     icon: Building2
   - category: Citizen Services
     slug: citizen-services
-    description: Prepare for a passport application or get help during a crisis.
+    description: Check LTO, utilities, SSS/Pag-IBIG/GSIS, Senior/PWD IDs, passports, and crisis aid.
     icon: IdCard
   - category: Public Safety
     slug: public-safety
-    description: Find police stations, contact local officers, and get emergency assistance.
+    description: Find police, fire, and Coast Guard contacts, call 911 hotlines, or get clearances.
     icon: ShieldCheck

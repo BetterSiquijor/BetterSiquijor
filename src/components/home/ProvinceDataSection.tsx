@@ -69,7 +69,8 @@ export default function ProvinceDataSection() {
         </table>
       </div>
       <div className="flex flex-wrap gap-5 mt-6 text-primary-600 font-medium">
-        <Link to="/data">Find your barangay →</Link>
+        <Link to="/barangays">Open Barangay Hub →</Link>
+        <Link to="/data">Browse local records →</Link>
         <Link to="/government/departments/office-directory">
           Find an office →
         </Link>

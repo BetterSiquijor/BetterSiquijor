@@ -1,0 +1,112 @@
+import {
+  Compass,
+  Droplets,
+  MapPin,
+  Phone,
+  type LucideIcon,
+} from 'lucide-react';
+import { Card, CardContent } from '@bettergov/kapwa/card';
+import { Link } from 'react-router';
+import Section from '../ui/Section';
+import { Heading } from '../ui/Heading';
+import { Text } from '../ui/Text';
+
+interface HubItem {
+  title: string;
+  to: string;
+  description: string;
+  Icon: LucideIcon;
+}
+
+const hubs: HubItem[] = [
+  {
+    title: 'Emergency Hotlines',
+    to: '/hotlines',
+    description:
+      'Call 911 or tap provincial and municipal numbers for DRRMO, fire, police, Coast Guard, RHUs, and utilities.',
+    Icon: Phone,
+  },
+  {
+    title: 'Barangay Lookup Hub',
+    to: '/barangays',
+    description:
+      'Search all 134 barangays for 2024 census population, nearby schools, municipal hall contacts, and local hotlines.',
+    Icon: MapPin,
+  },
+  {
+    title: 'Ports & Airport Map',
+    to: '/gateways',
+    description:
+      'Locate Siquijor, Larena, and Lazi seaports plus Siquijor Airport (IQR) with ferry and flight contacts.',
+    Icon: Compass,
+  },
+  {
+    title: 'Waterways & Waterfalls',
+    to: '/waterways',
+    description:
+      'Explore 1,058 mapped rivers, streams, lagoons, and waterfalls across Siquijor’s six municipalities.',
+    Icon: Droplets,
+  },
+];
+
+const directoryLinks = [
+  { label: 'Find a school (93) →', to: '/services/education/find-school' },
+  { label: 'Explore colleges (4) →', to: '/services/education/colleges' },
+  { label: 'Hospitals & RHUs →', to: '/services/health/hospitals' },
+  {
+    label: 'Police, Fire & Coast Guard →',
+    to: '/services/public-safety/police-stations',
+  },
+  {
+    label: 'Airport & transit guide →',
+    to: '/services/tourism/airport-and-regional-transit',
+  },
+];
+
+export default function QuickHubsSection() {
+  return (
+    <Section>
+      <Heading level={2}>Maps &amp; Local Directories</Heading>
+      <Text className="text-gray-600 mb-6">
+        Jump straight to Siquijor’s emergency numbers, barangay profiles, and
+        interactive island maps.
+      </Text>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {hubs.map(({ title, to, description, Icon }) => (
+          <Card
+            key={to}
+            hoverable
+            className="border-t-4 border-primary-500 h-full"
+          >
+            <Link
+              to={to}
+              aria-label={title}
+              className="h-full text-primary-600 hover:text-primary-700 font-medium transition-colors flex"
+            >
+              <CardContent className="flex flex-col h-full p-6">
+                <div className="flex gap-2">
+                  <div className="bg-primary-100 text-primary-600 p-3 rounded-md mb-4 self-start shrink-0">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-4 text-gray-900 self-center">
+                    {title}
+                  </h3>
+                </div>
+                <Text className="text-gray-800">{description}</Text>
+              </CardContent>
+            </Link>
+          </Card>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-x-5 gap-y-2 mt-6 text-primary-600 font-medium text-sm sm:text-base">
+        {directoryLinks.map(item => (
+          <Link key={item.to} to={item.to} className="hover:underline">
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </Section>
+  );
+}
