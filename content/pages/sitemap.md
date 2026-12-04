@@ -3,6 +3,10 @@
 ## Main pages
 
 - [Home](/)
+- [Emergency hotlines](/hotlines)
+- [Barangay lookup hub](/barangays)
+- [Ports and airport map](/gateways)
+- [Waterways map](/waterways)
 - [Services and information](/services)
 - [Government information](/government)
 - [Local records](/data)
@@ -12,7 +16,10 @@
 ## Hospitals and public safety
 
 - [Hospitals in Siquijor](/services/health/hospitals)
+- [Rural Health Units](/services/health/rural-health-units)
 - [Police stations](/services/public-safety/police-stations)
+- [Fire stations (BFP)](/services/public-safety/fire-stations)
+- [Coast Guard sub-stations](/services/public-safety/coast-guard)
 - [Emergency and disaster assistance](/services/public-safety/emergency-response)
 
 ## Travel, utilities, and business

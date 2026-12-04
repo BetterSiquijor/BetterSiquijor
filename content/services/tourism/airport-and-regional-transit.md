@@ -17,14 +17,14 @@ Plan your trip to and around Siquijor by **direct turboprop flight** into **Siqu
 
 ## Siquijor Airport (`IQR` — Cang-alwang, Siquijor)
 
-| Item                   | Published details                                                                                                                                                                                                                                                               |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **IATA code**          | `IQR` [1]                                                                                                                                                                                                                                                                       |
-| **Location**           | Siquijor Circumferential Road, Barangay Cang-alwang, Municipality of Siquijor, Siquijor Province [1, 7–8]                                                                                                                                                                       |
-| **Mapped coordinates** | `9.20918, 123.46763` · [Open on Ports & Airport Map](/services/health/hospitals?view=ports) · [Google Maps](https://www.google.com/maps/search/?api=1&query=9.2091794,123.4676289) · [OpenStreetMap (`relation/21257867`)](https://www.openstreetmap.org/relation/21257867) [8] |
-| **Airport operator**   | **Civil Aviation Authority of the Philippines (CAAP)** [9]                                                                                                                                                                                                                      |
-| **Commercial carrier** | **Sunlight Air** — direct flights between **Mactan–Cebu (`CEB`, Terminal 1)** and **Siquijor (`IQR`)** [1–2]                                                                                                                                                                    |
-| **Ground transfer**    | Located along the main circumferential road between Siquijor capital town and San Juan; tricycles wait outside the terminal, or arrange resort/van pickup in advance [2, 8]                                                                                                     |
+| Item                   | Published details                                                                                                                                                                                                                                   |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **IATA code**          | `IQR` [1]                                                                                                                                                                                                                                           |
+| **Location**           | Siquijor Circumferential Road, Barangay Cang-alwang, Municipality of Siquijor, Siquijor Province [1, 7–8]                                                                                                                                           |
+| **Mapped coordinates** | `9.20918, 123.46763` · [Open on Ports & Airport Map](/gateways) · [Google Maps](https://www.google.com/maps/search/?api=1&query=9.2091794,123.4676289) · [OpenStreetMap (`relation/21257867`)](https://www.openstreetmap.org/relation/21257867) [8] |
+| **Airport operator**   | **Civil Aviation Authority of the Philippines (CAAP)** [9]                                                                                                                                                                                          |
+| **Commercial carrier** | **Sunlight Air** — direct flights between **Mactan–Cebu (`CEB`, Terminal 1)** and **Siquijor (`IQR`)** [1–2]                                                                                                                                        |
+| **Ground transfer**    | Located along the main circumferential road between Siquijor capital town and San Juan; tricycles wait outside the terminal, or arrange resort/van pickup in advance [2, 8]                                                                         |
 
 ### Direct Cebu (`CEB`) – Siquijor (`IQR`) flights
 
@@ -101,7 +101,7 @@ The Provincial Tourism Office lists the following DOT-accredited tourist transpo
 ## Related guides
 
 - [Ports and sea travel](/services/tourism/ports-and-ferries): Port of Siquijor, Port of Larena, and Port of Lazi profiles and PPA shipping-line numbers.
-- [Ports and airport interactive map](/services/health/hospitals?view=ports): View Siquijor Airport and all three seaports on OpenStreetMap or satellite imagery.
+- [Ports and airport interactive map](/gateways): View Siquijor Airport and all three seaports on OpenStreetMap or satellite imagery.
 - [Siquijor destination guide](/services/tourism/official-destination-guide): Attractions across all six municipalities, marine sanctuaries, and annual festivals.
 - [Provincial Tourism Office & visitor guidelines](/services/tourism/provincial-tourism-office): Visitor eco-rules, accredited directories, and DOT NIR contacts.
 - [Emergency hotlines](/hotlines): 911, PDRRMO, MDRRMO, Coast Guard, police, fire, and hospital numbers.

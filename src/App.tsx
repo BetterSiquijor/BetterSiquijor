@@ -62,8 +62,24 @@ function App() {
                     element={<Facilities kind="hospitals" />}
                   />
                   <Route
+                    path="/services/health/rural-health-units"
+                    element={<Facilities kind="rhu" />}
+                  />
+                  <Route
                     path="/services/public-safety/police-stations"
                     element={<Facilities kind="police" />}
+                  />
+                  <Route
+                    path="/services/public-safety/fire-stations"
+                    element={<Facilities kind="fire" />}
+                  />
+                  <Route
+                    path="/services/public-safety/coast-guard"
+                    element={<Facilities kind="coast-guard" />}
+                  />
+                  <Route
+                    path="/services/tourism/gateways"
+                    element={<Facilities kind="ports" />}
                   />
                   <Route
                     path="/services/:category/:documentSlug"
@@ -83,6 +99,10 @@ function App() {
                   <Route path="/hotlines" element={<Hotlines />} />
                   <Route path="/barangays" element={<Barangays />} />
                   <Route path="/waterways" element={<Waterways />} />
+                  <Route
+                    path="/gateways"
+                    element={<Facilities kind="ports" />}
+                  />
                   <Route path="/:lang/:documentSlug" element={<Document />} />
                   <Route path="/:documentSlug" element={<Document />} />
                 </Routes>

@@ -44,7 +44,8 @@ _San Juan note: All five entries listed under “Municipality of San Juan” in 
 ## Find local facilities
 
 - [Police stations in Siquijor](/services/public-safety/police-stations): municipal police stations and the provincial police office.
-- [Hospitals in Siquijor](/services/health/hospitals): hospital locations, classifications, and contact numbers.
+- [Fire stations (BFP)](/services/public-safety/fire-stations) and [Coast Guard sub-stations](/services/public-safety/coast-guard): municipal fire and maritime response contacts.
+- [Hospitals in Siquijor](/services/health/hospitals) and [Rural Health Units](/services/health/rural-health-units): hospital and municipal RHU locations and contact numbers.
 - [Office directory](/government/departments/office-directory): municipal and provincial government office contacts.
 - [Electricity and water utilities](/services/citizen-services/utilities): PROSIELCO and Metro Siquijor Water District contacts.
 

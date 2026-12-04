@@ -2,7 +2,7 @@
 
 Find PhilHealth and provincial health contacts for membership, hospital, and administrative enquiries.
 
-[Find hospitals in Siquijor](/services/health/hospitals) for hospital locations, contacts, and Facebook pages.
+[Find hospitals in Siquijor](/services/health/hospitals) or [Rural Health Units (RHUs)](/services/health/rural-health-units) for mapped health facility locations, contacts, and Facebook pages.
 
 ## PhilHealth Siquijor
 

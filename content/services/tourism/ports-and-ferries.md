@@ -1,6 +1,6 @@
 # Ports and sea travel
 
-Find Siquijor’s ports, managing port offices, and shipping-line contacts published by the **Philippine Ports Authority (PPA)**.
+Find Siquijor’s ports, managing port offices, and shipping-line contacts published by the **Philippine Ports Authority (PPA)**, or [view all ports and Siquijor Airport on the interactive map](/gateways).
 
 ## Ports in Siquijor
 

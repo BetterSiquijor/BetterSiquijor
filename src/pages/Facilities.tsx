@@ -61,7 +61,7 @@ const VIEW_TABS: {
   {
     id: 'rhu',
     label: 'Rural Health Units',
-    to: '/services/health/hospitals?view=rhu',
+    to: '/services/health/rural-health-units',
     color: '#0f766e',
   },
   {
@@ -73,19 +73,19 @@ const VIEW_TABS: {
   {
     id: 'fire',
     label: 'Fire stations (BFP)',
-    to: '/services/public-safety/police-stations?view=fire',
+    to: '/services/public-safety/fire-stations',
     color: '#dc2626',
   },
   {
     id: 'coast-guard',
     label: 'Coast Guard',
-    to: '/services/public-safety/police-stations?view=coast-guard',
+    to: '/services/public-safety/coast-guard',
     color: '#0369a1',
   },
   {
     id: 'ports',
     label: 'Ports & Airport',
-    to: '/services/health/hospitals?view=ports',
+    to: '/gateways',
     color: '#b45309',
   },
 ];
@@ -255,7 +255,7 @@ const portFacilities: SimpleFacility[] = [
   },
 ];
 
-export default function Facilities({ kind }: { kind: 'hospitals' | 'police' }) {
+export default function Facilities({ kind }: { kind: FacilityView }) {
   const [params, setParams] = useSearchParams();
   const requestedView = params.get('view') as FacilityView | null;
   const activeView: FacilityView =
@@ -412,10 +412,7 @@ export default function Facilities({ kind }: { kind: 'hospitals' | 'police' }) {
   const filteredCount = isCanonicalView
     ? canonicalRows.length
     : simpleRows.length;
-  const pagePath =
-    kind === 'hospitals'
-      ? '/services/health/hospitals'
-      : '/services/public-safety/police-stations';
+  const pagePath = activeTabMeta.to;
 
   return (
     <>

@@ -226,6 +226,11 @@ const routes = new Set([
   '/hotlines',
   '/barangays',
   '/waterways',
+  '/gateways',
+  '/services/health/rural-health-units',
+  '/services/public-safety/fire-stations',
+  '/services/public-safety/coast-guard',
+  '/services/tourism/gateways',
 ]);
 const pages = [];
 for (const group of ['services', 'government']) {
