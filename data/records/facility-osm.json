@@ -176,6 +176,15 @@
       "osmName": "Port of Lazi",
       "osmUrl": "https://www.openstreetmap.org/way/1248729942",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=9.1231733,123.6376434"
+    },
+    "airport-siquijor": {
+      "lat": 9.2091794,
+      "lon": 123.4676289,
+      "osmId": "relation/21257867",
+      "osmName": "Siquijor Airport",
+      "osmUrl": "https://www.openstreetmap.org/relation/21257867",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=9.2091794,123.4676289",
+      "note": "Cang-alwang aerodrome along Siquijor Circumferential Road."
     }
   }
 }

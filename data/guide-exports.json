@@ -126,7 +126,7 @@
           "path": "content/services/tourism/ports-and-ferries.md",
           "title": "Ports and sea travel",
           "scope": "PPA port profiles and shipping-line contacts serving Siquijor",
-          "reviewed": "2026-11-18",
+          "reviewed": "2026-12-04",
           "sources": [
             "ppa-pmo-nos",
             "ppa-tmo-larena",
@@ -134,7 +134,34 @@
             "ppa-larena-schedule",
             "ppa-pmo-nos-facebook",
             "pia-ferry",
-            "tourism-gateways"
+            "tourism-gateways",
+            "sunlightair-airports"
+          ]
+        },
+        {
+          "path": "content/services/tourism/airport-and-regional-transit.md",
+          "title": "Airport and regional transit",
+          "scope": "Siquijor Airport (IQR), regional gateway transfers via Dumaguete, Cebu, and Bohol, local island transit, and transport agency contacts",
+          "reviewed": "2026-12-04",
+          "sources": [
+            "sunlightair-airports",
+            "sunlightair-cebu-siquijor",
+            "sunlightair-announcements",
+            "sunlightair-contact",
+            "pto-how-to-get-there",
+            "pto-transportation",
+            "pto-dot-transportation",
+            "pto-about-siquijor",
+            "tourism-gateways",
+            "ppa-pmo-nos",
+            "ppa-siquijor-schedule",
+            "ppa-larena-schedule",
+            "pia-ferry",
+            "mciaa-contact",
+            "cpa-portal",
+            "osm-siquijor-airport",
+            "dbm",
+            "lto-directory-2026"
           ]
         },
         {

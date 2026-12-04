@@ -1,0 +1,47 @@
+{
+  "reviewDate": "2026-12-04",
+  "scope": "Primary-source review for Siquijor Airport (IQR), regional gateway airports and sea-transit corridors (Dumaguete, Cebu, Bohol, Iloilo/Negros, Mindanao), local island transit modes, DOT-accredited tourist transport listings, and transport regulatory contacts.",
+  "checks": [
+    {
+      "guide": "content/services/tourism/airport-and-regional-transit.md",
+      "sources": [
+        "https://www.sunlightair.ph/airport-locations",
+        "https://www.sunlightair.ph/media-center/how-to-get-from-cebu-to-siquijor",
+        "https://www.sunlightair.ph/announcements",
+        "https://www.sunlightair.ph/contact-us",
+        "https://siquijorprovince.com/gateways/",
+        "https://siquijorprovince.com/how-to-get-there/",
+        "https://siquijorprovince.com/transportation/",
+        "https://siquijorprovince.com/dot-transportation/",
+        "https://mciaa.gov.ph/contact-us/",
+        "https://mciaa.gov.ph/mciaa-directory/",
+        "https://www.cpa.gov.ph/",
+        "https://www.openstreetmap.org/relation/21257867",
+        "/documents/2026-philippine-government-directory.pdf"
+      ],
+      "result": "Directly read Sunlight Air's Airport Locations page (listing Siquijor IQR at Cang-alwang, Siquijor, Siquijor Province, and Cebu CEB at Mactan-Cebu International Airport Terminal 1), May 5, 2026 Cebu–Siquijor route guide (documenting December 2025 launch of ATR 72 direct service, ~55-minute flight time, and 7 kg carry-on allowance), December 4, 2026 announcements page (holiday 3-hour check-in advisory and 2026 schedule adjustment notices), and Contact Us page (+63 2 5328 0808, Viber +63 999 884 2146, customercare@sunlightair.ph). Directly read Siquijor Provincial Tourism Office pages for regional connections (Manila/Dumaguete, Cebu/Liloan, Bohol/Tagbilaran, Iloilo/Bacolod, Mindanao/Plaridel/Dapitan/Zamboanga), island transport modes (no metered taxis or public buses; tricycles, jeepneys/easyrides, vans for hire, rentals), and three DOT-accredited transport listings (Nathandrei Express, Tropical Fun-ta-sea, Coral Cay Resort Inc.). Preserved the older undated PTO Gateways rehabilitation note alongside the newer commercial turboprop service rather than erasing historical discrepancies. Verified DOTr (printed p. 107), LTFRB & CAB (p. 109), CAAP & CPA (p. 128), MCIAA (p. 131), and PPA (p. 136) entries in the local SHA-256-checked DBM 2026 Philippine Government Directory PDF, plus live MCIAA and CPA .gov.ph portals (noting MCIAA's CSS RTL email obfuscation matches ogm@mciaa.gov.ph / pao@mciaa.gov.ph). Queried OpenStreetMap API/Nominatim for Siquijor Airport (relation/21257867, 9.2091794, 123.4676289) and regional gateway aerodromes."
+    }
+  ],
+  "accessLimitations": [
+    {
+      "publisher": "Civil Aviation Authority of the Philippines",
+      "url": "https://caap.gov.ph/contact-us/",
+      "result": "Returned HTTP 403 Forbidden during review. Central CAAP contacts are cited from DBM's 2026 Philippine Government Directory (printed p. 128); unverified local aerodrome phone numbers from third-party aviation blogs were omitted."
+    },
+    {
+      "publisher": "Civil Aeronautics Board",
+      "url": "https://www.cab.gov.ph/contact-us",
+      "result": "Returned HTTP 403 Forbidden during review. Central CAB contacts are cited from DBM's 2026 Philippine Government Directory (printed p. 109)."
+    },
+    {
+      "publisher": "Mactan–Cebu International Airport (private terminal operator portal)",
+      "url": "https://mactancebuairport.com/contact-us/",
+      "result": "Redirected to a maintenance placeholder image during review. Official Mactan–Cebu International Airport Authority (mciaa.gov.ph) and DBM 2026 Directory contacts were used instead."
+    },
+    {
+      "publisher": "Department of Economy, Planning, and Development",
+      "url": "https://depdev.gov.ph/",
+      "result": "Returned HTTP 403 Forbidden during review."
+    }
+  ]
+}

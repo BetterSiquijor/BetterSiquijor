@@ -620,6 +620,106 @@
       "reviewed": "2026-11-24",
       "sourceDate": "2026-11-15",
       "localPage": "/waterways"
+    },
+    {
+      "id": "pto-how-to-get-there",
+      "title": "Siquijor Provincial Tourism Office — How to get there",
+      "url": "https://siquijorprovince.com/how-to-get-there/",
+      "publisher": "Provincial Tourism Office, Province of Siquijor",
+      "sourceType": "government-published-directory",
+      "reviewed": "2026-12-04",
+      "sourceDate": null,
+      "localPage": "/services/tourism/airport-and-regional-transit"
+    },
+    {
+      "id": "pto-transportation",
+      "title": "Siquijor Provincial Tourism Office — Moving around Siquijor",
+      "url": "https://siquijorprovince.com/transportation/",
+      "publisher": "Provincial Tourism Office, Province of Siquijor",
+      "sourceType": "government-published-directory",
+      "reviewed": "2026-12-04",
+      "sourceDate": null,
+      "localPage": "/services/tourism/airport-and-regional-transit"
+    },
+    {
+      "id": "pto-dot-transportation",
+      "title": "Siquijor Provincial Tourism Office — DOT Accredited Transportations",
+      "url": "https://siquijorprovince.com/dot-transportation/",
+      "publisher": "Provincial Tourism Office, Province of Siquijor",
+      "sourceType": "government-published-directory",
+      "reviewed": "2026-12-04",
+      "sourceDate": null,
+      "localPage": "/services/tourism/airport-and-regional-transit"
+    },
+    {
+      "id": "sunlightair-airports",
+      "title": "Sunlight Air — Airport Locations (Siquijor IQR & Cebu CEB)",
+      "url": "https://www.sunlightair.ph/airport-locations",
+      "publisher": "Sunlight Express Airways, Corp.",
+      "sourceType": "airline-official",
+      "reviewed": "2026-12-04",
+      "sourceDate": null,
+      "localPage": "/services/tourism/airport-and-regional-transit"
+    },
+    {
+      "id": "sunlightair-cebu-siquijor",
+      "title": "Sunlight Air — How to get from Cebu to Siquijor (2026 route guide)",
+      "url": "https://www.sunlightair.ph/media-center/how-to-get-from-cebu-to-siquijor",
+      "publisher": "Sunlight Express Airways, Corp.",
+      "sourceType": "airline-official",
+      "reviewed": "2026-12-04",
+      "sourceDate": "2026-05-05",
+      "localPage": "/services/tourism/airport-and-regional-transit"
+    },
+    {
+      "id": "sunlightair-announcements",
+      "title": "Sunlight Air — Operational & Holiday Travel Announcements",
+      "url": "https://www.sunlightair.ph/announcements",
+      "publisher": "Sunlight Express Airways, Corp.",
+      "sourceType": "airline-official",
+      "reviewed": "2026-12-04",
+      "sourceDate": "2026-12-04",
+      "localPage": "/services/tourism/airport-and-regional-transit"
+    },
+    {
+      "id": "sunlightair-contact",
+      "title": "Sunlight Air — Contact Us",
+      "url": "https://www.sunlightair.ph/contact-us",
+      "publisher": "Sunlight Express Airways, Corp.",
+      "sourceType": "airline-official",
+      "reviewed": "2026-12-04",
+      "sourceDate": null,
+      "localPage": "/services/tourism/airport-and-regional-transit"
+    },
+    {
+      "id": "mciaa-contact",
+      "title": "Mactan–Cebu International Airport Authority — Contact Us & Directory",
+      "url": "https://mciaa.gov.ph/contact-us/",
+      "publisher": "Mactan–Cebu International Airport Authority",
+      "sourceType": "primary-government",
+      "reviewed": "2026-12-04",
+      "sourceDate": null,
+      "localPage": "/services/tourism/airport-and-regional-transit"
+    },
+    {
+      "id": "cpa-portal",
+      "title": "Cebu Port Authority — Official Portal",
+      "url": "https://www.cpa.gov.ph/",
+      "publisher": "Cebu Port Authority",
+      "sourceType": "primary-government",
+      "reviewed": "2026-12-04",
+      "sourceDate": null,
+      "localPage": "/services/tourism/airport-and-regional-transit"
+    },
+    {
+      "id": "osm-siquijor-airport",
+      "title": "OpenStreetMap — Siquijor Airport (relation/21257867, Cang-alwang, Siquijor)",
+      "url": "https://www.openstreetmap.org/relation/21257867",
+      "publisher": "OpenStreetMap contributors",
+      "sourceType": "community-mapped-geodata",
+      "reviewed": "2026-12-04",
+      "sourceDate": "2026-08-21",
+      "localPage": "/services/tourism/airport-and-regional-transit"
     }
   ]
 }

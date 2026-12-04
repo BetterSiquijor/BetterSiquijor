@@ -26,9 +26,9 @@ Vessel schedules are subject to change without prior notice. Confirm departure t
 | **Port of Siquijor** | Aleson Shipping Lines (`0906 178 3152`) · Montenegro Shipping Lines (`0926 207 7391`) · Ocean Fast Ferries (`0965 190 9972`) · HS Star Marine (`0951 141 7376` / `0968 501 8900`) [2] |
 | **Port of Larena**   | Lite Shipping (`0955 978 7238`) · Maayo Shipping (`0965 216 3960`) · Momovillage Panglao Adventure (`0906 939 6658`) [3]                                                              |
 
-## Airport note
+## Air travel and regional transit
 
-An older undated Provincial Tourism Office page describes Siquijor Airport in Barangay Cang-alwang, Siquijor as closed for rehabilitation for commercial operations (and described Lazi Port as non-operational at that earlier time). [7]
+Sunlight Air lists direct commercial turboprop service between **Mactan–Cebu (`CEB`)** and **Siquijor Airport (`IQR`)** in Barangay Cang-alwang, Siquijor (an older undated Provincial Tourism Office `© 2023` page still reflects the earlier rehabilitation period). See [Airport and regional transit](/services/tourism/airport-and-regional-transit) for Siquijor Airport details, regional transfers via Dumaguete, Cebu, and Bohol, and local island transport. [7–8]
 
 ## Sources and reference dates
 
@@ -40,6 +40,7 @@ Telephone numbers have not been call-tested. Live timetables and ticket fares ar
 4. [Philippine Information Agency — New Lazi ferry route, 29 October 2026](https://pia.gov.ph/news/new-ferry-route-links-siquijor-bohol-misamis-occidental/), checked 17 November 2026.
 5. [PPA PMO-NOS — Official Portal](https://ppapmo-nos.com/), checked 18 November 2026.
 6. [PPA PMO-NOS — Official Facebook page](https://www.facebook.com/pmo.nos.7/), checked 18 November 2026.
-7. [Siquijor Provincial Tourism Office — Gateways](https://siquijorprovince.com/gateways/), undated, checked 18 November 2026.
+7. [Siquijor Provincial Tourism Office — Gateways](https://siquijorprovince.com/gateways/), undated, checked 4 December 2026.
+8. [Sunlight Air — Airport Locations (`IQR` Siquijor & `CEB` Cebu)](https://www.sunlightair.ph/airport-locations), undated, checked 4 December 2026.
 
-Source review: **18 November 2026**.
+Source review: **4 December 2026**.

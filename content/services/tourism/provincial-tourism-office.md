@@ -51,6 +51,7 @@ Published by the Siquijor Provincial Tourism Office: [5]
 
 - [Siquijor destination guide](/services/tourism/official-destination-guide): attractions across all six municipalities, marine sanctuaries, and festivals.
 - [Ports and sea travel](/services/tourism/ports-and-ferries): Port of Siquijor, Port of Larena, Port of Lazi, and PPA shipping-line contacts.
+- [Airport and regional transit](/services/tourism/airport-and-regional-transit): Siquijor Airport (`IQR`), Dumaguete/Cebu/Bohol transfers, and local island transport.
 - [Emergency hotlines](/hotlines): 911, PDRRMO, police, fire, Coast Guard, and hospitals.
 
 ## Sources and reference dates

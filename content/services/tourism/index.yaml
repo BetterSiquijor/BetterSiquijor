@@ -10,3 +10,6 @@ pages:
   - name: Ports and sea travel
     slug: ports-and-ferries
     description: Find Siquijor, Larena, and Lazi port profiles, PPA contacts, and shipping-line numbers.
+  - name: Airport and regional transit
+    slug: airport-and-regional-transit
+    description: Plan flights to Siquijor Airport (IQR), regional transfers via Dumaguete, Cebu, and Bohol, and local island transport.

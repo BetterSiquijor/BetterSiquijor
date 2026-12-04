@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-11-21",
-  "sourceCount": 130,
+  "reviewed": "2026-12-04",
+  "sourceCount": 140,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1338,6 +1338,126 @@
       "coverage": "DENR Region VII — Siquijor Forest Reserve (Proclamation No. 523, s. 1940) & Adlaw sa Probinsya",
       "sourceType": "primary-government",
       "localPages": ["/services"],
+      "localDocument": null
+    },
+    {
+      "id": "pto-how-to-get-there",
+      "name": "Siquijor Provincial Tourism Office — How to get there",
+      "publisher": "Provincial Tourism Office, Province of Siquijor",
+      "url": "https://siquijorprovince.com/how-to-get-there/",
+      "sourceDate": null,
+      "reviewed": "2026-12-04",
+      "coverage": "Siquijor Provincial Tourism Office — How to get there",
+      "sourceType": "government-published-directory",
+      "localPages": ["/services/tourism/airport-and-regional-transit"],
+      "localDocument": null
+    },
+    {
+      "id": "pto-transportation",
+      "name": "Siquijor Provincial Tourism Office — Moving around Siquijor",
+      "publisher": "Provincial Tourism Office, Province of Siquijor",
+      "url": "https://siquijorprovince.com/transportation/",
+      "sourceDate": null,
+      "reviewed": "2026-12-04",
+      "coverage": "Siquijor Provincial Tourism Office — Moving around Siquijor",
+      "sourceType": "government-published-directory",
+      "localPages": ["/services/tourism/airport-and-regional-transit"],
+      "localDocument": null
+    },
+    {
+      "id": "pto-dot-transportation",
+      "name": "Siquijor Provincial Tourism Office — DOT Accredited Transportations",
+      "publisher": "Provincial Tourism Office, Province of Siquijor",
+      "url": "https://siquijorprovince.com/dot-transportation/",
+      "sourceDate": null,
+      "reviewed": "2026-12-04",
+      "coverage": "Siquijor Provincial Tourism Office — DOT Accredited Transportations",
+      "sourceType": "government-published-directory",
+      "localPages": ["/services/tourism/airport-and-regional-transit"],
+      "localDocument": null
+    },
+    {
+      "id": "sunlightair-airports",
+      "name": "Sunlight Air — Airport Locations (Siquijor IQR & Cebu CEB)",
+      "publisher": "Sunlight Express Airways, Corp.",
+      "url": "https://www.sunlightair.ph/airport-locations",
+      "sourceDate": null,
+      "reviewed": "2026-12-04",
+      "coverage": "Sunlight Air — Airport Locations (Siquijor IQR & Cebu CEB)",
+      "sourceType": "airline-official",
+      "localPages": ["/services/tourism/airport-and-regional-transit"],
+      "localDocument": null
+    },
+    {
+      "id": "sunlightair-cebu-siquijor",
+      "name": "Sunlight Air — How to get from Cebu to Siquijor (2026 route guide)",
+      "publisher": "Sunlight Express Airways, Corp.",
+      "url": "https://www.sunlightair.ph/media-center/how-to-get-from-cebu-to-siquijor",
+      "sourceDate": "2026-05-05",
+      "reviewed": "2026-12-04",
+      "coverage": "Sunlight Air — How to get from Cebu to Siquijor (2026 route guide)",
+      "sourceType": "airline-official",
+      "localPages": ["/services/tourism/airport-and-regional-transit"],
+      "localDocument": null
+    },
+    {
+      "id": "sunlightair-announcements",
+      "name": "Sunlight Air — Operational & Holiday Travel Announcements",
+      "publisher": "Sunlight Express Airways, Corp.",
+      "url": "https://www.sunlightair.ph/announcements",
+      "sourceDate": "2026-12-04",
+      "reviewed": "2026-12-04",
+      "coverage": "Sunlight Air — Operational & Holiday Travel Announcements",
+      "sourceType": "airline-official",
+      "localPages": ["/services/tourism/airport-and-regional-transit"],
+      "localDocument": null
+    },
+    {
+      "id": "sunlightair-contact",
+      "name": "Sunlight Air — Contact Us",
+      "publisher": "Sunlight Express Airways, Corp.",
+      "url": "https://www.sunlightair.ph/contact-us",
+      "sourceDate": null,
+      "reviewed": "2026-12-04",
+      "coverage": "Sunlight Air — Contact Us",
+      "sourceType": "airline-official",
+      "localPages": ["/services/tourism/airport-and-regional-transit"],
+      "localDocument": null
+    },
+    {
+      "id": "mciaa-contact",
+      "name": "Mactan–Cebu International Airport Authority — Contact Us & Directory",
+      "publisher": "Mactan–Cebu International Airport Authority",
+      "url": "https://mciaa.gov.ph/contact-us/",
+      "sourceDate": null,
+      "reviewed": "2026-12-04",
+      "coverage": "Mactan–Cebu International Airport Authority — Contact Us & Directory",
+      "sourceType": "primary-government",
+      "localPages": ["/services/tourism/airport-and-regional-transit"],
+      "localDocument": null
+    },
+    {
+      "id": "cpa-portal",
+      "name": "Cebu Port Authority — Official Portal",
+      "publisher": "Cebu Port Authority",
+      "url": "https://www.cpa.gov.ph/",
+      "sourceDate": null,
+      "reviewed": "2026-12-04",
+      "coverage": "Cebu Port Authority — Official Portal",
+      "sourceType": "primary-government",
+      "localPages": ["/services/tourism/airport-and-regional-transit"],
+      "localDocument": null
+    },
+    {
+      "id": "osm-siquijor-airport",
+      "name": "OpenStreetMap — Siquijor Airport (relation/21257867, Cang-alwang, Siquijor)",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/21257867",
+      "sourceDate": "2026-08-21",
+      "reviewed": "2026-12-04",
+      "coverage": "OpenStreetMap — Siquijor Airport (relation/21257867, Cang-alwang, Siquijor)",
+      "sourceType": "community-mapped-geodata",
+      "localPages": ["/services/tourism/airport-and-regional-transit"],
       "localDocument": null
     },
     {

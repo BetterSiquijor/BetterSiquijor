@@ -84,7 +84,7 @@ const VIEW_TABS: {
   },
   {
     id: 'ports',
-    label: 'Ports',
+    label: 'Ports & Airport',
     to: '/services/health/hospitals?view=ports',
     color: '#b45309',
   },
@@ -101,6 +101,8 @@ type SimpleFacility = {
   note?: string | null;
   sourceLabel: string;
   sourceUrl?: string;
+  guideTo?: string;
+  guideLabel?: string;
 };
 
 function buildHotlineFacilities(
@@ -222,6 +224,34 @@ const portFacilities: SimpleFacility[] = [
     sourceLabel:
       'PPA PMO-NOS TMO-Larena Profile & PIA (checked 18 November 2026)',
     sourceUrl: 'https://ppapmo-nos.com/sub-ports/539-2/',
+  },
+  {
+    id: 'airport-siquijor',
+    name: 'Siquijor Airport (IQR)',
+    badge: 'CAAP Community Airport',
+    municipality: 'Siquijor',
+    address: 'Barangay Cang-alwang, Siquijor, Siquijor',
+    phones: [
+      { label: 'CAAP Central Trunkline', value: '(02) 8246-4988' },
+      { label: 'Sunlight Air Reservations', value: '+63 2 5328 0808' },
+    ],
+    details: [
+      {
+        label: 'Published commercial route',
+        value:
+          'Direct ATR 72 turboprop service between Mactan–Cebu (CEB, Terminal 1) and Siquijor (IQR) operated by Sunlight Air.',
+      },
+      {
+        label: 'Directory note',
+        value:
+          'Operated by CAAP; an older undated Provincial Tourism Office (© 2023) page reflects an earlier rehabilitation period.',
+      },
+    ],
+    sourceLabel:
+      'DBM 2026 Government Directory (p. 128), Sunlight Air Airport Locations, & Siquijor PTO (checked 4 December 2026)',
+    sourceUrl: 'https://www.sunlightair.ph/airport-locations',
+    guideTo: '/services/tourism/airport-and-regional-transit',
+    guideLabel: 'Full airport & regional transit guide →',
   },
 ];
 
@@ -360,7 +390,7 @@ export default function Facilities({ kind }: { kind: 'hospitals' | 'police' }) {
     police: 'Police stations in Siquijor',
     fire: 'Fire stations (BFP) in Siquijor',
     'coast-guard': 'Coast Guard sub-stations in Siquijor',
-    ports: 'Ports in Siquijor',
+    ports: 'Ports and airport in Siquijor',
   };
 
   const intros: Record<FacilityView, string> = {
@@ -373,7 +403,7 @@ export default function Facilities({ kind }: { kind: 'hospitals' | 'police' }) {
     'coast-guard':
       'Find municipal Philippine Coast Guard sub-station hotlines for maritime and coastal emergencies. (Coast Guard sub-stations are not yet mapped in OpenStreetMap.)',
     ports:
-      'Find Siquijor’s three PPA ports (Siquijor, Larena, and Lazi) on the map and check port management contacts.',
+      'Find Siquijor’s three PPA seaports (Siquijor, Larena, and Lazi) and Siquijor Airport (IQR) in Cang-alwang on the map, with operator and management contacts.',
   };
 
   const totalCount = isCanonicalView
@@ -764,10 +794,14 @@ export default function Facilities({ kind }: { kind: 'hospitals' | 'police' }) {
                     {activeView === 'ports' ? (
                       <p className="mt-4 text-sm">
                         <Link
-                          to="/services/tourism/ports-and-ferries"
+                          to={
+                            facility.guideTo ||
+                            '/services/tourism/ports-and-ferries'
+                          }
                           className="text-primary-700 underline font-medium"
                         >
-                          Full ports &amp; shipping-line contacts →
+                          {facility.guideLabel ||
+                            'Full ports & shipping-line contacts →'}
                         </Link>
                       </p>
                     ) : null}

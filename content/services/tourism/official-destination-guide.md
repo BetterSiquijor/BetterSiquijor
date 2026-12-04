@@ -70,6 +70,7 @@ The Provincial Tourism Office recommends planning snorkeling and dive stops by m
 
 ## Getting here and around
 
+- **Flights & regional connections:** See [Airport and regional transit](/services/tourism/airport-and-regional-transit) for direct Cebu–Siquijor (`IQR`) flights, regional gateway transfers via Dumaguete (`DGT`), Cebu (`CEB`), and Bohol–Panglao (`TAG`), and DOT-accredited local transport contacts.
 - **Sea travel:** See [Ports and sea travel](/services/tourism/ports-and-ferries) for Port of Siquijor, Port of Larena, and Port of Lazi profiles and PPA shipping-line contacts (including the Lazi–Tagbilaran–Plaridel ferry route launched 23 October 2026). [11]
 - **Island transport:** Siquijor has no metered taxis or public buses. Visitors travel by **tricycle**, **jeepney/easyride** (fixed routes), **van for hire**, or **rented motorbike**. [9]
 - **Visitor assistance & eco-rules:** See [Provincial Tourism Office & visitor guidelines](/services/tourism/provincial-tourism-office) for PTO contacts, DOT NIR details, and zero-waste rules.
