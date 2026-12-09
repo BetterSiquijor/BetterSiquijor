@@ -81,6 +81,14 @@ export default function Hero() {
                   {item.label}
                 </Link>
               ))}
+              <a
+                href="https://budget-bettersiquijor.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-medium bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full transition-colors"
+              >
+                National budget ↗
+              </a>
             </div>
           </div>
         </div>

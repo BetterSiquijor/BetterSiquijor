@@ -5,6 +5,7 @@
 > **Note:** BetterSiquijor is an independent community project and is **not** an official provincial or municipal government website. It does not represent public offices, process applications, or collect fees.
 
 - **Website:** [bettersiquijor.vercel.app](https://bettersiquijor.vercel.app/)
+- **National Budget Portal:** [budget-bettersiquijor.vercel.app](https://budget-bettersiquijor.vercel.app) ([Source Code](https://github.com/BetterSiquijor/transparency-portal))
 - **Facebook:** [facebook.com/bettersiquijor](https://facebook.com/bettersiquijor)
 - **Source Code:** [github.com/BetterSiquijor/BetterSiquijor](https://github.com/BetterSiquijor/BetterSiquijor)
 
@@ -47,6 +48,12 @@ Organized into **4 categories** (**20 pages**), plus project pages (`/about`, `/
 | **Municipalities** | `/government/municipalities` | Dedicated PSA profiles and barangay census tables for _Enrique Villanueva_, _Larena_, _Lazi_, _Maria_, _San Juan_, and _Siquijor_                                                                                                                          |
 | **Transparency**   | `/government/transparency`   | Complete FY 2024 Statement of Receipts and Expenditures (50 metrics, DBM BESF 2026 Table F.10), FY 2025 cash & receipts page-1 extract (24 metrics, DBM BESF 2027 Table F.10), 5 PhilGEPS procurement notices, and COA compliance audit catalogue metadata |
 | **Sources**        | `/government/sources`        | Catalogue of **140 tracked primary sources**, data downloads, verification methodology, Siquijor province profile, and correction guidelines                                                                                                               |
+
+### Companion Portal — Budget BetterSiquijor
+
+- **Budget BetterSiquijor ([budget-bettersiquijor.vercel.app](https://budget-bettersiquijor.vercel.app))** — Dedicated national budget transparency portal for Siquijor Province ([source code](https://github.com/BetterSiquijor/transparency-portal)), powered by the public [BetterGov.ph Budget API](https://budget.bettergov.ph/docs):
+  - **FY 2027 National Budget Projects (`/`, `/#offices`):** Compares **83 project lines** for Siquijor in the National Expenditure Program (**₱1.13B** across 55 lines) side by side against House Bill 10858 (**₱1.68B** across 74 lines — compared, never added), including the **DPWH Siquijor District Engineering Office** ledger (**66** lines serving _Siquijor, Lone District_), health facilities, and farm-to-market roads, with direct links to exact PDF pages and CSV export.
+  - **Enacted GAA Budgets FY 2020–2026 (`/gaa`, `/about`):** Covers **486 programs and projects** naming Siquijor across 38 searched national departments alongside yearly Siquijor DEO appropriations, full API query reconciliation, and published namesake exclusions.
 
 ---
 

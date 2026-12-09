@@ -75,6 +75,13 @@ export default function ProvinceDataSection() {
           Find an office →
         </Link>
         <Link to="/government/transparency">Explore provincial spending →</Link>
+        <a
+          href="https://budget-bettersiquijor.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          National budget projects ↗
+        </a>
       </div>
       <p className="text-sm text-gray-700 mt-4">
         Population: PSA 2024 Census, as of 1 July 2024. Geographic listing: 31
