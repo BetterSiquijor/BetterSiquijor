@@ -19,3 +19,6 @@ pages:
 - name: SSS, Pag-IBIG, and GSIS in Siquijor
   slug: sss-pagibig-gsis
   description: On-island SSS and Pag-IBIG offices, nearest GSIS Dumaguete branch, and official online portals.
+- name: Brownout Tracker
+  slug: brownouts
+  description: Check power interruptions and compare monthly PROSIELCO rates.

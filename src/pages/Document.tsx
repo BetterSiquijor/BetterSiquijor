@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router';
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
@@ -25,7 +26,9 @@ export default function Document({
 }: {
   categoryType?: 'service' | 'government';
 }) {
+  const { t, i18n } = useTranslation();
   const { documentSlug, category } = useParams();
+  const overview = t('guides.' + documentSlug, { defaultValue: '' });
   const [result, setResult] = useState<{
     key: string;
     document?: MarkdownContent;
@@ -93,29 +96,39 @@ export default function Document({
         ) : doc ? (
           <Card className="mb-8 markdown-content">
             <CardHeader>
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={components}
-                urlTransform={urlTransform}
-              >
-                {mainContent}
-              </ReactMarkdown>
-              {citations ? (
-                <details className="mt-8 border-t border-gray-200 pt-5">
-                  <summary className="cursor-pointer font-medium text-primary-700">
-                    Sources and reference dates
-                  </summary>
-                  <div className="pt-5">
-                    <ReactMarkdown
-                      remarkPlugins={[remarkGfm]}
-                      components={components}
-                      urlTransform={urlTransform}
-                    >
-                      {citations}
-                    </ReactMarkdown>
-                  </div>
-                </details>
-              ) : null}
+              {i18n.resolvedLanguage === 'ceb' && (
+                <aside className="rounded-md p-4 bg-primary-50 mb-5">
+                  {overview && <p>{overview}</p>}
+                  <p className="text-sm">
+                    Ang tibuok dokumento sa ubos gisulat sa Ingles.
+                  </p>
+                </aside>
+              )}
+              <div lang="en">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={components}
+                  urlTransform={urlTransform}
+                >
+                  {mainContent}
+                </ReactMarkdown>
+                {citations ? (
+                  <details className="mt-8 border-t border-gray-200 pt-5">
+                    <summary className="cursor-pointer font-medium text-primary-700">
+                      Sources and reference dates
+                    </summary>
+                    <div className="pt-5">
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={components}
+                        urlTransform={urlTransform}
+                      >
+                        {citations}
+                      </ReactMarkdown>
+                    </div>
+                  </details>
+                ) : null}
+              </div>
             </CardHeader>
           </Card>
         ) : null}

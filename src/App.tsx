@@ -3,6 +3,10 @@ import { NuqsAdapter } from 'nuqs/adapters/react';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import communityPages from './data/community.json';
+import Report from './components/Report';
+import { useLanguage } from './hooks/useLanguage';
+const Community = lazy(() => import('./pages/Community'));
 import Home from './pages/Home';
 import ScrollToTop from './components/ui/ScrollToTop';
 import Services from './pages/Services';
@@ -20,6 +24,7 @@ const Waterways = lazy(() => import('./pages/Waterways'));
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
 function App() {
+  const { copy } = useLanguage();
   return (
     <HelmetProvider>
       <Router>
@@ -29,24 +34,37 @@ function App() {
               href="#main-content"
               className="sr-only focus:not-sr-only focus:p-4 focus:bg-white focus:text-primary-700"
             >
-              Skip to content
+              {copy('Skip to content', 'Adto sa sulod')}
             </a>
             <Navbar />
             <div className="bg-primary-50 text-primary-800 text-sm py-2 px-4 text-center">
-              Independent, volunteer-run portal for Siquijor Province. Not an
-              official government website.
+              {copy(
+                'Independent, volunteer-run portal for Siquijor Province. Not an official government website.',
+                'Gidumala sa mga boluntaryo sa Siquijor. Dili kini opisyal nga website sa gobyerno.'
+              )}
             </div>
             <div id="main-content" tabIndex={-1} className="flex-grow">
               <ScrollToTop />
               <Suspense
                 fallback={
                   <p className="container mx-auto px-4 py-12" role="status">
-                    Loading information…
+                    {copy('Loading information…', 'Gikarga ang impormasyon…')}
                   </p>
                 }
               >
                 <Routes>
                   <Route path="/" element={<Home />} />
+                  {(
+                    Object.keys(communityPages) as Array<
+                      keyof typeof communityPages
+                    >
+                  ).map(slug => (
+                    <Route
+                      key={slug}
+                      path={'/' + communityPages[slug].category + '/' + slug}
+                      element={<Community key={slug} slug={slug} />}
+                    />
+                  ))}
                   <Route path="/services/:category" element={<Services />} />
                   <Route path="/services" element={<Services />} />
                   <Route
@@ -107,6 +125,9 @@ function App() {
                   <Route path="/:documentSlug" element={<Document />} />
                 </Routes>
               </Suspense>
+            </div>
+            <div className="container mx-auto px-4 pb-8">
+              <Report />
             </div>
             <Footer />
           </div>

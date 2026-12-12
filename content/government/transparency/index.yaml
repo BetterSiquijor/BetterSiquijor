@@ -16,3 +16,9 @@ pages:
   - name: Financial records
     slug: data-coverage
     description: Choose a financial statement, procurement notice, or audit record.
+  - name: Municipal Ordinance Library
+    slug: ordinances
+    description: Find municipal ordinances by number, topic or town.
+  - name: Infrastructure Project Tracker
+    slug: infrastructure
+    description: Check reported project milestones and procurement records.

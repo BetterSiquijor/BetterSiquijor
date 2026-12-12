@@ -13,6 +13,21 @@
 - [Search](/search)
 - [About BetterSiquijor](/about)
 
+## Community directories
+
+- [Brownout Tracker](/services/citizen-services/brownouts)
+- [Ferry Finder](/services/tourism/ferries)
+- [Local Fare Guide](/services/tourism/local-fares)
+- [Public Market Directory](/services/business/public-markets)
+- [Local Events Calendar](/services/tourism/events)
+- [Scholarship Finder](/services/education/scholarships)
+- [TESDA Directory](/services/education/tesda)
+- [Student Opportunities](/services/education/student-opportunities)
+- [Municipal Ordinance Library](/government/transparency/ordinances)
+- [Infrastructure Project Tracker](/government/transparency/infrastructure)
+- [Barangay Officials Directory](/government/departments/barangay-officials)
+- [Municipality Comparison](/government/municipalities/compare)
+
 ## Hospitals and public safety
 
 - [Hospitals in Siquijor](/services/health/hospitals)

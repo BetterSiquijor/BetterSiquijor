@@ -1,3 +1,4 @@
+import { writeCommunity } from './lib/community.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { writeFacilities } from './lib/facilities.mjs';
 import { writeColleges } from './lib/colleges.mjs';
@@ -16,9 +17,16 @@ writeColleges();
 writeHotlineDirectory();
 writeEducationOsm();
 writeWaterwaysOsm();
+writeCommunity();
 
 // Editable records live under data/. public/data is generated for visitors.
-for (const name of ['census', 'officials', 'offices', 'financial-records']) {
+for (const name of [
+  'census',
+  'officials',
+  'offices',
+  'financial-records',
+  'community',
+]) {
   write(`${name}.json`, read(`data/records/${name}.json`));
 }
 for (const name of [
@@ -30,6 +38,7 @@ for (const name of [
   'service-sources',
   'business-service-sources',
   'citizen-service-sources',
+  'community-sources',
 ]) {
   write(`${name}.json`, read(`data/sources/${name}.json`));
 }

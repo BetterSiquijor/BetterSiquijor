@@ -26,6 +26,15 @@ This folder contains the editable records used by BetterSiquijor. Public downloa
 
 The React data tables import `records/` directly. The school directory imports generated `derived/schools.json`; `scripts/lib/schools.mjs` combines the two original school files by DepEd ID, preserves different source values, and excludes secondary-focused references from elementary-level counts. Original school JSON exports remain unchanged. `scripts/build-data.mjs` generates the public JSON/CSV files and guide downloads from these records and the Markdown pages. It also generates the 2025 financial extract page. `scripts/update-source-catalogue.mjs` generates the source catalogue.
 
+## Community tools
+
+Edit `records/community.json` and `sources/community-sources.json` together. See `reviews/community-2026-12-12.json` for the first review. Navigation and English and Bisaya page labels live in `../src/data/community.json`. The build regenerates the twelve Markdown search pages, public JSON downloads and source catalogue. Run `npm run build` to check the references and generated output.
+
+- Store power prices as decimal strings in the order of `power.classes`. Keep the original precision, billing month, rate poster and separate generation sheet together. A timed interruption needs both timestamps with the Philippine offset `+08:00`. Reports without schedule times go into history. Empty area lists apply across the parent area.
+- Store ferry times as local `HH:mm`. The page and search use 12-hour AM/PM. A dated sailing appears only on its listed dates. A recurring schedule uses weekdays from Sunday (0) to Saturday (6). Use two empty arrays only for an explicitly daily service. Preserve disagreements in `operatorTimes` and cite each reading.
+- Retain the original application cycle, closing date and any explicit closure notice. Dates use Philippine time. A missing scholarship deadline requires provider confirmation. Event filter months run from 1 to 12. Keep historical dates in both language descriptions.
+- Match barangay officials to PSA codes and keep the date of the cited record. Check the reference years and the scope of each financial field before adding comparisons.
+
 ## Source rules
 
 - Use the responsible government agency or institution, including the college's own publications for private-college contacts and courses. For PSA Serbilis fees, identify the PSA-authorized provider and the exact receiving channel; do not label those fees as universal PSA outlet prices.

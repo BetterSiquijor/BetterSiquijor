@@ -16,3 +16,6 @@ pages:
   - name: Real property tax (Amilyar) and RSBSA agriculture registration
     slug: property-tax-and-rsbsa
     description: Statutory quarterly due dates for Real Property Tax and how farmers and fisherfolk register in DA’s RSBSA registry.
+  - name: Public Market Directory
+    slug: public-markets
+    description: Find public markets and previous Kadiwa venues.

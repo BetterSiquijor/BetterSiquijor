@@ -1,3 +1,5 @@
+import Report from './Report';
+import { formatTime } from '../lib/formatTime';
 import { useSearchParams, Link } from 'react-router';
 import officials from '../../data/records/officials.json';
 import offices from '../../data/records/offices.json';
@@ -118,6 +120,7 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
                 >
                   <th scope="row" className={td + ' font-medium'}>
                     {o.name}
+                    <Report record={o.name + ' · ' + o.role} />
                   </th>
                   <td className={td}>{o.role}</td>
                   <td className={td}>
@@ -187,6 +190,7 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
                 <tr key={o.id} className="border-t border-gray-200">
                   <th scope="row" className={td + ' font-medium min-w-48'}>
                     {o.office}
+                    <Report record={o.office + ' · ' + o.id} />
                   </th>
                   <td className={td}>{o.address || '—'}</td>
                   <td className={td + ' whitespace-nowrap'}>
@@ -309,7 +313,7 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
                 'Reference',
                 'Notice',
                 'Published',
-                'Closing date',
+                'Closing date and Philippine time',
                 'ABC (PHP)',
               ].map(h => (
                 <th scope="col" key={h} className={td}>
@@ -326,7 +330,10 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
                 </th>
                 <td className={td}>{r.title}</td>
                 <td className={td + ' whitespace-nowrap'}>{r.published}</td>
-                <td className={td + ' whitespace-nowrap'}>{r.closingDate}</td>
+                <td className={td + ' whitespace-nowrap'}>
+                  {r.closingDate}
+                  {r.closingTime && <div>{formatTime(r.closingTime)}</div>}
+                </td>
                 <td className={td + ' text-right whitespace-nowrap'}>
                   {r.abcPesos?.toLocaleString('en-PH', {
                     minimumFractionDigits: 2,

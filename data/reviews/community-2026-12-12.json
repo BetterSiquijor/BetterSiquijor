@@ -1,0 +1,105 @@
+{
+  "reviewDate": "2026-12-12",
+  "scope": "Community guides, schedules, historical fees, programs, public records and municipality comparisons. Source IDs refer to data/sources/community-sources.json. The register gives URLs, locators, publication or reference periods and the scope of each reading.",
+  "checks": [
+    {
+      "sources": ["sq-rates", "sq-power-contact", "sq-rotation", "sq-restored"],
+      "result": "Read the PROSIELCO page and the January through November 2026 Power Rate Update posters. The URL contains 2025. The visible heading and each poster specify 2026. Preserved the six posted amounts per kWh in poster order and precision, including February residential 12.939 and street light 11.9861. Each month links to the rate poster and its separate generation cost sheet. The two June 2025 PIA reports document rotating interruptions and restoration. Neither gives a future outage schedule."
+    },
+    {
+      "sources": [
+        "sq-ppa-lar",
+        "sq-ppa-dgt",
+        "sq-ppa-siq",
+        "sq-lite",
+        "sq-mon-siq",
+        "sq-mon-dgt",
+        "sq-ocean"
+      ],
+      "result": "Read the three port departure tables. Grouped repeated departure times within each operator, direction and frequency. Kept the different OceanJet and Montenegro times for Siquijor and Dumaguete alongside the port schedules. Only Montenegro has four passenger fare categories for these two directions. Lite Ferries rows cover individually published sailing dates within 12–27 December 2026. Recurring PPA and individual operator rows can describe the same trip. No ticket inventory or cancellation feed was checked."
+    },
+    {
+      "sources": ["sq-town-fare", "sq-tri", "sq-multi", "sq-archive"],
+      "result": "Inspected the reproduced Siquijor town Ordinance 651 table and two POSTADA fare boards hosted by Siquijor Directory. Kept the ten rows specifying Siquijor Pier and selected unambiguous one-way board entries. The boards omit their origin. The archive discusses a 2012 meeting, and the ordinance excerpt is from 2014. No claim of current validity, approval of these reproductions or current operation of the named destinations. No present local commuter tariff was established."
+    },
+    {
+      "sources": [
+        "sq-lazi-market",
+        "sq-siq-market",
+        "sq-kadiwa",
+        "sq-fair",
+        "sq-holy",
+        "sq-founding",
+        "sq-capital",
+        "sq-mural"
+      ],
+      "result": "Read the DPWH map label and FPA dealer address for Lazi and Siquijor markets. Map searches use the place names. No coordinates, market days or opening hours were inferred. Kadiwa events are past venues. Holy Week can occur in March or April. The provincial anniversary uses the founding date. Past program dates and the town-specific 2026 proclamation remain dated."
+    },
+    {
+      "sources": [
+        "sq-region",
+        "sq-tti",
+        "sq-tvi",
+        "sq-nc",
+        "sq-tesda-2026",
+        "sq-star",
+        "sq-dual",
+        "sq-film",
+        "sq-skills",
+        "sq-mural"
+      ],
+      "result": "Read the TESDA contacts, course finder and selected June 2022 scholarship qualification rows for Siquijor. Kept the generic provincial training center listing separate from the Lazi address. July 2026 provincial program reporting provides additional training examples and allocations. Course examples do not confirm registration or vacant places. Student resources and dated competitions are distinguished from current invitations."
+    },
+    {
+      "sources": [
+        "sq-pisay",
+        "sq-nce",
+        "sq-sei",
+        "sq-dost",
+        "sq-ched",
+        "sq-coco",
+        "sq-tesda-2026"
+      ],
+      "result": "The Pisay announcement supplies the advertised deadline and examination date. The form identifies the school year. DOST-SEI FAQ marks the 2027 exam application closed. The CHED legacy calls concern AY 2025–26. TESDA allocations carry no verified application deadlines. No open award, eligibility decision or guaranteed place is asserted."
+    },
+    {
+      "sources": [
+        "sq-sea",
+        "sq-garden",
+        "sq-town-fare",
+        "sq-road",
+        "sq-water",
+        "sq-bridge",
+        "sq-circum"
+      ],
+      "result": "Ordinance entries record two government summaries and one archived excerpt. They do not establish complete legal text or current legal effect. PhilGEPS project records use the notice status, last update date and approved budget ceiling. PIA project accounts support reported milestones and the road cost. No payment or completion inferred from a procurement status."
+    },
+    {
+      "sources": [
+        "sq-water",
+        "sq-paliton",
+        "sq-catulayan",
+        "sq-cantaroc",
+        "sq-bogo"
+      ],
+      "result": "Used explicit barangay designations in the reporting, procurement notices and fieldwork caption, keeping the source period. The Can-asagan spelling in the PIA account corresponds to the Canasagan census entry in San Juan. Names are historical references and require municipal confirmation for current tenure. All barangay options come from the local PSA directory."
+    },
+    {
+      "sources": ["sq-psa", "sq-revenue", "sq-ldf"],
+      "result": "Compared the six PSA municipality rows and FY 2023 BLGF Annex D revenue and Annex C development fund rows. Annex C covers the 20% development fund share of the National Tax Allotment. For Lazi, a dash in expenditure remains null and the published 0.00% is retained. Local school and hospital figures are directory coverage counts. School records originate from the supplied lists."
+    }
+  ],
+  "accessLimitations": [
+    {
+      "url": "https://region7.dilg.gov.ph/lgus/siquijor/",
+      "result": "HTTP 403 during review. No roster imported from this page."
+    },
+    {
+      "url": "https://larena.gov.ph/socio-economic-profile/economic-structure/",
+      "result": "HTTP 403 during review. No market entry based only on the search preview."
+    },
+    {
+      "result": "Telephone and email listings were transcribed without test calls or messages. Source review dates apply to the sections cited. A dated notice does not establish present service availability."
+    }
+  ]
+}

@@ -4,11 +4,13 @@ import { mainNavigation } from '../../data/navigation';
 import type { LanguageType } from '../../types/index';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { useLanguage } from '../../hooks/useLanguage';
 import { LANGUAGES } from '../../i18n/languages';
 const isMeilisearchEnabled = true;
 const hasMultipleLanguages = Object.keys(LANGUAGES).length > 1;
 
 const Navbar: React.FC = () => {
+  const { label, copy } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const { t, i18n } = useTranslation('common');
@@ -45,7 +47,7 @@ const Navbar: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              🚀 Join Us
+              🚀 {copy('Join Us', 'Apil kanamo')}
             </a>
             <a
               href="https://bettergov.ph/about"
@@ -53,7 +55,7 @@ const Navbar: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              About BetterGov
+              {copy('About BetterGov', 'Mahitungod sa BetterGov')}
             </a>
             <a
               href="https://www.gov.ph"
@@ -61,20 +63,20 @@ const Navbar: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Official Gov.ph
+              {copy('Official Gov.ph', 'Opisyal nga Gov.ph')}
             </a>
 
             <Link
               to="/government/departments/office-directory"
               className="text-xs text-gray-800 hover:text-primary-600 transition-colors whitespace-nowrap"
             >
-              Office contacts
+              {copy('Office contacts', 'Kontak sa opisina')}
             </Link>
             {hasMultipleLanguages && (
-              <div className="hidden md:block">
+              <div className="hidden xl:block">
                 <select
-                  aria-label="Display language"
-                  value={i18n.language}
+                  aria-label={copy('Display language', 'Pinulongan')}
+                  value={i18n.resolvedLanguage}
                   onChange={e => changeLanguage(e.target.value as LanguageType)}
                   className="text-xs border border-gray-300 rounded px-2 py-1 bg-white text-gray-700 hover:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600 focus:border-primary-600"
                 >
@@ -114,7 +116,7 @@ const Navbar: React.FC = () => {
           </div>
 
           {/* Desktop navigation */}
-          <div className="hidden lg:flex items-center space-x-8 pr-4">
+          <div className="hidden xl:flex items-center space-x-8 pr-4">
             {mainNavigation.map(item => (
               <div key={item.label} className="relative group">
                 <Link
@@ -143,7 +145,7 @@ const Navbar: React.FC = () => {
                           className="text-left block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600"
                           role="menuitem"
                         >
-                          {child.label}
+                          {label(child.label)}
                         </Link>
                       ))}
                     </div>
@@ -152,12 +154,12 @@ const Navbar: React.FC = () => {
               </div>
             ))}
           </div>
-          <div className="hidden lg:flex items-center space-x-6">
+          <div className="hidden xl:flex items-center space-x-6">
             <Link
               to="/about"
               className="flex items-center text-gray-700 hover:text-primary-600 font-medium transition-colors"
             >
-              About
+              {label('About')}
             </Link>
             {isMeilisearchEnabled && (
               <Link
@@ -165,20 +167,22 @@ const Navbar: React.FC = () => {
                 className="flex items-center text-gray-700 hover:text-primary-600 font-medium transition-colors"
               >
                 <Search className="h-4 w-4 mr-1" aria-hidden="true" />
-                Search
+                {label('Search')}
               </Link>
             )}
           </div>
 
           {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center">
+          <div className="xl:hidden flex items-center">
             <button
               onClick={toggleMenu}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-primary-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
             >
-              <span className="sr-only">Open main menu</span>
+              <span className="sr-only">
+                {copy('Open main menu', 'Ablihi ang menu')}
+              </span>
               {isOpen ? (
                 <X className="block h-6 w-6" aria-hidden="true" />
               ) : (
@@ -192,7 +196,7 @@ const Navbar: React.FC = () => {
       {/* Mobile menu */}
       <div
         id="mobile-navigation"
-        className={`lg:hidden ${isOpen ? 'block' : 'hidden'}`}
+        className={`xl:hidden max-h-[65vh] overflow-y-auto ${isOpen ? 'block' : 'hidden'}`}
       >
         <div className="container mx-auto px-2 pt-2 pb-4 space-y-1 border-t border-gray-200 bg-white">
           {mainNavigation.map(item => (
@@ -231,7 +235,7 @@ const Navbar: React.FC = () => {
                       onClick={closeMenu}
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-500"
                     >
-                      {child.label}
+                      {label(child.label)}
                     </Link>
                   ))}
                 </div>
@@ -252,7 +256,7 @@ const Navbar: React.FC = () => {
             onClick={closeMenu}
             className="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
           >
-            About
+            {label('About')}
           </Link>
           {isMeilisearchEnabled && (
             <Link
@@ -260,7 +264,7 @@ const Navbar: React.FC = () => {
               onClick={closeMenu}
               className="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
             >
-              Search
+              {label('Search')}
             </Link>
           )}
           <Link
@@ -268,7 +272,7 @@ const Navbar: React.FC = () => {
             onClick={closeMenu}
             className="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
           >
-            Sitemap
+            {label('Sitemap')}
           </Link>
           {hasMultipleLanguages && (
             <div className="px-4 py-3 border-t border-gray-200">
@@ -278,8 +282,8 @@ const Navbar: React.FC = () => {
                   aria-hidden="true"
                 />
                 <select
-                  aria-label="Display language"
-                  value={i18n.language}
+                  aria-label={copy('Display language', 'Pinulongan')}
+                  value={i18n.resolvedLanguage}
                   onChange={e => changeLanguage(e.target.value as LanguageType)}
                   className="text-sm border border-gray-300 rounded px-2 py-1 bg-white text-gray-700 hover:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600 focus:border-primary-600"
                 >

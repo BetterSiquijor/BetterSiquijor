@@ -1,0 +1,86 @@
+{
+  "brownouts": {
+    "category": "services/citizen-services",
+    "title": "Brownout Tracker",
+    "description": "Check power interruptions and compare monthly PROSIELCO rates.",
+    "cebTitle": "Mga brownout ug presyo sa kuryente",
+    "cebDescription": "Tan-awa ang mga pahibalo sa brownout ug itandi ang binulan nga presyo sa PROSIELCO."
+  },
+  "ferries": {
+    "category": "services/tourism",
+    "title": "Ferry Finder",
+    "description": "Find a departure by port, destination and travel date.",
+    "cebTitle": "Pangita og barko",
+    "cebDescription": "Pilia ang pantalan, adtoan ug petsa sa biyahe."
+  },
+  "local-fares": {
+    "category": "services/tourism",
+    "title": "Local Fare Guide",
+    "description": "Look up archived tricycle and multicab fares by destination.",
+    "cebTitle": "Giya sa plete",
+    "cebDescription": "Tan-awa ang kanhing plete sa traysikol ug multicab sumala sa adtoan."
+  },
+  "public-markets": {
+    "category": "services/business",
+    "title": "Public Market Directory",
+    "description": "Find public markets and previous Kadiwa venues.",
+    "cebTitle": "Mga merkado",
+    "cebDescription": "Pangita og merkado ug mga dapit nga gidumala kaniadto ang Kadiwa."
+  },
+  "events": {
+    "category": "services/tourism",
+    "title": "Local Events Calendar",
+    "description": "Browse festivals, commemorations and past events by month.",
+    "cebTitle": "Kalendaryo sa mga kalihokan",
+    "cebDescription": "Tan-awa ang mga pista, handumanan ug nangaging kalihokan matag bulan."
+  },
+  "scholarships": {
+    "category": "services/education",
+    "title": "Scholarship Finder",
+    "description": "Explore scholarship programs, past deadlines and who to contact.",
+    "cebTitle": "Pangita og scholarship",
+    "cebDescription": "Susihon ang mga scholarship, petsa sa pagpangapply ug asa mangutana."
+  },
+  "tesda": {
+    "category": "services/education",
+    "title": "TESDA Directory",
+    "description": "Find training centers, courses and provincial contacts.",
+    "cebTitle": "Mga sentro sa TESDA",
+    "cebDescription": "Pangita og mga sentro sa pagbansay, kurso ug kontak sa TESDA."
+  },
+  "student-opportunities": {
+    "category": "services/education",
+    "title": "Student Opportunities",
+    "description": "Explore learning resources, competitions and student activities.",
+    "cebTitle": "Mga kahigayonan sa estudyante",
+    "cebDescription": "Pangita og kapanguhaan sa pagtuon, kompetisyon ug kalihokan sa estudyante."
+  },
+  "ordinances": {
+    "category": "government/transparency",
+    "title": "Municipal Ordinance Library",
+    "description": "Find municipal ordinances by number, topic or town.",
+    "cebTitle": "Mga ordinansa sa munisipyo",
+    "cebDescription": "Pangita og ordinansa pinaagi sa numero, hilisgutan o lungsod."
+  },
+  "infrastructure": {
+    "category": "government/transparency",
+    "title": "Infrastructure Project Tracker",
+    "description": "Check reported project milestones and procurement records.",
+    "cebTitle": "Mga proyekto sa imprastraktura",
+    "cebDescription": "Tan-awa ang mga taho sa proyekto ug rekord sa subasta."
+  },
+  "barangay-officials": {
+    "category": "government/departments",
+    "title": "Barangay Officials Directory",
+    "description": "Look up barangay leaders in dated public records.",
+    "cebTitle": "Mga opisyal sa barangay",
+    "cebDescription": "Pangita og mga opisyal sa barangay sa mga rekord nga adunay petsa."
+  },
+  "compare": {
+    "category": "government/municipalities",
+    "title": "Municipality Comparison",
+    "description": "Compare population, barangays and local facilities across towns.",
+    "cebTitle": "Itandi ang mga lungsod",
+    "cebDescription": "Itandi ang populasyon, mga barangay ug pasilidad sa mga lungsod."
+  }
+}

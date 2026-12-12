@@ -1,0 +1,1227 @@
+{
+  "power": {
+    "sourceIds": ["sq-rates", "sq-power-contact"],
+    "phones": ["(035) 377-2065", "09266018671"],
+    "classes": [
+      "Residential",
+      "Commercial",
+      "Large Commercial",
+      "Street Light",
+      "Industrial",
+      "Public"
+    ],
+    "months": [
+      {
+        "month": "2026-01",
+        "rates": [
+          "12.8242",
+          "12.0346",
+          "11.8933",
+          "11.2420",
+          "11.9279",
+          "11.1795"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/01/2601-1.jpg",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/01/0126.jpg"
+      },
+      {
+        "month": "2026-02",
+        "rates": [
+          "12.939",
+          "12.1443",
+          "12.0029",
+          "11.9861",
+          "12.0376",
+          "11.2892"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/02/2602.jpg",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/02/0226-scaled.jpg"
+      },
+      {
+        "month": "2026-03",
+        "rates": [
+          "12.8977",
+          "12.1081",
+          "11.9668",
+          "11.3155",
+          "12.0014",
+          "11.2530"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/03/2603-1.jpg?ssl=1",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/03/0326-scaled.jpg?ssl=1"
+      },
+      {
+        "month": "2026-04",
+        "rates": [
+          "12.9316",
+          "12.1420",
+          "12.0007",
+          "11.3494",
+          "12.0353",
+          "11.2869"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/04/2604.jpg?ssl=1",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/04/0426-scaled.jpg?ssl=1"
+      },
+      {
+        "month": "2026-05",
+        "rates": [
+          "12.8913",
+          "12.1197",
+          "11.9583",
+          "11.3070",
+          "11.9929",
+          "11.2445"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/06/2605.jpg?ssl=1",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/06/0526-1-scaled.jpg?ssl=1"
+      },
+      {
+        "month": "2026-06",
+        "rates": [
+          "12.8631",
+          "11.8725",
+          "11.9311",
+          "11.2798",
+          "11.9657",
+          "11.2173"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/06/2606.jpg?ssl=1",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/06/0626-scaled.jpg?ssl=1"
+      },
+      {
+        "month": "2026-07",
+        "rates": [
+          "12.9023",
+          "12.1127",
+          "11.9714",
+          "11.2576",
+          "12.0060",
+          "11.2173"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/07/2607.jpg?ssl=1",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/07/0726-scaled.jpg?ssl=1"
+      },
+      {
+        "month": "2026-08",
+        "rates": [
+          "12.8857",
+          "12.1161",
+          "11.9547",
+          "11.3035",
+          "11.9894",
+          "11.2310"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/09/2608.jpg?ssl=1",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/09/0826-scaled.jpg?ssl=1"
+      },
+      {
+        "month": "2026-09",
+        "rates": [
+          "12.8715",
+          "12.0819",
+          "11.9406",
+          "11.2893",
+          "11.9752",
+          "11.2268"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/09/2609.jpg",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/09/0926-scaled.jpg"
+      },
+      {
+        "month": "2026-10",
+        "rates": [
+          "12.877",
+          "12.0874",
+          "11.9461",
+          "11.2948",
+          "11.9807",
+          "11.2323"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/12/867723026_1433248078966912_3644645744574239333_n.jpg?ssl=1",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/12/865515819_1646583190492595_7882286460347567700_n.jpg?ssl=1"
+      },
+      {
+        "month": "2026-11",
+        "rates": [
+          "12.8797",
+          "12.8964",
+          "12.7551",
+          "11.2975",
+          "12.7897",
+          "11.2350"
+        ],
+        "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/12/2611-1.jpg?ssl=1",
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/12/1126-1-scaled.jpg?ssl=1"
+      }
+    ],
+    "notices": [
+      {
+        "id": "rotation",
+        "date": "2025-06-11",
+        "towns": ["San Juan", "Enrique Villanueva", "Larena", "Siquijor"],
+        "barangays": [],
+        "start": null,
+        "end": null,
+        "en": "Rotating interruptions reported during a power supply shortage.",
+        "ceb": "Gireport ang puli-puling brownout tungod sa kakulang sa suplay.",
+        "sourceIds": ["sq-rotation"]
+      },
+      {
+        "id": "restored",
+        "date": "2025-06-15",
+        "towns": [],
+        "barangays": [],
+        "start": null,
+        "end": null,
+        "en": "NEA reported stable supply restored in Siquijor.",
+        "ceb": "Gipahibalo sa NEA nga nibalik ang lig-on nga suplay sa Siquijor.",
+        "sourceIds": ["sq-restored"]
+      }
+    ]
+  },
+  "ferries": [
+    {
+      "sourceIds": ["sq-ppa-siq"],
+      "from": "Siquijor",
+      "to": "Dumaguete",
+      "operator": "Aleson",
+      "phone": "0906-178-3152",
+      "times": ["06:00", "13:30", "18:00"],
+      "days": [],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ppa-dgt"],
+      "from": "Dumaguete",
+      "to": "Siquijor",
+      "operator": "Aleson",
+      "phone": "0906-178-3152",
+      "times": ["08:00", "10:00", "18:00"],
+      "days": [],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ppa-siq", "sq-mon-siq"],
+      "from": "Siquijor",
+      "to": "Dumaguete",
+      "operator": "Montenegro",
+      "phone": "0926-207-7391",
+      "times": ["07:00", "10:00", "13:00", "14:00", "16:30"],
+      "days": [],
+      "dates": [],
+      "operatorTimes": ["06:00", "07:30", "10:00", "14:00", "16:30", "19:30"],
+      "fares": {
+        "Regular": 260,
+        "Student": 208,
+        "Senior/PWD": 185,
+        "Children 3–7": 130
+      }
+    },
+    {
+      "sourceIds": ["sq-ppa-dgt", "sq-mon-dgt"],
+      "from": "Dumaguete",
+      "to": "Siquijor",
+      "operator": "Montenegro",
+      "phone": "0926-207-7391",
+      "times": ["07:00", "09:00", "10:00", "14:00", "15:30", "18:00"],
+      "days": [],
+      "dates": [],
+      "operatorTimes": [
+        "05:00",
+        "07:00",
+        "08:00",
+        "10:00",
+        "12:00",
+        "14:00",
+        "18:00"
+      ],
+      "fares": {
+        "Regular": 260,
+        "Student": 208,
+        "Senior/PWD": 185,
+        "Children 3–7": 130
+      }
+    },
+    {
+      "sourceIds": ["sq-ppa-siq", "sq-ocean"],
+      "from": "Siquijor",
+      "to": "Dumaguete",
+      "operator": "OceanJet",
+      "phone": "0965-190-9972",
+      "times": ["06:00", "10:00", "12:00", "18:00"],
+      "days": [],
+      "dates": [],
+      "operatorTimes": ["06:00", "18:00"]
+    },
+    {
+      "sourceIds": ["sq-ppa-dgt", "sq-ocean"],
+      "from": "Dumaguete",
+      "to": "Siquijor",
+      "operator": "OceanJet",
+      "phone": "0965-190-9972",
+      "times": ["07:20", "11:00", "13:00", "19:20"],
+      "days": [],
+      "dates": [],
+      "operatorTimes": ["07:20", "19:10"]
+    },
+    {
+      "sourceIds": ["sq-ppa-siq"],
+      "from": "Siquijor",
+      "to": "Dumaguete",
+      "operator": "HS Star Marine",
+      "phone": "0951-141-7376",
+      "times": ["07:35", "10:45", "14:20", "17:30"],
+      "days": [],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ppa-dgt"],
+      "from": "Dumaguete",
+      "to": "Siquijor",
+      "operator": "HS Star Marine",
+      "phone": "0951-141-7376",
+      "times": ["06:00", "09:20", "12:30", "16:00"],
+      "days": [],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ppa-siq"],
+      "from": "Siquijor",
+      "to": "Tagbilaran",
+      "operator": "OceanJet",
+      "phone": "0965-190-9972",
+      "times": ["08:20", "14:30"],
+      "days": [],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ppa-lar"],
+      "from": "Larena",
+      "to": "Samboan",
+      "operator": "Maayo",
+      "phone": "0965-216-3960",
+      "times": ["13:00"],
+      "days": [2, 3, 4, 5, 6],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ppa-lar"],
+      "from": "Larena",
+      "to": "Samboan",
+      "operator": "Maayo",
+      "phone": "0965-216-3960",
+      "times": ["16:00"],
+      "days": [0],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ppa-lar"],
+      "from": "Larena",
+      "to": "Tagbilaran",
+      "operator": "Momovillage",
+      "phone": "0906-939-6658",
+      "times": ["13:00"],
+      "days": [],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ppa-lar"],
+      "from": "Larena",
+      "to": "Plaridel",
+      "operator": "Lite Shipping",
+      "phone": "0955-978-7238",
+      "times": ["02:00"],
+      "days": [0, 2, 4],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ppa-lar"],
+      "from": "Larena",
+      "to": "Tagbilaran",
+      "operator": "Lite Shipping",
+      "phone": "0955-978-7238",
+      "times": ["19:00"],
+      "days": [0, 2, 4],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-lite"],
+      "from": "Cebu City",
+      "to": "Larena",
+      "operator": "Lite Ferries",
+      "phone": null,
+      "times": ["13:00"],
+      "days": [],
+      "dates": [
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-19",
+        "2026-12-21",
+        "2026-12-23",
+        "2026-12-26"
+      ]
+    },
+    {
+      "sourceIds": ["sq-lite"],
+      "from": "Larena",
+      "to": "Cebu City",
+      "operator": "Lite Ferries",
+      "phone": null,
+      "times": ["19:00"],
+      "days": [],
+      "dates": [
+        "2026-12-13",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-20",
+        "2026-12-22",
+        "2026-12-24",
+        "2026-12-27"
+      ]
+    },
+    {
+      "sourceIds": ["sq-lite"],
+      "from": "Larena",
+      "to": "Plaridel",
+      "operator": "Lite Ferries",
+      "phone": null,
+      "times": ["02:00"],
+      "days": [],
+      "dates": [
+        "2026-12-13",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-20",
+        "2026-12-22",
+        "2026-12-24",
+        "2026-12-27"
+      ]
+    },
+    {
+      "sourceIds": ["sq-lite"],
+      "from": "Larena",
+      "to": "Tagbilaran",
+      "operator": "Lite Ferries",
+      "phone": null,
+      "times": ["19:00"],
+      "days": [],
+      "dates": [
+        "2026-12-13",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-20",
+        "2026-12-22",
+        "2026-12-24",
+        "2026-12-27"
+      ]
+    },
+    {
+      "sourceIds": ["sq-lite"],
+      "from": "Plaridel",
+      "to": "Larena",
+      "operator": "Lite Ferries",
+      "phone": null,
+      "times": ["11:59"],
+      "days": [],
+      "dates": [
+        "2026-12-13",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-20",
+        "2026-12-22",
+        "2026-12-24",
+        "2026-12-27"
+      ]
+    },
+    {
+      "sourceIds": ["sq-lite"],
+      "from": "Tagbilaran",
+      "to": "Larena",
+      "operator": "Lite Ferries",
+      "phone": null,
+      "times": ["20:00"],
+      "days": [],
+      "dates": [
+        "2026-12-12",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-19",
+        "2026-12-21",
+        "2026-12-23",
+        "2026-12-26"
+      ]
+    }
+  ],
+  "listings": {
+    "public-markets": [
+      {
+        "id": "siq-market",
+        "title": "Siquijor Public Market",
+        "tag": "Public market",
+        "town": "Siquijor",
+        "en": "Poblacion, Siquijor. Ask the municipal office about trading hours and market days.",
+        "ceb": "Poblacion, Siquijor. Pangutan-a ang munisipyo sa oras ug mga adlaw sa merkado.",
+        "place": "Public Market, Poblacion, Siquijor, Siquijor",
+        "sourceIds": ["sq-siq-market"]
+      },
+      {
+        "id": "lazi-market",
+        "title": "Lazi Public Market",
+        "tag": "Public market",
+        "town": "Lazi",
+        "en": "Find the public market on the DPWH location map. Check trading hours with Lazi municipal hall.",
+        "ceb": "Makita sa mapa sa DPWH ang merkado. Pangutan-a ang munisipyo sa Lazi sa oras sa pagbukas.",
+        "place": "Lazi Public Market, Lazi, Siquijor",
+        "sourceIds": ["sq-lazi-market"]
+      },
+      {
+        "id": "kadiwa",
+        "title": "Kadiwa · Helen",
+        "tag": "Past venue",
+        "town": "Larena",
+        "en": "Farmers and Fisherfolk Month booths at the Office of the Provincial Agriculturist. No recurring market day listed.",
+        "ceb": "Mga baligya sa Office of the Provincial Agriculturist sa bulan sa mag-uuma ug mangingisda. Walay gilista nga regular nga adlaw.",
+        "sourceIds": ["sq-kadiwa"]
+      },
+      {
+        "id": "fair",
+        "title": "Kadiwa sa Siquijor",
+        "tag": "Past venue",
+        "town": "Lazi",
+        "en": "Farmers’ trade fair in Lazi, 29–31 May 2025.",
+        "ceb": "Pamaligya sa mga mag-uuma sa Lazi, 29–31 Mayo 2025.",
+        "sourceIds": ["sq-fair"]
+      }
+    ],
+    "events": [
+      {
+        "id": "holy",
+        "title": "Siquijor Healing Festival",
+        "tag": "Annual",
+        "town": null,
+        "en": "Holy Week at Mount Bandilaan Nature Park. The dates vary each year.",
+        "ceb": "Semana Santa sa Mount Bandilaan Nature Park. Mag-usab ang petsa matag tuig.",
+        "months": [3, 4],
+        "sourceIds": ["sq-holy"]
+      },
+      {
+        "id": "fair",
+        "title": "Kadiwa sa Siquijor",
+        "tag": "Past event",
+        "town": "Lazi",
+        "en": "29–31 May 2025 · Agricultural trade fair.",
+        "ceb": "29–31 Mayo 2025 · Pamaligya sa abot sa uma.",
+        "months": [5],
+        "sourceIds": ["sq-fair"]
+      },
+      {
+        "id": "capital",
+        "title": "Capital anniversary · Siquijor",
+        "tag": "Past event",
+        "town": "Siquijor",
+        "en": "12 September 2026 · 54th anniversary of Siquijor as the provincial capital.",
+        "ceb": "12 Septiyembre 2026 · Ika-54 nga anibersaryo sa Siquijor isip kapital sa probinsya.",
+        "months": [9],
+        "sourceIds": ["sq-capital"]
+      },
+      {
+        "id": "founding",
+        "title": "Adlaw sa Probinsya sa Siquijor",
+        "tag": "Anniversary",
+        "town": null,
+        "en": "17 September · Siquijor became a province on this day in 1971. Confirm the program for each year.",
+        "ceb": "17 Septiyembre · Nahimong probinsya ang Siquijor niining adlawa sa 1971. Kumpirmaha ang programa matag tuig.",
+        "months": [9],
+        "sourceIds": ["sq-founding"]
+      },
+      {
+        "id": "mural",
+        "title": "DepEd Siquijor · Mural contest",
+        "tag": "Past event",
+        "town": null,
+        "en": "20–21 October 2025 · Secondary school mural competition.",
+        "ceb": "20–21 Oktubre 2025 · Kompetisyon sa pagpintal og mural sa mga hayskul.",
+        "months": [10],
+        "sourceIds": ["sq-mural"]
+      }
+    ],
+    "scholarships": [
+      {
+        "id": "cfsp",
+        "title": "TESDA · Coconut Farmers Scholarship Program",
+        "tag": "Agriculture",
+        "en": "Training for coconut farmers and their families through Elnard Integrated Farm. Ask about the next batch.",
+        "ceb": "Pagbansay alang sa mga mag-uuma sa lubi ug ilang pamilya sa Elnard Integrated Farm. Pangutana sa sunod nga grupo.",
+        "town": null,
+        "cycle": "2026",
+        "asOf": "2026-07-03",
+        "deadline": null,
+        "sourceIds": ["sq-tesda-2026"]
+      },
+      {
+        "id": "pesfa",
+        "title": "TESDA · PESFA",
+        "tag": "Technical training",
+        "en": "Computer Systems Servicing NC II at Carmelite College of Siquijor. Ask TESDA about income requirements and remaining places.",
+        "ceb": "Computer Systems Servicing NC II sa Carmelite College of Siquijor. Pangutan-a ang TESDA bahin sa kita sa pamilya ug bakanteng lugar.",
+        "town": null,
+        "cycle": "2026",
+        "asOf": "2026-07-03",
+        "deadline": null,
+        "sourceIds": ["sq-tesda-2026"]
+      },
+      {
+        "id": "step",
+        "title": "TESDA · Special Training for Employment Program",
+        "tag": "Technical training",
+        "en": "Siquijor’s allocation included dressmaking, cookery, masonry, welding and swine production. Confirm the training site with TESDA.",
+        "ceb": "Apil ang pagtahi, pagluto, pagmamason, welding ug pagbuhi og baboy. Pangutan-a ang TESDA kon asa ang pagbansay.",
+        "town": null,
+        "cycle": "2026",
+        "asOf": "2026-07-03",
+        "deadline": null,
+        "sourceIds": ["sq-tesda-2026"]
+      },
+      {
+        "id": "cdws",
+        "title": "TESDA · Child Development Worker Scholarship",
+        "tag": "Technical training",
+        "en": "The provincial report describes Child Development Worker NC III training for early childhood educators. Check availability with TESDA.",
+        "ceb": "Pagbansay sa Child Development Worker NC III alang sa magtutudlo sa gagmayng bata. Pangutana sa TESDA kon modawat pa.",
+        "town": null,
+        "cycle": "2026",
+        "asOf": "2026-07-03",
+        "deadline": null,
+        "sourceIds": ["sq-tesda-2026"]
+      },
+      {
+        "id": "pisay",
+        "title": "Pisay · Negros Island Region",
+        "tag": "Secondary school",
+        "town": null,
+        "cycle": "SY 2027–28",
+        "deadline": "2026-11-07",
+        "en": "The Grade 7 scholarship call invited Grade 6 students nationwide. The October announcement scheduled the exam for 30 January 2027. Check your exam permit for details.",
+        "ceb": "Ang tawag sa scholarship sa Grade 7 para sa mga Grade 6 sa tibuok nasod. Sa pahibalo sa Oktubre, 30 Enero 2027 ang iskedyul sa eksaminasyon. Susiha ang imong permit.",
+        "sourceIds": ["sq-pisay", "sq-nce"]
+      },
+      {
+        "id": "merit",
+        "title": "DOST-SEI Merit",
+        "tag": "Science and technology",
+        "town": null,
+        "en": "For students with strong science and math aptitude. The 2027 exam application closed. DOST-SEI expects the next Grade 12 announcement in the third quarter of 2027.",
+        "ceb": "Alang sa mga estudyante nga hanas sa siyensiya ug matematika. Sirado na ang aplikasyon sa eksaminasyon sa 2027. Gipaabot sa ikatulong kwarter sa 2027 ang sunod nga pahibalo para sa Grade 12.",
+        "cycle": "2027",
+        "closed": true,
+        "sourceIds": ["sq-sei", "sq-dost"]
+      },
+      {
+        "id": "ra7687",
+        "title": "DOST-SEI · RA 7687",
+        "tag": "Science and technology",
+        "town": null,
+        "en": "Science track for talented students from families at or below the poverty threshold. Ask DOST-Siquijor about eligible courses and the next call.",
+        "ceb": "Alang sa mga estudyante nga hanas sa siyensiya ug ang kita sa pamilya anaa sa o ubos sa sukdanan sa kakabos. Pangutana sa DOST-Siquijor bahin sa mga kurso ug sa sunod nga aplikasyon.",
+        "cycle": "2027",
+        "closed": true,
+        "sourceIds": ["sq-sei", "sq-dost"]
+      },
+      {
+        "id": "ched",
+        "title": "CHED Merit Scholarship Program",
+        "tag": "Academic merit",
+        "town": null,
+        "en": "CHED’s first-year college call used a Grade 12 average of at least 93%. Check the next call for updated criteria.",
+        "ceb": "Sa maong tawag sa CHED para sa unang tuig sa kolehiyo, gikinahanglan ang aberids nga 93% pataas sa Grade 12. Susihon ang sunod nga pahibalo.",
+        "cycle": "AY 2025–26",
+        "deadline": "2025-06-20",
+        "sourceIds": ["sq-ched"]
+      },
+      {
+        "id": "coco",
+        "title": "CHED · CoScho",
+        "tag": "Agriculture",
+        "town": null,
+        "en": "For qualifying coconut farmers and their families in the national registry. Check the new call before preparing documents.",
+        "ceb": "Alang sa kwalipikadong mag-uuma sa lubi ug ilang pamilya nga nalista sa nasodnong rehistro. Susiha ang bag-ong pahibalo una mag-andam sa mga dokumento.",
+        "cycle": "AY 2025–26",
+        "deadline": "2025-07-31",
+        "sourceIds": ["sq-coco"]
+      }
+    ],
+    "tesda": [
+      {
+        "id": "maria-training",
+        "title": "Maria · LGU training center",
+        "town": "Maria",
+        "en": "TESDA reported a completed batch in Maria. Ask the provincial office about the next class.",
+        "ceb": "Nagreport ang TESDA nga nahuman na ang usa ka grupo sa Maria. Pangutana sa opisina sa probinsya sa sunod nga klase.",
+        "courses": ["Bread and Pastry Production NC II"],
+        "tag": "Training",
+        "coursePeriod": "2026-07",
+        "sourceIds": ["sq-tesda-2026"]
+      },
+      {
+        "id": "ccsi",
+        "title": "Carmelite College of Siquijor",
+        "town": null,
+        "en": "TESDA identified the college as a PESFA training provider in the 2026 allocation.",
+        "ceb": "Gilista sa TESDA ang kolehiyo isip tighatag sa pagbansay sa PESFA sa 2026.",
+        "courses": ["Computer Systems Servicing NC II"],
+        "tag": "Training",
+        "coursePeriod": "2026-07",
+        "sourceIds": ["sq-tesda-2026"]
+      },
+      {
+        "id": "elnard",
+        "title": "Elnard Integrated Farm",
+        "town": null,
+        "en": "TESDA reported training for coconut farmers and their families in partnership with the Philippine Coconut Authority.",
+        "ceb": "Sumala sa TESDA, may pagbansay para sa mga mag-uuma sa lubi ug ilang pamilya uban sa Philippine Coconut Authority.",
+        "courses": ["Organic Farming", "Poultry Production", "Agropreneurship"],
+        "tag": "Training",
+        "coursePeriod": "2026-07",
+        "sourceIds": ["sq-tesda-2026"]
+      },
+      {
+        "id": "lti",
+        "title": "Lazi Technical Institute",
+        "tag": "Training",
+        "town": "Lazi",
+        "en": "Tigbawan. Ask the institute for the next intake and assessment dates.",
+        "ceb": "Tigbawan. Pangutan-a ang institusyon sa sunod nga pagdawat ug petsa sa assessment.",
+        "phone": "(035) 482-0286",
+        "email": "lti@tesda.gov.ph",
+        "courses": [
+          "Dressmaking NC II",
+          "Horticulture NC III",
+          "Housekeeping NC II",
+          "Organic Agriculture Production NC II (with electives)",
+          "Tailoring NC II"
+        ],
+        "sourceIds": ["sq-tti", "sq-nc"],
+        "coursePeriod": "2022-06"
+      },
+      {
+        "id": "ptc",
+        "title": "Provincial Training Center – Lazi",
+        "tag": "Training",
+        "town": "Lazi",
+        "en": "Catambo-an. Confirm available training with the center.",
+        "ceb": "Catambo-an. Kumpirmaha sa sentro ang mga pagbansay nga gitanyag.",
+        "phone": "(0917) 314-0185",
+        "email": "region7.siquijor@tesda.gov.ph",
+        "sourceIds": ["sq-tti"]
+      },
+      {
+        "id": "ptc-record",
+        "title": "Provincial Training Center – Siquijor",
+        "tag": "Historical courses",
+        "town": null,
+        "en": "The 2022 list gives the province only. Ask TESDA which campus offers these courses today.",
+        "ceb": "Probinsya ra ang naa sa lista sa 2022. Pangutan-a ang TESDA kon asa karon gitanyag kining mga kurso.",
+        "courses": [
+          "Masonry NC I",
+          "Masonry NC II",
+          "Contact Tracing Level II"
+        ],
+        "sourceIds": ["sq-nc", "sq-region"],
+        "coursePeriod": "2022-06"
+      },
+      {
+        "id": "qmis",
+        "title": "Quezon Memorial Institute of Siquijor",
+        "tag": "Historical courses",
+        "town": null,
+        "en": "Vocational qualification recorded in the 2022 scholarship list. Check registration with TESDA.",
+        "ceb": "Bokasyonal nga kwalipikasyon sa listahan sa scholarship sa 2022. Kumpirmaha sa TESDA ang rehistro.",
+        "courses": ["Computer Systems Servicing NC II"],
+        "sourceIds": ["sq-nc", "sq-region"],
+        "coursePeriod": "2022-06"
+      },
+      {
+        "id": "region",
+        "title": "TESDA · Siquijor Provincial Office",
+        "tag": "Office",
+        "town": "Siquijor",
+        "en": "Caipilan. Ask about registered providers, current scholarships and where to enroll.",
+        "ceb": "Caipilan. Pangutana bahin sa rehistradong eskwelahan, scholarship ug asa magpalista.",
+        "phone": "(0917) 314-0185",
+        "email": "region7.siquijor@tesda.gov.ph",
+        "sourceIds": ["sq-region"]
+      }
+    ],
+    "student-opportunities": [
+      {
+        "id": "twsp",
+        "title": "TESDA · Training for Work Scholarship Program",
+        "tag": "Training",
+        "town": null,
+        "asOf": "2026-07-03",
+        "en": "TESDA reported a completed bread and pastry course in Maria. Contact its provincial office about future training in Siquijor.",
+        "ceb": "Sumala sa TESDA, nahuman na ang kurso sa pagpan ug pastry sa Maria. Pangutan-a ang opisina sa probinsya bahin sa sunod nga pagbansay sa Siquijor.",
+        "sourceIds": ["sq-tesda-2026"]
+      },
+      {
+        "id": "star",
+        "title": "DOST STARBOOKS",
+        "tag": "Learning",
+        "town": null,
+        "en": "Explore science resources through a standalone kiosk. Ask your school or library whether it hosts one.",
+        "ceb": "Gamit og kiosk aron makabasa bahin sa siyensiya. Pangutan-a ang inyong eskwelahan o librarya kon duna silay STARBOOKS.",
+        "sourceIds": ["sq-star"]
+      },
+      {
+        "id": "dual",
+        "title": "TESDA · Dual Training System",
+        "tag": "Training",
+        "town": null,
+        "en": "Combine study at school or a training center with time at a company. Ask TESDA about participating providers and openings.",
+        "ceb": "Dungana ang pagtuon sa eskwelahan o sentro ug pagbansay sa kompanya. Pangutan-a ang TESDA kon kinsa ang miduyog ug kon modawat pa ba.",
+        "sourceIds": ["sq-dual"]
+      },
+      {
+        "id": "film",
+        "title": "IslaKwento · Siquijor Short Film Festival",
+        "tag": "Past event",
+        "town": "Siquijor",
+        "en": "Student films screened at Dugukanan sa Kapitolyo in the 2026 edition. Ask your school about future calls.",
+        "ceb": "Gipasalida ang mga pelikula sa estudyante sa Dugukanan sa Kapitolyo sa 2026. Pangutan-a ang inyong eskwelahan bahin sa sunod nga kompetisyon.",
+        "sourceIds": ["sq-film"]
+      },
+      {
+        "id": "skills",
+        "title": "TESDA · Provincial Skills Olympics",
+        "tag": "Past event",
+        "town": "Lazi",
+        "en": "Students and trainees competed at Lazi Social Center in 2026. Ask your training center about future rounds.",
+        "ceb": "Miapil ang mga estudyante ug nagbansay sa kompetisyon sa Lazi Social Center sa 2026. Pangutana sa inyong sentro bahin sa sunod nga hugna.",
+        "sourceIds": ["sq-skills"]
+      },
+      {
+        "id": "mural",
+        "title": "DepEd Siquijor · Mural-making contest",
+        "tag": "Past event",
+        "town": null,
+        "en": "Ten secondary schools took part on 20–21 October 2025. Ask your school about future arts activities.",
+        "ceb": "Napulo ka hayskul ang miapil sa 20–21 Oktubre 2025. Pangutana sa inyong eskwelahan bahin sa sunod nga kalihokan sa arte.",
+        "sourceIds": ["sq-mural"]
+      }
+    ],
+    "ordinances": [
+      {
+        "id": "sea",
+        "title": "No. 385 · 2025",
+        "tag": "Marine protection",
+        "town": "Enrique Villanueva",
+        "en": "Established the Bitaug Marine Protected Area. The government report describes a core zone and a buffer zone.",
+        "ceb": "Gimugna ang Bitaug Marine Protected Area. Gihulagway sa taho ang core zone ug buffer zone.",
+        "sourceIds": ["sq-sea"]
+      },
+      {
+        "id": "garden",
+        "title": "No. 10 · 2020",
+        "tag": "Agriculture",
+        "town": "Larena",
+        "en": "Gulayan sa Matag-panimalay. The July 2020 measure covered home gardens in all 23 barangays during community quarantine.",
+        "ceb": "Gulayan sa Matag-panimalay. Ang ordinansa sa Hulyo 2020 naglangkob sa mga tanaman sa tanang 23 ka barangay sa panahon sa kwarantina.",
+        "sourceIds": ["sq-garden"]
+      },
+      {
+        "id": "town-fare",
+        "title": "No. 651 · 2014",
+        "tag": "Transport",
+        "town": "Siquijor",
+        "en": "Archived table of tourist tricycle fares within Siquijor town. Only an excerpt is available.",
+        "ceb": "Karaang talaan sa plete sa traysikol para sa mga turista sa lungsod sa Siquijor. Bahin lamang sa ordinansa ang mabasa.",
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "road",
+        "title": "Bintangan – Holy Mountain Road",
+        "tag": "Completed",
+        "town": "Larena",
+        "en": "The province reported road repairs started on 27 March 2025 and were complete by the 10 July 2026 report.",
+        "ceb": "Sumala sa probinsya, nagsugod ang pag-ayo sa dalan niadtong 27 Marso 2025 ug nahuman na sa taho sa 10 Hulyo 2026.",
+        "asOf": "2026-07-10",
+        "reportedCost": 39976888,
+        "sourceIds": ["sq-road"]
+      },
+      {
+        "id": "bridge",
+        "title": "26RJ0018 · Dumanhog Bridge",
+        "tag": "Bid cancelled",
+        "town": null,
+        "en": "DPWH proposed replacing bridge B00012SJ on the circumferential road. PhilGEPS marked this bid cancelled.",
+        "ceb": "Nagsugyot ang DPWH nga pulihan ang tulay nga B00012SJ sa circumferential road. Gikansela ang maong subasta sumala sa PhilGEPS.",
+        "asOf": "2026-06-30",
+        "abc": 87851670,
+        "sourceIds": ["sq-bridge"]
+      },
+      {
+        "id": "water",
+        "title": "Can-asagan · Water system",
+        "tag": "Completed",
+        "town": "San Juan",
+        "en": "Solar panel installation for the water system finished on 13 February 2026.",
+        "ceb": "Nahuman ang pagtaod sa solar panel sa sistema sa tubig niadtong 13 Pebrero 2026.",
+        "asOf": "2026-03-02",
+        "sourceIds": ["sq-water"]
+      },
+      {
+        "id": "circum",
+        "title": "25HM0018 · Siquijor Circumferential Road",
+        "tag": "Bid awarded",
+        "town": null,
+        "en": "DPWH pavement rehabilitation. The PhilGEPS bid status does not establish physical completion.",
+        "ceb": "Pag-ayo sa dalan sa DPWH. Walay kumpirmasyon sa pagkahuman sa proyekto gikan sa maong rekord sa subasta.",
+        "asOf": "2025-03-14",
+        "abc": 34499920,
+        "sourceIds": ["sq-circum"]
+      }
+    ],
+    "barangay-officials": [
+      {
+        "id": "canasagan",
+        "title": "Debeflor Buhian",
+        "tag": "Punong Barangay",
+        "town": "San Juan",
+        "en": "Canasagan · Spelled Can-asagan in the PIA report.",
+        "ceb": "Canasagan · Can-asagan ang spelling sa taho sa PIA.",
+        "psgc": "1806105001",
+        "asOf": "2026-03-02",
+        "sourceIds": ["sq-water"]
+      },
+      {
+        "id": "paliton",
+        "title": "Riza Ates Fuentebella",
+        "tag": "Barangay Captain",
+        "town": "San Juan",
+        "en": "Paliton",
+        "ceb": "Paliton",
+        "psgc": "1806105009",
+        "asOf": "2024-11-13",
+        "sourceIds": ["sq-paliton"]
+      },
+      {
+        "id": "cantaroc",
+        "title": "Melchor C. Daug",
+        "tag": "Punong Barangay",
+        "town": "Maria",
+        "en": "Cantaroc B",
+        "ceb": "Cantaroc B",
+        "psgc": "1806104008",
+        "asOf": "2024-11-07",
+        "sourceIds": ["sq-cantaroc"]
+      },
+      {
+        "id": "catulayan",
+        "title": "Warlito Yuson Suan",
+        "tag": "Barangay Captain",
+        "town": "San Juan",
+        "en": "Catulayan",
+        "ceb": "Catulayan",
+        "psgc": "1806105005",
+        "asOf": "2024-10-31",
+        "sourceIds": ["sq-catulayan"]
+      },
+      {
+        "id": "bogo",
+        "title": "Tessie Calimpon",
+        "tag": "Barangay Captain",
+        "town": "Maria",
+        "en": "Bogo",
+        "ceb": "Bogo",
+        "psgc": "1806104001",
+        "asOf": "2022-03",
+        "sourceIds": ["sq-bogo"]
+      }
+    ],
+    "local-fares": [
+      {
+        "id": "town-fare-siquijor-pier-das-traum-guest-house",
+        "title": "Siquijor Pier → Das Traum Guest House",
+        "tag": "Tricycle",
+        "town": "Siquijor",
+        "en": "2014 · Tourist trip under Ordinance 651.",
+        "ceb": "2014 · Biyahe sa turista ubos sa Ordinansa 651.",
+        "price": 50,
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      },
+      {
+        "id": "town-fare-siquijor-pier-sunny-shine-beach-resort",
+        "title": "Siquijor Pier → Sunny Shine Beach Resort",
+        "tag": "Tricycle",
+        "town": "Siquijor",
+        "en": "2014 · Tourist trip under Ordinance 651.",
+        "ceb": "2014 · Biyahe sa turista ubos sa Ordinansa 651.",
+        "price": 50,
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      },
+      {
+        "id": "town-fare-siquijor-pier-swiss-star-restaurant-guesthouse",
+        "title": "Siquijor Pier → Swiss Star Restaurant & Guesthouse",
+        "tag": "Tricycle",
+        "town": "Siquijor",
+        "en": "2014 · Tourist trip under Ordinance 651.",
+        "ceb": "2014 · Biyahe sa turista ubos sa Ordinansa 651.",
+        "price": 50,
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      },
+      {
+        "id": "town-fare-siquijor-pier-villa-marmarine-beach-resort",
+        "title": "Siquijor Pier → Villa Marmarine Beach Resort",
+        "tag": "Tricycle",
+        "town": "Siquijor",
+        "en": "2014 · Tourist trip under Ordinance 651.",
+        "ceb": "2014 · Biyahe sa turista ubos sa Ordinansa 651.",
+        "price": 50,
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      },
+      {
+        "id": "town-fare-siquijor-pier-norwegian-dream-beach-resort",
+        "title": "Siquijor Pier → Norwegian Dream Beach Resort",
+        "tag": "Tricycle",
+        "town": "Siquijor",
+        "en": "2014 · Tourist trip under Ordinance 651.",
+        "ceb": "2014 · Biyahe sa turista ubos sa Ordinansa 651.",
+        "price": 50,
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      },
+      {
+        "id": "town-fare-siquijor-pier-radies-pension-house",
+        "title": "Siquijor Pier → Radies Pension House",
+        "tag": "Tricycle",
+        "town": "Siquijor",
+        "en": "2014 · Tourist trip under Ordinance 651.",
+        "ceb": "2014 · Biyahe sa turista ubos sa Ordinansa 651.",
+        "price": 50,
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      },
+      {
+        "id": "town-fare-siquijor-pier-buhisan-lodge",
+        "title": "Siquijor Pier → Buhisan Lodge",
+        "tag": "Tricycle",
+        "town": "Siquijor",
+        "en": "2014 · Tourist trip under Ordinance 651.",
+        "ceb": "2014 · Biyahe sa turista ubos sa Ordinansa 651.",
+        "price": 50,
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      },
+      {
+        "id": "town-fare-siquijor-pier-diamond-hotel",
+        "title": "Siquijor Pier → Diamond Hotel",
+        "tag": "Tricycle",
+        "town": "Siquijor",
+        "en": "2014 · Tourist trip under Ordinance 651.",
+        "ceb": "2014 · Biyahe sa turista ubos sa Ordinansa 651.",
+        "price": 50,
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      },
+      {
+        "id": "town-fare-siquijor-pier-rainbow-bay-resort",
+        "title": "Siquijor Pier → Rainbow Bay Resort",
+        "tag": "Tricycle",
+        "town": "Siquijor",
+        "en": "2014 · Tourist trip under Ordinance 651.",
+        "ceb": "2014 · Biyahe sa turista ubos sa Ordinansa 651.",
+        "price": 50,
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      },
+      {
+        "id": "town-fare-siquijor-pier-blue-wave-resort",
+        "title": "Siquijor Pier → Blue Wave Resort",
+        "tag": "Tricycle",
+        "town": "Siquijor",
+        "en": "2014 · Tourist trip under Ordinance 651.",
+        "ceb": "2014 · Biyahe sa turista ubos sa Ordinansa 651.",
+        "price": 50,
+        "sourceIds": ["sq-town-fare", "sq-archive"]
+      },
+      {
+        "id": "tri-tubod",
+        "title": "Tubod",
+        "tag": "Tricycle",
+        "town": "San Juan",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 250,
+        "sourceIds": ["sq-tri", "sq-archive"]
+      },
+      {
+        "id": "tri-around-larena",
+        "title": "Around Larena",
+        "tag": "Tricycle",
+        "town": "Larena",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 250,
+        "sourceIds": ["sq-tri", "sq-archive"]
+      },
+      {
+        "id": "tri-around-lazi",
+        "title": "Around Lazi",
+        "tag": "Tricycle",
+        "town": "Lazi",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 500,
+        "sourceIds": ["sq-tri", "sq-archive"]
+      },
+      {
+        "id": "tri-princesa-bulakna",
+        "title": "Princesa Bulakna",
+        "tag": "Tricycle",
+        "town": "Maria",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 500,
+        "sourceIds": ["sq-tri", "sq-archive"]
+      },
+      {
+        "id": "multi-coco-grove",
+        "title": "Coco Grove",
+        "tag": "Multicab",
+        "town": "San Juan",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 400,
+        "sourceIds": ["sq-multi", "sq-archive"]
+      },
+      {
+        "id": "multi-danish-lagoon",
+        "title": "Danish Lagoon",
+        "tag": "Multicab",
+        "town": "San Juan",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 400,
+        "sourceIds": ["sq-multi", "sq-archive"]
+      },
+      {
+        "id": "multi-royal-cliff",
+        "title": "Royal Cliff",
+        "tag": "Multicab",
+        "town": "San Juan",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 400,
+        "sourceIds": ["sq-multi", "sq-archive"]
+      },
+      {
+        "id": "multi-blue-wave-inn",
+        "title": "Blue Wave Inn",
+        "tag": "Multicab",
+        "town": "Siquijor",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 150,
+        "sourceIds": ["sq-multi", "sq-archive"]
+      },
+      {
+        "id": "multi-tori-s-paradise",
+        "title": "Tori’s Paradise",
+        "tag": "Multicab",
+        "town": "Siquijor",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 150,
+        "sourceIds": ["sq-multi", "sq-archive"]
+      },
+      {
+        "id": "multi-salagdoong-beach-resort",
+        "title": "Salagdoong Beach Resort",
+        "tag": "Multicab",
+        "town": "Maria",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 800,
+        "sourceIds": ["sq-multi", "sq-archive"]
+      },
+      {
+        "id": "multi-princesa-bulakna-beach-resort",
+        "title": "Princesa Bulakna Beach Resort",
+        "tag": "Multicab",
+        "town": "Maria",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 1000,
+        "sourceIds": ["sq-multi", "sq-archive"]
+      },
+      {
+        "id": "multi-kiwi-dive-resort",
+        "title": "Kiwi Dive Resort",
+        "tag": "Multicab",
+        "town": "Larena",
+        "en": "POSTADA archive · One way. Origin unspecified.",
+        "ceb": "Karaang talaan sa POSTADA · Usa ka biyahe. Walay gilista nga gigikanan.",
+        "price": 500,
+        "sourceIds": ["sq-multi", "sq-archive"]
+      }
+    ]
+  },
+  "comparison": {
+    "sourceIds": ["sq-psa", "sq-revenue", "sq-ldf"],
+    "fiscalYear": 2023,
+    "finances": [
+      {
+        "town": "Enrique Villanueva",
+        "revenue": 6456035,
+        "income": 74607491,
+        "ratio": "8.65%",
+        "developmentFund": 13630291,
+        "expenditures": 3130008,
+        "disbursement": "22.96%"
+      },
+      {
+        "town": "Larena",
+        "revenue": 23403922,
+        "income": 113100948,
+        "ratio": "20.69%",
+        "developmentFund": 17938405,
+        "expenditures": 13852620,
+        "disbursement": "77.22%"
+      },
+      {
+        "town": "Lazi",
+        "revenue": 13473982,
+        "income": 127410955,
+        "ratio": "10.58%",
+        "developmentFund": 22389173,
+        "expenditures": null,
+        "disbursement": "0.00%"
+      },
+      {
+        "town": "Maria",
+        "revenue": 9436397,
+        "income": 99807226,
+        "ratio": "9.45%",
+        "developmentFund": 18074166,
+        "expenditures": 14871438,
+        "disbursement": "82.28%"
+      },
+      {
+        "town": "San Juan",
+        "revenue": 15915416,
+        "income": 108567447,
+        "ratio": "14.66%",
+        "developmentFund": 18512509,
+        "expenditures": 18256279,
+        "disbursement": "98.62%"
+      },
+      {
+        "town": "Siquijor",
+        "revenue": 29072667,
+        "income": 159611315,
+        "ratio": "18.21%",
+        "developmentFund": 26107730,
+        "expenditures": 22446183,
+        "disbursement": "85.98%"
+      }
+    ]
+  }
+}

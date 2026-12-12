@@ -1,3 +1,4 @@
+import { useLanguage } from '../../hooks/useLanguage';
 import {
   Compass,
   Droplets,
@@ -64,16 +65,34 @@ const directoryLinks = [
 ];
 
 export default function QuickHubsSection() {
+  const { copy, label, bisaya } = useLanguage();
+  const summaries = [
+    'Tawag sa 911 o pangita og lokal nga numero sa emerhensiya, panglawas ug mga serbisyo.',
+    'Pangita og barangay, eskwelahan, populasyon sa 2024 ug kontak sa munisipyo.',
+    'Pangita og pantalan ug tugpahanan sa Siquijor ug mga kontak sa pagbiyahe.',
+    'Susiha sa mapa ang mga suba, sapa, lanaw ug busay sa Siquijor.',
+  ];
+  const shortcuts = [
+    'Pangita og eskwelahan →',
+    'Mga kolehiyo →',
+    'Mga ospital ug RHU →',
+    'Pulis, bombero ug Coast Guard →',
+    'Giya sa pagbiyahe →',
+  ];
   return (
     <Section>
-      <Heading level={2}>Maps &amp; Local Directories</Heading>
+      <Heading level={2}>
+        {copy('Maps & Local Directories', 'Mga mapa ug direktoryo')}
+      </Heading>
       <Text className="text-gray-600 mb-6">
-        Jump straight to Siquijor’s emergency numbers, barangay profiles, and
-        interactive island maps.
+        {copy(
+          'Jump straight to Siquijor’s emergency numbers, barangay profiles, and interactive island maps.',
+          'Pangita og numero sa emerhensiya, detalye sa barangay ug mga mapa sa isla.'
+        )}
       </Text>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {hubs.map(({ title, to, description, Icon }) => (
+        {hubs.map(({ title, to, description, Icon }, i) => (
           <Card
             key={to}
             hoverable
@@ -81,7 +100,7 @@ export default function QuickHubsSection() {
           >
             <Link
               to={to}
-              aria-label={title}
+              aria-label={label(title)}
               className="h-full text-primary-600 hover:text-primary-700 font-medium transition-colors flex"
             >
               <CardContent className="flex flex-col h-full p-6">
@@ -90,10 +109,12 @@ export default function QuickHubsSection() {
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h3 className="text-lg font-semibold mb-4 text-gray-900 self-center">
-                    {title}
+                    {label(title)}
                   </h3>
                 </div>
-                <Text className="text-gray-800">{description}</Text>
+                <Text className="text-gray-800">
+                  {bisaya ? summaries[i] : description}
+                </Text>
               </CardContent>
             </Link>
           </Card>
@@ -101,9 +122,9 @@ export default function QuickHubsSection() {
       </div>
 
       <div className="flex flex-wrap gap-x-5 gap-y-2 mt-6 text-primary-600 font-medium text-sm sm:text-base">
-        {directoryLinks.map(item => (
+        {directoryLinks.map((item, i) => (
           <Link key={item.to} to={item.to} className="hover:underline">
-            {item.label}
+            {bisaya ? shortcuts[i] : item.label}
           </Link>
         ))}
       </div>

@@ -1,0 +1,524 @@
+{
+  "sources": [
+    {
+      "id": "sq-rates",
+      "publisher": "PROSIELCO",
+      "title": "2026 Power Rate",
+      "url": "https://prosielco.com/2025-power-rate/",
+      "sourceDate": "2026-01 to 2026-11",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Monthly Power Rate Update posters, six classes per kWh. The accompanying charge sheets report generation costs separately.",
+      "localPage": "/services/citizen-services/brownouts",
+      "sourceType": "cooperative"
+    },
+    {
+      "id": "sq-power-contact",
+      "publisher": "PROSIELCO",
+      "title": "Contact us",
+      "url": "https://prosielco.com/contact-us/",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Nonoc office telephone and mobile listings",
+      "localPage": "/services/citizen-services/brownouts",
+      "sourceType": "cooperative"
+    },
+    {
+      "id": "sq-rotation",
+      "publisher": "Philippine Information Agency",
+      "title": "Siquijor power plant inspection",
+      "url": "https://pia.gov.ph/press-release/pbbm-inspects-siquijor-power-facility-as-energy-crisis-disrupts-lives-tourism/",
+      "sourceDate": "2025-06-11",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Gambuta’s supply report and four towns affected by rotating outages",
+      "localPage": "/services/citizen-services/brownouts"
+    },
+    {
+      "id": "sq-restored",
+      "publisher": "Philippine Information Agency",
+      "title": "NEA restoration report",
+      "url": "https://pia.gov.ph/news/pbbm-nea-successfully-resolve-siquijor-power-crisis-securing-supply-for-families-and-businesses/",
+      "sourceDate": "2025-06-15",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Opening account of restored provincial supply",
+      "localPage": "/services/citizen-services/brownouts"
+    },
+    {
+      "id": "sq-ppa-siq",
+      "publisher": "PPA PMO Negros Oriental / Siquijor",
+      "title": "Port of Siquijor departures",
+      "url": "https://ppapmo-nos.com/schedules/port-of-sqiuijor/",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Operator tables, frequency, departure, destination and contacts",
+      "localPage": "/services/tourism/ferries"
+    },
+    {
+      "id": "sq-ppa-lar",
+      "publisher": "PPA PMO Negros Oriental / Siquijor",
+      "title": "Port of Larena departures",
+      "url": "https://ppapmo-nos.com/schedules/port-of-larena/",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Lite, Maayo and Momovillage frequency, departure, destination and contacts",
+      "localPage": "/services/tourism/ferries"
+    },
+    {
+      "id": "sq-ppa-dgt",
+      "publisher": "PPA PMO Negros Oriental / Siquijor",
+      "title": "Port of Dumaguete departures",
+      "url": "https://ppapmo-nos.com/schedules/port-of-dumaguete/",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Rows to Siquijor, including continuation rows and operator numbers",
+      "localPage": "/services/tourism/ferries"
+    },
+    {
+      "id": "sq-lite",
+      "publisher": "Lite Ferries",
+      "title": "Published sailings via Larena",
+      "url": "https://liteferries.com.ph/schedule/schedule.php/index",
+      "sourceDate": "2026-12-12 to 2026-12-27",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Directional rows for Cebu, Tagbilaran and Plaridel. Only individually listed departures are used.",
+      "localPage": "/services/tourism/ferries",
+      "sourceType": "operator"
+    },
+    {
+      "id": "sq-ocean",
+      "publisher": "OceanJet",
+      "title": "Daily schedule",
+      "url": "https://www.oceanjet.net/news-and-updates/oceanjet-daily-schedule",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Siquijor and Dumaguete directions, compare PPA listings",
+      "localPage": "/services/tourism/ferries",
+      "sourceType": "operator"
+    },
+    {
+      "id": "sq-town-fare",
+      "publisher": "Municipality of Siquijor · archived excerpt",
+      "title": "Ordinance 651, tourist tricycles",
+      "url": "https://siquijordirectory.com/wp-content/uploads/2017/05/Screen-Shot-2017-06-01-at-9.40.20-PM.png",
+      "sourceDate": "2014",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Tourist fare table, trips explicitly starting at Siquijor Pier. Reproduced by Siquijor Directory.",
+      "localPage": "/services/tourism/local-fares",
+      "sourceType": "archived-excerpt"
+    },
+    {
+      "id": "sq-tri",
+      "publisher": "POSTADA · archived board",
+      "title": "Tricycle tariff board",
+      "url": "https://siquijordirectory.com/wp-content/uploads/2017/05/tricycle.gif",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "One-way rates, Tubod, Lazi, Maria and Larena rows. Origin unspecified.",
+      "localPage": "/services/tourism/local-fares",
+      "sourceType": "archived-excerpt"
+    },
+    {
+      "id": "sq-multi",
+      "publisher": "POSTADA · archived board",
+      "title": "Multicab tariff board",
+      "url": "https://siquijordirectory.com/wp-content/uploads/2017/05/multicab.gif",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "One-way destination rows. Origin unspecified.",
+      "localPage": "/services/tourism/local-fares",
+      "sourceType": "archived-excerpt"
+    },
+    {
+      "id": "sq-archive",
+      "publisher": "Siquijor Directory",
+      "title": "POSTADA tariff archive",
+      "url": "https://siquijordirectory.com/postada-the-tourists-tricycles-in-siquijor-island/",
+      "sourceDate": "2017-05-13",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Archive context only. Attributes boards to a March 2012 meeting. Does not establish present rates.",
+      "localPage": "/services/tourism/local-fares",
+      "sourceType": "archive-context"
+    },
+    {
+      "id": "sq-lazi-market",
+      "publisher": "DPWH",
+      "title": "Siquijor district plan 25HM0044",
+      "url": "https://dpwh.gov.ph/DPWH/sites/default/files/webform/civil_works/advertisement/25hm0044_-_plan_part_1.pdf#page=2",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Location map, Lazi Public Market label",
+      "localPage": "/services/business/public-markets"
+    },
+    {
+      "id": "sq-siq-market",
+      "publisher": "Fertilizer and Pesticide Authority",
+      "title": "Handler listing, December 2022",
+      "url": "https://fpa.da.gov.ph/wp-content/uploads/2024/05/FP-HANDLERS-DEC2022-1.pdf#page=531",
+      "sourceDate": "2022-12",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Region VII, Siquijor municipality, Nining Store address at Public Market in Poblacion",
+      "localPage": "/services/business/public-markets"
+    },
+    {
+      "id": "sq-kadiwa",
+      "publisher": "Department of Agriculture, RFO VII",
+      "title": "Farmers and Fisherfolk Month",
+      "url": "https://rfo7.da.gov.ph/index.php/agri-news-siquijor-celebrates-ffmc-with-kadiwa-and-various-contests/",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Opening venue statement and Kadiwa booths in Helen, Larena",
+      "localPage": "/services/business/public-markets"
+    },
+    {
+      "id": "sq-fair",
+      "publisher": "National Irrigation Administration, Region VII",
+      "title": "Kadiwa trade fair in Lazi",
+      "url": "https://region7.nia.gov.ph/content/beneficiaries-nia-projects-siquijor-join-kadiwa-trade-fair-lazi",
+      "sourceDate": "2025-06-11",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Opening account, 29–31 May 2025",
+      "localPage": "/services/business/public-markets"
+    },
+    {
+      "id": "sq-holy",
+      "publisher": "Department of Tourism",
+      "title": "Siquijor destination profile",
+      "url": "https://www.tourism.gov.ph/destination/nir/siquijor/",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Healing Festival, annual Holy Week venue",
+      "localPage": "/services/tourism/events"
+    },
+    {
+      "id": "sq-founding",
+      "publisher": "Siquijor Provincial Tourism Office",
+      "title": "About Siquijor",
+      "url": "https://siquijorprovince.com/about-siquijor/",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "History section, 17 September 1971 creation of province",
+      "localPage": "/services/tourism/events"
+    },
+    {
+      "id": "sq-capital",
+      "publisher": "Philippine Information Agency",
+      "title": "Capital anniversary proclamation",
+      "url": "https://pia.gov.ph/news/president-marcos-declares-special-non-working-days-in-four-municipalities-and-one-city/",
+      "sourceDate": "2026-08-25",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Proclamation 1400, Siquijor town only, 12 September 2026",
+      "localPage": "/services/tourism/events"
+    },
+    {
+      "id": "sq-tti",
+      "publisher": "TESDA",
+      "title": "Technology institute directory",
+      "url": "https://www.tesda.gov.ph/Directory/TTI",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "PTC Lazi and Lazi Technical Institute address, phone and email rows",
+      "localPage": "/services/education/tesda"
+    },
+    {
+      "id": "sq-region",
+      "publisher": "TESDA",
+      "title": "Provincial office directory",
+      "url": "https://www.tesda.gov.ph/directory/regions",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Siquijor provincial office entry, Caipilan",
+      "localPage": "/services/education/tesda"
+    },
+    {
+      "id": "sq-nc",
+      "publisher": "TESDA",
+      "title": "FY 2022 qualifications with scholarship slots",
+      "url": "https://www.tesda.gov.ph/Uploads/File/TWSP%20and%20STEP/List%20of%20Programs%20available/List%20of%20Qualifications%20with%20Available%20Slots%20-%20FY%202022%20Scholarship%20Programs%206-30-2022.pdf#page=94",
+      "sourceDate": "2022-06-30",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Region VII Siquijor provider rows, course names only. No current registration or intake implied.",
+      "localPage": "/services/education/tesda"
+    },
+    {
+      "id": "sq-tvi",
+      "publisher": "TESDA",
+      "title": "Registered program search",
+      "url": "https://www.tesda.gov.ph/tvi",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Course, school and location lookup form",
+      "localPage": "/services/education/tesda"
+    },
+    {
+      "id": "sq-sei",
+      "publisher": "DOST-SEI",
+      "title": "Undergraduate scholarship examination FAQ",
+      "url": "https://helpdesk.sei.dost.gov.ph/faqs",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "2027 examination closure and next Grade 12 announcement window",
+      "localPage": "/services/education/scholarships"
+    },
+    {
+      "id": "sq-dost",
+      "publisher": "Philippine Information Agency",
+      "title": "Siquijor undergraduate science scholarships",
+      "url": "https://pia.gov.ph/news/siquijor-students-can-pursue-st-degrees-through-dost-sei-scholarships/",
+      "sourceDate": "2026-09-18",
+      "reviewedAt": "2026-12-12",
+      "coverage": "DOST-Siquijor forum, Merit and RA 7687 tracks",
+      "localPage": "/services/education/scholarships"
+    },
+    {
+      "id": "sq-ched",
+      "publisher": "CHED",
+      "title": "Merit scholarships",
+      "url": "https://legacy.ched.gov.ph/merit-scholarship/",
+      "sourceDate": "AY 2025–26",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Legacy call, deadline and first-year audience",
+      "localPage": "/services/education/scholarships"
+    },
+    {
+      "id": "sq-coco",
+      "publisher": "CHED",
+      "title": "CoScho",
+      "url": "https://legacy.ched.gov.ph/coscho/",
+      "sourceDate": "AY 2025–26",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Legacy call, deadline and coconut farmer registry requirement",
+      "localPage": "/services/education/scholarships"
+    },
+    {
+      "id": "sq-star",
+      "publisher": "DOST–STII",
+      "title": "STARBOOKS",
+      "url": "https://www.starbooks.ph/",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Kiosk overview and standalone resources",
+      "localPage": "/services/education/student-opportunities"
+    },
+    {
+      "id": "sq-dual",
+      "publisher": "TESDA",
+      "title": "Enterprise-based programs",
+      "url": "https://www.tesda.gov.ph/About/TESDA/38",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "Dual Training System section",
+      "localPage": "/services/education/student-opportunities"
+    },
+    {
+      "id": "sq-film",
+      "publisher": "Philippine Information Agency",
+      "title": "IslaKwento short film festival",
+      "url": "https://pia.gov.ph/news/visayas/nir/first-time-actor-student-filmmakers-shine-at-siquijors-islakwento-festival/",
+      "sourceDate": "2026-10-22",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Screening venue and student participants",
+      "localPage": "/services/education/student-opportunities"
+    },
+    {
+      "id": "sq-skills",
+      "publisher": "Philippine Information Agency",
+      "title": "TESDA Provincial Skills Olympics",
+      "url": "https://pia.gov.ph/news/tesda-skills-competition-in-siquijor-draws-rivals-from-across-vocational-fields/",
+      "sourceDate": "2026-05-14",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Lazi venue and participant group",
+      "localPage": "/services/education/student-opportunities"
+    },
+    {
+      "id": "sq-mural",
+      "publisher": "Philippine Information Agency",
+      "title": "DepEd Siquijor mural contest",
+      "url": "https://pia.gov.ph/news/deped-siquijor-holds-mural-contest-to-promote-mental-health-awareness/",
+      "sourceDate": "2025-10-29",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Opening account of dates and secondary schools",
+      "localPage": "/services/education/student-opportunities"
+    },
+    {
+      "id": "sq-sea",
+      "publisher": "Philippine Information Agency",
+      "title": "Bitaug Marine Protected Area",
+      "url": "https://pia.gov.ph/news/small-town-home-to-largest-marine-protected-area-in-siquijor/",
+      "sourceDate": "2025-08-15",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Enrique Villanueva ordinance number, series and protected area",
+      "localPage": "/government/transparency/ordinances"
+    },
+    {
+      "id": "sq-garden",
+      "publisher": "National Nutrition Council",
+      "title": "Gulayan sa Matag-panimalay",
+      "url": "https://nnc.gov.ph/visayas-region/larena-siquijor-transforms-backyard-gardening-resolution-into-an-ordinance/",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "First paragraphs, Larena ordinance 10 of July 2020 and 2006 resolution",
+      "localPage": "/government/transparency/ordinances"
+    },
+    {
+      "id": "sq-water",
+      "publisher": "Philippine Information Agency",
+      "title": "DOST water system in Can-asagan",
+      "url": "https://pia.gov.ph/news/dost-empowers-siquijor-village-through-science-based-solutions-innovations/",
+      "sourceDate": "2026-03-02",
+      "reviewedAt": "2026-12-12",
+      "coverage": "From inquiry to implementation, chair and solar installation completion date",
+      "localPage": "/government/transparency/infrastructure"
+    },
+    {
+      "id": "sq-road",
+      "publisher": "Philippine Information Agency",
+      "title": "Bintangan road rehabilitation",
+      "url": "https://pia.gov.ph/news/siquijor-completes-bintangan-road-to-holy-cross-pilgrimage-site/",
+      "sourceDate": "2026-07-10",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Opening project description, start, reported cost and completion",
+      "localPage": "/government/transparency/infrastructure"
+    },
+    {
+      "id": "sq-bridge",
+      "publisher": "DPWH Siquijor DEO via PhilGEPS",
+      "title": "26RJ0018 · Dumanhog bridge",
+      "url": "https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=12955249",
+      "sourceDate": "2026-05-01",
+      "reviewedAt": "2026-12-12",
+      "coverage": "12955249, status, ABC and last update",
+      "localPage": "/government/transparency/infrastructure"
+    },
+    {
+      "id": "sq-circum",
+      "publisher": "DPWH Siquijor DEO via PhilGEPS",
+      "title": "25HM0018 · Siquijor Circumferential Road",
+      "url": "https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=11416080",
+      "sourceDate": "2024-10-30",
+      "reviewedAt": "2026-12-12",
+      "coverage": "11416080, status, ABC and last update",
+      "localPage": "/government/transparency/infrastructure"
+    },
+    {
+      "id": "sq-paliton",
+      "publisher": "Barangay Paliton via PhilGEPS",
+      "title": "RFQ 11468882",
+      "url": "https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=11468882",
+      "sourceDate": "2024-11-13",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Procuring entity and contact person designation",
+      "localPage": "/government/departments/barangay-officials"
+    },
+    {
+      "id": "sq-catulayan",
+      "publisher": "Barangay Catulayan via PhilGEPS",
+      "title": "RFQ 11422030",
+      "url": "https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=11422030",
+      "sourceDate": "2024-10-31",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Procuring entity and contact person designation",
+      "localPage": "/government/departments/barangay-officials"
+    },
+    {
+      "id": "sq-cantaroc",
+      "publisher": "Barangay Cantaroc B via PhilGEPS",
+      "title": "ITB 11443602",
+      "url": "https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=11443602",
+      "sourceDate": "2024-11-07",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Pre-bid conference venue and Punong Barangay line",
+      "localPage": "/government/departments/barangay-officials"
+    },
+    {
+      "id": "sq-bogo",
+      "publisher": "Mines and Geosciences Bureau VII",
+      "title": "Maria fieldwork",
+      "url": "https://r7.mgb.gov.ph/mgb-7-geo-updates-geohazard-and-engineering-geology-section-mgb-7-gd-ghegs-activities-in-the-first-semester-2022/",
+      "sourceDate": "2022-03",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Maria fieldwork period and Photo 1 caption identifying the Bogo captain",
+      "localPage": "/government/departments/barangay-officials"
+    },
+    {
+      "id": "sq-psa",
+      "publisher": "Philippine Statistics Authority",
+      "title": "2024 POPCEN municipal populations",
+      "url": "https://psa.gov.ph/classification/psgc/citimuni/1806100000",
+      "sourceDate": "2024-07-01",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Municipalities table, all six population and income class rows",
+      "localPage": "/government/municipalities/compare"
+    },
+    {
+      "id": "sq-revenue",
+      "publisher": "Bureau of Local Government Finance",
+      "title": "SGLG Annex D · Municipalities",
+      "url": "https://blgf.gov.ph/wp-content/uploads/2024/06/ANNEX-D-LR-M.pdf#page=13",
+      "sourceDate": "FY 2023",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Local revenues and total current operating income, Region VII, six Siquijor rows.",
+      "localPage": "/government/municipalities/compare"
+    },
+    {
+      "id": "sq-ldf",
+      "publisher": "Bureau of Local Government Finance",
+      "title": "SGLG Annex C · Municipalities",
+      "url": "https://blgf.gov.ph/wp-content/uploads/2024/06/ANNEX-C-NTA-LDP-M.pdf#page=14",
+      "sourceDate": "FY 2023",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Development fund, 20% of NTA, expenditures and disbursement rates. Region VII, six Siquijor rows. Lazi expenditure printed as a dash.",
+      "localPage": "/government/municipalities/compare"
+    },
+    {
+      "id": "sq-mon-siq",
+      "publisher": "Montenegro Shipping Lines",
+      "title": "Siquijor to Dumaguete City",
+      "url": "https://montenegrolines.com.ph/search_fares.php?dest=29&orig=32",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "AM and PM trips and four passenger categories in Rates & Fares",
+      "localPage": "/services/tourism/ferries",
+      "sourceType": "operator"
+    },
+    {
+      "id": "sq-mon-dgt",
+      "publisher": "Montenegro Shipping Lines",
+      "title": "Dumaguete City to Siquijor",
+      "url": "https://montenegrolines.com.ph/search_fares.php?dest=32&orig=29",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-12",
+      "coverage": "AM and PM trips and four passenger categories in Rates & Fares",
+      "localPage": "/services/tourism/ferries",
+      "sourceType": "operator"
+    },
+    {
+      "id": "sq-tesda-2026",
+      "publisher": "Philippine Information Agency",
+      "title": "TESDA Siquijor training and scholarships",
+      "url": "https://pia.gov.ph/news/tesda-siquijor-expands-skills-training-brings-certification-closer-to-workers/",
+      "sourceDate": "2026-07-03",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Provincial office account of CFSP, PESFA, STEP, TWSP and CDWS. Program allocations do not establish vacant places.",
+      "localPage": "/services/education/tesda"
+    },
+    {
+      "id": "sq-pisay",
+      "publisher": "Philippine Information Agency",
+      "title": "Pisay Negros Island Region scholarship",
+      "url": "https://pia.gov.ph/news/first-pisay-nir-to-rise-in-bacolod-offers-scholarship/",
+      "sourceDate": "2026-10-22",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Incoming Grade 7, application window and advertised examination date",
+      "localPage": "/services/education/scholarships"
+    },
+    {
+      "id": "sq-nce",
+      "publisher": "Philippine Science High School System",
+      "title": "National Competitive Examination",
+      "url": "https://pshs.edu.ph/wp-content/uploads/2026/04/2027-NCE-Application-Form.pdf#page=1",
+      "sourceDate": "SY 2027–28",
+      "reviewedAt": "2026-12-12",
+      "coverage": "Form heading and examination cycle only",
+      "localPage": "/services/education/scholarships"
+    }
+  ]
+}

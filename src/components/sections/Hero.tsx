@@ -1,3 +1,4 @@
+import { useLanguage } from '../../hooks/useLanguage';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Search } from 'lucide-react';
@@ -18,6 +19,7 @@ const quickLinks = [
 ];
 
 export default function Hero() {
+  const { label, copy } = useLanguage();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
@@ -33,7 +35,9 @@ export default function Hero() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div className="animate-fade-in">
-            <Text transform="uppercase">Welcome to</Text>
+            <Text transform="uppercase">
+              {copy('Welcome to', 'Maayong pag-abot sa')}
+            </Text>
             <Heading>
               {import.meta.env.VITE_GOVERNMENT_NAME || 'BetterSiquijor'}
             </Heading>
@@ -45,7 +49,10 @@ export default function Hero() {
                 htmlFor="hero-search"
                 className="block text-sm font-medium text-white mb-2"
               >
-                Search services, hotlines, schools, barangays, or transit
+                {copy(
+                  'Search services, hotlines, schools, barangays, or transit',
+                  'Pangita og serbisyo, hotline, eskwelahan, barangay o biyahe'
+                )}
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <div className="relative flex-grow">
@@ -59,7 +66,10 @@ export default function Hero() {
                     value={query}
                     maxLength={120}
                     onChange={e => setQuery(e.target.value)}
-                    placeholder="e.g. brownout, hospital, Lazi, ferry, airport"
+                    placeholder={copy(
+                      'e.g. brownout, hospital, Lazi, ferry, airport',
+                      'Pananglitan, brownout, ospital, Lazi, barko'
+                    )}
                     className="w-full rounded-md bg-white text-gray-900 placeholder:text-gray-500 pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-white"
                   />
                 </div>
@@ -67,7 +77,7 @@ export default function Hero() {
                   type="submit"
                   className="bg-primary-900 hover:bg-primary-800 text-white font-medium text-sm px-5 py-2.5 rounded-md transition-colors cursor-pointer shrink-0"
                 >
-                  Search
+                  {label('Search')}
                 </button>
               </div>
             </form>
@@ -78,7 +88,7 @@ export default function Hero() {
                   to={item.to}
                   className="text-xs font-medium bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full transition-colors"
                 >
-                  {item.label}
+                  {label(item.label)}
                 </Link>
               ))}
               <a
@@ -87,7 +97,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className="text-xs font-medium bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full transition-colors"
               >
-                National budget ↗
+                {copy('National budget', 'Nasodnong badyet')} ↗
               </a>
             </div>
           </div>

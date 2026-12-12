@@ -1,3 +1,5 @@
+import { useLanguage } from '../hooks/useLanguage';
+import pages from '../data/community.json';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Search as SearchIcon } from 'lucide-react';
@@ -36,6 +38,12 @@ const MUNICIPALITIES = [
  * to the official guide keywords indexed in BetterSiquijor.
  */
 const QUERY_ALIASES: Record<string, string[]> = {
+  merkado: ['market', 'kadiwa'],
+  plete: ['fare', 'tricycle', 'multicab'],
+  kurso: ['course', 'tesda'],
+  kapitan: ['barangay officials', 'punong barangay'],
+  pista: ['festival', 'events'],
+  ordinansa: ['ordinance'],
   brownout: ['prosielco', 'electricity', 'power', 'outage'],
   blackout: ['prosielco', 'electricity', 'outage'],
   kuryente: ['prosielco', 'electricity', 'utilities'],
@@ -156,12 +164,16 @@ const TYPE_BADGE: Record<SearchEntry['type'], string> = {
 };
 
 export default function Search() {
+  const { copy, label, bisaya } = useLanguage();
   const [params, setParams] = useSearchParams();
   const query = (params.get('q') || '').slice(0, 120);
   const typeFilter = params.get('type') || '';
   const municipality = params.get('municipality') || '';
 
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const words = useMemo(
+    () => query.toLowerCase().trim().split(/\s+/).filter(Boolean),
+    [query]
+  );
 
   function update(key: string, value: string) {
     const next = new URLSearchParams(params);
@@ -173,6 +185,16 @@ export default function Search() {
   const results = useMemo(() => {
     if (!words.length && !typeFilter && !municipality) return [];
     return entries
+      .map(e => {
+        const page = pages[e.url.split('/').at(-1) as keyof typeof pages];
+        return page
+          ? {
+              ...e,
+              title: bisaya ? page.cebTitle : page.title,
+              description: bisaya ? page.cebDescription : page.description,
+            }
+          : e;
+      })
       .filter(e => {
         if (typeFilter && e.type !== typeFilter) return false;
         const haystack =
@@ -201,7 +223,7 @@ export default function Search() {
           : 1;
         return aTitle - bTitle;
       });
-  }, [query, typeFilter, municipality]);
+  }, [words, typeFilter, municipality, bisaya]);
 
   return (
     <main className="container mx-auto px-4 py-8 max-w-3xl">
@@ -209,7 +231,9 @@ export default function Search() {
         title="Search"
         description="Search Siquijor services, emergency hotlines, schools, barangays, and public records in this edition."
       />
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Search</h1>
+      <h1 className="text-2xl font-bold text-gray-900 mb-6">
+        {label('Search')}
+      </h1>
       <div className="grid gap-3 sm:grid-cols-[1fr_auto] mb-4">
         <div className="relative">
           <SearchIcon
@@ -217,7 +241,10 @@ export default function Search() {
             aria-hidden="true"
           />
           <label htmlFor="portal-search" className="sr-only">
-            Search services, hotlines, schools, and barangays
+            {copy(
+              'Search services, hotlines, schools, and barangays',
+              'Pangita og serbisyo, hotline, eskwelahan ug barangay'
+            )}
           </label>
           <input
             id="portal-search"
@@ -225,7 +252,10 @@ export default function Search() {
             value={query}
             onChange={e => update('q', e.target.value)}
             maxLength={120}
-            placeholder="Try “brownout”, “ospital”, “LTO”, “Lazi”, or a barangay…"
+            placeholder={copy(
+              'Try brownout, hospital, LTO, Lazi, or a barangay…',
+              'Sulayi ang brownout, ospital, LTO, Lazi, o usa ka barangay…'
+            )}
             className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
           />
         </div>
@@ -239,7 +269,9 @@ export default function Search() {
             onChange={e => update('municipality', e.target.value)}
             className="w-full sm:w-48 px-3 py-3 border border-gray-300 rounded-lg bg-white text-sm"
           >
-            <option value="">All municipalities</option>
+            <option value="">
+              {copy('All municipalities', 'Tanang lungsod')}
+            </option>
             {MUNICIPALITIES.map(m => (
               <option key={m} value={m}>
                 {m}
@@ -267,7 +299,7 @@ export default function Search() {
                 : 'bg-white text-primary-700 border-gray-300 hover:bg-primary-50'
             }`}
           >
-            {f.label}
+            {label(f.label)}
           </button>
         ))}
         {query || typeFilter || municipality ? (
@@ -276,15 +308,19 @@ export default function Search() {
             onClick={() => setParams({}, { replace: true })}
             className="text-xs text-primary-700 underline px-2 py-1.5"
           >
-            Clear all
+            {copy('Clear all', 'Hawani')}
           </button>
         ) : null}
       </div>
 
       <p className="text-sm text-gray-700 mb-6" role="status">
         {words.length || typeFilter || municipality
-          ? `${results.length} result${results.length === 1 ? '' : 's'}${query ? ` for “${query}”` : ''}${municipality ? ` in ${municipality}` : ''}`
-          : 'Start typing or pick a category. Search runs locally in your browser and understands common local terms like “brownout”, “ospital”, “bumbero”, or “ferry”.'}
+          ? bisaya
+            ? results.length + ' ka resulta'
+            : `${results.length} result${results.length === 1 ? '' : 's'}${query ? ` for “${query}”` : ''}${municipality ? ` in ${municipality}` : ''}`
+          : bisaya
+            ? 'Pagsugod sa pag-type o pagpili og matang. Dinhi ra sa imong browser ang pagpangita.'
+            : 'Start typing or pick a category. Search runs locally in your browser and understands common local terms like “brownout”, “ospital”, “bumbero”, or “ferry”.'}
       </p>
 
       {results.length > 0 ? (
@@ -293,7 +329,7 @@ export default function Search() {
             <Link key={hit.url} to={hit.url} className="block group">
               <div className="border border-gray-200 rounded-lg p-4 hover:border-primary-300 hover:bg-primary-50 transition-colors">
                 <span className="inline-block text-xs font-medium px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 mb-2">
-                  {TYPE_BADGE[hit.type]}
+                  {label(TYPE_BADGE[hit.type])}
                 </span>
                 <h2 className="text-base font-semibold text-gray-900 group-hover:text-primary-700">
                   {hit.title}
@@ -313,8 +349,10 @@ export default function Search() {
         </div>
       ) : words.length > 0 || typeFilter || municipality ? (
         <div className="text-center py-12 text-gray-700">
-          No matching pages yet. Try “PhilHealth”, “LTO”, “brownout”, “budget”,
-          or a municipality name.
+          {copy(
+            'No matching pages yet. Try a municipality name.',
+            'Walay nagtugmang panid. Sulayi ang ngalan sa lungsod.'
+          )}
         </div>
       ) : null}
     </main>

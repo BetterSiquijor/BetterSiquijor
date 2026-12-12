@@ -9,7 +9,7 @@ i18n
   .use(initReactI18next)
   .init({
     fallbackLng: 'en',
-    supportedLngs: ['en'],
+    supportedLngs: ['en', 'ceb'],
     load: 'languageOnly',
     debug: false,
     defaultNS: 'common',
@@ -28,5 +28,9 @@ i18n
       caches: ['localStorage'],
     },
   });
+
+i18n.on('languageChanged', language => {
+  document.documentElement.lang = language === 'ceb' ? 'ceb' : 'en';
+});
 
 export default i18n;

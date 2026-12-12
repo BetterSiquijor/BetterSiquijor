@@ -1,3 +1,4 @@
+import CommunityLinks from '../components/home/CommunityLinks';
 import Hero from '../components/sections/Hero';
 import QuickHubsSection from '../components/home/QuickHubsSection';
 import ServicesSection from '../components/home/ServicesSection';
@@ -16,6 +17,7 @@ const Home: React.FC = () => {
       />
       <main className="flex-grow">
         <Hero />
+        <CommunityLinks />
         <QuickHubsSection />
         <ServicesSection />
         <GovernmentActivitySection />

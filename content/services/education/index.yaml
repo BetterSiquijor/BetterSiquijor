@@ -16,3 +16,12 @@ pages:
   - name: Siquijor State College courses
     slug: public-higher-education
     description: Find programs at Siquijor State College in Larena.
+  - name: Scholarship Finder
+    slug: scholarships
+    description: Explore scholarship programs, past deadlines and who to contact.
+  - name: TESDA Directory
+    slug: tesda
+    description: Find training centers, courses and provincial contacts.
+  - name: Student Opportunities
+    slug: student-opportunities
+    description: Explore learning resources, competitions and student activities.

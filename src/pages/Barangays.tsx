@@ -1,3 +1,5 @@
+import { useLanguage } from '../hooks/useLanguage';
+import Report from '../components/Report';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import {
@@ -40,12 +42,16 @@ function normalizeName(value: string) {
 }
 
 export default function Barangays() {
+  const { copy } = useLanguage();
   const [params, setParams] = useSearchParams();
   const q = (params.get('q') || '').slice(0, 120);
   const municipality = params.get('municipality') || '';
   const selectedPsgc = params.get('barangay') || '';
 
-  const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const words = useMemo(
+    () => q.toLowerCase().trim().split(/\s+/).filter(Boolean),
+    [q]
+  );
 
   const filtered = useMemo(
     () =>
@@ -58,7 +64,7 @@ export default function Barangays() {
               .includes(w)
           )
       ),
-    [municipality, q]
+    [municipality, words]
   );
 
   const selected =
@@ -300,6 +306,33 @@ export default function Barangays() {
                 </div>
               </div>
 
+              <div>
+                <Link
+                  className="text-primary-700 underline"
+                  to={
+                    '/government/departments/barangay-officials?' +
+                    new URLSearchParams({
+                      town: selected.municipality,
+                      barangay: selected.name,
+                    })
+                  }
+                >
+                  {copy(
+                    'Look up barangay officials',
+                    'Pangita og opisyal sa barangay'
+                  )}{' '}
+                  →
+                </Link>
+                <Report
+                  record={
+                    selected.name +
+                    ', ' +
+                    selected.municipality +
+                    ' · ' +
+                    selected.psgc
+                  }
+                />
+              </div>
               {/* Schools in this barangay */}
               <section className="border-t border-gray-200 pt-5">
                 <h3 className="text-base font-semibold text-gray-900 flex items-center gap-2 mb-3">

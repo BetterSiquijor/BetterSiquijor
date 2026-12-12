@@ -440,6 +440,13 @@ export default function Hotlines() {
                   <h3 className="font-semibold text-gray-900 mb-1">
                     {item.office}
                   </h3>
+                  <ReportIssueLink
+                    recordType="Provincial hotline"
+                    recordId={item.id}
+                    recordName={item.office}
+                    pagePath="/hotlines"
+                    className="no-print mb-3"
+                  />
                   <p className="text-xs text-gray-600 mb-3">
                     {item.sourceLabel}
                   </p>

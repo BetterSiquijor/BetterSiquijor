@@ -1,3 +1,4 @@
+import { useLanguage } from '../../hooks/useLanguage';
 import React from 'react';
 import { Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
 import { footerNavigation } from '../../data/navigation';
@@ -5,6 +6,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 const Footer: React.FC = () => {
+  const { label, copy } = useLanguage();
   const { t } = useTranslation('common');
 
   const getSocialIcon = (label: string) => {
@@ -39,20 +41,25 @@ const Footer: React.FC = () => {
               <div>
                 <div className="font-bold">{t('site_name')}</div>
                 <div className="text-xs text-gray-400">
-                  Siquijor Province · Community portal
+                  {copy(
+                    'Siquijor Province · Community portal',
+                    'Probinsya sa Siquijor · Portal sa komunidad'
+                  )}
                 </div>
               </div>
             </div>
             <p className="text-gray-400 text-sm mb-4">
-              An independent, volunteer-run guide to Siquijor’s services and
-              public information. Not an official government website.
+              {copy(
+                'An independent, volunteer-run guide to Siquijor’s services and public information. Not an official government website.',
+                'Giya sa mga boluntaryo sa serbisyo ug impormasyon sa Siquijor. Dili kini opisyal nga website sa gobyerno.'
+              )}
             </p>
             <div className="flex flex-wrap gap-4">
               {footerNavigation.socialLinks.map(link => (
                 <a
                   key={link.label}
                   href={link.href}
-                  aria-label={`BetterSiquijor on ${link.label}`}
+                  aria-label={`BetterSiquijor ${copy('on', 'sa')} ${link.label}`}
                   className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -66,7 +73,9 @@ const Footer: React.FC = () => {
 
           {footerNavigation.mainSections.map(section => (
             <div key={section.title}>
-              <h3 className="text-lg font-semibold mb-4">{section.title}</h3>
+              <h3 className="text-lg font-semibold mb-4">
+                {label(section.title)}
+              </h3>
               <ul className="space-y-2">
                 {section.links.map(link => (
                   <li key={link.label}>
@@ -74,7 +83,7 @@ const Footer: React.FC = () => {
                       to={link.href}
                       className="text-gray-400 hover:text-white text-sm transition-colors"
                     >
-                      {link.label}
+                      {label(link.label)}
                     </Link>
                   </li>
                 ))}
@@ -95,19 +104,19 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white text-sm transition-colors"
               >
-                Contribute at GitHub
+                {copy('Contribute at GitHub', 'Pag-amot sa GitHub')}
               </a>
               <Link
                 to="/sitemap"
                 className="text-gray-400 hover:text-white text-sm transition-colors"
               >
-                Sitemap
+                {label('Sitemap')}
               </Link>
               <Link
                 to="/accessibility"
                 className="text-gray-400 hover:text-white text-sm transition-colors"
               >
-                Accessibility
+                {label('Accessibility')}
               </Link>
             </div>
           </div>

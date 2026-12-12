@@ -54,6 +54,12 @@ export default function Data() {
       <Section>
         <Breadcrumbs className="mb-8" />
         <Heading>Local records</Heading>
+        <Link
+          className="inline-block mb-4 text-primary-700 underline"
+          to="/government/municipalities/compare"
+        >
+          Compare municipalities →
+        </Link>
         <DatasetNavigation />
         {dataset !== 'barangays' ? (
           <LocalRecordTables dataset={dataset} />

@@ -153,7 +153,13 @@ for (const r of [statement, extract]) {
 }
 
 // Public downloads must match canonical records, not independently edited copies.
-for (const name of ['census', 'officials', 'offices', 'financial-records']) {
+for (const name of [
+  'census',
+  'officials',
+  'offices',
+  'financial-records',
+  'community',
+]) {
   assert.deepEqual(
     readJSON(`public/data/${name}.json`),
     readJSON(`data/records/${name}.json`),
@@ -169,6 +175,7 @@ const sourceRegisters = [
   'service-sources',
   'business-service-sources',
   'citizen-service-sources',
+  'community-sources',
 ];
 const sourceIds = new Set();
 for (const name of sourceRegisters) {
@@ -318,3 +325,4 @@ await import('./check-colleges.mjs');
 await import('./check-hotlines.mjs');
 await import('./check-education-osm.mjs');
 await import('./check-waterways-osm.mjs');
+await import('./check-community.mjs');

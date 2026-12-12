@@ -20,3 +20,6 @@ pages:
 - name: Siquijor
   slug: siquijor
   description: Official PSA profile and 2024 census information for Siquijor, Siquijor.
+- name: Municipality Comparison
+  slug: compare
+  description: Compare population, barangays and local facilities across towns.

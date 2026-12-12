@@ -13,3 +13,6 @@ pages:
   - name: Provincial Tourism Office
     slug: tourism-office
     description: The province’s tourism information channel.
+  - name: Barangay Officials Directory
+    slug: barangay-officials
+    description: Look up barangay leaders in dated public records.

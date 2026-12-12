@@ -50,7 +50,9 @@ export default function GovernmentActivitySection({
           >
             <Link
               to={`/government/${category.slug}`}
-              aria-label={category.category}
+              aria-label={t('labels.' + category.category, {
+                defaultValue: category.category,
+              })}
               className="mt-auto text-primary-600 hover:text-primary-700 font-medium transition-colors inline-flex items-center"
             >
               <CardContent className="flex flex-col h-full p-6">
@@ -60,10 +62,16 @@ export default function GovernmentActivitySection({
                   </div>
 
                   <h3 className="text-lg font-semibold mb-4 text-gray-900 self-center">
-                    {category.category}
+                    {t('labels.' + category.category, {
+                      defaultValue: category.category,
+                    })}
                   </h3>
                 </div>
-                <Text className="text-gray-800">{category.description}</Text>
+                <Text className="text-gray-800">
+                  {t('categories.' + category.slug, {
+                    defaultValue: category.description,
+                  })}
+                </Text>
               </CardContent>
             </Link>
           </Card>
