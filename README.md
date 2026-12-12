@@ -1,108 +1,102 @@
 # BetterSiquijor
 
-**BetterSiquijor** is an independent, volunteer-run public information portal for **Siquijor Province, Philippines** (**6 municipalities**, **134 barangays**, and **107,642 residents** in the 2024 Census). It brings resident-facing government service guides, emergency hotlines, barangay profiles, interactive maps, school and college directories, provincial transparency records, and open datasets into one fast, static web application.
+[BetterSiquijor](https://bettersiquijor.vercel.app/) is an independent, volunteer-run guide to Siquijor Province, Philippines. Find a local office, check ferry departures, look up a school or compare public records across the province’s six municipalities and 134 barangays.
 
-> **Note:** BetterSiquijor is an independent community project and is **not** an official provincial or municipal government website. It does not represent public offices, process applications, or collect fees.
+**BetterSiquijor is not an official government website.** Contact the responsible office directly for applications, payments and service requests.
 
-- **Website:** [bettersiquijor.vercel.app](https://bettersiquijor.vercel.app/)
-- **National Budget Portal:** [budget-bettersiquijor.vercel.app](https://budget-bettersiquijor.vercel.app) ([Source Code](https://github.com/BetterSiquijor/transparency-portal))
-- **Facebook:** [facebook.com/bettersiquijor](https://facebook.com/bettersiquijor)
-- **Source Code:** [github.com/BetterSiquijor/BetterSiquijor](https://github.com/BetterSiquijor/BetterSiquijor)
+[Search the site](https://bettersiquijor.vercel.app/search) · [Emergency hotlines](https://bettersiquijor.vercel.app/hotlines) · [Barangay lookup](https://bettersiquijor.vercel.app/barangays) · [Public records](https://bettersiquijor.vercel.app/data) · [Sitemap](https://bettersiquijor.vercel.app/sitemap)
 
----
+## Help improve the guide
 
-## What’s in the App
+**Siquijodnons can contribute without writing code.** We especially need current fare tables, market hours, ferry and power notices, scholarship announcements, municipal ordinances and dated lists of barangay officials.
 
-### Core Hubs & Interactive Maps
+[Open a GitHub issue](https://github.com/BetterSiquijor/BetterSiquijor/issues/new) or [send BetterSiquijor a Facebook DM](https://facebook.com/bettersiquijor). Please include the following details.
 
-- **Emergency Hotlines (`/hotlines`)** — Tap-to-call and one-tap copy directory covering **911**, provincial DRRMO and emergency assistance contacts (**16 provincial entries**), and **all six municipalities** (**30 municipal entries** across MDRRMO, BFP Fire, PNP Police, Philippine Coast Guard, Hospitals, Rural Health Units, PROSIELCO, and DPWH), with municipality/service filters and a print-ready emergency card.
-- **Barangay Lookup Hub (`/barangays`)** — Search any of Siquijor’s **134 barangays** across _Enrique Villanueva_, _Larena_, _Lazi_, _Maria_, _San Juan_, and _Siquijor_ to view its PSGC code, urban/rural classification, 2024 POPCEN population, local schools, municipal hall contacts, police station details, and town emergency hotlines in one place.
-- **School & College Directories (`/services/education/find-school`, `/services/education/colleges`)** — Search **93 unique schools** (kindergarten, elementary, secondary, and integrated schools combined by DepEd ID while preserving differing source values) and **4 higher-education institutions** (_Siquijor State College_, _BIT International College – Siquijor_, _Carmelite College of Siquijor_, and _Quezon Memorial Institute of Siquijor_) with campus-specific courses, contacts, and an interactive Leaflet map backed by **566 OpenStreetMap / HOTOSM education features** (**86 matched schools**, **4 matched colleges**, and **15 additional mapped education sites**).
-- **Ports & Airport Gateway Map (`/gateways`)** — Interactive OpenStreetMap and satellite map of **Port of Siquijor**, **Port of Larena**, **Port of Lazi**, and **Siquijor Airport (`IQR`)** in Cang-alwang, paired with operator and port authority contacts.
-- **Health & Public Safety Facility Maps (`/services/health/hospitals`, `/services/health/rural-health-units`, `/services/public-safety/police-stations`, `/services/public-safety/fire-stations`, `/services/public-safety/coast-guard`)** — Dedicated directories and **22 total mapped facility & gateway pins** covering **2 hospitals**, **6 Rural Health Units (RHUs)**, **6 municipal police stations**, **1 provincial police office**, **6 BFP fire stations**, and **6 Coast Guard sub-stations**.
-- **Waterways & Water Bodies Map (`/waterways`)** — Interactive island-wide map of **1,058 OpenStreetMap / HOTOSM features** across all six municipalities (**298 rivers**, **572 streams & tidal channels**, **96 lakes, ponds & lagoons**, **80 canals, ditches & drains**, and **12 waterfalls**, including **28 named** features such as Cambugahay Falls, Lugnason Falls, and Señora River) with category toggles, satellite view, and municipality breakdowns.
-- **Local Public Records & Charts (`/data`)** — Interactive 2024 municipal population and FY 2024 provincial finance charts alongside filterable tables for **134 barangays**, **71 dated elected-office records**, **24 published office contacts**, and **8 provincial financial, procurement, and audit records**.
-- **Smart Local Search (`/search`)** — Runs entirely in the browser across all guides, **93 schools**, **134 barangays**, and **municipal hotlines**, with type/municipality filters and everyday English, Cebuano/Bisaya, and Tagalog aliases (e.g., _brownout_, _kuryente_, _tubig_, _ospital_, _bumbero_, _pulis_, _barko_, _pantalan_, _eroplano_, _lisensya_, _amilyar_, _magsasaka_, _trabaho_, _negosyo_).
+1. The page link and the municipality or barangay, if relevant.
+2. What is missing or outdated and what should change.
+3. A link to the original public notice or document, its publisher and its date or reporting period. For a long document, include the page or table.
 
-### Everyday Service Guides (`/services`)
+On the site, choose **Report outdated information** and then **Prepare report on GitHub**. The draft includes the page path and, where available, the record and source link. It leaves out your search terms and filters. Review the draft before submitting it.
 
-Organized into **7 categories** (**28 guides and directories**):
+GitHub issues are public. Leave out personal phone numbers, IDs, account details and private documents. Volunteers review the source before updating a record. See the [correction guidelines](content/government/sources/corrections.md).
 
-| Category                  | Route                        | Coverage                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Health**                | `/services/health`           | Hospital & RHU directory, PhilHealth registration & member services, provincial health contacts                                                                                                                                                                                                                                                                                                                                                                                                               |
-| **Education**             | `/services/education`        | School directory, colleges & campus degree lists, basic education enrollment, school record requests, Siquijor State College programs                                                                                                                                                                                                                                                                                                                                                                         |
-| **Civil Documents**       | `/services/civil-documents`  | PSA birth/marriage/death certificates & Serbilis fees, PhilSys National ID & Digital National ID, marriage licenses & RA 9048 / RA 10172 civil registry corrections                                                                                                                                                                                                                                                                                                                                           |
-| **Tourism**               | `/services/tourism`          | Verified Siquijor destination guide (waterfalls, heritage churches including National Cultural Treasure / UNESCO Tentative List Lazi Church & Convent, Mt. Bandilaan / Siquijor Forest Reserve, Cantabon Cave, marine sanctuaries by monsoon season, annual festivals), Provincial Tourism Office & DOT Negros Island Region contacts + zero-waste visitor rules, ports & ferry routes, and **Airport & regional transit** (`IQR` direct flights, Dumaguete/Cebu/Bohol transfers, and local island transport) |
-| **Business & Livelihood** | `/services/business`         | DTI sole-proprietor business name registration, municipal Mayor’s Permits across all six towns, BIR tax registration (ORUS / NewBizReg), PhilJobNet & PESO job search, Real Property Tax (_Amilyar_) & DA RSBSA farmer/fisherfolk registration                                                                                                                                                                                                                                                                |
-| **Citizen Services**      | `/services/citizen-services` | DSWD crisis assistance (AICS), first-time adult Philippine passport, PROSIELCO electricity & Metro Siquijor Water District utilities, LTO driver’s license & vehicle registration, Senior Citizen / PWD / Solo Parent IDs, SSS / Pag-IBIG / GSIS memberships                                                                                                                                                                                                                                                  |
-| **Public Safety**         | `/services/public-safety`    | Police stations, BFP fire & Coast Guard map, emergency & disaster response, National Police Clearance & NBI Clearance                                                                                                                                                                                                                                                                                                                                                                                         |
+## Life in Siquijor
 
-### Government & Transparency (`/government`)
+The homepage groups 12 community tools under **Life in Siquijor**. Choose **English** or **Bisaya** in the navigation menu. The browser remembers your choice. Bisaya covers the homepage, navigation, search controls and community tools. Some older guides have Bisaya summaries, while their full text and many source notes remain in English.
 
-Organized into **4 categories** (**20 pages**), plus project pages (`/about`, `/accessibility`, `/privacy`, `/sitemap`):
+The table describes the [community records reviewed on 12 December 2026](data/reviews/community-2026-12-12.json). Volunteers update these records manually. Times use Philippine time and a 12-hour AM/PM display.
 
-| Category           | Route                        | Coverage                                                                                                                                                                                                                                                   |
-| ------------------ | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Departments**    | `/government/departments`    | Provincial & municipal officials (2025–2028 DILG roster + House Representative), government office contacts, Schools Division of Siquijor, Provincial Tourism Office                                                                                       |
-| **Municipalities** | `/government/municipalities` | Dedicated PSA profiles and barangay census tables for _Enrique Villanueva_, _Larena_, _Lazi_, _Maria_, _San Juan_, and _Siquijor_                                                                                                                          |
-| **Transparency**   | `/government/transparency`   | Complete FY 2024 Statement of Receipts and Expenditures (50 metrics, DBM BESF 2026 Table F.10), FY 2025 cash & receipts page-1 extract (24 metrics, DBM BESF 2027 Table F.10), 5 PhilGEPS procurement notices, and COA compliance audit catalogue metadata |
-| **Sources**        | `/government/sources`        | Catalogue of **140 tracked primary sources**, data downloads, verification methodology, Siquijor province profile, and correction guidelines                                                                                                               |
+| Tool                                                                                                        | What you can find                                                                                                                                                           |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Brownout Tracker](https://bettersiquijor.vercel.app/services/citizen-services/brownouts)                   | Filter interruption notices by area and compare PROSIELCO rates for six customer classes from January through November 2026. An empty schedule does not rule out an outage. |
+| [Public Market Directory](https://bettersiquijor.vercel.app/services/business/public-markets)               | Find the public markets in Siquijor town and Lazi. Two past Kadiwa venues are listed separately.                                                                            |
+| [Local Events Calendar](https://bettersiquijor.vercel.app/services/tourism/events)                          | Browse recurring observances and past events by month. Check this year’s dates with the organizer.                                                                          |
+| [Ferry Finder](https://bettersiquijor.vercel.app/services/tourism/ferries)                                  | Filter by departure port, destination and date. Compare port and operator timetables where they differ. Confirm sailings and fares with the operator.                       |
+| [Local Fare Guide](https://bettersiquijor.vercel.app/services/tourism/local-fares)                          | Browse 22 **historical** tricycle and multicab tourist fares. Current commuter rates still need supporting sources.                                                         |
+| [Scholarship Finder](https://bettersiquijor.vercel.app/services/education/scholarships)                     | Filter nine programs by category and application status. Closed calls and programs that need provider confirmation are labeled separately.                                  |
+| [TESDA Directory](https://bettersiquijor.vercel.app/services/education/tesda)                               | Find training centers, dated course lists and provincial contacts. Ask the provider about enrollment and available places.                                                  |
+| [Student Opportunities](https://bettersiquijor.vercel.app/services/education/student-opportunities)         | Explore learning resources, training programs and previous student competitions.                                                                                            |
+| [Barangay Officials Directory](https://bettersiquijor.vercel.app/government/departments/barangay-officials) | Search all 134 barangays. Five leaders appear in dated records. Confirm current officeholders with the municipality.                                                        |
+| [Municipality Comparison](https://bettersiquijor.vercel.app/government/municipalities/compare)              | Compare all six towns using 2024 population, listed schools and hospitals, and FY 2023 municipal revenue and development fund figures.                                      |
+| [Municipal Ordinance Library](https://bettersiquijor.vercel.app/government/transparency/ordinances)         | Search three summaries and excerpts by number, topic or town. Ask the municipal council for the full text and amendments.                                                   |
+| [Infrastructure Project Tracker](https://bettersiquijor.vercel.app/government/transparency/infrastructure)  | Review four project records. Bid ceilings, award notices and reported construction milestones have distinct labels.                                                         |
 
-### Companion Portal — Budget BetterSiquijor
+To suggest a **Bisaya translation**, send the page link, the wording you saw and your proposed revision through either contribution channel above.
 
-- **Budget BetterSiquijor ([budget-bettersiquijor.vercel.app](https://budget-bettersiquijor.vercel.app))** — Dedicated national budget transparency portal for Siquijor Province ([source code](https://github.com/BetterSiquijor/transparency-portal)), powered by the public [BetterGov.ph Budget API](https://budget.bettergov.ph/docs):
-  - **FY 2027 National Budget Projects (`/`, `/#offices`):** Compares **83 project lines** for Siquijor in the National Expenditure Program (**₱1.13B** across 55 lines) side by side against House Bill 10858 (**₱1.68B** across 74 lines — compared, never added), including the **DPWH Siquijor District Engineering Office** ledger (**66** lines serving _Siquijor, Lone District_), health facilities, and farm-to-market roads, with direct links to exact PDF pages and CSV export.
-  - **Enacted GAA Budgets FY 2020–2026 (`/gaa`, `/about`):** Covers **486 programs and projects** naming Siquijor across 38 searched national departments alongside yearly Siquijor DEO appropriations, full API query reconciliation, and published namesake exclusions.
+## Directories, maps and guides
 
----
+- [Emergency Hotlines](https://bettersiquijor.vercel.app/hotlines) lets you call or copy a number, filter by municipality or service and print an emergency card. The directory contains 16 provincial entries and 30 municipal entries across all six towns.
+- [Barangay Lookup Hub](https://bettersiquijor.vercel.app/barangays) shows each barangay’s PSA code, classification, 2024 population, schools and municipal contacts. The [2024 census records](data/records/census.json) cover 107,642 residents across Enrique Villanueva, Larena, Lazi, Maria, San Juan and Siquijor.
+- [Schools](https://bettersiquijor.vercel.app/services/education/find-school) and [colleges](https://bettersiquijor.vercel.app/services/education/colleges) cover 93 schools and four higher education institutions. The education map matches 86 schools and all four colleges to OpenStreetMap features.
+- [Hospitals](https://bettersiquijor.vercel.app/services/health/hospitals), [rural health units](https://bettersiquijor.vercel.app/services/health/rural-health-units), [police stations](https://bettersiquijor.vercel.app/services/public-safety/police-stations), [fire stations](https://bettersiquijor.vercel.app/services/public-safety/fire-stations) and [Coast Guard contacts](https://bettersiquijor.vercel.app/services/public-safety/coast-guard) are searchable by municipality. Map pins appear where coordinates are available.
+- The [gateway map](https://bettersiquijor.vercel.app/gateways) shows Siquijor Airport (IQR) and the ports of Siquijor, Larena and Lazi. The [waterways map](https://bettersiquijor.vercel.app/waterways) covers 1,058 features, including 28 named waterways and water bodies.
+- The [local records page](https://bettersiquijor.vercel.app/data) includes population and finance charts, 71 dated elected-office records, 24 office contacts and eight provincial finance, procurement and audit records.
+- [Search](https://bettersiquijor.vercel.app/search) runs in the browser across guides, community records, schools, barangays and municipal hotlines. It recognizes everyday English, Bisaya and Tagalog search terms.
 
-## Open Data & Archived Source Documents
+The [services index](https://bettersiquijor.vercel.app/services) contains 37 pages across seven categories. The [government index](https://bettersiquijor.vercel.app/government) contains 23 pages across four categories. These totals include the community tools above.
 
-Generated datasets in `public/data/` can be downloaded directly from the site in `CSV`, `JSON`, and `GeoJSON` formats:
+| Category                                                                        | Other guides and records                                                                                  |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [Health](https://bettersiquijor.vercel.app/services/health)                     | PhilHealth registration, member services and provincial health contacts                                   |
+| [Education](https://bettersiquijor.vercel.app/services/education)               | Basic education enrollment, school record requests and college courses                                    |
+| [Civil Documents](https://bettersiquijor.vercel.app/services/civil-documents)   | PSA certificates, National ID, marriage licenses and civil registry corrections                           |
+| [Tourism](https://bettersiquijor.vercel.app/services/tourism)                   | Destinations, visitor guidelines, provincial tourism contacts, flights and regional transit               |
+| [Business and Livelihood](https://bettersiquijor.vercel.app/services/business)  | DTI and BIR registration, municipal permits, PhilJobNet, PESO, property tax and agricultural registration |
+| [Citizen Services](https://bettersiquijor.vercel.app/services/citizen-services) | DSWD assistance, passports, utilities, licensing, IDs, SSS, Pag-IBIG and GSIS                             |
+| [Public Safety](https://bettersiquijor.vercel.app/services/public-safety)       | Emergency assistance, police clearance and NBI clearance                                                  |
+| [Departments](https://bettersiquijor.vercel.app/government/departments)         | Provincial and municipal officials, government offices, schools division and tourism office               |
+| [Municipalities](https://bettersiquijor.vercel.app/government/municipalities)   | Town profiles and barangay census tables                                                                  |
+| [Transparency](https://bettersiquijor.vercel.app/government/transparency)       | Provincial receipts, expenditures, procurement notices and audit catalogue entries                        |
+| [Sources](https://bettersiquijor.vercel.app/government/sources)                 | Source catalogue, downloads, review methods, province profile and corrections                             |
 
-- **Population & Geography:** `barangays.csv`, `census.json`, `waterways-osm.geojson`, `waterways-osm.csv`
-- **Education:** `schools.csv`, `schools.json`, `colleges.csv`, `colleges.json`, `education-facilities-osm.geojson`, `education-facilities-osm.csv`, plus verbatim input lists in `public/data/schools/`
-- **Health, Public Safety & Hotlines:** `facilities.csv`, `facilities.json`, `emergency-hotlines.csv`, `emergency-hotlines.json`, plus verbatim input lists in `public/data/hotlines/`
-- **Government & Public Finance:** `officials.json`, `offices.json`, `financial-records.json`
-- **Guides & Provenance:** `source-catalogue.csv`, `source-catalogue.json`, 8 per-domain `*-sources.json` registers, and structured guide exports (`service-guides.json`, `business-service-guides.json`, `citizen-service-guides.json`)
-- **Archived Primary Documents (`public/documents/`):** SHA-256-verified copies of cited DBM BESF financial tables, PhilHealth accredited hospital listings, the Philippine Government Directory, the DepEd Citizen’s Charter, and PhilGEPS procurement notice transcriptions
+### Companion budget portal
 
----
+[Budget BetterSiquijor](https://budget-bettersiquijor.vercel.app/) compares Siquijor’s FY 2027 National Expenditure Program and House Bill 10858 project lines side by side. It also covers [enacted appropriations for FY 2020–2026](https://budget-bettersiquijor.vercel.app/gaa). The portal uses the [BetterGov.ph Budget API](https://budget.bettergov.ph/docs) and has a [separate repository](https://github.com/BetterSiquijor/transparency-portal).
 
-## Data Accuracy, Provenance & Reporting Corrections
+## Open data and sources
 
-Every factual record is tied to an official agency or institutional publication, with source dates, review dates, and coverage limits kept explicit:
+Browse the [source catalogue](https://bettersiquijor.vercel.app/government/sources/catalogue) or inspect the [generated downloads](public/data/). The December 2026 catalogue contains 185 distinct source URLs. The [community source register](data/sources/community-sources.json) contains 51 entries, some of which share URLs with other registers.
 
-- **Primary sources & distinct dates:** Publication or reference periods (e.g., 1 July 2024 POPCEN, February 2026 DILG roster, FY 2024 / FY 2025 DBM tables) are recorded separately from review dates (`reviewedAt`). Undated sources remain undated.
-- **No silent guessing:** Missing values stay `null` or empty arrays, and conflicting publications are preserved side-by-side with source attribution (for example, keeping the FY 2025 DBM Table F.10 page-1 extract separate from its 2024-headed continuation, and retaining differing school or hospital contact listings). Published telephone numbers have not been call-tested.
-- **Spotted a wrong number or outdated detail?** Use **Report outdated info** on any directory card, read [Suggest a source or correction](https://bettersiquijor.vercel.app/government/sources/corrections), or [open an issue on GitHub](https://github.com/BetterSiquijor/BetterSiquijor/issues/new) with the affected page and an official source.
-- **Want to maintain or add records?** Read [data/README.md](data/README.md) for the canonical data model, provenance rules, and update workflow.
+| Dataset                  | Downloads                                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Community tools          | [Records](public/data/community.json) and [sources](public/data/community-sources.json)                                                                                   |
+| Population and geography | [Barangays](public/data/barangays.csv), [census](public/data/census.json) and [waterways](public/data/waterways-osm.geojson)                                              |
+| Education                | [Schools](public/data/schools.csv), [colleges](public/data/colleges.csv) and [education map data](public/data/education-facilities-osm.geojson)                           |
+| Health and public safety | [Facilities](public/data/facilities.csv) and [hotlines](public/data/emergency-hotlines.csv)                                                                               |
+| Government and finance   | [Officials](public/data/officials.json), [offices](public/data/offices.json) and [financial records](public/data/financial-records.json)                                  |
+| Service guides           | [General services](public/data/service-guides.json), [business](public/data/business-service-guides.json) and [citizen services](public/data/citizen-service-guides.json) |
+| Source catalogue         | [CSV](public/data/source-catalogue.csv), [JSON](public/data/source-catalogue.json) and [archived documents](public/documents/)                                            |
 
----
+### Reading the records
 
-## Tech Stack & Project Structure
+- Check the reporting period to see which dates a figure covers. The publication date tells you when the publisher released it, and the review date tells you when a volunteer checked it. Undated publications stay undated.
+- School and hotline directories include supplied lists. School records are grouped by DepEd ID, and differing source values are preserved. Published phone numbers have not been call-tested.
+- The complete FY 2024 provincial statement is separate from the FY 2025 receipts extract. Only page one of the latter is included because the continuation carries a conflicting 2024 heading.
+- Procurement ceilings set spending limits. An award alone does not establish payment or completion. The COA entry describes an audit catalogue listing.
 
-Built with **React 19**, **TypeScript 6**, **Vite 8**, **React Router 8**, **Tailwind CSS 4**, **Kapwa UI** (`@bettergov/kapwa`), **Leaflet**, **nuqs** (URL query state), **i18next**, **Lucide icons**, **YAML**, and **Markdown**.
+## Run locally
 
-BetterSiquijor is a **100% static frontend**. All search, filtering, charts, and interactive maps run locally in the browser from build-time validated files—no database, backend API, environment variables, or Meilisearch server are required. _(Template files inherited from the upstream starter kit, such as `docs/meilisearch.md`, `terraform/`, and `npm run setup`, are not used by the configured app.)_
-
-| Path                                           | Role                                                                                                                                                                                                                                    |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/App.tsx`, `src/pages/`                    | Route definitions and page views (`Home`, `Services`, `Government`, `Document`, `Data`, `Hotlines`, `Barangays`, `Schools`, `Colleges`, `Facilities`, `Waterways`, `Search`)                                                            |
-| `src/components/`                              | Layout, homepage sections, interactive Leaflet maps (`EducationMap`, `FacilityMap`), charts (`DataCharts`), and record tables (`LocalRecordTables`)                                                                                     |
-| `src/data/`                                    | Category navigation (`services.yaml`, `government.yaml`), YAML loader, and header/footer links                                                                                                                                          |
-| `content/`                                     | Category `index.yaml` files, resident-facing Markdown guides (`services/`, `government/`), and project pages (`pages/`)                                                                                                                 |
-| `data/`                                        | Canonical records (`records/`), supplied school & hotline lists (`schools/`, `hotlines/`), HOTOSM Siquijor extracts (`osm/`), source registers (`sources/`), review logs (`reviews/`), and generated directory/map lookups (`derived/`) |
-| `public/data/`, `public/documents/`            | Generated JSON/CSV/GeoJSON downloads and SHA-256-checked primary source documents                                                                                                                                                       |
-| `public/better-siquijor.svg`, `data/branding/` | Shared Siquijor logo/favicon and Natural Earth island-outline notes                                                                                                                                                                     |
-| `scripts/`                                     | Data & Markdown generators (`build-data.mjs`, `update-source-catalogue.mjs`, `lib/*.mjs`), integrity & provenance checks (`check-*.mjs`), and static direct-entry route builder (`spa-pages.mjs`)                                       |
-
----
-
-## Run Locally (For Developers)
-
-**Prerequisite:** Node.js **24.x** (specified in `.nvmrc` and `package.json`)
+Use **Node.js 24.x**, as specified in [`.nvmrc`](.nvmrc) and [`package.json`](package.json).
 
 ```bash
 git clone https://github.com/BetterSiquijor/BetterSiquijor.git
@@ -111,22 +105,40 @@ npm ci --include=dev
 npm run dev
 ```
 
-| Command                | Purpose                                                                                                                  |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `npm run dev`          | Regenerate local data and start Vite at `http://127.0.0.1:5173` (strict port)                                            |
-| `npm run data:build`   | Regenerate `data/derived/`, `public/data/` downloads, generated Markdown mirrors, and the source catalogue               |
-| `npm run check:data`   | Validate census totals, financial equations, source IDs, SHA-256 attachment hashes, OSM bounds, and internal links       |
-| `npm run lint`         | Run ESLint across the codebase                                                                                           |
-| `npm run format:check` | Check formatting with Prettier (`npm run format` to write)                                                               |
-| `npm run build`        | Run `data:build`, `check:data`, TypeScript check (`tsc -b`), Vite production bundle, and direct-entry static HTML routes |
-| `npm run preview`      | Preview the production build at `http://127.0.0.1:4173` (strict port)                                                    |
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The configured app requires no database, API keys, environment variables or Meilisearch server. Search, filters and charts use local data. Map tiles load from external providers. Skip the starter template’s `npm run setup` command for this configured project.
 
-> **Editing data:** Always edit the canonical inputs under `data/` and `content/` rather than patching generated files in `data/derived/` or `public/data/`, then run `npm run data:build` and `npm run check:data` (or `npm run build`).
+| Command                | Purpose                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| `npm run dev`          | Regenerate data and start Vite on port 5173                                                      |
+| `npm run data:build`   | Regenerate directory data, Markdown search pages, downloads and the source catalogue             |
+| `npm run check:data`   | Check source references, record consistency, generated files, internal links and document hashes |
+| `npm run lint`         | Run ESLint                                                                                       |
+| `npm run format:check` | Check formatting with Prettier                                                                   |
+| `npm run build`        | Regenerate and check data, run TypeScript, build with Vite and prepare direct-entry HTML routes  |
+| `npm run preview`      | Serve the production build at [http://127.0.0.1:4173](http://127.0.0.1:4173)                     |
 
----
+## Contribute code or data
 
-## License & Attribution
+The [BetterSiquijor repository](https://github.com/BetterSiquijor/BetterSiquijor) contains a static frontend built with React 19, TypeScript 6, Vite 8, React Router 8, Tailwind CSS 4, Kapwa, Leaflet, nuqs, i18next, Lucide, YAML and Markdown.
 
-- **Template & code:** Built on [Better Local Gov](https://github.com/iyanski/betterlocalgov) (**CC0 1.0 Universal**; original [`LICENSE`](LICENSE) preserved).
-- **Maps & geographic extracts:** Map data and extracted education/waterway features © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [Open Database License (ODbL 1.0)](https://opendatacommons.org/licenses/odbl/1-0/) (extracts via HOTOSM / HDX). Satellite imagery tiles © Esri, Maxar, Earthstar Geographics. Shared logo island outline derived from public-domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) data (see [data/branding/README.md](data/branding/README.md)).
-- **Public records:** Cited government and institutional publications retain their original terms.
+| To change                     | Start here                                                                                                                                                                 |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Routes and pages              | [App.tsx](src/App.tsx), [pages](src/pages/) and [components](src/components/)                                                                                              |
+| Community tools               | [Page definitions](src/data/community.json), [Community.tsx](src/pages/Community.tsx) and [tool components](src/components/community/)                                     |
+| Community facts and citations | [Canonical records](data/records/community.json), [source register](data/sources/community-sources.json) and [review notes](data/reviews/)                                 |
+| Other directories and maps    | [Records](data/records/), [school lists](data/schools/), [hotline lists](data/hotlines/) and [OpenStreetMap extracts](data/osm/)                                           |
+| Navigation and guides         | [Category definitions](src/data/), [service guides](content/services/), [government guides](content/government/) and [project pages](content/pages/)                       |
+| Language support              | [Language configuration](src/i18n.ts), [English](public/locales/en/common.json), [Bisaya](public/locales/ceb/common.json) and [language helpers](src/hooks/useLanguage.ts) |
+| Reporting corrections         | [Report.tsx](src/components/Report.tsx) and [correction guidelines](content/government/sources/corrections.md)                                                             |
+| Generation and checks         | [Build scripts](scripts/), [community page generator](scripts/lib/community.mjs) and [community checks](scripts/check-community.mjs)                                       |
+
+For a data change, follow the [maintenance guide](data/README.md). Edit the canonical inputs, cite the original publication and record the scope of your review. The build regenerates `data/derived/`, `public/data/` and the community Markdown pages used by search. Direct edits to those outputs will be overwritten.
+
+Run `npm run build` and test the affected page, filters and downloads on desktop and mobile. In your pull request, describe what changed, which sources you reviewed and which checks passed. Automated checks validate consistency. Volunteers still need to verify the underlying facts.
+
+## License and attribution
+
+- Built on [Better Local Gov](https://github.com/iyanski/betterlocalgov) under [CC0 1.0 Universal](LICENSE).
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). Education and waterway extracts come from HOTOSM via HDX. Satellite imagery tiles © Esri, Maxar, Earthstar Geographics.
+- The [BetterSiquijor logo](public/better-siquijor.svg) uses a public-domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) island outline. See the [branding notes](data/branding/README.md).
+- Cited government and institutional publications retain their original terms.
