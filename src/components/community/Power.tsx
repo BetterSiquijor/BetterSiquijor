@@ -512,6 +512,104 @@ export default function Power() {
         </div>
       </section>
 
+      {latest &&
+        'generationBreakdown' in latest &&
+        latest.generationBreakdown && (
+          <section
+            aria-labelledby="generation-breakdown-heading"
+            className="mt-5 rounded-lg border border-gray-200 bg-white p-5"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+              <div>
+                <h3
+                  id="generation-breakdown-heading"
+                  className="text-base font-bold text-gray-900"
+                >
+                  {copy(
+                    `Breakdown of generation charges — ${latest.month}`,
+                    `Detalye sa gasto sa henerasyon — ${latest.month}`
+                  )}
+                </h3>
+                <p className="text-xs text-gray-600 mt-0.5">
+                  {copy(
+                    `${latest.generationBreakdown.category} (PROSIELCO official generation sheet). Commercial / Industrial power carries a separate TPI average generation rate.`,
+                    `${latest.generationBreakdown.category} (opisyal nga talaan sa PROSIELCO). Lahi ang average generation rate sa TPI para sa Commercial / Industrial.`
+                  )}
+                </p>
+              </div>
+              <a
+                className={`text-xs ${linkStyle}`}
+                href={latest.generationSheet}
+              >
+                {copy('View original sheet', 'Tan-awa ang orihinal nga talaan')}{' '}
+                ↗
+              </a>
+            </div>
+            <div className="overflow-x-auto border border-gray-200 rounded-md">
+              <table className="w-full text-sm text-left tabular-nums">
+                <thead className="bg-primary-50 text-gray-900">
+                  <tr>
+                    <th className="p-3" scope="col">
+                      {copy('Source', 'Tinubdan')}
+                    </th>
+                    <th className="p-3" scope="col">
+                      {copy('Share / scope', 'Bahin / sakop')}
+                    </th>
+                    <th className="p-3 text-right" scope="col">
+                      {copy('kWh purchased', 'kWh nga gipalit')}
+                    </th>
+                    <th className="p-3 text-right" scope="col">
+                      {copy('Total generation cost', 'Kinatibuk-ang gasto')}
+                    </th>
+                    <th className="p-3 text-right" scope="col">
+                      {copy('Average (₱/kWh)', 'Average (₱/kWh)')}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {latest.generationBreakdown.rows.map(row => (
+                    <tr
+                      key={row.source + row.shareLabel}
+                      className="border-t border-gray-200"
+                    >
+                      <td className="p-3 font-medium">{row.source}</td>
+                      <td className="p-3">{row.shareLabel}</td>
+                      <td className="p-3 text-right">
+                        {row.kwhPurchased.toLocaleString('en-PH')}
+                      </td>
+                      <td className="p-3 text-right">
+                        {fmtPeso(Number(row.totalCostPhp))}
+                      </td>
+                      <td className="p-3 text-right font-semibold text-primary-800">
+                        ₱{row.averageCostPerKwh}
+                      </td>
+                    </tr>
+                  ))}
+                  <tr className="border-t-2 border-gray-300 bg-gray-50 font-semibold">
+                    <td className="p-3">{copy('Total', 'Tanan')}</td>
+                    <td className="p-3">100%</td>
+                    <td className="p-3 text-right">
+                      {latest.generationBreakdown.totalKwh.toLocaleString(
+                        'en-PH'
+                      )}
+                    </td>
+                    <td className="p-3 text-right">
+                      {fmtPeso(Number(latest.generationBreakdown.totalCostPhp))}
+                    </td>
+                    <td className="p-3 text-right">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-gray-600 mt-2.5">
+              {copy(
+                `Reported as NONE: ${latest.generationBreakdown.noneSources.join(', ')}. Other cost adjustments (DAA, NSS, and other billing adjustments): none.`,
+                `Gireport nga WALA (NONE): ${latest.generationBreakdown.noneSources.join(', ')}. Ubang kausaban sa gasto (DAA, NSS, ug uban pang billing adjustments): wala.`
+              )}
+            </p>
+          </section>
+        )}
+
       <p className="my-4 text-sm text-gray-700">
         {copy(
           'The PROSIELCO posters say 2026 despite the 2025 page address. The separate generation sheets show purchasing costs.',

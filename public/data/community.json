@@ -156,7 +156,38 @@
           "11.2350"
         ],
         "poster": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/12/2611-1.jpg?ssl=1",
-        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/12/1126-1-scaled.jpg?ssl=1"
+        "generationSheet": "https://i0.wp.com/prosielco.com/wp-content/uploads/2026/12/1126-1-scaled.jpg?ssl=1",
+        "generationBreakdown": {
+          "category": "Bilateral Contracts w/ IPPs",
+          "totalKwh": 4991481,
+          "totalCostPhp": "42643297.65",
+          "otherAdjustmentsPhp": null,
+          "rows": [
+            {
+              "source": "1. TPI",
+              "shareLabel": "100%",
+              "kwhPurchased": 3015317,
+              "basicCostPhp": "24901091.29",
+              "totalCostPhp": "24901091.29",
+              "averageCostPerKwh": "8.2582"
+            },
+            {
+              "source": "2. TPI",
+              "shareLabel": "Commercial / Industrial",
+              "kwhPurchased": 1976164,
+              "basicCostPhp": "17742206.36",
+              "totalCostPhp": "17742206.36",
+              "averageCostPerKwh": "8.9781"
+            }
+          ],
+          "noneSources": [
+            "NPC-TSC",
+            "WESM",
+            "Self-Generation",
+            "Sale for Resale",
+            "Others"
+          ]
+        }
       }
     ],
     "notices": [

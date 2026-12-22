@@ -13,6 +13,11 @@
     {
       "topic": "PROSIELCO inquiry telephone (035) 543-0196",
       "result": "Printed consistently across four separate December 2026 PROSIELCO advisory posters (1 Dec, 3 Dec, 9–10 Dec, and 22–23 Dec). Added alongside existing prosielco.com listings (035) 377-2065 and 09266018671 in power.phones and content/services/citizen-services/utilities.md without call-testing."
+    },
+    {
+      "sources": ["sq-rates"],
+      "topic": "November 2026 Power Rate Update and Breakdown of Generation Charges",
+      "result": "Verified all six November 2026 rates against the official poster (Residential 12.8797, Commercial 12.8964, Large Commercial 12.7551, Street Light 11.2975, Industrial 12.7897, Public 11.2350 — all matched existing community.json values). Transcribed the November 2026 Breakdown of Generation Charges sheet: Bilateral Contracts w/ IPPs — 1. TPI (100%): 3,015,317 kWh / ₱24,901,091.29 (₱8.2582/kWh) and 2. TPI (Commercial / Industrial): 1,976,164 kWh / ₱17,742,206.36 (₱8.9781/kWh); Total: 4,991,481 kWh / ₱42,643,297.65. Both kWh sum, peso sum, and D/A ratios reconcile exactly; NPC-TSC, WESM, Self-Generation, Sale for Resale, and Others are reported NONE."
     }
   ],
   "limitations": [

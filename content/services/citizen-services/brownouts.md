@@ -28,6 +28,8 @@ PROSIELCO · (035) 377-2065 · (035) 543-0196 · 09266018671 · PHP/kWh · Resid
 
 2026-11 · 12.8797 · 12.8964 · 12.7551 · 11.2975 · 12.7897 · 11.2350
 
+2026-11 generation charges · Bilateral Contracts w/ IPPs · 4991481 kWh · PHP 42643297.65 · 1. TPI (100%): 3015317 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 1976164 kWh · PHP 8.9781/kWh
+
 2026-12-23 · 2026-12-23 · 6:00 AM · 2026-12-23 · 12:00 PM · Lazi · Maria · Po-o · Capalasanan · Cantugbas · Emergency power interruption for work in Po-o, Lazi: replacing deteriorated electric poles, converting secondary lines to primary distribution lines, and correcting low-hanging secondary lines crossing the road. Affects portion of Po-o (from Poo Elementary School toward Lazi) and Capalasanan in Lazi, plus Cantugbas (spelled Cangtugbas on poster) in Maria. · Emerhensiya nga pagkawala sa kuryente tungod sa trabaho sa Po-o, Lazi: pag-ilis sa nadaot nga poste, pag-convert sa secondary line ngadto sa primary distribution line, ug pagtul-id sa ubos nga linya nga mitabok sa dalan. Apektado ang bahin sa Po-o (gikan Poo Elementary School padulong Lazi) ug Capalasanan sa Lazi, ug Cantugbas (Cangtugbas sa poster) sa Maria. (sq-power-advisories-2026-12)
 
 2026-12-23 · 2026-12-23 · 6:00 AM · 2026-12-23 · 12:00 PM · Siquijor · Caipilan · Scheduled interruption affecting Sitio Bayog and Sitio Cang-intong in Barangay Caipilan: conversion of existing open secondary distribution line to a single-phase line to address low voltage in Sitio Cang-intong. Inquiries: (035) 543-0196. · Gitakdang pagkawala sa kuryente sa Sitio Bayog ug Sitio Cang-intong, Barangay Caipilan: pag-convert sa open secondary line ngadto sa single-phase line aron masulbad ang low voltage sa Sitio Cang-intong. Pangutana: (035) 543-0196. (sq-power-advisories-2026-12)
@@ -72,7 +74,7 @@ PROSIELCO · (035) 377-2065 · (035) 543-0196 · 09266018671 · PHP/kWh · Resid
 
 ## Sources
 
-sq-rates · [2026 Power Rate](https://prosielco.com/2025-power-rate/) · PROSIELCO · 2026-01 to 2026-11 · Reviewed 2026-12-12
+sq-rates · [2026 Power Rate](https://prosielco.com/2025-power-rate/) · PROSIELCO · 2026-01 to 2026-11 · Reviewed 2026-12-22
 
 sq-power-contact · [Contact us](https://prosielco.com/contact-us/) · PROSIELCO · Undated · Reviewed 2026-12-12
 

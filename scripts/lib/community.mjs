@@ -28,8 +28,24 @@ export function communityMirrors() {
     };
     if (slug === 'brownouts') {
       add(power, ['PROSIELCO', ...power.phones, 'PHP/kWh', ...power.classes]);
-      for (const m of power.months)
+      for (const m of power.months) {
         lines.push([m.month, ...m.rates].join(' · '));
+        if (m.generationBreakdown) {
+          const gb = m.generationBreakdown;
+          lines.push(
+            [
+              m.month + ' generation charges',
+              gb.category,
+              gb.totalKwh + ' kWh',
+              'PHP ' + gb.totalCostPhp,
+              ...gb.rows.map(
+                r =>
+                  `${r.source} (${r.shareLabel}): ${r.kwhPurchased} kWh · PHP ${r.averageCostPerKwh}/kWh`
+              ),
+            ].join(' · ')
+          );
+        }
+      }
       for (const item of power.notices)
         add(item, [
           item.date,
