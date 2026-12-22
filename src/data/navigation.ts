@@ -2,6 +2,7 @@ import type { NavigationItem } from '../types';
 import { serviceCategories, governmentCategories } from './yamlLoader';
 
 export const mainNavigation: NavigationItem[] = [
+  { label: 'Updates', href: '/updates' },
   { label: 'Data', href: '/data' },
   { label: 'Hotlines', href: '/hotlines' },
   { label: 'Barangays', href: '/barangays' },
@@ -32,6 +33,7 @@ export const footerNavigation: {
     {
       title: 'About',
       links: [
+        { label: 'Updates & Advisories', href: '/updates' },
         { label: 'About BetterSiquijor', href: '/about' },
         { label: 'Local records', href: '/data' },
         { label: 'Unified Island Map', href: '/map' },

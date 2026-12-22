@@ -7,6 +7,7 @@ import { Heading } from '../ui/Heading';
 import { Text } from '../ui/Text';
 
 const quickLinks = [
+  { label: 'Latest updates', to: '/updates' },
   { label: 'Emergency hotlines', to: '/hotlines' },
   { label: 'Barangay hub', to: '/barangays' },
   { label: 'Ports & airport', to: '/gateways' },

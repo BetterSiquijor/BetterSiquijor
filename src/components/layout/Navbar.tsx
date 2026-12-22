@@ -126,9 +126,9 @@ const Navbar: React.FC = () => {
 
         {/* Main navigation */}
         <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center py-4">
-            <div className="flex items-center">
-              <Link to="/" className="flex items-center">
+          <div className="flex justify-between items-center gap-4 xl:gap-6 py-4">
+            <div className="flex items-center min-w-0">
+              <Link to="/" className="flex items-center min-w-0">
                 <img
                   src="/better-siquijor.svg"
                   alt=""
@@ -136,11 +136,11 @@ const Navbar: React.FC = () => {
                   height={48}
                   className="h-12 w-12 mr-3 shrink-0"
                 />
-                <div>
+                <div className="min-w-0">
                   <div className="text-black font-bold">
                     {import.meta.env.VITE_GOVERNMENT_NAME || 'BetterSiquijor'}
                   </div>
-                  <div className="text-xs text-gray-800">
+                  <div className="text-xs text-gray-800 leading-snug xl:max-w-[230px] 2xl:max-w-none">
                     {t('site_description')}
                   </div>
                 </div>
@@ -148,7 +148,7 @@ const Navbar: React.FC = () => {
             </div>
 
             {/* Desktop navigation */}
-            <div className="hidden xl:flex items-center space-x-5 pr-3">
+            <div className="hidden xl:flex items-center space-x-4 2xl:space-x-5 pr-2">
               {mainNavigation.map(item => (
                 <div key={item.label} className="relative group">
                   <Link

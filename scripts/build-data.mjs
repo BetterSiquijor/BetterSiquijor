@@ -26,6 +26,7 @@ for (const name of [
   'offices',
   'financial-records',
   'community',
+  'updates',
 ]) {
   write(`${name}.json`, read(`data/records/${name}.json`));
 }

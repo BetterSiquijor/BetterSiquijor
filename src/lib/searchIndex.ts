@@ -6,6 +6,7 @@ import communityData from '../../data/records/community.json';
 import facilitiesData from '../../data/records/facilities.json';
 import collegesData from '../../data/records/colleges.json';
 import officesData from '../../data/records/offices.json';
+import updatesData from '../../data/records/updates.json';
 
 export type SearchEntryType =
   | 'services'
@@ -110,6 +111,11 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'dpwh',
     'infrastructure',
   ],
+  balita: ['updates', 'advisory', 'news', 'pahibalo', 'closure', 'schedule'],
+  pahibalo: ['updates', 'advisory', 'news', 'balita', 'closure', 'brownout'],
+  news: ['updates', 'advisory', 'balita', 'pahibalo'],
+  updates: ['news', 'advisory', 'balita', 'pahibalo'],
+  advisory: ['updates', 'news', 'pahibalo', 'closure', 'brownout'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -157,6 +163,19 @@ const documentEntries: SearchEntry[] = Object.entries(documents).map(
 );
 
 const hubEntries: SearchEntry[] = [
+  {
+    id: 'hub:/updates',
+    url: '/updates',
+    title: 'Siquijor Updates & Public Advisories',
+    cebTitle: 'Mga Bag-ong Balita ug Pahibalo sa Siquijor',
+    description:
+      'Latest verified Siquijor road closures, detours, PROSIELCO brownout notices, bus and ferry schedules, and local ordinances.',
+    cebDescription:
+      'Pinakabag-ong gisusi nga mga pahibalo sa Siquijor bahin sa dalan ug tulay, brownout, biyahe sa bus ug barko, ug ordinansa.',
+    type: 'pages',
+    content:
+      'updates news balita pahibalo advisory recent newly added dumanhog bridge detour ceres bus prosielco brownout capilay spring park ordinance',
+  },
   {
     id: 'hub:/map',
     url: '/map',
@@ -379,8 +398,31 @@ const hotlineEntries: SearchEntry[] = hotlinesData.municipalDirectories.map(
   })
 );
 
+const updateRecordEntries: SearchEntry[] = updatesData.updates.map(u => ({
+  id: `update:${u.id}`,
+  url: `/updates#${u.id}`,
+  title: u.title,
+  cebTitle: u.cebTitle,
+  description: u.summary,
+  cebDescription: u.cebSummary,
+  type: 'pages' as const,
+  municipality: u.towns.length === 1 ? u.towns[0] : undefined,
+  content: [
+    'updates news balita pahibalo advisory',
+    u.category,
+    u.publishedAt,
+    u.effectiveDate,
+    u.sourceName,
+    ...u.towns,
+    ...(u.highlights || []).flatMap(h => [h.en, h.ceb]),
+  ]
+    .filter(Boolean)
+    .join(' '),
+}));
+
 export const ALL_SEARCH_ENTRIES: SearchEntry[] = [
   ...hubEntries,
+  ...updateRecordEntries,
   ...documentEntries,
   ...hotlineEntries,
   ...facilityEntries,

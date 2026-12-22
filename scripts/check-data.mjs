@@ -226,6 +226,7 @@ for (const group of readJSON('data/guide-exports.json').groups) {
 
 const routes = new Set([
   '/',
+  '/updates',
   '/services',
   '/government',
   '/search',
@@ -282,8 +283,46 @@ for (const file of pages) {
     );
   }
 }
+
+const updatesFeed = readJSON('public/data/updates.json');
+const townNames = new Set(census.municipalities.map(m => m.name));
+const updateCategoryIds = new Set(updatesFeed.categories.map(c => c.id));
+assert(updatesFeed.updates.length > 0, 'Updates feed has entries');
+assert.equal(
+  new Set(updatesFeed.updates.map(u => u.id)).size,
+  updatesFeed.updates.length,
+  'Update IDs are unique'
+);
+for (const u of updatesFeed.updates) {
+  assert(/^\d{4}-\d\d-\d\d$/.test(u.publishedAt), `Valid update date: ${u.id}`);
+  assert(updateCategoryIds.has(u.category), `Valid update category: ${u.id}`);
+  assert(
+    ['advisory', 'update', 'new-guide'].includes(u.urgency),
+    `Valid update urgency: ${u.id}`
+  );
+  assert(
+    u.towns.every(t => townNames.has(t)),
+    `Valid update towns: ${u.id}`
+  );
+  assert(
+    u.title && u.cebTitle && u.summary && u.cebSummary && u.ctaEn && u.ctaCeb,
+    `Bilingual update fields present: ${u.id}`
+  );
+  assert(
+    u.sourceName && u.sourceUrl.startsWith('https://'),
+    `Verified HTTPS source on update: ${u.id}`
+  );
+  for (const dest of [u.to, u.secondaryTo].filter(Boolean)) {
+    const cleanPath = decodeURIComponent(dest.split(/[?#]/)[0]);
+    assert(
+      routes.has(cleanPath),
+      `Update internal link resolves: ${u.id} → ${cleanPath}`
+    );
+  }
+}
+
 console.log(
-  `Data integrity passed: ${barangays.length} barangays, ${officials.officials.length} officials, ${offices.offices.length} offices, 74 financial fields across two distinct periods, 5 notices, ${pages.length} indexed pages.`
+  `Data integrity passed: ${barangays.length} barangays, ${officials.officials.length} officials, ${offices.offices.length} offices, 74 financial fields across two distinct periods, 5 notices, ${updatesFeed.updates.length} updates, ${pages.length} indexed pages.`
 );
 console.log(
   'Checks validate local consistency and provenance fields; factual changes still require primary-source review.'

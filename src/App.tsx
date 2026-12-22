@@ -27,6 +27,7 @@ const Checklists = lazy(() => import('./pages/Checklists'));
 const Readiness = lazy(() => import('./pages/Readiness'));
 const VerifyData = lazy(() => import('./pages/VerifyData'));
 const Essentials = lazy(() => import('./pages/Essentials'));
+const Updates = lazy(() => import('./pages/Updates'));
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
@@ -131,6 +132,7 @@ function App() {
                     <Route path="/readiness" element={<Readiness />} />
                     <Route path="/verify" element={<VerifyData />} />
                     <Route path="/essentials" element={<Essentials />} />
+                    <Route path="/updates" element={<Updates />} />
                     <Route
                       path="/gateways"
                       element={<Facilities kind="ports" />}

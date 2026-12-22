@@ -3,6 +3,7 @@
 ## Main pages
 
 - [Home](/)
+- [Updates and public advisories](/updates)
 - [Emergency hotlines](/hotlines)
 - [Barangay lookup hub](/barangays)
 - [Ports and airport map](/gateways)

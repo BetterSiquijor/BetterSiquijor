@@ -5,6 +5,7 @@ import {
   Phone,
   Zap,
   GraduationCap,
+  Newspaper,
   ShieldAlert,
   Pencil,
   X,
@@ -276,6 +277,13 @@ export default function MyAreaCard() {
                 <Zap className="w-4 h-4" aria-hidden="true" />
                 {copy('Brownouts & rates', 'Brownout ug presyo')}
                 {latestRate ? ` (₱${latestRate.rates[0]}/kWh)` : ''} →
+              </Link>
+              <Link
+                to={`/updates?town=${encodeURIComponent(homeArea.municipality)}`}
+                className="inline-flex items-center gap-1.5 text-primary-700 hover:underline"
+              >
+                <Newspaper className="w-4 h-4" aria-hidden="true" />
+                {copy('Town updates & advisories', 'Mga balita ug pahibalo')} →
               </Link>
               <Link
                 to={`/services/education/find-school?municipality=${encodeURIComponent(homeArea.municipality)}`}
