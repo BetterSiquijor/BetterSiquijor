@@ -56,6 +56,16 @@
           "coverage": "Six municipal mayors and vice mayors"
         }
       ]
+    },
+    {
+      "id": "san-juan-ordinance-2016-15",
+      "publisher": "Municipal Government of San Juan · Sangguniang Bayan",
+      "title": "Municipal Ordinance No. 2016-15 (Capilay Spring Park) — Signatory Page",
+      "url": "https://www.facebook.com/share/p/18dR987a6i/",
+      "localDocument": "/documents/san-juan-ordinance-2016-15.json",
+      "asOf": "2016-08-05",
+      "retrievedAt": "2026-12-22",
+      "coverage": "Dated July–August 2016 historical signatory context for San Juan municipal leadership (enacted 27 July 2016, approved 5 August 2016)."
     }
   ],
   "officials": [
@@ -771,7 +781,8 @@
       "sourceId": "dilg-officials-2026-02",
       "sourceRow": 27195,
       "reviewedAt": "2026-11-17",
-      "note": "Source-published directory record; current tenure and contact availability not independently tested."
+      "note": "Source-published directory record; current tenure and contact availability not independently tested.",
+      "historicalContext": "2016 record: Signed San Juan Municipal Ordinance No. 2016-15 (27 July 2016) as Sangguniang Bayan Member (Rubilyn M. Ragay)."
     },
     {
       "name": "Jayson Maata Capundag",
@@ -785,7 +796,8 @@
       "sourceId": "dilg-officials-2026-02",
       "sourceRow": 27196,
       "reviewedAt": "2026-11-17",
-      "note": "Source-published directory record; current tenure and contact availability not independently tested."
+      "note": "Source-published directory record; current tenure and contact availability not independently tested.",
+      "historicalContext": "Source discrepancy context: DBM 2026 lists Gemma Cenas as San Juan Vice Mayor; Gemma M. Cenas attested San Juan Municipal Ordinance No. 2016-15 (27 July 2016) as Municipal Vice Mayor / Presiding Officer."
     },
     {
       "name": "Jacinto Verano Maata",
@@ -799,7 +811,8 @@
       "sourceId": "dilg-officials-2026-02",
       "sourceRow": 27197,
       "reviewedAt": "2026-11-17",
-      "note": "Source-published directory record; current tenure and contact availability not independently tested."
+      "note": "Source-published directory record; current tenure and contact availability not independently tested.",
+      "historicalContext": "2016 record: Certified San Juan Municipal Ordinance No. 2016-15 (27 July 2016) as Sangguniang Bayan Secretary (Jacinto V. Maata)."
     },
     {
       "name": "Merry Cris Bucog Tumala",
@@ -1054,6 +1067,68 @@
       "sourcePrintedPage": 167,
       "reviewedAt": "2026-11-17",
       "note": "Name, district, direct line and local reproduced from DBM2026. The directory is the source snapshot; no live-tenure claim."
+    }
+  ],
+  "historicalRecords": [
+    {
+      "id": "san-juan-2016-ordinance-2016-15",
+      "municipality": "San Juan",
+      "title": "Historical context: San Juan Municipal Officials & Sangguniang Bayan Signatories (Ordinance No. 2016-15)",
+      "asOf": "2016-07-27 / Approved 2016-08-05",
+      "sourceId": "san-juan-ordinance-2016-15",
+      "sourceUrl": "https://www.facebook.com/share/p/18dR987a6i/",
+      "reviewedAt": "2026-12-22",
+      "note": "Dated 2016 documentary signatory roster from the final page of San Juan Municipal Ordinance No. 2016-15 (Capilay Spring Park). Retained separately from the 2025–2028 DILG/DBM directory for historical context — including prior roles for Rubilyn M. Ragay (2016 SB Member), Jacinto V. Maata (2016 SB Secretary), and Gemma M. Cenas (2016 Municipal Vice Mayor / Presiding Officer).",
+      "signatories": [
+        {
+          "name": "Alberto V. Ocay",
+          "role": "Municipal Mayor (Approved 5 August 2016)"
+        },
+        {
+          "name": "Gemma M. Cenas",
+          "role": "Municipal Vice Mayor / Presiding Officer"
+        },
+        {
+          "name": "Jacinto V. Maata",
+          "role": "SB Secretary (Certified Correct)"
+        },
+        {
+          "name": "Rubilyn M. Ragay",
+          "role": "SB Member"
+        },
+        {
+          "name": "Dario Y. Ocay",
+          "role": "SB Member (Sponsor, Ordinance No. 2016-15)"
+        },
+        {
+          "name": "Damian J. Tumala",
+          "role": "SB Member"
+        },
+        {
+          "name": "Angelo C. Colong",
+          "role": "SB Member"
+        },
+        {
+          "name": "Freddie D. Calibo",
+          "role": "SB Member"
+        },
+        {
+          "name": "Medel V. Panzo",
+          "role": "SB Member"
+        },
+        {
+          "name": "Sheila May A. Buac",
+          "role": "SB Member"
+        },
+        {
+          "name": "Lyndon L. Jo",
+          "role": "SB Member"
+        },
+        {
+          "name": "Robert Ympal",
+          "role": "SB Member"
+        }
+      ]
     }
   ]
 }

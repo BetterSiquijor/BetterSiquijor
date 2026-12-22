@@ -31,6 +31,7 @@ Siquijor is part of the **Negros Island Region (NIR)** and is promoted by the De
 
 ### San Juan
 
+- **Capilay Spring Park** (Poblacion) — Natural spring-fed public swimming park in the town center. _(Public advisory: While full enforcement of [San Juan Municipal Ordinance No. 2016-15](/government/transparency/san-juan-ordinance-2016-15) awaits ongoing pool developments, **swimming is currently allowed only until 6:00 PM** because no lifeguards are on duty at night; bathing or wading in the upper natural spring / Polpog is prohibited under the ordinance.)_ [12]
 - **Paliton Beach** (Paliton) — Palm-lined white-sand beach, marine protected area, and popular sunset spot. [2–3]
 - **Tubod Marine Sanctuary** (Tubod) — Snorkeling and marine life sanctuary near Coco Grove Beach Resort, known for sea turtles and reefs. [4]
 - **Lugnason Falls** (Napo) — Rainforest waterfall with aquamarine pools. [3]
@@ -91,5 +92,6 @@ Entrance fees and current opening hours are not published on official DOT or Pro
 9. [Siquijor Provincial Tourism Office — About Siquijor & Transportation](https://siquijorprovince.com/about-siquijor/), undated (site © 2023), checked 21 November 2026.
 10. [DENR Region VII — 52nd Adlaw sa Probinsya sa Siquijor](https://r7.denr.gov.ph/news-events/denr7-penro-siquijor-52nd-adlaw-sa-probinsya-sa-siquijor/), September 2023, checked 21 November 2026.
 11. [Philippine Information Agency — New Lazi ferry route, 29 October 2026](https://pia.gov.ph/news/new-ferry-route-links-siquijor-bohol-misamis-occidental/), checked 17 November 2026.
+12. [Municipal Government of San Juan — Public Advisory on Capilay Spring Park & Municipal Ordinance No. 2016-15 (Facebook post)](https://www.facebook.com/share/p/18dR987a6i/), ordinance approved 5 August 2016, advisory reviewed 22 December 2026.
 
-Source review: **21 November 2026**.
+Source review: **22 December 2026**.

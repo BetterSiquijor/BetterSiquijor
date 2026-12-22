@@ -1,0 +1,138 @@
+{
+  "id": "san-juan-ordinance-2016-15",
+  "recordType": "municipal-ordinance-and-advisory-transcription",
+  "municipality": "San Juan",
+  "province": "Siquijor",
+  "ordinanceNumber": "2016-15",
+  "title": "An Ordinance Regulating the Access, Use and Availment of the Natural Spring and Swimming Pool at the Capilay Spring Park, Poblacion, This Municipality, and Providing Penalties for the Violations Thereof",
+  "sponsor": "Hon. Dario Y. Ocay",
+  "enactedDate": "2016-07-27",
+  "approvedDate": "2016-08-05",
+  "approvedBy": "Alberto V. Ocay, Municipal Mayor",
+  "site": "Capilay Spring Park, Poblacion, San Juan, Siquijor",
+  "sourceUrl": "https://www.facebook.com/share/p/18dR987a6i/",
+  "reviewedAt": "2026-12-22",
+  "localDocument": "/documents/san-juan-ordinance-2016-15.json",
+  "localPage": "/government/transparency/san-juan-ordinance-2016-15",
+  "publicAdvisory": {
+    "issuer": "Municipal Government of San Juan, Siquijor",
+    "headline": "PUBLIC ADVISORY | CAPILAY SPRING PARK",
+    "sourceUrl": "https://www.facebook.com/share/p/18dR987a6i/",
+    "currentEnforcementStatus": "Full implementation of Municipal Ordinance No. 2016-15 has not yet been enforced because some facilities and developments at the swimming pool are still being undertaken. However, the time regulation allowing swimming only until 6:00 PM is already being observed for public safety because there are no lifeguards on duty at night.",
+    "text": [
+      "NOTICE TO ALL RESIDENTS, VISITORS, AND THE GENERAL PUBLIC",
+      "The Municipal Government of San Juan, Siquijor, would like to inform everyone about the existence of Municipal Ordinance No. 2016-15, entitled: \"An Ordinance Regulating the Access, Use, and Availment of the Natural Spring and Swimming Pool at the Capilay Spring Park, Poblacion, Municipality of San Juan, Siquijor, and Providing Penalties for Violations Thereof.\"",
+      "This Ordinance was enacted by the Sangguniang Bayan of San Juan on July 27, 2016, and approved by then Municipal Mayor, Hon. Alberto Ocay, on August 5, 2016.",
+      "Please be informed that while the Ordinance has been in existence since 2016, its full implementation has not yet been enforced, considering that some facilities and developments at the swimming pool are still being undertaken.",
+      "However, certain provisions are already being observed, particularly the TIME REGULATION, which allows swimming only until 6:00 PM.",
+      "This time restriction is primarily for everyone's safety, as there are no lifeguards on duty during nighttime. We strongly encourage everyone to follow this regulation to prevent untoward incidents and ensure the safety of all swimmers.",
+      "We are posting this Ordinance to raise public awareness and remind everyone that regulations governing the use of Capilay Spring Park have long been established.",
+      "We ask for everyone's understanding, cooperation, and compliance.",
+      "Let us enjoy and take care of Capilay Spring Park responsibly. Your safety is our priority!"
+    ]
+  },
+  "keyProvisions": {
+    "naturalSpringPolpog": [
+      "Designated as the source of the proposed LGU-owned, administered, and managed Waterworks System (Section 3.2 & 3.1.b).",
+      "Raising, catching, taking, gathering, harvesting, hauling, loading, or transporting fish and other aquatic species is strictly prohibited (Section 3.1.a).",
+      "Bathing, swimming, diving, wading, or getting into the natural spring in any manner is strictly prohibited (Section 3.1.b), except for authorized LGU or contracted workers clearing vegetation, mud, glass, and debris (Section 4.a)."
+    ],
+    "swimmingPool": [
+      "Intended for bathing, swimming, diving, safe water sports, and water rides; no entrance fee is imposed, while the ordinance provides an environmental fee (Section 3.2.b).",
+      "Raising or catching fish and other aquatic species in the pool is strictly prohibited (Section 3.2.a).",
+      "Guests must shower at municipal shower outlets before entering, wear quick-dry suits or bathing trunks/suits, and refrain from using bath soap, shampoo, conditioner, or similar products inside the pool (Section 3.2.c–e).",
+      "Regular swimming hours are 6:00 AM to 6:00 PM; the 2016 text provides a ₱50.00 night-swimming fee from 6:01 PM to 10:00 PM (Section 3.2.h), while the current Public Advisory clarifies swimming is allowed only until 6:00 PM because no lifeguards are on duty at night.",
+      "The Municipal Government shall engage at least 2 lifeguards, and the canteen operator/lessee is likewise required to provide at least 2 lifeguards as a condition for business/mayor's permit issuance or renewal (Section 3.2.f–g).",
+      "San Juan pupils and students are not allowed to swim during class hours (Section 3.2.j).",
+      "Washing of clothes and utensils within the pool area is strictly prohibited (Section 3.2.k)."
+    ],
+    "environmentalFeesInOrdinanceText": {
+      "entranceFeePesos": 0,
+      "adultEnvironmentalFeePesos": 20,
+      "childEnvironmentalFeePesos": 10,
+      "childAgeThreshold": "13 years old and below",
+      "nightSwimmingFeeIn2016TextPesos": 50,
+      "exemption": "All bonafide San Juan residents are exempted from the environmental fee (Section 3.3.a).",
+      "implementationNote": "Per the Public Advisory, full implementation of the ordinance has not yet been enforced pending ongoing pool facilities and developments; confirm current on-site fee collection with the Municipality of San Juan."
+    },
+    "implementingOffices": [
+      "Municipal Treasurer's Office — cash ticket collection and income logbook monitoring",
+      "Municipal Environment and Natural Resources Office (MENRO) — observance of environmental laws",
+      "Philippine National Police (PNP) — enforcement assistance",
+      "Bureau of Fire Protection (BFP) — lifeguard training for LGU and canteen personnel"
+    ],
+    "penalties": [
+      {
+        "offense": "First offense",
+        "penalty": "Fine of ₱500.00 per person"
+      },
+      {
+        "offense": "Second offense",
+        "penalty": "Fine of ₱1,500.00 per person"
+      },
+      {
+        "offense": "Third and each succeeding offense",
+        "penalty": "Fine of ₱2,500.00 and/or imprisonment of 6 months, or both at the discretion of the court"
+      }
+    ]
+  },
+  "signatories2016": {
+    "asOf": "2016-07-27",
+    "approvedDate": "2016-08-05",
+    "mayor": {
+      "name": "Alberto V. Ocay",
+      "role": "Municipal Mayor"
+    },
+    "viceMayor": {
+      "name": "Gemma M. Cenas",
+      "role": "Municipal Vice Mayor / Presiding Officer"
+    },
+    "sbSecretary": {
+      "name": "Jacinto V. Maata",
+      "role": "SB Secretary (Certified Correct)"
+    },
+    "sbMembers": [
+      {
+        "name": "Rubilyn M. Ragay",
+        "role": "SB Member"
+      },
+      {
+        "name": "Damian J. Tumala",
+        "role": "SB Member"
+      },
+      {
+        "name": "Angelo C. Colong",
+        "role": "SB Member"
+      },
+      {
+        "name": "Freddie D. Calibo",
+        "role": "SB Member"
+      },
+      {
+        "name": "Dario Y. Ocay",
+        "role": "SB Member (Sponsor)"
+      },
+      {
+        "name": "Medel V. Panzo",
+        "role": "SB Member"
+      },
+      {
+        "name": "Sheila May A. Buac",
+        "role": "SB Member"
+      },
+      {
+        "name": "Lyndon L. Jo",
+        "role": "SB Member"
+      },
+      {
+        "name": "Robert Ympal",
+        "role": "SB Member"
+      }
+    ]
+  },
+  "transcriptionNotes": [
+    "Transcribed directly from the Municipal Government of San Juan Public Advisory and its four attached ordinance page photographs posted at https://www.facebook.com/share/p/18dR987a6i/, reviewed 22 December 2026.",
+    "Page 1 (preceding resolution preamble) was not among the posted photos, and the resolution number in the page-4 running header is partially cropped at the top edge and therefore omitted rather than guessed.",
+    "Minor typographical spellings in the photographed ordinance text ('waterwoks', 'Ntaural Spring', 'protecton', 'santions') are normalized in summaries while preserving the original meaning and numeric figures verbatim."
+  ]
+}

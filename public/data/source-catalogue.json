@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-12",
-  "sourceCount": 185,
+  "reviewed": "2026-12-22",
+  "sourceCount": 186,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -499,6 +499,22 @@
         "/government/departments/office-directory"
       ],
       "localDocument": null
+    },
+    {
+      "id": "san-juan-ordinance-2016-15",
+      "name": "Municipal Ordinance No. 2016-15 (Capilay Spring Park) — Signatory Page",
+      "publisher": "Municipal Government of San Juan · Sangguniang Bayan",
+      "url": "https://www.facebook.com/share/p/18dR987a6i/",
+      "sourceDate": "2016-08-05",
+      "reviewed": "2026-12-22",
+      "coverage": "Dated 2016 historical signatory context for San Juan municipal leadership (enacted 27 July 2016, approved 5 August 2016): Mayor Alberto V. Ocay, Vice Mayor/Presiding Officer Gemma M. Cenas, SB Secretary Jacinto V. Maata, and nine Sangguniang Bayan members including Rubilyn M. Ragay and sponsor Dario Y. Ocay.",
+      "sourceType": "primary-government",
+      "localPages": [
+        "/government/departments/provincial-officials",
+        "/government/transparency/san-juan-ordinance-2016-15",
+        "/government/transparency/ordinances"
+      ],
+      "localDocument": "/documents/san-juan-ordinance-2016-15.json"
     },
     {
       "id": "dbm-besf2027-f10",

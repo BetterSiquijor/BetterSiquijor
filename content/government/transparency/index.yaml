@@ -19,6 +19,9 @@ pages:
   - name: Municipal Ordinance Library
     slug: ordinances
     description: Find municipal ordinances by number, topic or town.
+  - name: San Juan Ordinance No. 2016-15 (Capilay Spring Park)
+    slug: san-juan-ordinance-2016-15
+    description: Public advisory (6:00 PM swimming cutoff), spring and pool rules, fees, penalties, and 2016 signatories for Capilay Spring Park.
   - name: Infrastructure Project Tracker
     slug: infrastructure
     description: Check reported project milestones and procurement records.

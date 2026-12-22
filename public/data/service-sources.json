@@ -720,6 +720,19 @@
       "reviewed": "2026-12-04",
       "sourceDate": "2026-08-21",
       "localPage": "/services/tourism/airport-and-regional-transit"
+    },
+    {
+      "id": "san-juan-ordinance-2016-15",
+      "title": "Municipal Government of San Juan — Capilay Spring Park Public Advisory & Municipal Ordinance No. 2016-15",
+      "url": "https://www.facebook.com/share/p/18dR987a6i/",
+      "localDocument": "/documents/san-juan-ordinance-2016-15.json",
+      "sourceSha256": "fac6bb4aa6d2a186fe0873ca2c338bce7f9db3f619ac480bcc8c24de582e9b5a",
+      "publisher": "Municipal Government of San Juan · Sangguniang Bayan",
+      "sourceType": "primary-government",
+      "reviewed": "2026-12-22",
+      "sourceDate": "2016-08-05",
+      "coverage": "Official Facebook post containing the Capilay Spring Park Public Advisory (6:00 PM swimming cutoff; pending full implementation) and Municipal Ordinance No. 2016-15.",
+      "localPage": "/government/transparency/san-juan-ordinance-2016-15"
     }
   ]
 }

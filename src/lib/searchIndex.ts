@@ -96,6 +96,7 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   pharmacy: ['essentials', 'health', 'hospital'],
   foi: ['verify', 'ordinance', 'request', 'transparency'],
   budget: ['financial', 'procurement', 'infrastructure', 'dpwh', 'gaa'],
+  langoy: ['swimming', 'pool', 'spring', 'capilay', 'beach'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {

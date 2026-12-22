@@ -46,6 +46,7 @@ Published by the Siquijor Provincial Tourism Office: [5]
 - **No smoking in public places:** Smoking is prohibited in public areas, especially on beaches.
 - **Respectful attire:** Wear appropriate clothing when visiting churches, banks, public markets, and town centers.
 - **Road safety:** Follow local traffic rules when renting or riding motorbikes and tricycles.
+- **Local site advisories (Capilay Spring Park, San Juan):** Under the Municipal Government of San Juan’s public advisory on [Municipal Ordinance No. 2016-15](/government/transparency/san-juan-ordinance-2016-15), swimming at Capilay Spring Park is currently allowed **only until 6:00 PM** (no lifeguards on duty at night), and the upper natural spring (_Polpog_) is off-limits to swimmers. [6]
 
 ## Related guides
 
@@ -63,5 +64,6 @@ Telephone lines above have not been call-tested. `siquijorprovince.com` carries 
 3. [Department of Tourism — Local & Regional Offices Directory (NIR)](https://www.tourism.gov.ph/dot/directory/local-regional-offices/), undated, checked 21 November 2026.
 4. [Department of Tourism — Online Accreditation Portal](https://accreditation.tourism.gov.ph/login) and [Overview](https://www.tourism.gov.ph/dot/online-accreditations/), undated, checked 21 November 2026.
 5. [Siquijor Provincial Tourism Office — About Siquijor](https://siquijorprovince.com/about-siquijor/), undated (site © 2023), checked 21 November 2026.
+6. [Municipal Government of San Juan — Public Advisory on Capilay Spring Park & Municipal Ordinance No. 2016-15 (Facebook post)](https://www.facebook.com/share/p/18dR987a6i/), ordinance approved 5 August 2016, advisory reviewed 22 December 2026.
 
-Source review: **21 November 2026**.
+Source review: **22 December 2026**.

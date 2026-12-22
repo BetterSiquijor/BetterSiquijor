@@ -40,6 +40,7 @@ interface Entry {
   email?: string;
   abc?: number;
   reportedCost?: number;
+  localPage?: string;
 }
 const months = Array.from({ length: 12 }, (_, i) =>
   new Date(2000, i, 1).toLocaleString('en', { month: 'long' })
@@ -160,6 +161,15 @@ function EntryCard({
             <a className={linkStyle} href={'mailto:' + item.email}>
               {item.email}
             </a>
+          )}
+          {item.localPage && (
+            <Link className={linkStyle} to={item.localPage}>
+              {copy(
+                'Read full ordinance & advisory',
+                'Basaha ang tibuok ordinansa ug pahibalo'
+              )}{' '}
+              →
+            </Link>
           )}
           {[
             'ordinances',

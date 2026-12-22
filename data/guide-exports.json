@@ -72,19 +72,20 @@
           "path": "content/services/tourism/provincial-tourism-office.md",
           "title": "Provincial Tourism Office & visitor guidelines",
           "scope": "Provincial Tourism Office contacts, DOT NIR directory, online accreditation, and visitor eco-rules",
-          "reviewed": "2026-11-21",
+          "reviewed": "2026-12-22",
           "sources": [
             "tourism",
             "local-contacts",
             "pto-about-siquijor",
-            "dot-regional-directory"
+            "dot-regional-directory",
+            "san-juan-ordinance-2016-15"
           ]
         },
         {
           "path": "content/services/tourism/official-destination-guide.md",
           "title": "Siquijor destination guide",
           "scope": "Verified destinations across all six municipalities, heritage sites, marine sanctuaries, and festivals",
-          "reviewed": "2026-11-21",
+          "reviewed": "2026-12-22",
           "sources": [
             "dot",
             "pto-coastal-tour",
@@ -92,7 +93,8 @@
             "ncca-lazi-church",
             "unesco-lazi-tentative",
             "denr-siquijor-forest-reserve",
-            "pia-ferry"
+            "pia-ferry",
+            "san-juan-ordinance-2016-15"
           ]
         },
         {

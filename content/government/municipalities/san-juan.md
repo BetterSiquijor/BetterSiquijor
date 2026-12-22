@@ -45,7 +45,9 @@ The barangay population figures sum to the municipality total. Classifications a
 
 ## Local government and services
 
-[Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
+[Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Municipal ordinances (San Juan)](/government/transparency/ordinances?town=San%20Juan) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
+
+- **Capilay Spring Park (Poblacion) advisory:** Under the Municipal Government of San Juan’s notice on [Municipal Ordinance No. 2016-15](/government/transparency/san-juan-ordinance-2016-15), swimming is currently allowed **only until 6:00 PM** (no lifeguards on duty at night), while full enforcement of the 2016 ordinance awaits ongoing pool developments.
 
 ## Source and dates
 

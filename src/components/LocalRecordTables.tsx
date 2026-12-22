@@ -76,11 +76,18 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
   if (dataset === 'officials') {
     const rows = officials.officials.filter(o =>
       matches(
-        [o.name, o.role, o.municipality, o.officeEmail]
+        [
+          o.name,
+          o.role,
+          o.municipality,
+          o.officeEmail,
+          'historicalContext' in o ? o.historicalContext : '',
+        ]
           .filter(Boolean)
           .join(' ')
       )
     );
+    const historicalGroups = officials.historicalRecords || [];
     return (
       <>
         <h2 className="text-2xl font-bold mb-4">
@@ -120,6 +127,11 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
                 >
                   <th scope="row" className={td + ' font-medium'}>
                     {o.name}
+                    {'historicalContext' in o && o.historicalContext && (
+                      <p className="text-xs font-normal text-gray-600 mt-1 max-w-md">
+                        {o.historicalContext}
+                      </p>
+                    )}
                     <Report record={o.name + ' · ' + o.role} />
                   </th>
                   <td className={td}>{o.role}</td>
@@ -144,6 +156,58 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
             </tbody>
           </table>
         </div>
+        {historicalGroups.map(group => (
+          <details
+            key={group.id}
+            className="mt-6 border border-gray-300 rounded-lg bg-gray-50 p-4"
+          >
+            <summary className="cursor-pointer font-semibold text-gray-900">
+              {group.title} ({group.asOf})
+            </summary>
+            <p className="text-sm text-gray-700 mt-2 mb-3">{group.note}</p>
+            <div className="overflow-x-auto bg-white border border-gray-200 rounded-md">
+              <table className="w-full text-sm text-left">
+                <thead className="bg-primary-50">
+                  <tr>
+                    <th className="p-3" scope="col">
+                      Name
+                    </th>
+                    <th className="p-3" scope="col">
+                      Role ({group.asOf})
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.signatories.map(s => (
+                    <tr
+                      key={s.name + s.role}
+                      className="border-t border-gray-200"
+                    >
+                      <td className="p-3 font-medium">{s.name}</td>
+                      <td className="p-3">{s.role}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="flex flex-wrap gap-4 mt-3 text-sm">
+              <Link
+                to="/government/transparency/san-juan-ordinance-2016-15"
+                className="text-primary-600 underline"
+              >
+                Read Ordinance No. 2016-15 & Capilay Spring Park advisory →
+              </Link>
+              <a
+                href={group.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-600 underline"
+              >
+                Original Municipal Government of San Juan post ↗
+              </a>
+            </div>
+          </details>
+        ))}
         <div className="flex flex-wrap gap-5 mt-6 text-primary-600">
           <a href="/data/officials.json" download className="underline">
             Download officials JSON
