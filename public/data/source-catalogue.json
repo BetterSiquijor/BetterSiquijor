@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-22",
-  "sourceCount": 189,
+  "sourceCount": 190,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1518,6 +1518,21 @@
       "localPages": [
         "/services/tourism/airport-and-regional-transit",
         "/government/transparency/infrastructure"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "siquijor-20-peso-rice-2026-12",
+      "name": "Province of Siquijor — ₱20 Rice Program Updated Schedule (December 21–29, 2026, NFA Nonoc, Larena)",
+      "publisher": "Provincial Government of Siquijor",
+      "url": "https://www.facebook.com/share/p/1KjhGsEzLt/",
+      "sourceDate": "2026-12-21 to 2026-12-29",
+      "reviewed": "2026-12-22",
+      "coverage": "Official Province of Siquijor announcement and schedule graphic for ₱20/kilo rice redemption at NFA Nonoc, Larena (Dec 21–29, 2026; 6:00 AM–2:00 PM per caption / 6:00 AM–3:00 PM on poster; up to 30 kg per transaction for senior citizens, PWDs, 4Ps, and solo parents).",
+      "sourceType": "primary-government",
+      "localPages": [
+        "/services/citizen-services/20-peso-rice-program",
+        "/services/business/public-markets"
       ],
       "localDocument": null
     },

@@ -1,0 +1,15 @@
+{
+  "reviewDate": "2026-12-22",
+  "scope": "Province of Siquijor ₱20/kilo Rice Program updated schedule (December 21–29, 2026) at NFA Nonoc, Larena Redemption Site from user-supplied official Facebook announcement and poster graphic.",
+  "checks": [
+    {
+      "sources": ["sq-rice-2026-12", "siquijor-20-peso-rice-2026-12"],
+      "result": "Transcribed all five municipal distribution dates (Dec 21 Siquijor & San Juan, Dec 22 Lazi, Dec 23 Maria & Enrique Villanueva, Dec 28 Larena, Dec 29 Siquijor), the redemption site (NFA Nonoc, Larena, Siquijor), the 30 kg single-transaction limit for senior citizens, PWDs, 4Ps beneficiaries, and solo parents, and the three bring-along requirements (Valid ID of Beneficiary; Authorization Letter + physical beneficiary ID for representatives; container / sturdy eco bag / empty rice sack) into 20-peso-rice-program.md, Public Market Directory, social-protection-ids.md, and the featured Homepage / /updates feed."
+    }
+  ],
+  "limitations": [
+    "Source discrepancy preserved transparently: the Bisaya Facebook caption states issuance hours of 6:00 AM to 2:00 PM ('alas 6:00 sa buntag hangtod alas 2:00 sa hapon'), whereas the accompanying Province of Siquijor schedule poster displays '6:00 AM - 3:00 PM' ('Until supplies last.'). Both are shown explicitly so residents arrive before 2:00 PM.",
+    "Uploaded poster image is not archived in the repository per AGENTS.md; all records link to the supplied Facebook post https://www.facebook.com/share/p/1KjhGsEzLt/.",
+    "No redemption hotline telephone number or post-December 29 schedule is stated in the announcement; none was invented."
+  ]
+}

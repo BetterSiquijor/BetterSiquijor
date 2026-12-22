@@ -1,24 +1,27 @@
 title: Citizen assistance & travel
 layout: list
 pages:
-- name: DSWD crisis assistance (AICS)
-  slug: dswd-aics
-  description: Assistance types, supporting documents, and the social-worker assessment process.
-- name: First-time adult Philippine passport
-  slug: adult-passport
-  description: Citizenship documents, identification, application stages, and published domestic fees.
-- name: Electricity and water utilities
-  slug: utilities
-  description: Contact PROSIELCO and Metro Siquijor Water District for outages, billing, and service enquiries.
-- name: LTO driver’s license and vehicle registration
-  slug: lto-drivers-license-and-vehicles
-  description: LTO Siquijor District Office contacts, LTMS Online Portal, and official Citizen’s Charter references.
-- name: Senior Citizen, PWD, and Solo Parent IDs
-  slug: social-protection-ids
-  description: Statutory eligibility, documentary requirements, and local social welfare contacts for social protection IDs.
-- name: SSS, Pag-IBIG, and GSIS in Siquijor
-  slug: sss-pagibig-gsis
-  description: On-island SSS and Pag-IBIG offices, nearest GSIS Dumaguete branch, and official online portals.
-- name: Brownout Tracker
-  slug: brownouts
-  description: Check power interruptions and compare monthly PROSIELCO rates.
+  - name: DSWD crisis assistance (AICS)
+    slug: dswd-aics
+    description: Assistance types, supporting documents, and the social-worker assessment process.
+  - name: First-time adult Philippine passport
+    slug: adult-passport
+    description: Citizenship documents, identification, application stages, and published domestic fees.
+  - name: Electricity and water utilities
+    slug: utilities
+    description: Contact PROSIELCO and Metro Siquijor Water District for outages, billing, and service enquiries.
+  - name: LTO driver’s license and vehicle registration
+    slug: lto-drivers-license-and-vehicles
+    description: LTO Siquijor District Office contacts, LTMS Online Portal, and official Citizen’s Charter references.
+  - name: Senior Citizen, PWD, and Solo Parent IDs
+    slug: social-protection-ids
+    description: Statutory eligibility, documentary requirements, and local social welfare contacts for social protection IDs.
+  - name: ₱20/kilo Rice Program (NFA Nonoc, Larena)
+    slug: 20-peso-rice-program
+    description: December 21–29, 2026 municipal schedule, requirements, and 30 kg beneficiary limit at NFA Nonoc, Larena.
+  - name: SSS, Pag-IBIG, and GSIS in Siquijor
+    slug: sss-pagibig-gsis
+    description: On-island SSS and Pag-IBIG offices, nearest GSIS Dumaguete branch, and official online portals.
+  - name: Brownout Tracker
+    slug: brownouts
+    description: Check power interruptions and compare monthly PROSIELCO rates.

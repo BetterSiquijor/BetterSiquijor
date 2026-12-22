@@ -116,6 +116,10 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   news: ['updates', 'advisory', 'balita', 'pahibalo'],
   updates: ['news', 'advisory', 'balita', 'pahibalo'],
   advisory: ['updates', 'news', 'pahibalo', 'closure', 'brownout'],
+  bugas: ['rice', 'nfa', 'nonoc', 'larena', 'market', '4ps'],
+  rice: ['bugas', 'nfa', 'nonoc', 'larena', 'market', '4ps'],
+  nfa: ['rice', 'bugas', 'nonoc', 'larena', 'market'],
+  '4ps': ['rice', 'bugas', 'dswd', 'senior', 'pwd', 'solo parent'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {

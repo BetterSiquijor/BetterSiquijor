@@ -814,6 +814,18 @@
   "listings": {
     "public-markets": [
       {
+        "id": "nfa-nonoc-rice",
+        "title": "₱20 Rice Program · NFA Nonoc Redemption Site",
+        "tag": "Rice redemption",
+        "town": "Larena",
+        "asOf": "2026-12-22",
+        "localPage": "/services/citizen-services/20-peso-rice-program",
+        "en": "NFA Nonoc, Larena, Siquijor Redemption Site. Updated Dec 21–29, 2026 municipal schedule: Dec 21 Siquijor & San Juan · Dec 22 Lazi · Dec 23 Maria & Enrique Villanueva · Dec 28 Larena · Dec 29 Siquijor. Hours: 6:00 AM–2:00 PM per caption (poster lists 6:00 AM–3:00 PM), until supplies last. Senior citizens, PWDs, 4Ps, and solo parents may buy up to 30 kg per transaction; bring valid ID (plus authorization letter and physical beneficiary ID for representatives) and a sturdy eco bag or empty rice sack.",
+        "ceb": "NFA Nonoc, Larena, Siquijor Redemption Site. Iskedyul sa Dis. 21–29, 2026: Dis. 21 Siquijor & San Juan · Dis. 22 Lazi · Dis. 23 Maria & Enrique Villanueva · Dis. 28 Larena · Dis. 29 Siquijor. Oras: 6:00 AM–2:00 PM sumala sa caption (6:00 AM–3:00 PM sa poster), hangtod mahurot ang stock. Hangtod 30 kilos kada transaksyon para sa senior citizens, PWD, 4Ps, ug solo parents; pagdala og valid ID (ug authorization letter + physical ID sa benepisyaryo kon representante) ug sturdy eco bag o sako.",
+        "place": "NFA Nonoc, Larena, Siquijor",
+        "sourceIds": ["sq-rice-2026-12"]
+      },
+      {
         "id": "siq-market",
         "title": "Siquijor Public Market",
         "tag": "Public market",

@@ -53,6 +53,8 @@ Published **DSWD Satellite / SWAD** contacts serving Siquijor (from DSWD’s off
 
 For **municipal OSCA, MSWDO, or PDAO** desks, contact your municipal hall through the [office directory](/government/departments/office-directory). Direct municipal MSWDO phone numbers are not yet published on official `.gov.ph` directories. For crisis financial aid, see [DSWD crisis assistance (AICS)](/services/citizen-services/dswd-aics).
 
+> **Provincial ₱20/kilo Rice Program (December 21–29, 2026):** Senior citizens, PWDs, 4Ps beneficiaries, and solo parents can purchase up to **30 kilos** per transaction at the **NFA Nonoc, Larena, Siquijor Redemption Site** on their scheduled municipality day. Bring a valid beneficiary ID (or authorization letter plus the beneficiary’s physical ID for a representative) and a sturdy eco bag or empty rice sack — see the full [₱20/kilo Rice Program schedule](/services/citizen-services/20-peso-rice-program). [9]
+
 ## Sources and reference dates
 
 Telephone lines above have not been call-tested.
@@ -65,5 +67,6 @@ Telephone lines above have not been call-tested.
 6. [DSWD Field Office 7 — Solo Parent Identification Card guidance](https://fo7.dswd.gov.ph/dswd-7-encourages-solo-parents-to-register-for-the-solo-parent-identification-card/), 29 April 2024, checked 21 November 2026.
 7. [Philippine Information Agency — Benefits that matter for solo parents](https://pia.gov.ph/features/benefits-that-matter-for-solo-parents/), 29 April 2025, checked 21 November 2026.
 8. [DSWD — Directory of Satellite Offices](https://www.dswd.gov.ph/dswd-directory-satellite-offices/), undated, checked 21 November 2026.
+9. [Province of Siquijor — ₱20 Rice Program Updated Schedule (December 21–29, 2026, NFA Nonoc, Larena)](https://www.facebook.com/share/p/1KjhGsEzLt/), reviewed 22 December 2026.
 
-Source review: **21 November 2026**.
+Source review: **22 December 2026**.

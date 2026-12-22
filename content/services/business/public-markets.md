@@ -4,6 +4,8 @@ Find public markets and previous Kadiwa venues.
 
 Mga merkado · Pangita og merkado ug mga dapit nga gidumala kaniadto ang Kadiwa.
 
+₱20 Rice Program · NFA Nonoc Redemption Site · Rice redemption · Larena · 2026-12-22 · NFA Nonoc, Larena, Siquijor Redemption Site. Updated Dec 21–29, 2026 municipal schedule: Dec 21 Siquijor & San Juan · Dec 22 Lazi · Dec 23 Maria & Enrique Villanueva · Dec 28 Larena · Dec 29 Siquijor. Hours: 6:00 AM–2:00 PM per caption (poster lists 6:00 AM–3:00 PM), until supplies last. Senior citizens, PWDs, 4Ps, and solo parents may buy up to 30 kg per transaction; bring valid ID (plus authorization letter and physical beneficiary ID for representatives) and a sturdy eco bag or empty rice sack. · NFA Nonoc, Larena, Siquijor Redemption Site. Iskedyul sa Dis. 21–29, 2026: Dis. 21 Siquijor & San Juan · Dis. 22 Lazi · Dis. 23 Maria & Enrique Villanueva · Dis. 28 Larena · Dis. 29 Siquijor. Oras: 6:00 AM–2:00 PM sumala sa caption (6:00 AM–3:00 PM sa poster), hangtod mahurot ang stock. Hangtod 30 kilos kada transaksyon para sa senior citizens, PWD, 4Ps, ug solo parents; pagdala og valid ID (ug authorization letter + physical ID sa benepisyaryo kon representante) ug sturdy eco bag o sako. (sq-rice-2026-12)
+
 Siquijor Public Market · Public market · Siquijor · Poblacion, Siquijor. Ask the municipal office about trading hours and market days. · Poblacion, Siquijor. Pangutan-a ang munisipyo sa oras ug mga adlaw sa merkado. (sq-siq-market)
 
 Lazi Public Market · Public market · Lazi · Find the public market on the DPWH location map. Check trading hours with Lazi municipal hall. · Makita sa mapa sa DPWH ang merkado. Pangutan-a ang munisipyo sa Lazi sa oras sa pagbukas. (sq-lazi-market)
@@ -13,6 +15,8 @@ Kadiwa · Helen · Past venue · Larena · Farmers and Fisherfolk Month booths a
 Kadiwa sa Siquijor · Past venue · Lazi · Farmers’ trade fair in Lazi, 29–31 May 2025. · Pamaligya sa mga mag-uuma sa Lazi, 29–31 Mayo 2025. (sq-fair)
 
 ## Sources
+
+sq-rice-2026-12 · [₱20 Rice Program Updated Schedule (December 21–29, 2026, NFA Nonoc, Larena)](https://www.facebook.com/share/p/1KjhGsEzLt/) · Province of Siquijor · 2026-12-21 to 2026-12-29 · Reviewed 2026-12-22
 
 sq-siq-market · [Handler listing, December 2022](https://fpa.da.gov.ph/wp-content/uploads/2024/05/FP-HANDLERS-DEC2022-1.pdf#page=531) · Fertilizer and Pesticide Authority · 2022-12 · Reviewed 2026-12-12
 

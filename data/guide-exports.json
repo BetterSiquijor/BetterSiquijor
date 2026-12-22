@@ -197,15 +197,23 @@
           "path": "content/services/citizen-services/social-protection-ids.md",
           "title": "Senior Citizen, PWD, and Solo Parent IDs",
           "scope": "Statutory requirements, national portals, and DSWD SWAD contacts for Siquijor residents",
-          "reviewed": "2026-11-21",
+          "reviewed": "2026-12-22",
           "sources": [
             "ra-9994-senior-citizens",
             "ncsc-portal",
             "ncda-ao-001-2021",
             "doh-prpwd",
             "dswd-solo-parent-2025",
-            "dswd-satellite-directory"
+            "dswd-satellite-directory",
+            "siquijor-20-peso-rice-2026-12"
           ]
+        },
+        {
+          "path": "content/services/citizen-services/20-peso-rice-program.md",
+          "title": "₱20/kilo Rice Program (NFA Nonoc, Larena)",
+          "scope": "December 21–29, 2026 municipal schedule, issuance hours, 30 kg beneficiary limit, and required documents at NFA Nonoc, Larena Redemption Site",
+          "reviewed": "2026-12-22",
+          "sources": ["siquijor-20-peso-rice-2026-12"]
         },
         {
           "path": "content/services/citizen-services/sss-pagibig-gsis.md",

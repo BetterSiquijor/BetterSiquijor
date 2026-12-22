@@ -169,10 +169,15 @@ function EntryCard({
                     'View detour routes & travel advisory',
                     'Tan-awa ang alternatibong agianan ug pahibalo'
                   )
-                : copy(
-                    'Read full ordinance & advisory',
-                    'Basaha ang tibuok ordinansa ug pahibalo'
-                  )}{' '}
+                : slug === 'public-markets'
+                  ? copy(
+                      'View schedule & requirements',
+                      'Tan-awa ang iskedyul ug gikinahanglan'
+                    )
+                  : copy(
+                      'Read full ordinance & advisory',
+                      'Basaha ang tibuok ordinansa ug pahibalo'
+                    )}{' '}
               →
             </Link>
           )}

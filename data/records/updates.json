@@ -29,6 +29,52 @@
   ],
   "updates": [
     {
+      "id": "20-peso-rice-program-2026-12",
+      "publishedAt": "2026-12-22",
+      "effectiveDate": "2026-12-21 to 2026-12-29",
+      "category": "Civic & Public Services",
+      "urgency": "advisory",
+      "towns": [
+        "Enrique Villanueva",
+        "Larena",
+        "Lazi",
+        "Maria",
+        "San Juan",
+        "Siquijor"
+      ],
+      "covers": [
+        "public-markets:nfa-nonoc-rice",
+        "guide:content/services/citizen-services/20-peso-rice-program.md",
+        "guide:content/services/citizen-services/social-protection-ids.md"
+      ],
+      "title": "₱20/kilo Rice Program updated schedule (Dec 21–29, 2026) at NFA Nonoc, Larena",
+      "cebTitle": "Updated nga iskedyul sa ₱20/kilo nga bugas (Dis. 21–29, 2026) sa NFA Nonoc, Larena",
+      "summary": "Provincial ₱20/kilo rice availment continues Dec 21–29, 2026 at the NFA Nonoc, Larena Redemption Site (6:00 AM–2:00 PM per announcement caption; 6:00 AM–3:00 PM on poster, until supplies last). Senior citizens, PWDs, 4Ps beneficiaries, and solo parents may buy up to 30 kilos per transaction.",
+      "cebSummary": "Magpadayon ang ₱20/kilo nga bugas sugod Disyembre 21 hangtod 29, 2026 sa NFA Nonoc, Larena Redemption Site (6:00 AM–2:00 PM sa caption; 6:00 AM–3:00 PM sa poster, hangtod mahurot ang stock). Ang senior citizens, PWD, 4Ps, ug solo parents makapalit og hangtod 30 kilos sa usa ka transaksyon.",
+      "highlights": [
+        {
+          "en": "Schedule: Dec 21 (Mon) Siquijor & San Juan · Dec 22 (Tue) Lazi · Dec 23 (Wed) Maria & Enrique Villanueva · Dec 28 (Mon) Larena · Dec 29 (Tue) Siquijor.",
+          "ceb": "Iskedyul: Dis. 21 (Lun) Siquijor & San Juan · Dis. 22 (Mar) Lazi · Dis. 23 (Miy) Maria & Enrique Villanueva · Dis. 28 (Lun) Larena · Dis. 29 (Mar) Siquijor."
+        },
+        {
+          "en": "Bring: valid beneficiary ID, authorization letter + beneficiary’s physical ID (if via representative), and your own sturdy eco bag, container, or empty rice sack.",
+          "ceb": "Dad-on: valid ID sa benepisyaryo, authorization letter + physical ID sa benepisyaryo (kon representante), ug sturdy eco bag, sudlanan, o bakanteng sako."
+        },
+        {
+          "en": "Senior citizens, PWDs, 4Ps, and solo parents may buy up to 30 kg per transaction and are encouraged to bring a companion to help carry the rice.",
+          "ceb": "Hangtod 30 kilos kada transaksyon alang sa senior citizens, PWD, 4Ps, ug solo parents; giawhag sila nga magdala og kauban nga makatabang sa pagdala."
+        }
+      ],
+      "to": "/services/citizen-services/20-peso-rice-program",
+      "ctaEn": "View schedule & requirements",
+      "ctaCeb": "Tan-awa ang iskedyul ug gikinahanglan",
+      "secondaryTo": "/services/business/public-markets",
+      "secondaryEn": "Public Market Directory",
+      "secondaryCeb": "Mga merkado",
+      "sourceName": "Province of Siquijor",
+      "sourceUrl": "https://www.facebook.com/share/p/1KjhGsEzLt/"
+    },
+    {
       "id": "dumanhog-bridge-closure-2026-12",
       "publishedAt": "2026-12-22",
       "effectiveDate": "2026-12-01",
