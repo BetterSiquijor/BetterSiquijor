@@ -97,6 +97,8 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   foi: ['verify', 'ordinance', 'request', 'transparency'],
   budget: ['financial', 'procurement', 'infrastructure', 'dpwh', 'gaa'],
   langoy: ['swimming', 'pool', 'spring', 'capilay', 'beach'],
+  ceres: ['bus', 'ferry', 'cebu', 'roro', 'transit'],
+  bus: ['ceres', 'cebu', 'transit', 'ferry', 'roro'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {

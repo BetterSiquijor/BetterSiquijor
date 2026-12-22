@@ -391,12 +391,17 @@ export default function Ferries() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
                 <span className="text-primary-800 font-semibold">
-                  {dated
-                    ? copy('Operator listing', 'Iskedyul sa kompanya')
-                    : copy(
-                        'PPA · Recurring reference',
-                        'PPA · Regular nga iskedyul'
-                      )}{' '}
+                  {'mode' in f && f.mode === 'bus-roro'
+                    ? copy(
+                        'Ceres Bus + RoRo · Recurring schedule',
+                        'Ceres Bus + RoRo · Regular nga iskedyul'
+                      )
+                    : dated
+                      ? copy('Operator listing', 'Iskedyul sa kompanya')
+                      : copy(
+                          'PPA · Recurring reference',
+                          'PPA · Regular nga iskedyul'
+                        )}{' '}
                   · {frequency}
                 </span>
                 {nextTime && (

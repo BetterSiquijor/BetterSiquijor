@@ -744,6 +744,17 @@
       "sourceDate": "2026-12-01 to 2026-12-23",
       "coverage": "December 2026 power interruption and holiday office advisories including inquiry telephone (035) 543-0196.",
       "localPage": "/services/citizen-services/utilities"
+    },
+    {
+      "id": "vallacar-ceres-cebu-siquijor",
+      "title": "Vallacar Transit Inc. (Ceres Liner) — Cebu South – Siquijor Bus + RoRo Schedule",
+      "url": "https://www.ygbcbooking.com/fare-schedule",
+      "publisher": "Vallacar Transit Inc. (Ceres Liner)",
+      "sourceType": "operator",
+      "reviewed": "2026-12-22",
+      "sourceDate": null,
+      "coverage": "Cebu South Bus Terminal <-> Siquijor schedule graphic paired with Super Shuttle (daily) and Maayo Shipping (3x weekly).",
+      "localPage": "/services/tourism/airport-and-regional-transit"
     }
   ]
 }

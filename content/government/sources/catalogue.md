@@ -140,6 +140,7 @@ Find the government and institutional publications behind Siquijor’s service g
 | Cebu Port Authority | [Cebu Port Authority — Official Portal](https://www.cpa.gov.ph/) | [View information](/services/tourism/airport-and-regional-transit) |
 | OpenStreetMap contributors | [OpenStreetMap — Siquijor Airport (relation/21257867, Cang-alwang, Siquijor)](https://www.openstreetmap.org/relation/21257867) | [View information](/services/tourism/airport-and-regional-transit) |
 | Province of Siquijor Electric Cooperative, Inc. | [PROSIELCO — December 2026 Power Interruption & Office Advisories](https://prosielco.com/) | [View information](/services/citizen-services/utilities) |
+| Vallacar Transit Inc. (Ceres Liner) | [Vallacar Transit Inc. (Ceres Liner) — Cebu South – Siquijor Bus + RoRo Schedule](https://www.ygbcbooking.com/fare-schedule) | [View information](/services/tourism/airport-and-regional-transit) |
 | Department of Trade and Industry | [BNRS Frequently Asked Questions](https://bnrs.dti.gov.ph/faq) | [View information](/services/business) |
 | Department of Trade and Industry | [BNRS Registration Guide](https://bnrs.dti.gov.ph/resources/registration-guide) | [View information](/services/business) |
 | Board of Investments / Department of Trade and Industry | [2026 Cost of Doing Business, 11 March 2026](https://boi.gov.ph/wp-content/uploads/2026/03/2026-Cost-of-Doing-Business_11March2026.pdf) | [View information](/services/business) |

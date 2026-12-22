@@ -46,6 +46,14 @@ Plaridel → Larena · Lite Ferries · 11:59 AM · 2026-12-13, 2026-12-15, 2026-
 
 Tagbilaran → Larena · Lite Ferries · 8:00 PM · 2026-12-12, 2026-12-14, 2026-12-16, 2026-12-19, 2026-12-21, 2026-12-23, 2026-12-26 (sq-lite)
 
+Cebu South Bus Terminal → Siquijor · Ceres Liner (via Super Shuttle) · 7:30 AM · Daily (sq-ceres-cebu)
+
+Cebu South Bus Terminal → Siquijor · Ceres Liner (via Maayo Shipping) · 8:00 PM · Tue, Thu, Sat (sq-ceres-cebu)
+
+Siquijor → Cebu South Bus Terminal · Ceres Liner (via Super Shuttle) · 8:00 AM · Daily (sq-ceres-cebu)
+
+Siquijor → Cebu South Bus Terminal · Ceres Liner (via Maayo Shipping) · 1:00 PM · Sun, Wed, Fri (sq-ceres-cebu)
+
 ## Sources
 
 sq-ppa-siq · [Port of Siquijor departures](https://ppapmo-nos.com/schedules/port-of-sqiuijor/) · PPA PMO Negros Oriental / Siquijor · Undated · Reviewed 2026-12-12
@@ -61,3 +69,5 @@ sq-ocean · [Daily schedule](https://www.oceanjet.net/news-and-updates/oceanjet-
 sq-ppa-lar · [Port of Larena departures](https://ppapmo-nos.com/schedules/port-of-larena/) · PPA PMO Negros Oriental / Siquijor · Undated · Reviewed 2026-12-12
 
 sq-lite · [Published sailings via Larena](https://liteferries.com.ph/schedule/schedule.php/index) · Lite Ferries · 2026-12-12 to 2026-12-27 · Reviewed 2026-12-12
+
+sq-ceres-cebu · [Cebu South – Siquijor bus + RoRo schedule](https://www.ygbcbooking.com/fare-schedule) · Vallacar Transit Inc. (Ceres Liner) · Undated · Reviewed 2026-12-22

@@ -4,14 +4,14 @@ Plan your trip to and around Siquijor by **direct turboprop flight** into **Siqu
 
 ## Ways to reach Siquijor at a glance
 
-| Origin / Hub                                        | Primary Transit Route                                                                                                                                                     | Arrival Point in Siquijor                                     |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| **Cebu (`CEB`) — Direct air**                       | Direct ATR 72 turboprop flight from Mactan–Cebu International Airport Terminal 1 (`~55 min` flight time on scheduled days) [1–2]                                          | **Siquijor Airport (`IQR`)**, Cang-alwang, Siquijor           |
-| **Manila (`MNL`) / Domestic via Dumaguete (`DGT`)** | Fly to Dumaguete–Sibulan Airport → tricycle/motorcab or van to Port of Dumaguete → fastcraft or RoRo ferry [3–4]                                                          | **Port of Siquijor** or **Port of Larena**                    |
-| **Cebu City & South Cebu (Sea / Bus + Sea)**        | Direct RoRo from Cebu City to Larena, fastcraft via Tagbilaran/Dumaguete, or southbound bus to Liloan Port (Santander) → RoRo to Larena or via Sibulan/Dumaguete [2–3, 5] | **Port of Larena** or **Port of Siquijor**                    |
-| **Bohol–Panglao (`TAG`) & Tagbilaran**              | Transfer from Panglao Island to Tagbilaran City Port → direct RoRo/fastcraft to Siquijor, Larena, or Lazi (or connect via Dumaguete) [3–6]                                | **Port of Siquijor**, **Port of Larena**, or **Port of Lazi** |
-| **Iloilo & Negros Occidental**                      | Ferry from Iloilo to Bacolod → overland bus across Negros to Dumaguete City → ferry to Siquijor [3]                                                                       | **Port of Siquijor** or **Port of Larena**                    |
-| **Mindanao (Plaridel, Dapitan, Zamboanga)**         | Direct RoRo from Plaridel (Misamis Occidental) to Larena or Lazi (via Tagbilaran), or ferry from Dapitan / Zamboanga to Dumaguete → ferry to Siquijor [3, 5–6]            | **Port of Larena**, **Port of Lazi**, or **Port of Siquijor** |
+| Origin / Hub                                        | Primary Transit Route                                                                                                                                                                                   | Arrival Point in Siquijor                                     |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Cebu (`CEB`) — Direct air**                       | Direct ATR 72 turboprop flight from Mactan–Cebu International Airport Terminal 1 (`~55 min` flight time on scheduled days) [1–2]                                                                        | **Siquijor Airport (`IQR`)**, Cang-alwang, Siquijor           |
+| **Manila (`MNL`) / Domestic via Dumaguete (`DGT`)** | Fly to Dumaguete–Sibulan Airport → tricycle/motorcab or van to Port of Dumaguete → fastcraft or RoRo ferry [3–4]                                                                                        | **Port of Siquijor** or **Port of Larena**                    |
+| **Cebu City & South Cebu (Sea / Bus + Sea)**        | Direct RoRo from Cebu City to Larena, **Ceres Liner bus + RoRo** from Cebu South Bus Terminal (via Super Shuttle daily or Maayo Shipping 3× weekly), or fastcraft via Tagbilaran/Dumaguete [2–3, 5, 19] | **Port of Larena** or **Port of Siquijor**                    |
+| **Bohol–Panglao (`TAG`) & Tagbilaran**              | Transfer from Panglao Island to Tagbilaran City Port → direct RoRo/fastcraft to Siquijor, Larena, or Lazi (or connect via Dumaguete) [3–6]                                                              | **Port of Siquijor**, **Port of Larena**, or **Port of Lazi** |
+| **Iloilo & Negros Occidental**                      | Ferry from Iloilo to Bacolod → overland bus across Negros to Dumaguete City → ferry to Siquijor [3]                                                                                                     | **Port of Siquijor** or **Port of Larena**                    |
+| **Mindanao (Plaridel, Dapitan, Zamboanga)**         | Direct RoRo from Plaridel (Misamis Occidental) to Larena or Lazi (via Tagbilaran), or ferry from Dapitan / Zamboanga to Dumaguete → ferry to Siquijor [3, 5–6]                                          | **Port of Larena**, **Port of Lazi**, or **Port of Siquijor** |
 
 ---
 
@@ -53,7 +53,18 @@ Travellers landing at **Mactan–Cebu International Airport** (`10.31034, 123.97
 
 1. **Direct turboprop flight (`CEB` → `IQR`):** Fly from MCIA Terminal 1 directly to Siquijor Airport on scheduled Sunlight Air operating days. [1–2]
 2. **Cebu City seaports:** Transfer from Mactan Island to Cebu City’s port area (administered by the **Cebu Port Authority**) for direct RoRo sailings to **Port of Larena** (such as Lite Ferry) or fastcraft connections via Tagbilaran or Dumaguete. [2–3, 13]
-3. **South Cebu bus + short ferry:** Ride a southbound bus from Cebu City to **Liloan Port (Santander)** or **Samboan** in southern Cebu, then either take a RoRo vessel directly to **Port of Larena** (Maayo Shipping / PPA Larena schedule) or cross by fastcraft to **Sibulan, Negros Oriental**, continue to **Port of Dumaguete**, and board a Siquijor ferry. [3, 5]
+3. **Direct Ceres Bus + RoRo from Cebu South Bus Terminal (or South Cebu bus + short ferry):** **Vallacar Transit Inc. (Ceres Liner)** operates scheduled direct bus-and-RoRo trips between **Cebu South Bus Terminal** and **Siquijor** paired with **Super Shuttle** and **Maayo Shipping** vessels (table below), alongside southbound Cebu buses to **Liloan Port (Santander)** or **Samboan** connecting to Larena or Sibulan/Dumaguete. [3, 5, 19]
+
+#### Direct Ceres Bus + RoRo schedule (Cebu South Bus Terminal ↔ Siquijor)
+
+Published by **Vallacar Transit Inc. (Ceres Liner)**; confirm current departures, fares, and weather advisories at Cebu South Bus Terminal or with Ceres Liner before travel, or filter by travel date in the [Ferry Finder](/services/tourism/ferries?from=Cebu%20South%20Bus%20Terminal). [19]
+
+| Route                                  | Departure time | Frequency                    | RoRo ferry pairing |
+| -------------------------------------- | -------------- | ---------------------------- | ------------------ |
+| **Cebu South Bus Terminal → Siquijor** | **7:30 AM**    | Daily                        | Super Shuttle      |
+| **Cebu South Bus Terminal → Siquijor** | **8:00 PM**    | Tuesday, Thursday & Saturday | Maayo Shipping     |
+| **Siquijor → Cebu South Bus Terminal** | **8:00 AM**    | Daily                        | Super Shuttle      |
+| **Siquijor → Cebu South Bus Terminal** | **1:00 PM**    | Wednesday, Friday & Sunday   | Maayo Shipping     |
 
 ### 3. Via Bohol–Panglao International Airport (`TAG`, Panglao, Bohol)
 
@@ -128,5 +139,6 @@ Flight frequencies, ferry departures, and fares change seasonally and during wea
 16. [Siquijor Provincial Tourism Office — DOT Accredited Transportations](https://siquijorprovince.com/dot-transportation/), undated (site © 2023), checked 4 December 2026.
 17. [PPA PMO-NOS — Official Portal](https://ppapmo-nos.com/), checked 18 November 2026.
 18. [Land Transportation Office — Official Directory (Siquijor District Office `0744`)](https://lto.gov.ph/directory/), updated 24 July 2026, checked 21 November 2026.
+19. [Vallacar Transit Inc. (Ceres Liner) — Cebu South – Siquijor Bus + RoRo Schedule](https://www.ygbcbooking.com/fare-schedule), undated operator schedule graphic reviewed 22 December 2026.
 
-Source review: **4 December 2026**.
+Source review: **22 December 2026**.

@@ -1,0 +1,14 @@
+{
+  "reviewDate": "2026-12-22",
+  "scope": "Vallacar Transit Inc. (Ceres Liner) Cebu South – Siquijor direct bus + RoRo departure schedule graphic.",
+  "checks": [
+    {
+      "sources": ["sq-ceres-cebu"],
+      "result": "Transcribed all four listed departures verbatim into the Ferry Finder (community.json ferries) and Airport & Regional Transit guide: Cebu South Bus Terminal -> Siquijor daily at 7:30 AM (Super Shuttle) and Tuesday, Thursday & Saturday at 8:00 PM (Maayo Shipping); Siquijor -> Cebu South Bus Terminal daily at 8:00 AM (Super Shuttle) and Wednesday, Friday & Sunday at 1:00 PM (Maayo Shipping)."
+    }
+  ],
+  "limitations": [
+    "The schedule graphic does not display an effective date, ticket fare, operator telephone number, or specific Siquijor port/terminal address; none of those fields were invented.",
+    "Schedules and RoRo vessel pairings are subject to change and weather advisories; travellers are advised to confirm directly with Vallacar Transit / Ceres Liner or at Cebu South Bus Terminal before departure."
+  ]
+}

@@ -144,7 +144,7 @@
           "path": "content/services/tourism/airport-and-regional-transit.md",
           "title": "Airport and regional transit",
           "scope": "Siquijor Airport (IQR), regional gateway transfers via Dumaguete, Cebu, and Bohol, local island transit, and transport agency contacts",
-          "reviewed": "2026-12-04",
+          "reviewed": "2026-12-22",
           "sources": [
             "sunlightair-airports",
             "sunlightair-cebu-siquijor",
@@ -163,7 +163,8 @@
             "cpa-portal",
             "osm-siquijor-airport",
             "dbm",
-            "lto-directory-2026"
+            "lto-directory-2026",
+            "vallacar-ceres-cebu-siquijor"
           ]
         },
         {

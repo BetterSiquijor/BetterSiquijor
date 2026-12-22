@@ -765,6 +765,50 @@
         "2026-12-23",
         "2026-12-26"
       ]
+    },
+    {
+      "sourceIds": ["sq-ceres-cebu"],
+      "from": "Cebu South Bus Terminal",
+      "to": "Siquijor",
+      "operator": "Ceres Liner (via Super Shuttle)",
+      "mode": "bus-roro",
+      "phone": null,
+      "times": ["07:30"],
+      "days": [],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ceres-cebu"],
+      "from": "Cebu South Bus Terminal",
+      "to": "Siquijor",
+      "operator": "Ceres Liner (via Maayo Shipping)",
+      "mode": "bus-roro",
+      "phone": null,
+      "times": ["20:00"],
+      "days": [2, 4, 6],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ceres-cebu"],
+      "from": "Siquijor",
+      "to": "Cebu South Bus Terminal",
+      "operator": "Ceres Liner (via Super Shuttle)",
+      "mode": "bus-roro",
+      "phone": null,
+      "times": ["08:00"],
+      "days": [],
+      "dates": []
+    },
+    {
+      "sourceIds": ["sq-ceres-cebu"],
+      "from": "Siquijor",
+      "to": "Cebu South Bus Terminal",
+      "operator": "Ceres Liner (via Maayo Shipping)",
+      "mode": "bus-roro",
+      "phone": null,
+      "times": ["13:00"],
+      "days": [0, 3, 5],
+      "dates": []
     }
   ],
   "listings": {

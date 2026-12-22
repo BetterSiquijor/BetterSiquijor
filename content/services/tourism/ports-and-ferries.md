@@ -28,7 +28,7 @@ Vessel schedules are subject to change without prior notice. Confirm departure t
 
 ## Air travel and regional transit
 
-Sunlight Air lists direct commercial turboprop service between **Mactan–Cebu (`CEB`)** and **Siquijor Airport (`IQR`)** in Barangay Cang-alwang, Siquijor (an older undated Provincial Tourism Office `© 2023` page still reflects the earlier rehabilitation period). See [Airport and regional transit](/services/tourism/airport-and-regional-transit) for Siquijor Airport details, regional transfers via Dumaguete, Cebu, and Bohol, and local island transport. [7–8]
+Sunlight Air lists direct commercial turboprop service between **Mactan–Cebu (`CEB`)** and **Siquijor Airport (`IQR`)** in Barangay Cang-alwang, Siquijor (an older undated Provincial Tourism Office `© 2023` page still reflects the earlier rehabilitation period). For overland-and-sea travel with Cebu, **Vallacar Transit Inc. (Ceres Liner)** also runs scheduled **Cebu South Bus Terminal ↔ Siquijor** bus-and-RoRo trips paired with Super Shuttle (daily) and Maayo Shipping (3× weekly) — check dates in the [Ferry Finder](/services/tourism/ferries?from=Cebu%20South%20Bus%20Terminal) or read [Airport and regional transit](/services/tourism/airport-and-regional-transit) for Siquijor Airport details, regional transfers via Dumaguete, Cebu, and Bohol, and local island transport. [7–8]
 
 ## Sources and reference dates
 
