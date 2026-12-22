@@ -285,6 +285,12 @@ for (const file of pages) {
 }
 
 const updatesFeed = readJSON('public/data/updates.json');
+const derivedUpdates = readJSON('data/derived/updates.json');
+assert.deepEqual(
+  derivedUpdates,
+  updatesFeed,
+  'Derived updates feed agrees with public/data/updates.json'
+);
 const townNames = new Set(census.municipalities.map(m => m.name));
 const updateCategoryIds = new Set(updatesFeed.categories.map(c => c.id));
 assert(updatesFeed.updates.length > 0, 'Updates feed has entries');

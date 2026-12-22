@@ -6,7 +6,7 @@ import communityData from '../../data/records/community.json';
 import facilitiesData from '../../data/records/facilities.json';
 import collegesData from '../../data/records/colleges.json';
 import officesData from '../../data/records/offices.json';
-import updatesData from '../../data/records/updates.json';
+import { ALL_UPDATES } from './updates';
 
 export type SearchEntryType =
   | 'services'
@@ -398,7 +398,7 @@ const hotlineEntries: SearchEntry[] = hotlinesData.municipalDirectories.map(
   })
 );
 
-const updateRecordEntries: SearchEntry[] = updatesData.updates.map(u => ({
+const updateRecordEntries: SearchEntry[] = ALL_UPDATES.map(u => ({
   id: `update:${u.id}`,
   url: `/updates#${u.id}`,
   title: u.title,

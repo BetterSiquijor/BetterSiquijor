@@ -1,5 +1,10 @@
 {
   "reviewedAt": "2026-12-22",
+  "autoSince": "2026-12-22",
+  "autoBaselines": {
+    "powerNoticeDate": "2026-12-23",
+    "powerMonth": "2026-11"
+  },
   "categories": [
     {
       "id": "Road & Bridge",
@@ -30,6 +35,11 @@
       "category": "Road & Bridge",
       "urgency": "advisory",
       "towns": ["Siquijor"],
+      "covers": [
+        "infrastructure:bridge-reib",
+        "guide:content/services/tourism/airport-and-regional-transit.md",
+        "guide:content/services/tourism/ports-and-ferries.md"
+      ],
       "title": "Dumanhog Bridge closed along Siquijor Circumferential Road — detour routes active",
       "cebTitle": "Sirado ang Dumanhog Bridge sa Siquijor Circumferential Road — gamita ang mga detour",
       "summary": "Starting 1 December 2026, DPWH closed Dumanhog Bridge (B00012SJ) in Brgy. Dumanhog to all vehicular traffic for bridge replacement (Project ID 26RJ0018 RE-IB). Motorists between Siquijor Town Proper / Port of Siquijor and Siquijor Airport / San Juan must take designated alternate routes via Caticugan, Lavajas Gas, Calalinan, BIT International College, and Bolos.",
@@ -64,6 +74,7 @@
       "category": "Transport & Ferries",
       "urgency": "update",
       "towns": [],
+      "covers": ["ferry-source:sq-ceres-cebu"],
       "title": "Ceres Liner Cebu South Bus Terminal ↔ Siquijor bus + RoRo schedule added",
       "cebTitle": "Gidugang ang iskedyul sa Ceres Liner bus + RoRo (Cebu South Bus Terminal ↔ Siquijor)",
       "summary": "Vallacar Transit Inc. (Ceres Liner) runs daily 7:30 AM (Cebu → Siquijor) and 8:00 AM (Siquijor → Cebu) trips via Super Shuttle, plus 3× weekly trips paired with Maayo Shipping (Tue/Thu/Sat 8:00 PM from Cebu; Wed/Fri/Sun 1:00 PM from Siquijor).",
@@ -105,6 +116,10 @@
         "San Juan",
         "Siquijor"
       ],
+      "covers": [
+        "power-source:sq-power-advisories-2026-12",
+        "guide:content/services/citizen-services/utilities.md"
+      ],
       "title": "PROSIELCO December 2026 power advisories & November generation breakdown",
       "cebTitle": "Mga pahibalo sa brownout sa PROSIELCO (Disyembre 2026) ug generation breakdown",
       "summary": "Added 19 December 2026 PROSIELCO notices (Dec 1–23 scheduled line clearing, Dec 8 holiday closure, and Dec 23 Lazi & Maria emergency outage), inquiry telephone (035) 543-0196, and the November 2026 TPI bilateral IPP generation cost sheet.",
@@ -139,6 +154,13 @@
       "category": "Local Ordinance",
       "urgency": "advisory",
       "towns": ["San Juan"],
+      "covers": [
+        "ordinances:capilay-spring",
+        "guide:content/government/transparency/san-juan-ordinance-2016-15.md",
+        "guide:content/services/tourism/official-destination-guide.md",
+        "guide:content/services/tourism/provincial-tourism-office.md",
+        "guide:content/government/departments/provincial-officials.md"
+      ],
       "title": "Capilay Spring Park public advisory (6:00 PM swimming cutoff) & Ordinance No. 2016-15",
       "cebTitle": "Pahibalo sa Capilay Spring Park (hangtod 6:00 PM ang paglangoy) ug Ordinansa Blg. 2016-15",
       "summary": "The Municipal Government of San Juan reminds residents and visitors that swimming at Capilay Spring Park is currently allowed only until 6:00 PM for safety because there are no lifeguards on duty at night, while full enforcement of Ordinance No. 2016-15 awaits ongoing pool developments.",

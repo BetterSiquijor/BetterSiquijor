@@ -1,4 +1,4 @@
-import updatesData from '../../data/records/updates.json';
+import updatesData from '../../data/derived/updates.json';
 
 export type UpdateCategoryId =
   | 'Road & Bridge'

@@ -6,6 +6,7 @@ import { writeSchoolDirectory } from './lib/schools.mjs';
 import { writeHotlineDirectory } from './lib/hotlines.mjs';
 import { writeEducationOsm } from './lib/education-osm.mjs';
 import { writeWaterwaysOsm } from './lib/waterways-osm.mjs';
+import { writeUpdates } from './lib/updates.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const write = (name, value) =>
@@ -18,6 +19,7 @@ writeHotlineDirectory();
 writeEducationOsm();
 writeWaterwaysOsm();
 writeCommunity();
+writeUpdates();
 
 // Editable records live under data/. public/data is generated for visitors.
 for (const name of [
@@ -26,7 +28,6 @@ for (const name of [
   'offices',
   'financial-records',
   'community',
-  'updates',
 ]) {
   write(`${name}.json`, read(`data/records/${name}.json`));
 }
