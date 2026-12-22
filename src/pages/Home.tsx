@@ -1,5 +1,6 @@
 import CommunityLinks from '../components/home/CommunityLinks';
 import Hero from '../components/sections/Hero';
+import MyAreaCard from '../components/home/MyAreaCard';
 import QuickHubsSection from '../components/home/QuickHubsSection';
 import ServicesSection from '../components/home/ServicesSection';
 import GovernmentActivitySection from '../components/home/GovernmentActivitySection';
@@ -17,6 +18,7 @@ const Home: React.FC = () => {
       />
       <main className="flex-grow">
         <Hero />
+        <MyAreaCard />
         <CommunityLinks />
         <QuickHubsSection />
         <ServicesSection />

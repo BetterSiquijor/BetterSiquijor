@@ -20,7 +20,10 @@
     "services": "Mga serbisyo",
     "hotlines": "Mga hotline",
     "barangays": "Mga barangay",
-    "data": "Mga rekord"
+    "data": "Mga rekord",
+    "islandmap": "Mapa sa isla",
+    "checklists": "Mga checklist",
+    "readiness": "Pagpangandam"
   },
   "categories": {
     "health": "Pangita og ospital ug Rural Health Unit ug susiha ang PhilHealth.",
@@ -172,7 +175,19 @@
     "Regular": "Regular",
     "Student": "Estudyante",
     "Senior/PWD": "Senior/PWD",
-    "Business": "Negosyo"
+    "Business": "Negosyo",
+    "Tools & Records": "Mga himan ug rekord",
+    "Facilities": "Mga pasilidad",
+    "Offices": "Mga opisina",
+    "Facility": "Pasilidad",
+    "Office": "Opisina",
+    "College": "Kolehiyo",
+    "Community tool": "Himan sa komunidad",
+    "Unified Island Map": "Hiniusa nga mapa sa isla",
+    "Service Checklists": "Checklist sa mga serbisyo",
+    "Typhoon & Sea Readiness": "Pagpangandam sa bagyo ug dagat",
+    "Verify Siquijor Data": "Tabang sa pag-verify sa datos",
+    "Island Essentials": "Mga batakang panginahanglan"
   },
   "guides": {
     "utilities": "Kon adunay brownout o pangutana sa bayranan sa kuryente, kontaka ang PROSIELCO. Para sa tubig, pangutan-a ang Metro Siquijor Water District o ang munisipyo kon lain ang tigsuplay sa inyong lugar.",

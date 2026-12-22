@@ -8,9 +8,12 @@ import {
   AlertTriangle,
   Download,
   Mail,
+  MapPin,
 } from 'lucide-react';
 import hotlinesData from '../../data/derived/hotlines.json';
 import facilitiesData from '../../data/records/facilities.json';
+import { useLanguage } from '../hooks/useLanguage';
+import { useHomeArea } from '../hooks/useHomeArea';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
@@ -30,14 +33,26 @@ type ServiceCategory =
   | 'health'
   | 'utilities-roads';
 
-const CATEGORY_OPTIONS: { id: ServiceCategory; label: string }[] = [
-  { id: 'all', label: 'All services' },
-  { id: 'drrmo', label: 'DRRMO / Rescue' },
-  { id: 'fire', label: 'Fire (BFP)' },
-  { id: 'police', label: 'Police (PNP)' },
-  { id: 'coast-guard', label: 'Coast Guard' },
-  { id: 'health', label: 'Health / Hospitals / RHU' },
-  { id: 'utilities-roads', label: 'Electricity / Roads' },
+const CATEGORY_OPTIONS: {
+  id: ServiceCategory;
+  en: string;
+  ceb: string;
+}[] = [
+  { id: 'all', en: 'All services', ceb: 'Tanang serbisyo' },
+  { id: 'drrmo', en: 'DRRMO / Rescue', ceb: 'DRRMO / Rescue' },
+  { id: 'fire', en: 'Fire (BFP)', ceb: 'Bombero (BFP)' },
+  { id: 'police', en: 'Police (PNP)', ceb: 'Pulis (PNP)' },
+  { id: 'coast-guard', en: 'Coast Guard', ceb: 'Coast Guard' },
+  {
+    id: 'health',
+    en: 'Health / Hospitals / RHU',
+    ceb: 'Panglawas / Ospital / RHU',
+  },
+  {
+    id: 'utilities-roads',
+    en: 'Electricity / Roads',
+    ceb: 'Kuryente / Kadalanan',
+  },
 ];
 
 function classifyOffice(officeName: string): ServiceCategory {
@@ -62,6 +77,7 @@ function cleanTel(phone: string) {
 }
 
 function PhoneActionButton({ number }: { number: string }) {
+  const { copy } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -89,8 +105,8 @@ function PhoneActionButton({ number }: { number: string }) {
       <button
         type="button"
         onClick={handleCopy}
-        title={`Copy ${number}`}
-        aria-label={`Copy ${number}`}
+        title={copy(`Copy ${number}`, `Kopyaha ang ${number}`)}
+        aria-label={copy(`Copy ${number}`, `Kopyaha ang ${number}`)}
         className="no-print px-2.5 border-l border-primary-200 text-primary-700 hover:bg-primary-100 flex items-center"
       >
         {copied ? (
@@ -110,6 +126,8 @@ const policeByMunicipality = new Map(
 );
 
 export default function Hotlines() {
+  const { copy } = useLanguage();
+  const { homeArea } = useHomeArea();
   const [params, setParams] = useSearchParams();
   const municipality = params.get('municipality') || '';
   const category = (params.get('category') || 'all') as ServiceCategory;
@@ -130,12 +148,18 @@ export default function Hotlines() {
   const provincialCombined = [
     ...hotlinesData.provincialDirectory.map(item => ({
       ...item,
-      sourceLabel: 'PDRRMO Emergency Hotline Directory (undated)',
+      sourceLabel: copy(
+        'PDRRMO Emergency Hotline Directory (undated)',
+        'Direktoryo sa Emergency Hotline sa PDRRMO (walay petsa)'
+      ),
       id: `prov-dir-${item.office.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
     })),
     ...hotlinesData.provincialAssistanceContacts.map(item => ({
       ...item,
-      sourceLabel: 'Provincial Emergency Assistance List (undated)',
+      sourceLabel: copy(
+        'Provincial Emergency Assistance List (undated)',
+        'Lista sa Tabang sa Emerhensiya sa Probinsya (walay petsa)'
+      ),
       id: `prov-asst-${item.office.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
     })),
   ].filter(item => {
@@ -170,8 +194,14 @@ export default function Hotlines() {
   return (
     <>
       <SEO
-        title="Emergency hotlines in Siquijor"
-        description="Tap-to-call emergency hotlines for Siquijor Province and all six municipalities: 911, PDRRMO, MDRRMO, fire stations, police, Coast Guard, hospitals, RHUs, and utilities."
+        title={copy(
+          'Emergency hotlines in Siquijor',
+          'Mga numero sa emerhensiya sa Siquijor'
+        )}
+        description={copy(
+          'Tap-to-call emergency hotlines for Siquijor Province and all six municipalities: 911, PDRRMO, MDRRMO, fire stations, police, Coast Guard, hospitals, RHUs, and utilities.',
+          'Mga numero sa emerhensiya sa Probinsya sa Siquijor ug sa tanang unom ka lungsod: 911, PDRRMO, MDRRMO, bombero, pulis, Coast Guard, ospital, RHU, ug kuryente.'
+        )}
       />
       <Section>
         <div className="no-print">
@@ -179,11 +209,17 @@ export default function Hotlines() {
         </div>
         <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
           <div>
-            <Heading>Emergency hotlines in Siquijor</Heading>
+            <Heading>
+              {copy(
+                'Emergency hotlines in Siquijor',
+                'Mga numero sa emerhensiya sa Siquijor'
+              )}
+            </Heading>
             <p className="text-gray-700 mt-2 max-w-2xl">
-              Choose your municipality for tap-to-call disaster, fire, police,
-              Coast Guard, health, and utility response numbers, or print a
-              compact card for your home or barangay hall.
+              {copy(
+                'Choose your municipality for tap-to-call disaster, fire, police, Coast Guard, health, and utility response numbers, or print a compact card for your home or barangay hall.',
+                'Pilia ang imong lungsod para sa dali tawgan nga numero sa katalagman, bombero, pulis, Coast Guard, panglawas, ug kuryente, o pag-print og kard para sa inyong balay o barangay hall.'
+              )}
             </p>
           </div>
           <button
@@ -192,7 +228,7 @@ export default function Hotlines() {
             className="no-print inline-flex items-center gap-2 rounded-md border border-primary-600 bg-white px-4 py-2.5 text-sm font-medium text-primary-700 hover:bg-primary-50"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
-            Print emergency card
+            {copy('Print emergency card', 'I-print ang kard sa emerhensiya')}
           </button>
         </div>
 
@@ -200,12 +236,16 @@ export default function Hotlines() {
         <div className="print-card border-l-4 border-error-600 bg-error-50 rounded-r-lg p-5 mb-7 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="font-bold text-lg text-error-900">
-              Immediate life-threatening emergency? Call 911
+              {copy(
+                'Immediate life-threatening emergency? Call 911',
+                'Dinaliang emerhensiya nga peligro sa kinabuhi? Tawag sa 911'
+              )}
             </p>
             <p className="text-sm text-error-900 mt-1">
-              Tell the operator your exact municipality, barangay, landmark, and
-              what happened. Call directly rather than waiting for an email or
-              Facebook reply.
+              {copy(
+                'Tell the operator your exact municipality, barangay, landmark, and what happened. Call directly rather than waiting for an email or Facebook reply.',
+                'Isulti dayon sa operator ang imong eksaktong lungsod, barangay, ilhanan sa lugar, ug unsay nahitabo. Tawag dayon imbes maghulat og tubag sa email o Facebook.'
+              )}
             </p>
           </div>
           <a
@@ -213,7 +253,7 @@ export default function Hotlines() {
             className="inline-flex items-center gap-2 rounded-md bg-error-600 px-5 py-3 text-base font-bold text-white hover:bg-error-700 shrink-0"
           >
             <Phone className="w-5 h-5" aria-hidden="true" />
-            Call 911
+            {copy('Call 911', 'Tawag sa 911')}
           </a>
         </div>
 
@@ -224,7 +264,7 @@ export default function Hotlines() {
               htmlFor="hotline-municipality"
               className="block text-sm font-medium mb-2"
             >
-              Municipality
+              {copy('Municipality', 'Lungsod')}
             </label>
             <select
               id="hotline-municipality"
@@ -232,7 +272,12 @@ export default function Hotlines() {
               onChange={e => update('municipality', e.target.value)}
               className="w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm"
             >
-              <option value="">All six municipalities + Provincial</option>
+              <option value="">
+                {copy(
+                  'All six municipalities + Provincial',
+                  'Tanang unom ka lungsod + Probinsya'
+                )}
+              </option>
               {municipalities.map(town => (
                 <option key={town} value={town}>
                   {town}
@@ -245,7 +290,7 @@ export default function Hotlines() {
               htmlFor="hotline-category"
               className="block text-sm font-medium mb-2"
             >
-              Service type
+              {copy('Service type', 'Matang sa serbisyo')}
             </label>
             <select
               id="hotline-category"
@@ -255,7 +300,7 @@ export default function Hotlines() {
             >
               {CATEGORY_OPTIONS.map(opt => (
                 <option key={opt.id} value={opt.id}>
-                  {opt.label}
+                  {copy(opt.en, opt.ceb)}
                 </option>
               ))}
             </select>
@@ -265,7 +310,7 @@ export default function Hotlines() {
               htmlFor="hotline-search"
               className="block text-sm font-medium mb-2"
             >
-              Search office or number
+              {copy('Search office or number', 'Pangita og opisina o numero')}
             </label>
             <input
               id="hotline-search"
@@ -273,7 +318,10 @@ export default function Hotlines() {
               value={query}
               maxLength={120}
               onChange={e => update('q', e.target.value)}
-              placeholder="e.g. fire, PROSIELCO, 0953"
+              placeholder={copy(
+                'e.g. fire, PROSIELCO, 0953',
+                'pananglitan: bombero, PROSIELCO, 0953'
+              )}
               className="w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm"
             />
           </div>
@@ -290,8 +338,18 @@ export default function Hotlines() {
                 : 'bg-white text-primary-700 border-gray-300 hover:bg-primary-50'
             }`}
           >
-            All towns
+            {copy('All towns', 'Tanang lungsod')}
           </button>
+          {homeArea && municipality !== homeArea.municipality && (
+            <button
+              type="button"
+              onClick={() => update('municipality', homeArea.municipality)}
+              className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold border border-success-500 bg-success-50 text-success-800 hover:bg-success-100"
+            >
+              <MapPin className="w-3 h-3" aria-hidden="true" />
+              {copy('My town:', 'Akong lungsod:')} {homeArea.municipality}
+            </button>
+          )}
           {municipalities.map(town => (
             <button
               key={town}
@@ -309,11 +367,23 @@ export default function Hotlines() {
         </div>
 
         {/* Municipal hotlines */}
-        <section aria-label="Municipal emergency hotlines" className="mb-10">
+        <section
+          aria-label={copy(
+            'Municipal emergency hotlines',
+            'Mga hotline sa munisipyo'
+          )}
+          className="mb-10"
+        >
           <Heading level={2} className="mb-4">
             {municipality
-              ? `${municipality} emergency hotlines`
-              : 'Municipal emergency hotlines'}
+              ? copy(
+                  `${municipality} emergency hotlines`,
+                  `Mga hotline sa emerhensiya sa ${municipality}`
+                )
+              : copy(
+                  'Municipal emergency hotlines',
+                  'Mga hotline sa emerhensiya sa munisipyo'
+                )}
           </Heading>
           {filteredMunicipalGroups.length > 0 ? (
             <div className="grid gap-6 lg:grid-cols-2">
@@ -331,7 +401,7 @@ export default function Hotlines() {
                         to={`/government/municipalities/${group.municipality.toLowerCase().replace(/\s+/g, '-')}`}
                         className="no-print text-xs text-primary-700 underline"
                       >
-                        Municipality profile
+                        {copy('Municipality profile', 'Detalye sa lungsod')}
                       </Link>
                     </div>
                     {group.note ? (
@@ -369,7 +439,10 @@ export default function Hotlines() {
                                 >
                                   <PhoneActionButton number={c.value} />
                                   <span className="text-[11px] text-gray-600 pl-1">
-                                    Station page / directory
+                                    {copy(
+                                      'Station page / directory',
+                                      'Panid sa estasyon / direktoryo'
+                                    )}
                                   </span>
                                 </div>
                               ))}
@@ -381,7 +454,10 @@ export default function Hotlines() {
                                   <PhoneActionButton number={num} />
                                   {stationPhones.length > 0 ? (
                                     <span className="text-[11px] text-gray-600 pl-1">
-                                      Supplied PDRRMO list
+                                      {copy(
+                                        'Supplied PDRRMO list',
+                                        'Lista gikan sa PDRRMO'
+                                      )}
                                     </span>
                                   ) : null}
                                 </div>
@@ -405,18 +481,32 @@ export default function Hotlines() {
             </div>
           ) : (
             <p className="bg-gray-50 rounded-lg p-6 text-sm text-gray-700">
-              No municipal hotline entries match your current filter.
+              {copy(
+                'No municipal hotline entries match your current filter.',
+                'Walay hotline sa munisipyo nga mitugma sa imong gipili.'
+              )}
             </p>
           )}
         </section>
 
         {/* Provincial hotlines */}
-        <section aria-label="Provincial response offices" className="mb-10">
+        <section
+          aria-label={copy(
+            'Provincial response offices',
+            'Mga opisina sa probinsya'
+          )}
+          className="mb-10"
+        >
           <Heading level={2} className="mb-3">
-            Provincial response offices
+            {copy(
+              'Provincial response offices',
+              'Mga opisina sa probinsya alang sa emerhensiya'
+            )}
           </Heading>
           <p className="text-sm text-gray-700 mb-5">
-            PDRRMO office: {hotlinesData.pdrrmoDirectoryHeader.address}. Emails:{' '}
+            {copy('PDRRMO office:', 'Opisina sa PDRRMO:')}{' '}
+            {hotlinesData.pdrrmoDirectoryHeader.address}.{' '}
+            {copy('Emails:', 'Mga email:')}{' '}
             {hotlinesData.pdrrmoDirectoryHeader.emails.map((email, idx) => (
               <span key={email}>
                 {idx > 0 ? ' · ' : ''}
@@ -460,7 +550,10 @@ export default function Hotlines() {
             </div>
           ) : (
             <p className="bg-gray-50 rounded-lg p-6 text-sm text-gray-700">
-              No provincial hotline entries match your current filter.
+              {copy(
+                'No provincial hotline entries match your current filter.',
+                'Walay hotline sa probinsya nga mitugma sa imong gipili.'
+              )}
             </p>
           )}
         </section>
@@ -468,47 +561,79 @@ export default function Hotlines() {
         {/* Quick related links */}
         <div className="no-print flex flex-wrap gap-4 border-t border-gray-200 pt-6 mb-8 text-sm">
           <Link
+            to="/readiness"
+            className="text-primary-700 underline font-medium"
+          >
+            {copy(
+              'Typhoon & sea-travel readiness hub',
+              'Giya sa bagyo ug biyahe sa dagat'
+            )}{' '}
+            →
+          </Link>
+          <Link
             to="/services/health/hospitals"
             className="text-primary-700 underline font-medium"
           >
-            Hospitals &amp; RHUs directory →
+            {copy('Hospitals & RHUs directory', 'Mga ospital ug RHU')} →
           </Link>
           <Link
             to="/services/public-safety/police-stations"
             className="text-primary-700 underline font-medium"
           >
-            Police &amp; Fire stations directory →
+            {copy(
+              'Police & Fire stations directory',
+              'Mga estasyon sa pulis ug bombero'
+            )}{' '}
+            →
           </Link>
           <Link
             to="/services/citizen-services/utilities"
             className="text-primary-700 underline font-medium"
           >
-            PROSIELCO &amp; Water utilities →
+            {copy(
+              'PROSIELCO & Water utilities',
+              'PROSIELCO ug suplay sa tubig'
+            )}{' '}
+            →
           </Link>
           <Link
             to="/waterways"
             className="text-primary-700 underline font-medium"
           >
-            Waterways &amp; drainage map (OSM) →
+            {copy(
+              'Waterways & drainage map (OSM)',
+              'Mapa sa mga suba ug sapa (OSM)'
+            )}{' '}
+            →
           </Link>
           <Link
             to="/services/public-safety/emergency-response"
             className="text-primary-700 underline font-medium"
           >
-            Full emergency response guide →
+            {copy(
+              'Full emergency response guide',
+              'Tibuok giya sa emerhensiya'
+            )}{' '}
+            →
           </Link>
         </div>
 
         {/* Source notes & discrepancies */}
         <details className="no-print border-t border-gray-300 pt-6">
           <summary className="cursor-pointer font-medium text-primary-700">
-            Sources, preserved discrepancies, and data downloads
+            {copy(
+              'Sources, preserved discrepancies, and data downloads',
+              'Mga tinubdan, kalainan sa lista, ug ma-download nga datos'
+            )}
           </summary>
           <div className="mt-4 space-y-4 text-sm text-gray-700">
             <p>{hotlinesData.metadata.attribution}</p>
             <div>
               <h3 className="font-semibold text-gray-900 mb-2">
-                Preserved source discrepancies
+                {copy(
+                  'Preserved source discrepancies',
+                  'Mga kalainan nga gitipigan gikan sa tinubdan'
+                )}
               </h3>
               <ul className="list-disc pl-5 space-y-1.5">
                 {hotlinesData.metadata.discrepancies.map(d => (
@@ -523,7 +648,10 @@ export default function Hotlines() {
                 className="inline-flex items-center gap-1.5 text-primary-700 underline font-medium"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
-                Download hotlines (JSON)
+                {copy(
+                  'Download hotlines (JSON)',
+                  'I-download ang mga hotline (JSON)'
+                )}
               </a>
               <a
                 href="/data/emergency-hotlines.csv"
@@ -531,7 +659,10 @@ export default function Hotlines() {
                 className="inline-flex items-center gap-1.5 text-primary-700 underline font-medium"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
-                Download hotlines (CSV)
+                {copy(
+                  'Download hotlines (CSV)',
+                  'I-download ang mga hotline (CSV)'
+                )}
               </a>
             </div>
           </div>

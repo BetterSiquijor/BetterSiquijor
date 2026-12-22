@@ -1,0 +1,434 @@
+import pages from '../data/community.json';
+import schoolEntries from '../../data/derived/school-search.json';
+import census from '../../data/records/census.json';
+import hotlinesData from '../../data/derived/hotlines.json';
+import communityData from '../../data/records/community.json';
+import facilitiesData from '../../data/records/facilities.json';
+import collegesData from '../../data/records/colleges.json';
+import officesData from '../../data/records/offices.json';
+
+export type SearchEntryType =
+  | 'services'
+  | 'government'
+  | 'pages'
+  | 'tools'
+  | 'facilities'
+  | 'offices'
+  | 'schools'
+  | 'barangays'
+  | 'hotlines';
+
+export type SearchEntry = {
+  id: string;
+  url: string;
+  title: string;
+  cebTitle?: string;
+  description: string;
+  cebDescription?: string;
+  type: SearchEntryType;
+  municipality?: string;
+  content: string;
+};
+
+export const MUNICIPALITIES = [
+  'Enrique Villanueva',
+  'Larena',
+  'Lazi',
+  'Maria',
+  'San Juan',
+  'Siquijor',
+];
+
+/**
+ * Local English, Cebuano/Bisaya, and Tagalog aliases that map everyday resident terms
+ * to the official guide keywords indexed in BetterSiquijor.
+ */
+export const QUERY_ALIASES: Record<string, string[]> = {
+  merkado: ['market', 'kadiwa'],
+  plete: ['fare', 'tricycle', 'multicab', 'ferry'],
+  kurso: ['course', 'tesda', 'college'],
+  kapitan: ['barangay officials', 'punong barangay'],
+  pista: ['festival', 'events'],
+  ordinansa: ['ordinance'],
+  brownout: ['prosielco', 'electricity', 'power', 'outage', 'kwh', 'bill'],
+  blackout: ['prosielco', 'electricity', 'outage'],
+  kuryente: ['prosielco', 'electricity', 'utilities', 'kwh', 'bill'],
+  bill: ['prosielco', 'kwh', 'power', 'electricity', 'estimator'],
+  tubig: ['water', 'mswd', 'utilities', 'waterways'],
+  ospital: ['hospital', 'health', 'medicare', 'rhu'],
+  doktor: ['hospital', 'health', 'rhu'],
+  bumbero: ['fire', 'bfp', 'emergency'],
+  bombero: ['fire', 'bfp', 'emergency'],
+  sunog: ['fire', 'bfp', 'emergency'],
+  pulis: ['police', 'pnp', 'clearance'],
+  ferry: ['port', 'ferry', 'shipping', 'ppa', 'barko'],
+  barko: ['port', 'ferry', 'shipping', 'ppa'],
+  pantalan: ['port', 'larena', 'lazi', 'siquijor', 'gateways'],
+  airport: ['airport', 'iqr', 'flight', 'sunlight', 'caap', 'transit'],
+  eroplano: ['airport', 'flight', 'iqr', 'sunlight', 'transit'],
+  flight: ['airport', 'flight', 'iqr', 'dumaguete', 'cebu', 'sunlight'],
+  flights: ['airport', 'flight', 'iqr', 'dumaguete', 'cebu', 'sunlight'],
+  dumaguete: ['dumaguete', 'sibulan', 'port', 'airport', 'transit', 'ferry'],
+  cebu: ['cebu', 'mactan', 'liloan', 'airport', 'ferry', 'transit'],
+  bohol: ['bohol', 'panglao', 'tagbilaran', 'ferry', 'transit'],
+  tricycle: ['tricycle', 'motorcab', 'transit', 'transportation', 'fare'],
+  easyride: ['easyride', 'jeepney', 'transit', 'transportation'],
+  jeepney: ['jeepney', 'easyride', 'transit', 'transportation'],
+  lisensya: ['lto', 'license', 'driver'],
+  motor: ['lto', 'vehicle', 'registration'],
+  senior: ['senior', 'osca', 'social'],
+  pwd: ['pwd', 'disability', 'mswdo'],
+  amilyar: ['real property tax', 'treasurer', 'assessor'],
+  magsasaka: ['rsbsa', 'agriculture', 'farmer'],
+  mangisda: ['rsbsa', 'fisherfolk', 'agriculture'],
+  kasal: ['marriage', 'civil registrar', 'psa'],
+  eskwelahan: ['school', 'deped', 'enrollment'],
+  kolehiyo: ['college', 'ssc', 'university'],
+  trabaho: ['job', 'peso', 'philjobnet'],
+  negosyo: ['business', 'dti', 'bir', 'permit'],
+  bagyo: ['typhoon', 'storm', 'pagasa', 'readiness', 'drrmo', 'emergency'],
+  typhoon: ['readiness', 'pagasa', 'drrmo', 'coast guard', 'emergency'],
+  storm: ['readiness', 'pagasa', 'drrmo', 'coast guard', 'emergency'],
+  mapa: ['map', 'island map', 'waterways', 'facilities', 'gateways'],
+  checklist: ['checklists', 'requirements', 'documents', 'passport', 'psa'],
+  atm: ['essentials', 'bank', 'pharmacy', 'water', 'utilities'],
+  botika: ['pharmacy', 'essentials', 'health', 'hospital'],
+  pharmacy: ['essentials', 'health', 'hospital'],
+  foi: ['verify', 'ordinance', 'request', 'transparency'],
+  budget: ['financial', 'procurement', 'infrastructure', 'dpwh', 'gaa'],
+};
+
+const documents = import.meta.glob('../../content/**/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const documentEntries: SearchEntry[] = Object.entries(documents).map(
+  ([path, content]) => {
+    const parts = path
+      .replace('../../content/', '')
+      .replace(/\.md$/, '')
+      .split('/');
+    const rawType = parts.shift()!;
+    const type: SearchEntryType =
+      rawType === 'services' || rawType === 'government' ? rawType : 'pages';
+    const title = content.match(/^#\s+(.+)$/m)?.[1] || parts.at(-1)!;
+    const description = content
+      .replace(/^#.*$/gm, '')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/[*|>#]/g, '')
+      .trim()
+      .split('\n')
+      .filter(Boolean)
+      .slice(0, 2)
+      .join(' ');
+    const url =
+      rawType === 'pages'
+        ? '/' + parts.join('/')
+        : '/' + rawType + '/' + parts.join('/');
+    const slug = parts.at(-1) as keyof typeof pages;
+    const communityPage = pages[slug];
+    return {
+      id: `doc:${url}`,
+      url,
+      title: communityPage ? communityPage.title : title,
+      cebTitle: communityPage?.cebTitle,
+      description: communityPage ? communityPage.description : description,
+      cebDescription: communityPage?.cebDescription,
+      type: communityPage ? 'tools' : type,
+      content,
+    };
+  }
+);
+
+const hubEntries: SearchEntry[] = [
+  {
+    id: 'hub:/map',
+    url: '/map',
+    title: 'Unified Siquijor Island Map',
+    cebTitle: 'Hiniusa nga mapa sa Siquijor',
+    description:
+      'Combine hospitals, RHUs, police, fire stations, ports, Siquijor Airport (IQR), schools, and waterways on one map with Find Nearest GPS.',
+    cebDescription:
+      'Hiniusa nga mapa sa mga ospital, RHU, pulis, bombero, pantalan, tugpahanan, eskwelahan, ug mga suba sa Siquijor.',
+    type: 'tools',
+    content:
+      'unified island map nearest gps hospital rhu police fire port airport school waterfall river waterway',
+  },
+  {
+    id: 'hub:/checklists',
+    url: '/checklists',
+    title: 'Interactive Service Checklists ("What to Bring")',
+    cebTitle: 'Mga checklist sa serbisyo (Unsay dad-on)',
+    description:
+      'Checkable, printable requirement checklists for PSA, passport, LTO, business permits, Senior/PWD IDs, DSWD AICS, and clearances.',
+    cebDescription:
+      'Ma-tsek ug ma-print nga listahan sa mga kinahanglanon para sa PSA, pasaporte, LTO, permiso sa negosyo, Senior/PWD ID, ug AICS.',
+    type: 'services',
+    content:
+      'checklist requirements bring psa birth certificate passport lto business permit dti bir senior pwd solo parent aics nbi police clearance amilyar rsbsa dumaguete',
+  },
+  {
+    id: 'hub:/readiness',
+    url: '/readiness',
+    title: 'Typhoon & Sea-Travel Readiness Hub',
+    cebTitle: 'Pagpangandam sa bagyo ug biyahe sa dagat',
+    description:
+      'Storm advisories (PAGASA & PCG), tap-to-call DRRMO/Coast Guard hotlines, port contacts, drainage map, and bilingual emergency go-bag checklist.',
+    cebDescription:
+      'Mga pahibalo sa bagyo (PAGASA ug PCG), hotline sa DRRMO ug Coast Guard, kontak sa pantalan, ug checklist sa emergency go-bag.',
+    type: 'tools',
+    content:
+      'typhoon storm bagyo pagasa pcg coast guard sea travel suspension ferry cancellation evacuation go bag readiness emergency drrmo',
+  },
+  {
+    id: 'hub:/verify',
+    url: '/verify',
+    title: 'Verify Siquijor Data & FOI Request Generator',
+    cebTitle: 'Tabang sa pag-verify sa datos ug FOI generator',
+    description:
+      'See per-municipality data gaps (barangay officials, ordinances, fares, infrastructure) and generate public document request letters.',
+    cebDescription:
+      'Tan-awa ang mga kulang nga datos sa matag lungsod ug paghimo og sulat alang sa pagpangayo og publikong dokumento.',
+    type: 'government',
+    content:
+      'verify volunteer data coverage gaps barangay officials ordinances foi public document request letter sangguniang bayan correction',
+  },
+  {
+    id: 'hub:/essentials',
+    url: '/essentials',
+    title: 'Island Essentials & Utilities Hub',
+    cebTitle: 'Mga batakang panginahanglan ug utility sa isla',
+    description:
+      'PROSIELCO electricity, Metro Siquijor Water District, public markets, hospitals, ports, and live OpenStreetMap searches for ATMs, pharmacies, fuel, and Wi-Fi.',
+    cebDescription:
+      'PROSIELCO, Metro Siquijor Water District, merkado, ospital, pantalan, ug pagpangita sa OSM alang sa ATM, botika, gasolina, ug Wi-Fi.',
+    type: 'services',
+    content:
+      'essentials utilities electricity prosielco water mswd atm bank pharmacy botika fuel gas station wifi coworking market',
+  },
+];
+
+// Individual records from community.json (scholarships, TESDA, ordinances, infrastructure, fares, events, markets, officials)
+const communityRecordEntries: SearchEntry[] = (
+  Object.entries(communityData.listings) as Array<
+    [
+      keyof typeof communityData.listings,
+      Array<{
+        id: string;
+        title: string;
+        town: string | null;
+        tag: string;
+        en: string;
+        ceb: string;
+        courses?: string[];
+        place?: string;
+        asOf?: string;
+      }>,
+    ]
+  >
+).flatMap(([slug, items]) => {
+  const page = pages[slug];
+  if (!page) return [];
+  return items.map(item => ({
+    id: `community:${slug}:${item.id}`,
+    url: `/${page.category}/${slug}?q=${encodeURIComponent(item.title)}`,
+    title: `${item.title} (${page.title})`,
+    cebTitle: `${item.title} (${page.cebTitle})`,
+    description: item.en,
+    cebDescription: item.ceb,
+    type: 'tools' as const,
+    municipality: item.town || undefined,
+    content: [
+      item.title,
+      item.town,
+      item.tag,
+      item.en,
+      item.ceb,
+      item.place,
+      item.asOf,
+      ...(item.courses || []),
+    ]
+      .filter(Boolean)
+      .join(' '),
+  }));
+});
+
+const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => ({
+  id: `ferry:${i}:${f.from}-${f.to}-${f.operator}`,
+  url: `/services/tourism/ferries?from=${encodeURIComponent(f.from)}&to=${encodeURIComponent(f.to)}`,
+  title: `${f.from} → ${f.to} · ${f.operator}`,
+  cebTitle: `${f.from} → ${f.to} · ${f.operator}`,
+  description: `Ferry schedule (${f.times.length} listed departure${f.times.length === 1 ? '' : 's'}): ${f.times.join(', ')}`,
+  cebDescription: `Iskedyul sa barko (${f.times.length} ka biyahe): ${f.times.join(', ')}`,
+  type: 'tools' as const,
+  content: `ferry barko port shipping ${f.from} ${f.to} ${f.operator} ${f.times.join(' ')}`,
+}));
+
+const facilityEntries: SearchEntry[] = facilitiesData.facilities.map(f => {
+  const path =
+    f.kind === 'hospital'
+      ? `/services/health/hospitals?municipality=${encodeURIComponent(f.municipality)}`
+      : f.kind === 'police-station'
+        ? `/services/public-safety/police-stations?municipality=${encodeURIComponent(f.municipality)}`
+        : `/gateways?municipality=${encodeURIComponent(f.municipality)}`;
+  return {
+    id: `facility:${f.id}`,
+    url: path,
+    title: f.name,
+    description: `${f.address || f.municipality} · ${f.contacts.map(c => c.value).join(' · ')}`,
+    type: 'facilities' as const,
+    municipality: f.municipality,
+    content: [
+      f.name,
+      f.kind,
+      f.municipality,
+      f.barangay,
+      f.address,
+      ...f.contacts.map(c => c.value),
+    ]
+      .filter(Boolean)
+      .join(' '),
+  };
+});
+
+const collegeEntries: SearchEntry[] = collegesData.colleges.map(c => ({
+  id: `college:${c.id}`,
+  url: `/services/education/colleges`,
+  title: c.name,
+  description: `${c.sector} higher education in ${c.municipality} · ${c.address || ''}`,
+  type: 'schools' as const,
+  municipality: c.municipality,
+  content: [
+    c.name,
+    c.shortName,
+    c.sector,
+    c.municipality,
+    c.address,
+    ...(c.programs || []).map(p =>
+      typeof p === 'string' ? p : (p as { name?: string }).name || ''
+    ),
+  ]
+    .filter(Boolean)
+    .join(' '),
+}));
+
+const officeEntries: SearchEntry[] = officesData.offices.map(o => ({
+  id: `office:${o.id}`,
+  url: `/data?dataset=offices&q=${encodeURIComponent(o.office)}`,
+  title: o.office,
+  description: [o.scope, o.address, ...o.phones, o.email]
+    .filter(Boolean)
+    .join(' · '),
+  type: 'offices' as const,
+  municipality: MUNICIPALITIES.find(m =>
+    `${o.scope} ${o.office}`.toLowerCase().includes(m.toLowerCase())
+  ),
+  content: [o.office, o.scope, o.address, o.official, ...o.phones, o.email]
+    .filter(Boolean)
+    .join(' '),
+}));
+
+const typedSchoolEntries: SearchEntry[] = schoolEntries.map((s, idx) => ({
+  id: `school:${idx}:${s.url}`,
+  ...s,
+  type: 'schools',
+}));
+
+const barangayEntries: SearchEntry[] = census.municipalities.flatMap(m =>
+  m.barangays.map(b => ({
+    id: `brgy:${b.psgc}`,
+    url: `/barangays?barangay=${encodeURIComponent(b.psgc)}`,
+    title: `Barangay ${b.name}, ${m.name}`,
+    description: `${b.classification} barangay in ${m.name} · 2024 population: ${b.population.toLocaleString('en-PH')} · PSGC ${b.psgc}`,
+    type: 'barangays' as const,
+    municipality: m.name,
+    content: `${b.name} ${m.name} barangay ${b.classification} ${b.psgc}`,
+  }))
+);
+
+const hotlineEntries: SearchEntry[] = hotlinesData.municipalDirectories.map(
+  m => ({
+    id: `hotline:${m.municipality}`,
+    url: `/hotlines?municipality=${encodeURIComponent(m.municipality)}`,
+    title: `${m.municipality} Emergency Hotlines`,
+    cebTitle: `Mga hotline sa emerhensiya sa ${m.municipality}`,
+    description: m.entries.map(e => e.office).join(' · '),
+    type: 'hotlines' as const,
+    municipality: m.municipality,
+    content: [
+      m.municipality,
+      'hotline emergency 911 fire police coast guard rhu mdrrmo',
+      ...m.entries.flatMap(e => [e.office, ...e.contactNumbers]),
+    ].join(' '),
+  })
+);
+
+export const ALL_SEARCH_ENTRIES: SearchEntry[] = [
+  ...hubEntries,
+  ...documentEntries,
+  ...hotlineEntries,
+  ...facilityEntries,
+  ...collegeEntries,
+  ...ferryRecordEntries,
+  ...communityRecordEntries,
+  ...officeEntries,
+  ...typedSchoolEntries,
+  ...barangayEntries,
+];
+
+export function runPortalSearch({
+  query,
+  typeFilter = '',
+  municipality = '',
+  bisaya = false,
+}: {
+  query: string;
+  typeFilter?: string;
+  municipality?: string;
+  bisaya?: boolean;
+}): SearchEntry[] {
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!words.length && !typeFilter && !municipality) return [];
+
+  return ALL_SEARCH_ENTRIES.map(e => ({
+    ...e,
+    title: bisaya && e.cebTitle ? e.cebTitle : e.title,
+    description: bisaya && e.cebDescription ? e.cebDescription : e.description,
+  }))
+    .filter(e => {
+      if (typeFilter && e.type !== typeFilter) return false;
+      const haystack = `${e.title} ${e.description} ${e.content}`.toLowerCase();
+      if (municipality) {
+        if (e.municipality) {
+          if (e.municipality !== municipality) return false;
+        } else if (!haystack.includes(municipality.toLowerCase())) {
+          return false;
+        }
+      }
+      if (!words.length) return true;
+      return words.every(w => {
+        if (haystack.includes(w)) return true;
+        const aliases = QUERY_ALIASES[w];
+        return aliases ? aliases.some(a => haystack.includes(a)) : false;
+      });
+    })
+    .sort((a, b) => {
+      const score = (item: SearchEntry) => {
+        const lowerTitle = item.title.toLowerCase();
+        let s = 0;
+        if (words.every(w => lowerTitle.includes(w))) s -= 10;
+        else if (words.some(w => lowerTitle.includes(w))) s -= 5;
+        if (
+          item.type === 'hotlines' ||
+          item.type === 'tools' ||
+          item.type === 'services'
+        ) {
+          s -= 2;
+        }
+        return s;
+      };
+      return score(a) - score(b);
+    });
+}

@@ -310,6 +310,31 @@ export default function Directory({ slug }: { slug: DirectoryKey }) {
             {copy('Contact a municipal office', 'Kontaka ang munisipyo')}
           </Link>
         )}
+        {slug === 'infrastructure' && (
+          <a
+            href="https://budget-bettersiquijor.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkStyle}
+          >
+            {copy(
+              'Explore 83 FY 2027 & 486 GAA (2020–2026) national budget projects on Budget BetterSiquijor',
+              'Susiha ang 83 ka proyekto sa 2027 ug 486 ka GAA (2020–2026) sa Budget BetterSiquijor'
+            )}{' '}
+            ↗
+          </a>
+        )}
+        {['barangay-officials', 'ordinances', 'infrastructure'].includes(
+          slug
+        ) && (
+          <Link className={linkStyle} to="/verify">
+            {copy(
+              'Help verify missing records / FOI letter helper',
+              'Tabangi sa pag-verify / FOI letter helper'
+            )}{' '}
+            →
+          </Link>
+        )}
       </div>
       {slug === 'events' && (
         <div

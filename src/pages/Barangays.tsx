@@ -1,4 +1,5 @@
 import { useLanguage } from '../hooks/useLanguage';
+import { useHomeArea } from '../hooks/useHomeArea';
 import Report from '../components/Report';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
@@ -10,6 +11,8 @@ import {
   Building2,
   ShieldCheck,
   Search as SearchIcon,
+  Bookmark,
+  BookmarkCheck,
 } from 'lucide-react';
 import census from '../../data/records/census.json';
 import schoolData from '../../data/derived/schools.json';
@@ -43,6 +46,7 @@ function normalizeName(value: string) {
 
 export default function Barangays() {
   const { copy } = useLanguage();
+  const { homeArea, setHomeArea } = useHomeArea();
   const [params, setParams] = useSearchParams();
   const q = (params.get('q') || '').slice(0, 120);
   const municipality = params.get('municipality') || '';
@@ -69,6 +73,11 @@ export default function Barangays() {
 
   const selected =
     allBarangays.find(b => b.psgc === selectedPsgc) || filtered[0] || null;
+
+  const isPinned =
+    Boolean(selected && homeArea) &&
+    homeArea?.barangayPsgc === selected?.psgc &&
+    homeArea?.municipality === selected?.municipality;
 
   function update(key: string, value: string) {
     const next = new URLSearchParams(params);
@@ -129,17 +138,44 @@ export default function Barangays() {
   return (
     <>
       <SEO
-        title="Barangay lookup hub (134 barangays)"
-        description="Search any of Siquijor’s 134 barangays to see 2024 census population, local schools, municipal hall contacts, and emergency hotlines in one place."
+        title={copy(
+          'Barangay lookup hub (134 barangays)',
+          'Pangita og barangay (134 ka barangay)'
+        )}
+        description={copy(
+          'Search any of Siquijor’s 134 barangays to see 2024 census population, local schools, municipal hall contacts, and emergency hotlines in one place.',
+          'Pangita og bisan unsang barangay sa 134 ka barangay sa Siquijor aron makita ang populasyon sa 2024, mga eskwelahan, kontak sa munisipyo, ug mga hotline sa emerhensiya.'
+        )}
       />
       <Section>
         <Breadcrumbs className="mb-8" />
-        <Heading>Barangay lookup hub</Heading>
+        <Heading>{copy('Barangay lookup hub', 'Pangita og barangay')}</Heading>
         <p className="text-gray-700 mb-6 max-w-3xl">
-          Search any of Siquijor’s <strong>134 barangays</strong> across all six
-          municipalities to view its 2024 census population, nearby schools,
-          municipal hall contacts, and local emergency hotlines in one place.
+          {copy(
+            'Search any of Siquijor’s 134 barangays across all six municipalities to view its 2024 census population, nearby schools, municipal hall contacts, and local emergency hotlines in one place.',
+            'Pangita sa 134 ka barangay sa tanang unom ka lungsod sa Siquijor aron makita ang populasyon sa 2024, mga eskwelahan, kontak sa munisipyo, ug mga hotline sa emerhensiya.'
+          )}
         </p>
+
+        {/* Quick jump to pinned barangay */}
+        {homeArea?.barangayPsgc && selected?.psgc !== homeArea.barangayPsgc && (
+          <div className="mb-4">
+            <button
+              type="button"
+              onClick={() => {
+                const next = new URLSearchParams();
+                next.set('municipality', homeArea.municipality);
+                next.set('barangay', homeArea.barangayPsgc);
+                setParams(next, { replace: true });
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-success-500 bg-success-50 px-3.5 py-1.5 text-xs font-semibold text-success-800 hover:bg-success-100"
+            >
+              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+              {copy('Jump to my barangay:', 'Adto sa akong barangay:')}{' '}
+              {homeArea.barangayName}, {homeArea.municipality}
+            </button>
+          </div>
+        )}
 
         {/* Search and municipality filter */}
         <div className="grid gap-4 md:grid-cols-2 max-w-3xl mb-6">
@@ -148,7 +184,7 @@ export default function Barangays() {
               htmlFor="brgy-hub-search"
               className="block text-sm font-medium mb-2"
             >
-              Find your barangay
+              {copy('Find your barangay', 'Pangitaa ang imong barangay')}
             </label>
             <div className="relative">
               <SearchIcon
@@ -161,7 +197,10 @@ export default function Barangays() {
                 value={q}
                 maxLength={120}
                 onChange={e => update('q', e.target.value)}
-                placeholder="e.g. Poblacion, Caipilan, San Antonio, Solangon"
+                placeholder={copy(
+                  'e.g. Poblacion, Caipilan, San Antonio, Solangon',
+                  'pananglitan: Poblacion, Caipilan, San Antonio, Solangon'
+                )}
                 className="w-full rounded-md border border-gray-300 bg-white pl-9 pr-3 py-3 text-sm"
               />
             </div>
@@ -171,7 +210,7 @@ export default function Barangays() {
               htmlFor="brgy-hub-town"
               className="block text-sm font-medium mb-2"
             >
-              Municipality
+              {copy('Municipality', 'Lungsod')}
             </label>
             <select
               id="brgy-hub-town"
@@ -185,10 +224,16 @@ export default function Barangays() {
               }}
               className="w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm"
             >
-              <option value="">All six municipalities (134 barangays)</option>
+              <option value="">
+                {copy(
+                  'All six municipalities (134 barangays)',
+                  'Tanang unom ka lungsod (134 ka barangay)'
+                )}
+              </option>
               {census.municipalities.map(m => (
                 <option key={m.psgc} value={m.name}>
-                  {m.name} ({m.barangayCount} barangays)
+                  {m.name} ({m.barangayCount} {copy('barangays', 'ka barangay')}
+                  )
                 </option>
               ))}
             </select>
@@ -200,7 +245,10 @@ export default function Barangays() {
           <div className="rounded-lg border border-gray-300 bg-white overflow-hidden">
             <div className="bg-gray-50 border-b border-gray-200 px-4 py-3 flex items-center justify-between">
               <p className="text-sm font-medium text-gray-800" role="status">
-                {filtered.length} of {allBarangays.length} barangays
+                {copy(
+                  `${filtered.length} of ${allBarangays.length} barangays`,
+                  `${filtered.length} sa ${allBarangays.length} ka barangay`
+                )}
               </p>
               {q || municipality ? (
                 <button
@@ -208,7 +256,7 @@ export default function Barangays() {
                   onClick={() => setParams({}, { replace: true })}
                   className="text-xs text-primary-700 underline"
                 >
-                  Clear
+                  {copy('Clear', 'Hawani')}
                 </button>
               ) : null}
             </div>
@@ -244,7 +292,10 @@ export default function Barangays() {
               })}
               {filtered.length === 0 ? (
                 <li className="p-6 text-sm text-gray-600 text-center">
-                  No barangays match your search.
+                  {copy(
+                    'No barangays match your search.',
+                    'Walay barangay nga mitugma sa imong gipangita.'
+                  )}
                 </li>
               ) : null}
             </ul>
@@ -253,17 +304,49 @@ export default function Barangays() {
           {/* Right: unified barangay profile */}
           {selected ? (
             <article className="rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-white p-6 space-y-6">
-              <div>
-                <p className="text-xs font-medium text-primary-700 uppercase tracking-wide">
-                  Municipality of {selected.municipality} ·{' '}
-                  {selected.classification} barangay
-                </p>
-                <h2 className="text-2xl font-bold text-gray-900 mt-1">
-                  Barangay {selected.name}
-                </h2>
-                <p className="text-xs font-mono text-gray-600 mt-1">
-                  PSGC: {selected.psgc}
-                </p>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p className="text-xs font-medium text-primary-700 uppercase tracking-wide">
+                    {copy(
+                      `Municipality of ${selected.municipality}`,
+                      `Lungsod sa ${selected.municipality}`
+                    )}{' '}
+                    · {selected.classification} barangay
+                  </p>
+                  <h2 className="text-2xl font-bold text-gray-900 mt-1">
+                    Barangay {selected.name}
+                  </h2>
+                  <p className="text-xs font-mono text-gray-600 mt-1">
+                    PSGC: {selected.psgc}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHomeArea({
+                      municipality: selected.municipality,
+                      barangayPsgc: selected.psgc,
+                      barangayName: selected.name,
+                    })
+                  }
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold transition-colors ${
+                    isPinned
+                      ? 'border-success-500 bg-success-50 text-success-800'
+                      : 'border-primary-300 bg-white text-primary-700 hover:bg-primary-50'
+                  }`}
+                >
+                  {isPinned ? (
+                    <>
+                      <BookmarkCheck className="w-4 h-4" aria-hidden="true" />
+                      {copy('Pinned as my barangay', 'Gi-pin nga barangay')}
+                    </>
+                  ) : (
+                    <>
+                      <Bookmark className="w-4 h-4" aria-hidden="true" />
+                      {copy('Pin as my barangay', 'I-pin isip akong barangay')}
+                    </>
+                  )}
+                </button>
               </div>
 
               {/* Population card */}
@@ -271,7 +354,7 @@ export default function Barangays() {
                 <div className="rounded-md bg-primary-50 border border-primary-200 p-4">
                   <p className="text-xs font-medium text-primary-800 flex items-center gap-1.5">
                     <Users className="w-4 h-4" aria-hidden="true" />
-                    2024 Census Population
+                    {copy('2024 Census Population', 'Populasyon sa 2024')}
                   </p>
                   <p className="text-2xl font-bold text-primary-900 mt-1">
                     {fmt(selected.population)}
@@ -281,7 +364,7 @@ export default function Barangays() {
                       (selected.population / selected.municipalityPopulation) *
                       100
                     ).toFixed(1)}
-                    % of {selected.municipality} (
+                    % {copy('of', 'sa')} {selected.municipality} (
                     {fmt(selected.municipalityPopulation)})
                   </p>
                 </div>
@@ -291,17 +374,22 @@ export default function Barangays() {
                       className="w-4 h-4 text-primary-600"
                       aria-hidden="true"
                     />
-                    Municipality Profile
+                    {copy('Municipality Profile', 'Detalye sa Lungsod')}
                   </p>
                   <p className="text-base font-semibold text-gray-900 mt-1">
                     {selected.municipality} (
-                    {selected.municipalityBarangayCount} barangays)
+                    {selected.municipalityBarangayCount}{' '}
+                    {copy('barangays', 'ka barangay')})
                   </p>
                   <Link
                     to={`/government/municipalities/${selected.municipalitySlug}`}
                     className="text-xs text-primary-700 underline inline-block mt-1"
                   >
-                    View full municipality page →
+                    {copy(
+                      'View full municipality page',
+                      'Tan-awa ang tibuok panid sa lungsod'
+                    )}{' '}
+                    →
                   </Link>
                 </div>
               </div>
@@ -333,6 +421,7 @@ export default function Barangays() {
                   }
                 />
               </div>
+
               {/* Schools in this barangay */}
               <section className="border-t border-gray-200 pt-5">
                 <h3 className="text-base font-semibold text-gray-900 flex items-center gap-2 mb-3">
@@ -340,7 +429,10 @@ export default function Barangays() {
                     className="w-5 h-5 text-primary-600"
                     aria-hidden="true"
                   />
-                  Schools in {selected.name}
+                  {copy(
+                    `Schools in ${selected.name}`,
+                    `Mga eskwelahan sa ${selected.name}`
+                  )}
                 </h3>
                 {relatedSchools.exact.length > 0 ? (
                   <ul className="space-y-2 mb-3">
@@ -362,24 +454,28 @@ export default function Barangays() {
                           to={`/services/education/find-school?municipality=${encodeURIComponent(selected.municipality)}&q=${encodeURIComponent(s.name)}`}
                           className="text-xs text-primary-700 underline font-medium"
                         >
-                          Details &amp; map
+                          {copy('Details & map', 'Detalye ug mapa')}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 ) : (
                   <p className="text-sm text-gray-600 mb-3">
-                    No DepEd school in the directory lists Barangay{' '}
-                    {selected.name} directly. Check nearby schools in{' '}
-                    {selected.municipality}.
+                    {copy(
+                      `No DepEd school in the directory lists Barangay ${selected.name} directly. Check nearby schools in ${selected.municipality}.`,
+                      `Walay eskwelahan sa DepEd sa direktoryo nga direktang naglista sa Barangay ${selected.name}. Tan-awa ang mga duol nga eskwelahan sa ${selected.municipality}.`
+                    )}
                   </p>
                 )}
                 <Link
                   to={`/services/education/find-school?municipality=${encodeURIComponent(selected.municipality)}`}
                   className="text-sm text-primary-700 underline font-medium"
                 >
-                  Browse all {relatedSchools.townCount} schools in{' '}
-                  {selected.municipality} →
+                  {copy(
+                    `Browse all ${relatedSchools.townCount} schools in ${selected.municipality}`,
+                    `Tan-awa ang tanang ${relatedSchools.townCount} ka eskwelahan sa ${selected.municipality}`
+                  )}{' '}
+                  →
                 </Link>
               </section>
 
@@ -390,7 +486,10 @@ export default function Barangays() {
                     className="w-5 h-5 text-primary-600"
                     aria-hidden="true"
                   />
-                  Municipal office contacts ({selected.municipality})
+                  {copy(
+                    `Municipal office contacts (${selected.municipality})`,
+                    `Kontak sa opisina sa munisipyo (${selected.municipality})`
+                  )}
                 </h3>
                 {townOffices.length > 0 ? (
                   <ul className="space-y-2.5 text-sm">
@@ -429,12 +528,15 @@ export default function Barangays() {
                   </ul>
                 ) : (
                   <p className="text-sm text-gray-600">
-                    See the{' '}
+                    {copy('See the ', 'Tan-awa ang ')}
                     <Link
                       to="/government/departments/office-directory"
                       className="text-primary-700 underline"
                     >
-                      provincial and municipal office directory
+                      {copy(
+                        'provincial and municipal office directory',
+                        'direktoryo sa mga opisina sa probinsya ug munisipyo'
+                      )}
                     </Link>
                     .
                   </p>
@@ -448,7 +550,10 @@ export default function Barangays() {
                     className="w-5 h-5 text-primary-600"
                     aria-hidden="true"
                   />
-                  Emergency hotlines ({selected.municipality})
+                  {copy(
+                    `Emergency hotlines (${selected.municipality})`,
+                    `Mga hotline sa emerhensiya (${selected.municipality})`
+                  )}
                 </h3>
                 {townHotlines ? (
                   <div className="space-y-2 text-sm">
@@ -483,7 +588,10 @@ export default function Barangays() {
                     </dl>
                     {townPolice ? (
                       <p className="text-xs text-gray-600 pt-1">
-                        Municipal police station:{' '}
+                        {copy(
+                          'Municipal police station:',
+                          'Estasyon sa pulis sa munisipyo:'
+                        )}{' '}
                         <Link
                           to={`/services/public-safety/police-stations?municipality=${encodeURIComponent(selected.municipality)}`}
                           className="text-primary-700 underline"
@@ -497,7 +605,11 @@ export default function Barangays() {
                         to={`/hotlines?municipality=${encodeURIComponent(selected.municipality)}`}
                         className="text-sm text-primary-700 underline font-medium"
                       >
-                        Open printable {selected.municipality} emergency card →
+                        {copy(
+                          `Open printable ${selected.municipality} emergency card`,
+                          `Ablihi ang ma-print nga kard sa emerhensiya sa ${selected.municipality}`
+                        )}{' '}
+                        →
                       </Link>
                     </div>
                   </div>

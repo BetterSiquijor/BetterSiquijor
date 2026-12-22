@@ -1,0 +1,377 @@
+import { useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { Layers, MapPin } from 'lucide-react';
+import facilitiesData from '../../data/records/facilities.json';
+import facilityOsm from '../../data/records/facility-osm.json';
+import schoolData from '../../data/derived/schools.json';
+import educationOsm from '../../data/derived/education-osm.json';
+import waterwaysOsm from '../../data/derived/waterways-osm.json';
+import { useLanguage } from '../hooks/useLanguage';
+import { useHomeArea } from '../hooks/useHomeArea';
+import SEO from '../components/SEO';
+import Section from '../components/ui/Section';
+import Breadcrumbs from '../components/ui/Breadcrumbs';
+import { Heading } from '../components/ui/Heading';
+import FacilityMap, { type FacilityMapPin } from '../components/FacilityMap';
+
+type LayerId = 'health' | 'safety' | 'gateways' | 'schools' | 'waterways';
+
+type OsmCoord = {
+  lat: number;
+  lon: number;
+  osmId: string;
+  osmName: string;
+  osmUrl: string;
+  googleMapsUrl: string;
+};
+
+const MUNICIPALITIES = [
+  'Enrique Villanueva',
+  'Larena',
+  'Lazi',
+  'Maria',
+  'San Juan',
+  'Siquijor',
+];
+
+const LAYER_META: {
+  id: LayerId;
+  en: string;
+  ceb: string;
+  color: string;
+  to: string;
+}[] = [
+  {
+    id: 'health',
+    en: 'Hospitals & RHUs',
+    ceb: 'Mga ospital ug RHU',
+    color: '#0f766e',
+    to: '/services/health/hospitals',
+  },
+  {
+    id: 'safety',
+    en: 'Police & Fire',
+    ceb: 'Pulis ug Bombero',
+    color: '#dc2626',
+    to: '/services/public-safety/police-stations',
+  },
+  {
+    id: 'gateways',
+    en: 'Ports & Airport',
+    ceb: 'Pantalan ug Tugpahanan',
+    color: '#b45309',
+    to: '/gateways',
+  },
+  {
+    id: 'schools',
+    en: 'Schools (OSM)',
+    ceb: 'Mga eskwelahan (OSM)',
+    color: '#7c3aed',
+    to: '/services/education/find-school',
+  },
+  {
+    id: 'waterways',
+    en: 'Named Waterways & Falls',
+    ceb: 'Mga suba ug busay',
+    color: '#0284c7',
+    to: '/waterways',
+  },
+];
+
+const osmById = facilityOsm.byId as Record<string, OsmCoord>;
+const schoolsOsmById = educationOsm.schoolsById as Record<
+  string,
+  {
+    lat: number;
+    lon: number;
+    osmId: string;
+    osmName: string;
+    osmUrl: string;
+    googleMapsUrl: string;
+  }
+>;
+
+function buildAllLayerPins(): Record<LayerId, FacilityMapPin[]> {
+  const health: FacilityMapPin[] = [];
+  const safety: FacilityMapPin[] = [];
+  const gateways: FacilityMapPin[] = [];
+
+  const facilityById = new Map(facilitiesData.facilities.map(f => [f.id, f]));
+
+  const inferTown = (id: string) => {
+    const f = facilityById.get(id);
+    if (f) return f.municipality;
+    if (id.includes('enrique-villanueva')) return 'Enrique Villanueva';
+    if (id.includes('san-juan')) return 'San Juan';
+    if (id.includes('larena')) return 'Larena';
+    if (id.includes('lazi')) return 'Lazi';
+    if (id.includes('maria')) return 'Maria';
+    return 'Siquijor';
+  };
+
+  for (const [id, coord] of Object.entries(osmById)) {
+    const rec = facilityById.get(id);
+    const municipality = inferTown(id);
+    if (id.includes('hospital') || id.startsWith('rhu-')) {
+      health.push({
+        id: `health-${id}`,
+        targetId: id,
+        name: rec?.name || coord.osmName,
+        municipality,
+        badgeLabel: id.startsWith('rhu-') ? 'Rural Health Unit' : 'Hospital',
+        subtitle: rec?.address || `${municipality}, Siquijor`,
+        color: '#0f766e',
+        ...coord,
+      });
+    } else if (id.includes('police') || id.startsWith('fire-')) {
+      safety.push({
+        id: `safety-${id}`,
+        targetId: id,
+        name: rec?.name || coord.osmName,
+        municipality,
+        badgeLabel: id.startsWith('fire-') ? 'Fire Station (BFP)' : 'Police',
+        subtitle: rec?.address || `${municipality}, Siquijor`,
+        color: '#dc2626',
+        ...coord,
+      });
+    } else if (id.startsWith('port-') || id.startsWith('airport-')) {
+      gateways.push({
+        id: `gateway-${id}`,
+        targetId: id,
+        name: rec?.name || coord.osmName,
+        municipality,
+        badgeLabel: id.startsWith('airport-') ? 'Airport (IQR)' : 'Seaport',
+        subtitle: rec?.address || `${municipality}, Siquijor`,
+        color: '#b45309',
+        ...coord,
+      });
+    }
+  }
+
+  const schools: FacilityMapPin[] = [];
+  for (const s of schoolData.schools) {
+    const coord = schoolsOsmById[s.id];
+    if (!coord) continue;
+    schools.push({
+      id: `school-${s.id}`,
+      targetId: s.id,
+      name: s.name,
+      municipality: s.municipality,
+      badgeLabel: `${s.sector} · ${s.levels.join(' / ')}`,
+      subtitle: `${s.barangay ? `Barangay ${s.barangay}, ` : ''}${s.municipality}`,
+      color: '#7c3aed',
+      lat: coord.lat,
+      lon: coord.lon,
+      osmId: coord.osmId,
+      osmName: coord.osmName,
+      osmUrl: coord.osmUrl,
+      googleMapsUrl: coord.googleMapsUrl,
+    });
+  }
+
+  const waterways: FacilityMapPin[] = waterwaysOsm.namedFeatures.map(w => ({
+    id: `water-${w.id}`,
+    targetId: w.id,
+    name: w.name,
+    municipality: w.municipality || 'Siquijor',
+    badgeLabel: w.category,
+    subtitle: `${w.barangay ? `Barangay ${w.barangay}, ` : ''}${w.municipality || 'Siquijor'}`,
+    color: '#0284c7',
+    lat: w.lat,
+    lon: w.lon,
+    osmId: w.osmId,
+    osmName: w.name,
+    osmUrl: w.osmUrl,
+    googleMapsUrl: w.googleMapsUrl,
+  }));
+
+  return { health, safety, gateways, schools, waterways };
+}
+
+const ALL_LAYERS = buildAllLayerPins();
+
+export default function IslandMap() {
+  const { copy } = useLanguage();
+  const { homeArea } = useHomeArea();
+  const [params, setParams] = useSearchParams();
+  const municipality = params.get('municipality') || '';
+  const [activeLayers, setActiveLayers] = useState<Record<LayerId, boolean>>({
+    health: true,
+    safety: true,
+    gateways: true,
+    schools: false,
+    waterways: false,
+  });
+
+  function toggleLayer(id: LayerId) {
+    setActiveLayers(prev => ({ ...prev, [id]: !prev[id] }));
+  }
+
+  function setTown(town: string) {
+    const next = new URLSearchParams(params);
+    if (town) next.set('municipality', town);
+    else next.delete('municipality');
+    setParams(next, { replace: true });
+  }
+
+  const visiblePins = useMemo(() => {
+    const out: FacilityMapPin[] = [];
+    for (const meta of LAYER_META) {
+      if (!activeLayers[meta.id]) continue;
+      for (const pin of ALL_LAYERS[meta.id]) {
+        if (!municipality || pin.municipality === municipality) {
+          out.push(pin);
+        }
+      }
+    }
+    return out;
+  }, [activeLayers, municipality]);
+
+  return (
+    <>
+      <SEO
+        title={copy(
+          'Unified Siquijor Island Map',
+          'Hiniusa nga mapa sa Siquijor'
+        )}
+        description={copy(
+          'Explore hospitals, Rural Health Units, police and fire stations, seaports, Siquijor Airport (IQR), schools, and waterways together on one interactive OpenStreetMap.',
+          'Tan-awa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan (IQR), eskwelahan, ug mga suba sa Siquijor.'
+        )}
+      />
+      <main>
+        <Section>
+          <Breadcrumbs className="mb-8" />
+          <Heading>
+            {copy(
+              'Unified Siquijor Island Map',
+              'Hiniusa nga mapa sa Siquijor'
+            )}
+          </Heading>
+          <p className="text-gray-700 mb-6 max-w-3xl">
+            {copy(
+              'Combine emergency health facilities, police and fire stations, seaports, Siquijor Airport (IQR), mapped schools, and named waterways/waterfalls on one island map. Use “Find nearest to me” to measure straight-line distance from your current location.',
+              'Ihiusa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan, eskwelahan, ug mga suba/busay. Gamita ang “Pangitaa ang pinakaduol” aron makita ang pinakaduol kanimo.'
+            )}
+          </p>
+
+          {/* Layer toggles + Municipality filter */}
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 mb-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm font-semibold text-gray-900 flex items-center gap-2">
+                <Layers
+                  className="w-4 h-4 text-primary-600"
+                  aria-hidden="true"
+                />
+                {copy('Map layers', 'Mga layer sa mapa')}
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {homeArea && municipality !== homeArea.municipality && (
+                  <button
+                    type="button"
+                    onClick={() => setTown(homeArea.municipality)}
+                    className="inline-flex items-center gap-1 rounded-full border border-success-500 bg-success-50 px-3 py-1 text-xs font-semibold text-success-800 hover:bg-success-100"
+                  >
+                    <MapPin className="w-3 h-3" aria-hidden="true" />
+                    {homeArea.municipality}
+                  </button>
+                )}
+                <label htmlFor="island-map-town" className="sr-only">
+                  {copy('Filter by municipality', 'Pili og lungsod')}
+                </label>
+                <select
+                  id="island-map-town"
+                  value={municipality}
+                  onChange={e => setTown(e.target.value)}
+                  className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium"
+                >
+                  <option value="">
+                    {copy('All six municipalities', 'Tanang unom ka lungsod')}
+                  </option>
+                  {MUNICIPALITIES.map(m => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label={copy('Toggle map layers', 'Pilia ang mga layer')}
+            >
+              {LAYER_META.map(layer => {
+                const count = ALL_LAYERS[layer.id].filter(
+                  p => !municipality || p.municipality === municipality
+                ).length;
+                const on = activeLayers[layer.id];
+                return (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => toggleLayer(layer.id)}
+                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      on
+                        ? 'bg-gray-900 text-white border-gray-900'
+                        : 'bg-white text-gray-800 border-gray-300 hover:bg-gray-100'
+                    }`}
+                  >
+                    <span
+                      className="w-2.5 h-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: layer.color }}
+                      aria-hidden="true"
+                    />
+                    <span>{copy(layer.en, layer.ceb)}</span>
+                    <span className="opacity-80 tabular-nums">({count})</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <FacilityMap
+            title={copy(
+              'Siquijor OpenStreetMap — Combined Public Layers',
+              'OpenStreetMap sa Siquijor — Hiniusa nga mga Layer'
+            )}
+            itemLabel={copy('places', 'ka lugar')}
+            pins={visiblePins}
+            totalFilteredCount={visiblePins.length}
+          />
+
+          {/* Links to detailed directories */}
+          <div className="border-t border-gray-200 pt-6">
+            <h2 className="text-base font-bold text-gray-900 mb-3">
+              {copy(
+                'Open full directories by layer',
+                'Ablihi ang kompletong direktoryo matag layer'
+              )}
+            </h2>
+            <div className="flex flex-wrap gap-4 text-sm font-medium">
+              {LAYER_META.map(layer => (
+                <Link
+                  key={layer.id}
+                  to={layer.to}
+                  className="text-primary-700 underline inline-flex items-center gap-1.5"
+                >
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: layer.color }}
+                    aria-hidden="true"
+                  />
+                  {copy(layer.en, layer.ceb)} →
+                </Link>
+              ))}
+              <Link to="/hotlines" className="text-primary-700 underline">
+                {copy('Emergency Hotlines', 'Mga hotline sa emerhensiya')} →
+              </Link>
+            </div>
+          </div>
+        </Section>
+      </main>
+    </>
+  );
+}

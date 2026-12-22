@@ -1,11 +1,21 @@
+import { useState } from 'react';
+import { Calculator, MapPin, TrendingUp } from 'lucide-react';
 import { useClock } from '../../hooks/useClock';
 import { formatScheduleTime } from '../../lib/formatTime';
 import { useFilters } from '../../hooks/useFilters';
+import { useHomeArea } from '../../hooks/useHomeArea';
 import { Link } from 'react-router';
 import { power } from '../../../data/records/community.json';
 import { municipalities } from '../../../data/records/census.json';
 import { useLanguage } from '../../hooks/useLanguage';
-import { Select, FilterBar, Evidence, Phone, linkStyle } from './Controls';
+import {
+  Select,
+  FilterBar,
+  Evidence,
+  Phone,
+  linkStyle,
+  inputStyle,
+} from './Controls';
 import Report from '../Report';
 
 type Notice = {
@@ -20,10 +30,30 @@ type Notice = {
   sourceIds: string[];
 };
 
+const KWH_PRESETS = [
+  { kwh: 50, en: '50 kWh (light)', ceb: '50 kWh (gamay)' },
+  { kwh: 150, en: '150 kWh (typical home)', ceb: '150 kWh (kasagarang balay)' },
+  { kwh: 300, en: '300 kWh (home + AC)', ceb: '300 kWh (balay + AC)' },
+  { kwh: 500, en: '500 kWh (small shop)', ceb: '500 kWh (gamayng tindahan)' },
+];
+
+const fmtPeso = (value: number) =>
+  '₱' +
+  value.toLocaleString('en-PH', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
 export default function Power() {
-  const { copy } = useLanguage();
+  const { copy, label } = useLanguage();
   const { get, set, reset } = useFilters();
+  const { homeArea } = useHomeArea();
   const now = useClock();
+  const [kwhInput, setKwhInput] = useState('150');
+  const [selectedChartMonth, setSelectedChartMonth] = useState<string | null>(
+    null
+  );
+
   const town = municipalities.find(m => m.name === get('town'));
   const notices: Notice[] = power.notices;
   const relevant = notices.filter(
@@ -38,8 +68,64 @@ export default function Power() {
   const history = relevant
     .filter(n => !pending(n))
     .sort((a, b) => b.date.localeCompare(a.date));
+
   const rateClass = Math.max(0, power.classes.indexOf(get('class')));
+  const rateClassName = power.classes[rateClass];
   const rows = [...power.months].sort((a, b) => b.month.localeCompare(a.month));
+  const chronological = [...rows].reverse();
+
+  // Trend chart math
+  const points = chronological.map(m => ({
+    month: m.month,
+    rate: Number(m.rates[rateClass]),
+    raw: m.rates[rateClass],
+  }));
+  const ratesOnly = points.map(p => p.rate);
+  const minRate = Math.min(...ratesOnly);
+  const maxRate = Math.max(...ratesOnly);
+  const latest = rows[0];
+  const prev = rows[1];
+  const latestRateNum = Number(latest?.rates[rateClass] || 0);
+  const prevRateNum = prev ? Number(prev.rates[rateClass]) : null;
+  const activePoint =
+    points.find(p => p.month === selectedChartMonth) || points.at(-1)!;
+
+  // Bill estimator math
+  const parsedKwh = Number(kwhInput);
+  const validKwh =
+    Number.isFinite(parsedKwh) && parsedKwh >= 0
+      ? Math.min(parsedKwh, 100000)
+      : 0;
+  const estimatedBill = validKwh * latestRateNum;
+  const prevEstimatedBill =
+    prevRateNum !== null ? validKwh * prevRateNum : null;
+  const billDelta =
+    prevEstimatedBill !== null ? estimatedBill - prevEstimatedBill : null;
+
+  // SVG coordinates
+  const svgW = 640;
+  const svgH = 190;
+  const padX = 36;
+  const padY = 24;
+  const plotW = svgW - padX * 2;
+  const plotH = svgH - padY * 2;
+  const span = Math.max(maxRate - minRate, 0.05);
+  const coords = points.map((p, idx) => {
+    const x =
+      points.length > 1
+        ? padX + (idx / (points.length - 1)) * plotW
+        : padX + plotW / 2;
+    const y = padY + plotH - ((p.rate - minRate) / span) * plotH;
+    return { ...p, x, y };
+  });
+  const polylinePoints = coords.map(c => `${c.x},${c.y}`).join(' ');
+  const areaPath =
+    coords.length > 0
+      ? `M ${coords[0].x} ${padY + plotH} ` +
+        coords.map(c => `L ${c.x} ${c.y}`).join(' ') +
+        ` L ${coords[coords.length - 1].x} ${padY + plotH} Z`
+      : '';
+
   function notice(n: Notice) {
     return (
       <article
@@ -66,11 +152,27 @@ export default function Power() {
       </article>
     );
   }
+
   return (
     <>
       <h2 className="text-xl font-bold mb-3">
         {copy('Scheduled interruptions', 'Iskedyul sa brownout')}
       </h2>
+      {homeArea && town?.name !== homeArea.municipality && (
+        <div className="mb-3">
+          <button
+            type="button"
+            onClick={() => set('town', homeArea.municipality, ['barangay'])}
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary-300 bg-primary-50 px-3 py-1.5 text-xs font-medium text-primary-800 hover:bg-primary-100"
+          >
+            <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+            {copy(
+              `Filter to my town (${homeArea.municipality})`,
+              `Ipakita ang akong lungsod (${homeArea.municipality})`
+            )}
+          </button>
+        </div>
+      )}
       <FilterBar reset={reset}>
         <Select
           label={copy('Municipality', 'Lungsod')}
@@ -120,18 +222,256 @@ export default function Power() {
           {history.map(notice)}
         </div>
       </details>
+
+      {/* Power rates + Bill Estimator + Trend Chart */}
       <div className="border-t border-gray-200 pt-6 mt-6 flex flex-wrap items-center justify-between gap-4">
         <h2 className="text-xl font-bold">
           {copy('Power rates per kWh', 'Presyo sa kuryente matag kWh')}
         </h2>
         <Select
           label={copy('Customer class', 'Klase sa konsumidor')}
-          value={power.classes[rateClass]}
+          value={rateClassName}
           options={power.classes}
           onChange={v => set('class', v)}
         />
       </div>
-      <p className="my-3 text-sm text-gray-700">
+
+      {/* Interactive Bill Estimator */}
+      <section
+        aria-labelledby="bill-estimator-heading"
+        className="mt-4 rounded-lg border border-primary-200 bg-primary-50/60 p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3
+            id="bill-estimator-heading"
+            className="text-base font-bold text-gray-900 flex items-center gap-2"
+          >
+            <Calculator
+              className="w-4 h-4 text-primary-700"
+              aria-hidden="true"
+            />
+            {copy(
+              'Monthly PROSIELCO bill estimator',
+              'Banabana sa binulan nga bayranan sa PROSIELCO'
+            )}
+          </h3>
+          <span className="text-xs font-medium text-primary-800 bg-white border border-primary-200 rounded-full px-2.5 py-0.5 tabular-nums">
+            {label(rateClassName)} · {latest?.month}: ₱
+            {latest?.rates[rateClass]}/kWh
+          </span>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-[1fr_1.3fr] items-start">
+          <div>
+            <label
+              htmlFor="prosielco-kwh"
+              className="block text-sm font-medium text-gray-800"
+            >
+              {copy(
+                'Monthly usage (kWh on your meter or previous bill)',
+                'Binulan nga konsumo (kWh sa metro o miaging bill)'
+              )}
+              <input
+                id="prosielco-kwh"
+                type="number"
+                min={0}
+                max={100000}
+                step={1}
+                inputMode="decimal"
+                value={kwhInput}
+                onChange={e => setKwhInput(e.target.value)}
+                className={inputStyle}
+              />
+            </label>
+            <div className="flex flex-wrap gap-1.5 mt-2.5">
+              {KWH_PRESETS.map(p => (
+                <button
+                  key={p.kwh}
+                  type="button"
+                  onClick={() => setKwhInput(String(p.kwh))}
+                  className={`rounded-full px-2.5 py-1 text-xs font-medium border transition-colors ${
+                    validKwh === p.kwh
+                      ? 'bg-primary-600 text-white border-primary-600'
+                      : 'bg-white text-primary-800 border-primary-200 hover:bg-primary-100'
+                  }`}
+                >
+                  {copy(p.en, p.ceb)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-md bg-white border border-primary-200 p-4 space-y-2 tabular-nums">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-sm text-gray-700">
+                {copy(
+                  `Estimated charge (${latest?.month})`,
+                  `Banabana nga bayranan (${latest?.month})`
+                )}
+              </span>
+              <span className="text-2xl font-bold text-primary-900">
+                {fmtPeso(estimatedBill)}
+              </span>
+            </div>
+            {billDelta !== null && prev && (
+              <p className="text-xs text-gray-700">
+                {billDelta >= 0 ? '+' : ''}
+                {fmtPeso(billDelta)}{' '}
+                {copy(
+                  `compared to ${prev.month} (₱${prev.rates[rateClass]}/kWh)`,
+                  `itandi sa ${prev.month} (₱${prev.rates[rateClass]}/kWh)`
+                )}
+              </p>
+            )}
+            <p className="text-xs text-gray-600 pt-1 border-t border-gray-100">
+              {copy(
+                `At ${validKwh} kWh across ${points[0]?.month}–${latest?.month}, monthly estimates ranged from ${fmtPeso(validKwh * minRate)} to ${fmtPeso(validKwh * maxRate)}. Actual bills may differ due to fixed metering charges, lifeline subsidies, senior discounts, or VAT.`,
+                `Sa ${validKwh} kWh gikan ${points[0]?.month}–${latest?.month}, ang banabana kay ${fmtPeso(validKwh * minRate)} hangtod ${fmtPeso(validKwh * maxRate)}. Posibleng lahi ang aktuwal nga bill tungod sa fixed charge, lifeline subsidy, diskwento sa senior, o VAT.`
+              )}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Rate Trend Chart */}
+      <section
+        aria-labelledby="rate-trend-heading"
+        className="mt-5 rounded-lg border border-gray-200 bg-white p-5"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <h3
+              id="rate-trend-heading"
+              className="text-base font-bold text-gray-900 flex items-center gap-2"
+            >
+              <TrendingUp
+                className="w-4 h-4 text-primary-600"
+                aria-hidden="true"
+              />
+              {copy(
+                `Rate trend — ${label(rateClassName)}`,
+                `Dagan sa presyo — ${label(rateClassName)}`
+              )}
+            </h3>
+            <p className="text-xs text-gray-600 mt-0.5">
+              {copy(
+                'Select any month to inspect the exact published ₱/kWh rate.',
+                'Pilia ang bisan unsang bulan aron makita ang eksaktong presyo matag kWh.'
+              )}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 text-xs tabular-nums">
+            <span className="text-gray-700">
+              {copy('Low', 'Kinubsan')}: <strong>₱{minRate.toFixed(4)}</strong>
+            </span>
+            <span className="text-gray-700">
+              {copy('High', 'Kinatas-an')}:{' '}
+              <strong>₱{maxRate.toFixed(4)}</strong>
+            </span>
+            <span className="text-primary-800 font-semibold">
+              {activePoint.month}: ₱{activePoint.raw}/kWh
+            </span>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <svg
+            viewBox={`0 0 ${svgW} ${svgH}`}
+            className="w-full min-w-[460px] h-44"
+            role="img"
+            aria-label={copy(
+              `PROSIELCO monthly rate trend for ${rateClassName} from ${points[0]?.month} to ${latest?.month}`,
+              `Binulan nga presyo sa PROSIELCO para sa ${label(rateClassName)} gikan ${points[0]?.month} hangtod ${latest?.month}`
+            )}
+          >
+            <line
+              x1={padX}
+              y1={padY}
+              x2={svgW - padX}
+              y2={padY}
+              stroke="#e9ecef"
+              strokeDasharray="3 3"
+            />
+            <line
+              x1={padX}
+              y1={padY + plotH / 2}
+              x2={svgW - padX}
+              y2={padY + plotH / 2}
+              stroke="#e9ecef"
+              strokeDasharray="3 3"
+            />
+            <line
+              x1={padX}
+              y1={padY + plotH}
+              x2={svgW - padX}
+              y2={padY + plotH}
+              stroke="#dee2e6"
+            />
+            {areaPath && (
+              <path d={areaPath} fill="#0066eb" fillOpacity="0.08" />
+            )}
+            {polylinePoints && (
+              <polyline
+                fill="none"
+                stroke="#0066eb"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                points={polylinePoints}
+              />
+            )}
+            {coords.map(c => {
+              const active = c.month === activePoint.month;
+              return (
+                <g key={c.month}>
+                  <circle
+                    cx={c.x}
+                    cy={c.y}
+                    r={active ? 6 : 4}
+                    fill={active ? '#003d8d' : '#0066eb'}
+                    stroke="#ffffff"
+                    strokeWidth="2"
+                    className="cursor-pointer"
+                    onClick={() => setSelectedChartMonth(c.month)}
+                  >
+                    <title>{`${c.month}: ₱${c.raw}/kWh`}</title>
+                  </circle>
+                  <text
+                    x={c.x}
+                    y={svgH - 4}
+                    textAnchor="middle"
+                    fontSize="10"
+                    fill={active ? '#00295e' : '#495057'}
+                    fontWeight={active ? '700' : '400'}
+                  >
+                    {c.month.slice(5)}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 mt-2">
+          {points.map(p => (
+            <button
+              key={p.month}
+              type="button"
+              onClick={() => setSelectedChartMonth(p.month)}
+              aria-pressed={activePoint.month === p.month}
+              className={`rounded px-2 py-1 text-xs tabular-nums border ${
+                activePoint.month === p.month
+                  ? 'bg-primary-700 text-white border-primary-700'
+                  : 'bg-gray-50 text-gray-800 border-gray-200 hover:bg-primary-50'
+              }`}
+            >
+              {p.month.slice(5)}: ₱{p.raw}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <p className="my-4 text-sm text-gray-700">
         {copy(
           'The PROSIELCO posters say 2026 despite the 2025 page address. The separate generation sheets show purchasing costs.',
           '2026 ang naa sa mga poster sa PROSIELCO bisan 2025 ang naa sa link. Ang laing talaan nagpakita sa gasto sa pagpalit og kuryente.'

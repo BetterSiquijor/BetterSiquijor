@@ -51,6 +51,11 @@ const hubs: HubItem[] = [
 ];
 
 const directoryLinks = [
+  { label: 'Unified island map (GPS) →', to: '/map' },
+  { label: 'Typhoon & sea readiness →', to: '/readiness' },
+  { label: 'Service checklists →', to: '/checklists' },
+  { label: 'Island essentials & utilities →', to: '/essentials' },
+  { label: 'Help verify data & FOI →', to: '/verify' },
   { label: 'Find a school (93) →', to: '/services/education/find-school' },
   { label: 'Explore colleges (4) →', to: '/services/education/colleges' },
   { label: 'Hospitals & RHUs →', to: '/services/health/hospitals' },
@@ -73,6 +78,11 @@ export default function QuickHubsSection() {
     'Susiha sa mapa ang mga suba, sapa, lanaw ug busay sa Siquijor.',
   ];
   const shortcuts = [
+    'Hiniusa nga mapa (GPS) →',
+    'Pagpangandam sa bagyo →',
+    'Mga checklist sa serbisyo →',
+    'Mga batakang panginahanglan →',
+    'Tabang sa pag-verify sa datos →',
     'Pangita og eskwelahan →',
     'Mga kolehiyo →',
     'Mga ospital ug RHU →',

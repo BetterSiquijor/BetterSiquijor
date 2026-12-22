@@ -37,7 +37,10 @@
     "hotlines": "Hotlines",
     "barangays": "Barangays",
     "holidays": "Holidays",
-    "data": "Local records"
+    "data": "Local records",
+    "islandmap": "Island Map",
+    "checklists": "Checklists",
+    "readiness": "Readiness"
   },
   "joinUs": {
     "stripTitle": "🚀 Join the #CivicTech Revolution",

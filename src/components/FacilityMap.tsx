@@ -1,7 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { ExternalLink, LocateFixed, MapPin, RotateCcw } from 'lucide-react';
+import {
+  Crosshair,
+  ExternalLink,
+  LocateFixed,
+  MapPin,
+  Navigation,
+  RotateCcw,
+} from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
+import { formatDistanceKm, googleDirectionsUrl, haversineKm } from '../lib/geo';
 
 export type FacilityMapPin = {
   id: string;
@@ -34,7 +43,8 @@ const SIQUIJOR_BOUNDS: L.LatLngBoundsExpression = [
 
 /**
  * Interactive Leaflet + OpenStreetMap tile map for public facilities in Siquijor
- * (hospitals, RHUs, police stations, fire stations, and ports).
+ * (hospitals, RHUs, police stations, fire stations, ports, and unified layers),
+ * with optional opt-in "Find nearest to me" GPS distance lookup.
  */
 export default function FacilityMap({
   title,
@@ -43,15 +53,35 @@ export default function FacilityMap({
   totalFilteredCount,
   onJumpToItem,
 }: FacilityMapProps) {
+  const { copy } = useLanguage();
   const [showMap, setShowMap] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [userCoords, setUserCoords] = useState<{
+    lat: number;
+    lon: number;
+  } | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [geoMessage, setGeoMessage] = useState<string | null>(null);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const lastFitKeyRef = useRef<string>('');
 
-  const selected = pins.find(p => p.id === selectedId) ?? pins[0] ?? null;
+  const pinsWithDistance = useMemo(() => {
+    if (!userCoords) return pins.map(p => ({ ...p, distanceKm: null }));
+    return pins
+      .map(p => ({
+        ...p,
+        distanceKm: haversineKm(userCoords.lat, userCoords.lon, p.lat, p.lon),
+      }))
+      .sort((a, b) => a.distanceKm - b.distanceKm);
+  }, [pins, userCoords]);
+
+  const selected =
+    pinsWithDistance.find(p => p.id === selectedId) ??
+    pinsWithDistance[0] ??
+    null;
 
   useEffect(() => {
     if (!showMap || !mapContainerRef.current) return;
@@ -124,7 +154,30 @@ export default function FacilityMap({
 
     group.clearLayers();
 
-    for (const pin of pins) {
+    if (userCoords) {
+      L.circleMarker([userCoords.lat, userCoords.lon], {
+        radius: 13,
+        color: '#0066eb',
+        weight: 1.5,
+        fillColor: '#3385ef',
+        fillOpacity: 0.2,
+        interactive: false,
+      }).addTo(group);
+      L.circleMarker([userCoords.lat, userCoords.lon], {
+        radius: 6,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: '#0066eb',
+        fillOpacity: 1,
+      })
+        .bindTooltip(copy('Your location', 'Imong lokasyon'), {
+          direction: 'top',
+          offset: [0, -6],
+        })
+        .addTo(group);
+    }
+
+    for (const pin of pinsWithDistance) {
       const isSelected = selected?.id === pin.id;
       if (isSelected) {
         L.circleMarker([pin.lat, pin.lon], {
@@ -145,7 +198,11 @@ export default function FacilityMap({
         fillOpacity: 0.95,
       });
 
-      marker.bindTooltip(`${pin.name} (${pin.municipality})`, {
+      const distSuffix =
+        pin.distanceKm !== null
+          ? ` · ~${formatDistanceKm(pin.distanceKm)}`
+          : '';
+      marker.bindTooltip(`${pin.name} (${pin.municipality})${distSuffix}`, {
         direction: 'top',
         offset: [0, -6],
       });
@@ -168,7 +225,71 @@ export default function FacilityMap({
         map.fitBounds(bounds, { padding: [28, 28], maxZoom: 15 });
       }
     }
-  }, [pins, selected?.id, showMap]);
+  }, [pins, pinsWithDistance, selected?.id, showMap, userCoords, copy]);
+
+  function handleFindNearest() {
+    if (!('geolocation' in navigator)) {
+      setGeoMessage(
+        copy(
+          'Location lookup is not supported in this browser.',
+          'Dili suportado ang pagpangita sa lokasyon niining browser.'
+        )
+      );
+      return;
+    }
+    setLocating(true);
+    setGeoMessage(null);
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const coords = {
+          lat: pos.coords.latitude,
+          lon: pos.coords.longitude,
+        };
+        setUserCoords(coords);
+        setLocating(false);
+        if (pins.length > 0) {
+          const nearest = [...pins].sort(
+            (a, b) =>
+              haversineKm(coords.lat, coords.lon, a.lat, a.lon) -
+              haversineKm(coords.lat, coords.lon, b.lat, b.lon)
+          )[0];
+          const km = haversineKm(
+            coords.lat,
+            coords.lon,
+            nearest.lat,
+            nearest.lon
+          );
+          setSelectedId(nearest.id);
+          if (mapRef.current) {
+            const bounds = L.latLngBounds([
+              [coords.lat, coords.lon],
+              [nearest.lat, nearest.lon],
+            ]);
+            mapRef.current.fitBounds(bounds, {
+              padding: [48, 48],
+              maxZoom: 15,
+            });
+          }
+          setGeoMessage(
+            copy(
+              `Nearest: ${nearest.name} (~${formatDistanceKm(km)} straight-line distance).`,
+              `Pinakaduol: ${nearest.name} (~${formatDistanceKm(km)} ang gilay-on).`
+            )
+          );
+        }
+      },
+      () => {
+        setLocating(false);
+        setGeoMessage(
+          copy(
+            'Could not read your location. Allow location permission or pick a municipality above.',
+            'Wala makuha ang imong lokasyon. Tugoti ang location permission o pili og lungsod sa ibabaw.'
+          )
+        );
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+    );
+  }
 
   function handleZoomToSelected() {
     if (!mapRef.current || !selected) return;
@@ -196,11 +317,26 @@ export default function FacilityMap({
         <div>
           <h2 className="text-base font-semibold text-gray-900">{title}</h2>
           <p className="text-xs text-gray-600 mt-0.5">
-            {pins.length} of {totalFilteredCount} matching {itemLabel} mapped in
-            OpenStreetMap
+            {copy(
+              `${pins.length} of ${totalFilteredCount} matching ${itemLabel} mapped in OpenStreetMap`,
+              `${pins.length} sa ${totalFilteredCount} ka ${itemLabel} ang naa sa OpenStreetMap`
+            )}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
+          {showMap && pins.length > 0 ? (
+            <button
+              type="button"
+              onClick={handleFindNearest}
+              disabled={locating}
+              className="inline-flex items-center gap-1.5 rounded-md border border-primary-300 bg-primary-50 px-2.5 py-1.5 text-xs font-semibold text-primary-800 hover:bg-primary-100 disabled:opacity-60"
+            >
+              <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
+              {locating
+                ? copy('Locating…', 'Gipangita…')
+                : copy('Find nearest to me', 'Pangitaa ang pinakaduol')}
+            </button>
+          ) : null}
           {showMap ? (
             <button
               type="button"
@@ -208,7 +344,7 @@ export default function FacilityMap({
               className="inline-flex items-center gap-1 text-xs font-medium text-gray-700 hover:text-primary-700 underline"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              Reset view
+              {copy('Reset view', 'Ibalik ang mapa')}
             </button>
           ) : null}
           <button
@@ -217,10 +353,21 @@ export default function FacilityMap({
             aria-expanded={showMap}
             className="text-sm font-medium text-primary-700 underline"
           >
-            {showMap ? 'Hide map' : 'Show map'}
+            {showMap
+              ? copy('Hide map', 'Tagoa ang mapa')
+              : copy('Show map', 'Ipakita ang mapa')}
           </button>
         </div>
       </div>
+
+      {geoMessage && (
+        <div
+          role="status"
+          className="px-4 py-2 text-xs bg-primary-50 border-b border-primary-200 text-primary-900"
+        >
+          {geoMessage}
+        </div>
+      )}
 
       {showMap ? (
         <div className="grid lg:grid-cols-[1.55fr_1fr]">
@@ -230,20 +377,34 @@ export default function FacilityMap({
                 ref={mapContainerRef}
                 className="w-full h-full"
                 role="region"
-                aria-label={`Interactive OpenStreetMap of Siquijor showing ${pins.length} mapped ${itemLabel}`}
+                aria-label={copy(
+                  `Interactive OpenStreetMap of Siquijor showing ${pins.length} mapped ${itemLabel}`,
+                  `Mapa sa OpenStreetMap sa Siquijor nga nagpakita og ${pins.length} ka ${itemLabel}`
+                )}
               />
             </div>
             <div className="px-4 py-2 bg-gray-50 border-t border-gray-200 text-xs text-gray-600">
-              Click any marker to inspect · Drag to pan, use +/− to zoom
+              {copy(
+                'Click any marker to inspect · Drag to pan, use +/− to zoom',
+                'Pindota ang bisan unsang marka aron tan-awon · I-drag aron ibalhin, gamita ang +/− aron i-zoom'
+              )}
             </div>
           </div>
 
           <div className="p-4 sm:p-5 flex flex-col justify-between gap-4">
             {selected ? (
               <div className="space-y-3">
-                <p className="text-xs font-medium text-primary-700">
-                  {selected.badgeLabel}
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-medium text-primary-700">
+                    {selected.badgeLabel}
+                  </p>
+                  {selected.distanceKm !== null && (
+                    <span className="rounded-full bg-success-100 text-success-800 px-2.5 py-0.5 text-xs font-semibold tabular-nums">
+                      ~{formatDistanceKm(selected.distanceKm)}{' '}
+                      {copy('away', 'ang gilay-on')}
+                    </span>
+                  )}
+                </div>
                 <h3 className="text-lg font-semibold text-gray-900 leading-snug">
                   {selected.name}
                 </h3>
@@ -258,23 +419,23 @@ export default function FacilityMap({
                     OpenStreetMap ({selected.osmId})
                   </span>
                 </p>
-                <div className="flex flex-wrap gap-2.5 pt-1">
+                <div className="flex flex-wrap gap-2 pt-1">
                   <button
                     type="button"
                     onClick={handleZoomToSelected}
                     className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-800 hover:bg-gray-50"
                   >
                     <LocateFixed className="w-3.5 h-3.5" aria-hidden="true" />
-                    Zoom in
+                    {copy('Zoom in', 'I-zoom')}
                   </button>
                   <a
-                    href={selected.googleMapsUrl}
+                    href={googleDirectionsUrl(selected.lat, selected.lon)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-md bg-primary-600 px-3 py-2 text-xs font-medium text-white hover:bg-primary-700"
                   >
-                    Google Maps
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
+                    {copy('Directions', 'Direksyon')}
                   </a>
                   <a
                     href={selected.osmUrl}
@@ -293,20 +454,57 @@ export default function FacilityMap({
                       onClick={() => onJumpToItem(selected.targetId)}
                       className="text-sm text-primary-700 underline font-medium"
                     >
-                      Jump to facility card below
+                      {copy(
+                        'Jump to facility card below',
+                        'Adto sa detalye sa ubos'
+                      )}
                     </button>
                   </div>
                 ) : null}
+                {userCoords && pinsWithDistance.length > 1 && (
+                  <div className="pt-3 border-t border-gray-200">
+                    <p className="text-xs font-semibold text-gray-800 mb-1.5">
+                      {copy('Closest matches:', 'Mga pinakaduol:')}
+                    </p>
+                    <ul className="space-y-1 text-xs">
+                      {pinsWithDistance.slice(0, 4).map(p => (
+                        <li
+                          key={p.id}
+                          className="flex items-center justify-between gap-2"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setSelectedId(p.id)}
+                            className={`text-left truncate hover:underline ${
+                              p.id === selected.id
+                                ? 'font-semibold text-primary-800'
+                                : 'text-primary-700'
+                            }`}
+                          >
+                            {p.name}
+                          </button>
+                          <span className="font-mono text-gray-600 shrink-0">
+                            {p.distanceKm !== null
+                              ? formatDistanceKm(p.distanceKm)
+                              : ''}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             ) : (
               <p className="text-sm text-gray-700">
-                No OpenStreetMap coordinates are available for the currently
-                filtered facilities.
+                {copy(
+                  'No OpenStreetMap coordinates are available for the currently filtered facilities.',
+                  'Walay koordinado sa OpenStreetMap alang sa napiling mga pasilidad.'
+                )}
               </p>
             )}
 
             <p className="text-xs text-gray-600 border-t border-gray-200 pt-3">
-              Coordinates queried from{' '}
+              {copy('Coordinates queried from ', 'Mga koordinado gikan sa ')}
               <a
                 href="https://www.openstreetmap.org/copyright"
                 target="_blank"
@@ -315,8 +513,11 @@ export default function FacilityMap({
               >
                 OpenStreetMap contributors
               </a>{' '}
-              (ODbL 1.0, 21 November 2026). Unmapped facilities are omitted from
-              the map rather than estimated.
+              (ODbL 1.0, 21 November 2026).{' '}
+              {copy(
+                'Unmapped facilities are omitted from the map rather than estimated.',
+                'Ang mga pasilidad nga walay koordinado wala gibanabana sa mapa.'
+              )}
             </p>
           </div>
         </div>

@@ -5,6 +5,7 @@ export const mainNavigation: NavigationItem[] = [
   { label: 'Data', href: '/data' },
   { label: 'Hotlines', href: '/hotlines' },
   { label: 'Barangays', href: '/barangays' },
+  { label: 'Island Map', href: '/map' },
   {
     label: 'Services',
     href: '/services',
@@ -33,6 +34,11 @@ export const footerNavigation: {
       links: [
         { label: 'About BetterSiquijor', href: '/about' },
         { label: 'Local records', href: '/data' },
+        { label: 'Unified Island Map', href: '/map' },
+        { label: 'Service Checklists', href: '/checklists' },
+        { label: 'Typhoon & Sea Readiness', href: '/readiness' },
+        { label: 'Island Essentials', href: '/essentials' },
+        { label: 'Verify Siquijor Data', href: '/verify' },
         { label: 'Sources & Methodology', href: '/government/sources' },
         { label: 'Accessibility', href: '/accessibility' },
         { label: 'Privacy', href: '/privacy' },

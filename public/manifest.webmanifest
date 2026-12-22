@@ -1,0 +1,41 @@
+{
+  "name": "BetterSiquijor — Siquijor Province Community Portal",
+  "short_name": "BetterSiquijor",
+  "description": "Independent, volunteer-run portal for Siquijor Province: emergency hotlines, 134 barangays, ferry schedules, brownout tracker, maps, and public records.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0066eb",
+  "lang": "en-PH",
+  "icons": [
+    {
+      "src": "/better-siquijor.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Emergency Hotlines",
+      "short_name": "Hotlines",
+      "url": "/hotlines"
+    },
+    {
+      "name": "Ferry Finder",
+      "short_name": "Ferries",
+      "url": "/services/tourism/ferries"
+    },
+    {
+      "name": "Brownout Tracker",
+      "short_name": "Brownouts",
+      "url": "/services/citizen-services/brownouts"
+    },
+    {
+      "name": "Typhoon Readiness",
+      "short_name": "Readiness",
+      "url": "/readiness"
+    }
+  ]
+}
