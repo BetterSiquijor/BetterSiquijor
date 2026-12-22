@@ -99,6 +99,17 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   langoy: ['swimming', 'pool', 'spring', 'capilay', 'beach'],
   ceres: ['bus', 'ferry', 'cebu', 'roro', 'transit'],
   bus: ['ceres', 'cebu', 'transit', 'ferry', 'roro'],
+  tulay: ['bridge', 'dumanhog', 'closure', 'detour', 'infrastructure', 'dpwh'],
+  bridge: ['dumanhog', 'tulay', 'closure', 'detour', 'infrastructure', 'dpwh'],
+  detour: ['dumanhog', 'bridge', 'tulay', 'closure', 'alternate', 'transit'],
+  dalan: [
+    'road',
+    'circumferential',
+    'bridge',
+    'detour',
+    'dpwh',
+    'infrastructure',
+  ],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {

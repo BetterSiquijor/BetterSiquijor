@@ -164,10 +164,15 @@ function EntryCard({
           )}
           {item.localPage && (
             <Link className={linkStyle} to={item.localPage}>
-              {copy(
-                'Read full ordinance & advisory',
-                'Basaha ang tibuok ordinansa ug pahibalo'
-              )}{' '}
+              {slug === 'infrastructure'
+                ? copy(
+                    'View detour routes & travel advisory',
+                    'Tan-awa ang alternatibong agianan ug pahibalo'
+                  )
+                : copy(
+                    'Read full ordinance & advisory',
+                    'Basaha ang tibuok ordinansa ug pahibalo'
+                  )}{' '}
               →
             </Link>
           )}

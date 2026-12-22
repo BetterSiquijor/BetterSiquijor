@@ -128,7 +128,7 @@
           "path": "content/services/tourism/ports-and-ferries.md",
           "title": "Ports and sea travel",
           "scope": "PPA port profiles and shipping-line contacts serving Siquijor",
-          "reviewed": "2026-12-04",
+          "reviewed": "2026-12-22",
           "sources": [
             "ppa-pmo-nos",
             "ppa-tmo-larena",
@@ -137,13 +137,14 @@
             "ppa-pmo-nos-facebook",
             "pia-ferry",
             "tourism-gateways",
-            "sunlightair-airports"
+            "sunlightair-airports",
+            "dpwh-26rj0018-reib"
           ]
         },
         {
           "path": "content/services/tourism/airport-and-regional-transit.md",
           "title": "Airport and regional transit",
-          "scope": "Siquijor Airport (IQR), regional gateway transfers via Dumaguete, Cebu, and Bohol, local island transit, and transport agency contacts",
+          "scope": "Siquijor Airport (IQR), regional gateway transfers via Dumaguete, Cebu, and Bohol, local island transit, active Dumanhog Bridge detour routes, and transport agency contacts",
           "reviewed": "2026-12-22",
           "sources": [
             "sunlightair-airports",
@@ -164,7 +165,8 @@
             "osm-siquijor-airport",
             "dbm",
             "lto-directory-2026",
-            "vallacar-ceres-cebu-siquijor"
+            "vallacar-ceres-cebu-siquijor",
+            "dpwh-26rj0018-reib"
           ]
         },
         {

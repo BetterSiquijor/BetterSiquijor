@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-22",
-  "sourceCount": 188,
+  "sourceCount": 189,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1503,6 +1503,21 @@
       "localPages": [
         "/services/tourism/airport-and-regional-transit",
         "/services/tourism/ferries"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "dpwh-26rj0018-reib",
+      "name": "DPWH Siquijor DEO — 26RJ0018 (Re-IB) Dumanhog Bridge (B00012SJ) Replacement Contract Agreement & Temporary Bridge Closure / Detour Advisory",
+      "publisher": "Department of Public Works and Highways — Siquijor District Engineering Office",
+      "url": "https://www.dpwh.gov.ph/DPWH/sites/default/files/webform/civil_works/contract_of_agreement/26rj0018_re-ib_contract.pdf",
+      "sourceDate": "2026-12-01",
+      "reviewed": "2026-12-22",
+      "coverage": "DPWH Contract Agreement (241 calendar days contract duration) and five supplied English/Bisaya travel advisory and detour route posters closing Dumanhog Bridge (B00012SJ) along Siquijor Circumferential Road starting 1 December 2026 with alternate routes via Caticugan, Dumanhog (Lavajas Gas), Calalinan, BIT International College cross section, and Bolos.",
+      "sourceType": "primary-government",
+      "localPages": [
+        "/services/tourism/airport-and-regional-transit",
+        "/government/transparency/infrastructure"
       ],
       "localDocument": null
     },

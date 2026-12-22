@@ -1,0 +1,15 @@
+{
+  "reviewDate": "2026-12-22",
+  "scope": "DPWH Siquijor DEO Project ID 26RJ0018 (RE-IB) — Dumanhog Bridge (B00012SJ) temporary closure starting 1 December 2026 and designated alternate/detour route posters (5 supplied images: English closure notice, Bisaya closure notice, English travel advisory card, and two annotated Google Maps detour graphics).",
+  "checks": [
+    {
+      "sources": ["sq-bridge-reib", "dpwh-26rj0018-reib"],
+      "result": "Cross-checked Project ID 26RJ0018 (RE-IB) against the DPWH Siquijor District Engineering Office Contract Agreement PDF (26rj0018_re-ib_contract.pdf, 241-calendar-day contract duration) and the earlier cancelled PhilGEPS bid 26RJ0018 (sq-bridge). Added an active 'Road closure' entry (bridge-reib) to the Infrastructure Project Tracker, cross-referenced it from the earlier cancelled bid record, and transcribed all six turn-by-turn detour callouts and all three route categories (heavy equipment, Caticugan -> Siquijor Town Proper, and Siquijor Town Proper / Larena / Polangyuta -> Caticugan, Siquijor Airport & San Juan via Bolos) into Airport & Regional Transit with cross-links from Ports & Sea Travel and the Siquijor municipality page."
+    }
+  ],
+  "limitations": [
+    "The five supplied advisory posters do not publish a bridge reopening date; the 241-calendar-day figure is attributed strictly to the DPWH Contract Agreement duration and is not presented as a confirmed reopening date.",
+    "Uploaded advisory photos are not archived in the repository per maintainer preference; records link to the official DPWH Contract Agreement PDF while summarizing the supplied advisory posters and detour instructions.",
+    "Detour landmarks and turning instructions are transcribed from the supplied Google Maps-based detour graphics; motorists must follow on-site DPWH / LGU traffic personnel, directional signs, and barricades."
+  ]
+}

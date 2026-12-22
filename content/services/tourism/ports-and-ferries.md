@@ -30,6 +30,8 @@ Vessel schedules are subject to change without prior notice. Confirm departure t
 
 Sunlight Air lists direct commercial turboprop service between **Mactan–Cebu (`CEB`)** and **Siquijor Airport (`IQR`)** in Barangay Cang-alwang, Siquijor (an older undated Provincial Tourism Office `© 2023` page still reflects the earlier rehabilitation period). For overland-and-sea travel with Cebu, **Vallacar Transit Inc. (Ceres Liner)** also runs scheduled **Cebu South Bus Terminal ↔ Siquijor** bus-and-RoRo trips paired with Super Shuttle (daily) and Maayo Shipping (3× weekly) — check dates in the [Ferry Finder](/services/tourism/ferries?from=Cebu%20South%20Bus%20Terminal) or read [Airport and regional transit](/services/tourism/airport-and-regional-transit) for Siquijor Airport details, regional transfers via Dumaguete, Cebu, and Bohol, and local island transport. [7–8]
 
+> **Road advisory for Port of Siquijor arrivals:** Starting **1 December 2026**, **Dumanhog Bridge (`B00012SJ`)** along the Siquijor Circumferential Road between Siquijor Town Proper and Barangay Caticugan / Siquijor Airport / San Juan is **temporarily closed to all vehicular traffic** for DPWH bridge replacement (`Project ID 26RJ0018 (RE-IB)`). Allow extra transfer time and see the full turn-by-turn detour routes on [Airport and regional transit](/services/tourism/airport-and-regional-transit). [9]
+
 ## Sources and reference dates
 
 Telephone numbers have not been call-tested. Live timetables and ticket fares are not reproduced here because PPA explicitly marks schedules subject to change without notice.
@@ -42,5 +44,6 @@ Telephone numbers have not been call-tested. Live timetables and ticket fares ar
 6. [PPA PMO-NOS — Official Facebook page](https://www.facebook.com/pmo.nos.7/), checked 18 November 2026.
 7. [Siquijor Provincial Tourism Office — Gateways](https://siquijorprovince.com/gateways/), undated, checked 4 December 2026.
 8. [Sunlight Air — Airport Locations (`IQR` Siquijor & `CEB` Cebu)](https://www.sunlightair.ph/airport-locations), undated, checked 4 December 2026.
+9. [DPWH Siquijor District Engineering Office — `26RJ0018 (Re-IB)` Dumanhog Bridge (`B00012SJ`) Contract Agreement](https://www.dpwh.gov.ph/DPWH/sites/default/files/webform/civil_works/contract_of_agreement/26rj0018_re-ib_contract.pdf) and supplied English/Bisaya travel advisory & detour route posters (effective 1 December 2026), reviewed 22 December 2026.
 
-Source review: **4 December 2026**.
+Source review: **22 December 2026**.

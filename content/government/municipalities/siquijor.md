@@ -72,7 +72,9 @@ The barangay population figures sum to the municipality total. Classifications a
 
 ## Local government and services
 
-[Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
+[Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Infrastructure projects (Siquijor)](/government/transparency/infrastructure?town=Siquijor) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
+
+- **Dumanhog Bridge (`B00012SJ`) temporary closure:** Starting **1 December 2026**, Dumanhog Bridge along the Siquijor Circumferential Road (Barangay Dumanhog) is closed to all vehicular traffic for DPWH bridge replacement (`Project ID 26RJ0018 (RE-IB)`). See [turn-by-turn detour routes](/services/tourism/airport-and-regional-transit) or check the [Infrastructure Project Tracker](/government/transparency/infrastructure?town=Siquijor).
 
 **Name clarification:** this page covers the municipality of Siquijor. The province includes this town and five other municipalities.
 

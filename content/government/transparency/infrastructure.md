@@ -4,15 +4,19 @@ Check reported project milestones and procurement records.
 
 Mga proyekto sa imprastraktura · Tan-awa ang mga taho sa proyekto ug rekord sa subasta.
 
+26RJ0018 (RE-IB) · Dumanhog Bridge (B00012SJ) · Road closure · Siquijor · 2026-12-01 · Temporary bridge closure starting 1 December 2026 along the Siquijor Circumferential Road (National Highway) in Barangay Dumanhog for the DPWH replacement of permanent weak bridge B00012SJ (re-bid of 26RJ0018; 241-calendar-day contract duration per DPWH Contract Agreement; no reopening date published on the travel advisory). All vehicular traffic must use designated alternate routes via Barangay Caticugan, Lavajas Gas (Dumanhog), Barangay Calalinan, the cross section near BIT International College, and Barangay Bolos. · Pansamtang pagsira sa Dumanhog Bridge (B00012SJ) sa Siquijor Circumferential Road (National Highway), Brgy. Dumanhog sugod Disyembre 1, 2026 tungod sa proyekto sa DPWH sa pagpuli sa kasamtangang tulay (re-bid sa 26RJ0018; 241 ka calendar days ang kontrata sa DPWH Contract Agreement; walay petsa sa pag-abli balik sa travel advisory). Tanang sakyanan gihangyo nga mogamit sa gitakdang alternatibong agianan agi sa Brgy. Caticugan, Lavajas Gas (Dumanhog), Brgy. Calalinan, cross section duol sa BIT International College, ug Brgy. Bolos. (sq-bridge-reib)
+
 Bintangan – Holy Mountain Road · Completed · Larena · 2026-07-10 · Reported cost ₱39976888 · The province reported road repairs started on 27 March 2025 and were complete by the 10 July 2026 report. · Sumala sa probinsya, nagsugod ang pag-ayo sa dalan niadtong 27 Marso 2025 ug nahuman na sa taho sa 10 Hulyo 2026. (sq-road)
 
-26RJ0018 · Dumanhog Bridge · Bid cancelled · 2026-06-30 · Bid ceiling ₱87851670 · DPWH proposed replacing bridge B00012SJ on the circumferential road. PhilGEPS marked this bid cancelled. · Nagsugyot ang DPWH nga pulihan ang tulay nga B00012SJ sa circumferential road. Gikansela ang maong subasta sumala sa PhilGEPS. (sq-bridge)
+26RJ0018 · Dumanhog Bridge · Bid cancelled · 2026-06-30 · Bid ceiling ₱87851670 · DPWH proposed replacing bridge B00012SJ on the circumferential road. PhilGEPS marked this initial bid cancelled; the project was later re-bid under 26RJ0018 (RE-IB) with temporary bridge closure starting 1 December 2026. · Nagsugyot ang DPWH nga pulihan ang tulay nga B00012SJ sa circumferential road. Gikansela ang unang subasta sumala sa PhilGEPS; gi-rebid kini ubos sa 26RJ0018 (RE-IB) ug gisira ang tulay sugod Disyembre 1, 2026. (sq-bridge)
 
 Can-asagan · Water system · Completed · San Juan · 2026-03-02 · Solar panel installation for the water system finished on 13 February 2026. · Nahuman ang pagtaod sa solar panel sa sistema sa tubig niadtong 13 Pebrero 2026. (sq-water)
 
 25HM0018 · Siquijor Circumferential Road · Bid awarded · 2025-03-14 · Bid ceiling ₱34499920 · DPWH pavement rehabilitation. The PhilGEPS bid status does not establish physical completion. · Pag-ayo sa dalan sa DPWH. Walay kumpirmasyon sa pagkahuman sa proyekto gikan sa maong rekord sa subasta. (sq-circum)
 
 ## Sources
+
+sq-bridge-reib · [26RJ0018 (Re-IB) · Dumanhog Bridge (B00012SJ) Contract Agreement & Bridge Closure Advisory](https://www.dpwh.gov.ph/DPWH/sites/default/files/webform/civil_works/contract_of_agreement/26rj0018_re-ib_contract.pdf) · DPWH Siquijor District Engineering Office · 2026-12-01 · Reviewed 2026-12-22
 
 sq-road · [Bintangan road rehabilitation](https://pia.gov.ph/news/siquijor-completes-bintangan-road-to-holy-cross-pilgrimage-site/) · Philippine Information Agency · 2026-07-10 · Reviewed 2026-12-12
 
