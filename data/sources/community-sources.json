@@ -23,6 +23,17 @@
       "sourceType": "cooperative"
     },
     {
+      "id": "sq-power-advisories-2026-12",
+      "publisher": "PROSIELCO",
+      "title": "December 2026 Power Interruption & Office Advisories",
+      "url": "https://prosielco.com/",
+      "sourceDate": "2026-12-01 to 2026-12-23",
+      "reviewedAt": "2026-12-22",
+      "coverage": "Ten PROSIELCO December 2026 advisory posters covering scheduled line-clearing and maintenance interruptions (1, 2, 3, 9, 10, 11, 16, 17, 18, 22, and 23 December 2026), the 8 December 2026 holiday office/collection closure, the 23 December 2026 emergency interruption in Lazi and Maria, and inquiry telephone (035) 543-0196.",
+      "localPage": "/services/citizen-services/brownouts",
+      "sourceType": "cooperative"
+    },
+    {
       "id": "sq-rotation",
       "publisher": "Philippine Information Agency",
       "title": "Siquijor power plant inspection",

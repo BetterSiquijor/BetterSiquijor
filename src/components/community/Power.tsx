@@ -20,6 +20,8 @@ import Report from '../Report';
 
 type Notice = {
   id: string;
+  kind?: string;
+  feeder?: string;
   date: string;
   towns: string[];
   barangays: string[];
@@ -64,10 +66,12 @@ export default function Power() {
         n.barangays.includes(get('barangay')))
   );
   const pending = (n: Notice) => n.start && n.end && Date.parse(n.end) > now;
-  const current = relevant.filter(pending);
+  const current = relevant
+    .filter(pending)
+    .sort((a, b) => (a.start || a.date).localeCompare(b.start || b.date));
   const history = relevant
     .filter(n => !pending(n))
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => (b.start || b.date).localeCompare(a.start || a.date));
 
   const rateClass = Math.max(0, power.classes.indexOf(get('class')));
   const rateClassName = power.classes[rateClass];
@@ -127,24 +131,61 @@ export default function Power() {
       : '';
 
   function notice(n: Notice) {
+    const isEmergency = n.kind === 'emergency';
+    const isAdvisory = n.kind === 'advisory';
     return (
       <article
-        className="rounded-md border border-gray-200 bg-white p-4"
+        className={`rounded-md border bg-white p-4 ${
+          isEmergency
+            ? 'border-red-300 border-l-4 border-l-red-600'
+            : 'border-gray-200'
+        }`}
         key={n.id}
       >
+        {(n.kind || n.feeder) && (
+          <div className="flex flex-wrap gap-2 mb-2 text-xs font-semibold">
+            {isEmergency && (
+              <span className="rounded bg-red-100 text-red-800 px-2 py-0.5">
+                {copy('Emergency interruption', 'Emerhensiya nga brownout')}
+              </span>
+            )}
+            {n.kind === 'scheduled' && (
+              <span className="rounded bg-amber-100 text-amber-900 px-2 py-0.5">
+                {copy('Scheduled interruption', 'Gitakdang brownout')}
+              </span>
+            )}
+            {isAdvisory && (
+              <span className="rounded bg-primary-50 text-primary-800 px-2 py-0.5">
+                {copy(
+                  'Office & collection advisory',
+                  'Pahibalo sa opisina ug bayranan'
+                )}
+              </span>
+            )}
+            {n.feeder && (
+              <span className="rounded bg-gray-100 text-gray-800 px-2 py-0.5">
+                {n.feeder}
+              </span>
+            )}
+          </div>
+        )}
         <h3 className="font-semibold">
           {n.date} ·{' '}
           {n.towns.join(', ') || copy('Province-wide', 'Tibuok probinsya')}
         </h3>
-        {n.barangays.length > 0 && <p>{n.barangays.join(', ')}</p>}
+        {n.barangays.length > 0 && (
+          <p className="text-sm font-medium text-gray-800 mt-0.5">
+            {n.barangays.join(', ')}
+          </p>
+        )}
         {n.start && n.end && (
-          <p>
+          <p className="text-sm text-gray-700 mt-0.5">
             <time dateTime={n.start}>{formatScheduleTime(n.start)}</time> –{' '}
             <time dateTime={n.end}>{formatScheduleTime(n.end)}</time> (
             {copy('Philippine time', 'Oras sa Pilipinas')})
           </p>
         )}
-        <p className="mt-1">{copy(n.en, n.ceb)}</p>
+        <p className="mt-1.5 text-sm text-gray-800">{copy(n.en, n.ceb)}</p>
         <Evidence
           ids={n.sourceIds}
           record={'PROSIELCO · ' + n.date + ' · ' + n.id}

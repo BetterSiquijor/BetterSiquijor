@@ -170,10 +170,11 @@
           "path": "content/services/citizen-services/utilities.md",
           "title": "Electricity and water utilities",
           "scope": "Provincial electric cooperative (PROSIELCO) and Metro Siquijor Water District contacts",
-          "reviewed": "2026-11-18",
+          "reviewed": "2026-12-22",
           "sources": [
             "prosielco-contact",
             "prosielco-profile",
+            "prosielco-advisories-2026-12",
             "lwua-portal",
             "mswd-facebook"
           ]
