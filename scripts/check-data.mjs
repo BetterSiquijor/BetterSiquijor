@@ -159,6 +159,7 @@ for (const name of [
   'offices',
   'financial-records',
   'community',
+  'update-maps',
 ]) {
   assert.deepEqual(
     readJSON(`public/data/${name}.json`),
@@ -327,8 +328,76 @@ for (const u of updatesFeed.updates) {
   }
 }
 
+const updateMaps = readJSON('public/data/update-maps.json');
+const updateIdSet = new Set(updatesFeed.updates.map(u => u.id));
+const inSiquijor = (lat, lon, label) => {
+  assert(
+    Number.isFinite(lat) &&
+      Number.isFinite(lon) &&
+      lat >= 9.05 &&
+      lat <= 9.35 &&
+      lon >= 123.4 &&
+      lon <= 123.75,
+    `Coordinate inside Siquijor bounds: ${label} (${lat}, ${lon})`
+  );
+};
+assert(
+  updateIdSet.has(updateMaps.dumanhogDetour.updateId),
+  'Dumanhog detour map links to an active update ID'
+);
+inSiquijor(
+  updateMaps.dumanhogDetour.closedBridge.lat,
+  updateMaps.dumanhogDetour.closedBridge.lon,
+  'dumanhog-bridge'
+);
+for (const [lat, lon] of updateMaps.dumanhogDetour.closedBridge.closedSegment) {
+  inSiquijor(lat, lon, 'dumanhog-bridge closedSegment');
+}
+assert(
+  updateMaps.dumanhogDetour.routes.length >= 3,
+  'Dumanhog detour map defines all three DPWH route groups'
+);
+for (const r of updateMaps.dumanhogDetour.routes) {
+  assert(
+    r.id && r.color && r.enName && r.cebName && r.segments.length > 0,
+    `Valid detour route metadata: ${r.id}`
+  );
+  for (const seg of r.segments) {
+    assert(seg.length >= 2, `Detour route segment has >= 2 vertices: ${r.id}`);
+    for (const [lat, lon] of seg) inSiquijor(lat, lon, `detour route ${r.id}`);
+  }
+}
+for (const lm of updateMaps.dumanhogDetour.landmarks) {
+  assert(
+    lm.id && lm.name && lm.enInstruction && lm.cebInstruction,
+    `Bilingual detour landmark: ${lm.id}`
+  );
+  inSiquijor(lm.lat, lm.lon, `detour landmark ${lm.id}`);
+}
+for (const ref of updateMaps.dumanhogDetour.referencePoints) {
+  inSiquijor(ref.lat, ref.lon, `detour ref ${ref.id}`);
+}
+for (const loc of updateMaps.updateLocations) {
+  assert(
+    updateIdSet.has(loc.updateId),
+    `Mapped update resolves in updates feed: ${loc.updateId}`
+  );
+  assert(
+    townNames.has(loc.municipality),
+    `Mapped update has valid municipality: ${loc.updateId}`
+  );
+  assert(
+    loc.name && loc.cebName && loc.enPinSummary && loc.cebPinSummary,
+    `Bilingual update location copy: ${loc.updateId}`
+  );
+  inSiquijor(loc.lat, loc.lon, `update location ${loc.updateId}`);
+  for (const ref of loc.nearbyReferences || []) {
+    inSiquijor(ref.lat, ref.lon, `update ref ${loc.updateId}/${ref.id}`);
+  }
+}
+
 console.log(
-  `Data integrity passed: ${barangays.length} barangays, ${officials.officials.length} officials, ${offices.offices.length} offices, 74 financial fields across two distinct periods, 5 notices, ${updatesFeed.updates.length} updates, ${pages.length} indexed pages.`
+  `Data integrity passed: ${barangays.length} barangays, ${officials.officials.length} officials, ${offices.offices.length} offices, 74 financial fields across two distinct periods, 5 notices, ${updatesFeed.updates.length} updates, ${updateMaps.updateLocations.length} mapped update locations, ${pages.length} indexed pages.`
 );
 console.log(
   'Checks validate local consistency and provenance fields; factual changes still require primary-source review.'

@@ -1,0 +1,20 @@
+{
+  "reviewDate": "2026-12-22",
+  "scope": "Interactive Dumanhog Bridge (B00012SJ, DPWH 26RJ0018 RE-IB) detour map and update location maps stored in data/records/update-maps.json.",
+  "checks": [
+    {
+      "sources": ["dumanhog-detour-graphic", "openstreetmap"],
+      "result": "Traced the three detour routes and six numbered turning points from the supplied DPWH Google Maps-based detour graphic. Georeferenced the graphic linearly from the Dumanhog Bridge anchor (9.212662, 123.497203; Plus Code 6QX56F7W+3V8) and checked it against OpenStreetMap control points: BIT College and the Provincial Hospital / Science High School line up with the graphic's reference dots, and Bolos and Caipilan elementary schools fall on the traced routes."
+    },
+    {
+      "sources": ["openstreetmap"],
+      "result": "Location pins for NFA Nonoc (Larena), Capilay Spring Park (San Juan), the Bintangan Holy Mountain road, Siquijor Airport and Lazi Port are approximate map positions for the named places. They do not change any address, schedule or fare in the linked records."
+    }
+  ],
+  "limitations": [
+    "Detour polylines and turning-point coordinates are approximations from the georeferenced graphic, not surveyed road centrelines. The map tells motorists to follow on-site DPWH / LGU traffic personnel, signs and barricades.",
+    "No verified Plus Codes or coordinates were found for the graphic's small landmarks (Jhon2X Eatery, Lavajas Gas, White Eagle Gym / Calalinan, Umahan ni Juan, Wevina Batutay). Their positions come from the graphic only.",
+    "The supplied posters give no reopening date, so the map does not show one.",
+    "The uploaded detour graphic is not archived in the repository."
+  ]
+}

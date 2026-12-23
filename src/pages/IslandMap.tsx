@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { Layers, MapPin } from 'lucide-react';
+import { Layers, MapPin, Route } from 'lucide-react';
 import facilitiesData from '../../data/records/facilities.json';
 import facilityOsm from '../../data/records/facility-osm.json';
 import schoolData from '../../data/derived/schools.json';
 import educationOsm from '../../data/derived/education-osm.json';
 import waterwaysOsm from '../../data/derived/waterways-osm.json';
+import { UPDATE_LOCATIONS } from '../lib/updateMaps';
+import { googleDirectionsUrl } from '../lib/geo';
 import { useLanguage } from '../hooks/useLanguage';
 import { useHomeArea } from '../hooks/useHomeArea';
 import SEO from '../components/SEO';
@@ -14,7 +16,8 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
 import FacilityMap, { type FacilityMapPin } from '../components/FacilityMap';
 
-type LayerId = 'health' | 'safety' | 'gateways' | 'schools' | 'waterways';
+type LayerId =
+  'advisories' | 'health' | 'safety' | 'gateways' | 'schools' | 'waterways';
 
 type OsmCoord = {
   lat: number;
@@ -41,6 +44,13 @@ const LAYER_META: {
   color: string;
   to: string;
 }[] = [
+  {
+    id: 'advisories',
+    en: 'Active Advisories & Updates',
+    ceb: 'Mga Aktibong Pahibalo',
+    color: '#e11d48',
+    to: '/updates',
+  },
   {
     id: 'health',
     en: 'Hospitals & RHUs',
@@ -92,6 +102,22 @@ const schoolsOsmById = educationOsm.schoolsById as Record<
 >;
 
 function buildAllLayerPins(): Record<LayerId, FacilityMapPin[]> {
+  const advisories: FacilityMapPin[] = UPDATE_LOCATIONS.map(loc => ({
+    id: `advisory-${loc.updateId}`,
+    targetId: loc.updateId,
+    name: loc.name,
+    municipality: loc.municipality,
+    badgeLabel: 'Active Advisory / Update',
+    subtitle: loc.enPinSummary,
+    color: '#e11d48',
+    lat: loc.lat,
+    lon: loc.lon,
+    osmId: `Brgy. ${loc.barangay}`,
+    osmName: loc.name,
+    osmUrl: loc.osmUrl,
+    googleMapsUrl: googleDirectionsUrl(loc.lat, loc.lon),
+  }));
+
   const health: FacilityMapPin[] = [];
   const safety: FacilityMapPin[] = [];
   const gateways: FacilityMapPin[] = [];
@@ -185,7 +211,7 @@ function buildAllLayerPins(): Record<LayerId, FacilityMapPin[]> {
     googleMapsUrl: w.googleMapsUrl,
   }));
 
-  return { health, safety, gateways, schools, waterways };
+  return { advisories, health, safety, gateways, schools, waterways };
 }
 
 const ALL_LAYERS = buildAllLayerPins();
@@ -196,6 +222,7 @@ export default function IslandMap() {
   const [params, setParams] = useSearchParams();
   const municipality = params.get('municipality') || '';
   const [activeLayers, setActiveLayers] = useState<Record<LayerId, boolean>>({
+    advisories: true,
     health: true,
     safety: true,
     gateways: true,
@@ -330,6 +357,34 @@ export default function IslandMap() {
                 );
               })}
             </div>
+          </div>
+
+          {/* Active Dumanhog Bridge detour map callout */}
+          <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50/80 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs sm:text-sm text-amber-950 flex items-center gap-2">
+              <Route
+                className="w-4 h-4 text-amber-800 shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                <strong>
+                  {copy(
+                    'Dumanhog Bridge (B00012SJ) closed:',
+                    'Sirado ang Dumanhog Bridge (B00012SJ):'
+                  )}
+                </strong>{' '}
+                {copy(
+                  'Need color-coded heavy-equipment and light-vehicle bypass routes?',
+                  'Nagkinahanglan sa koloreng mapa sa mga detour alang sa sakyanan ug dagkong ekipo?'
+                )}
+              </span>
+            </p>
+            <Link
+              to="/services/tourism/airport-and-regional-transit#dumanhog-detour-map"
+              className="inline-flex items-center gap-1.5 rounded-md bg-amber-800 hover:bg-amber-900 text-white px-3 py-1.5 text-xs font-semibold transition-colors shrink-0"
+            >
+              {copy('Open Dumanhog Detour Map', 'Ablihi ang Detour Map')} →
+            </Link>
           </div>
 
           <FacilityMap

@@ -104,9 +104,9 @@
           "ceb": "Gikan Siquijor Town Proper / Larena → Airport / San Juan: Liko sa wala sa Brgy. Calalinan (o diretso duol sa BIT International College) agi sa Brgy. Bolos."
         }
       ],
-      "to": "/services/tourism/airport-and-regional-transit",
-      "ctaEn": "View detour routes",
-      "ctaCeb": "Tan-awa ang mga detour",
+      "to": "/services/tourism/airport-and-regional-transit#dumanhog-detour-map",
+      "ctaEn": "Open interactive detour map",
+      "ctaCeb": "Ablihi ang mapa sa detour",
       "secondaryTo": "/government/transparency/infrastructure?town=Siquijor",
       "secondaryEn": "Infrastructure tracker",
       "secondaryCeb": "Mga proyekto",

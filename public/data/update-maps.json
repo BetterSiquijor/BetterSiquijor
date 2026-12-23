@@ -1,0 +1,480 @@
+{
+  "reviewedAt": "2026-12-22",
+  "coordinateNotes": {
+    "en": "Dumanhog Bridge detour corridors are georeferenced from the official DPWH Siquijor DEO alternate-route advisory map (Project ID 26RJ0018 RE-IB) anchored to OpenStreetMap facilities and Google Plus Codes. Lines are approximate guidance — always follow on-site DPWH/LGU traffic personnel, signs, and barricades.",
+    "ceb": "Ang mga ruta sa detour sa Dumanhog Bridge gibase sa opisyal nga mapa sa DPWH Siquijor DEO (Project ID 26RJ0018 RE-IB) ug gipahimutang gamit ang OpenStreetMap ug Google Plus Codes. Giya lamang kini — sunda kanunay ang mga traffic enforcer, karatula, ug barikada sa dalan."
+  },
+  "dumanhogDetour": {
+    "updateId": "dumanhog-bridge-closure-2026-12",
+    "projectCode": "26RJ0018 (RE-IB)",
+    "bridgeId": "B00012SJ",
+    "effectiveDate": "2026-12-01",
+    "sourceName": "DPWH Siquijor District Engineering Office",
+    "sourceUrl": "https://www.dpwh.gov.ph/DPWH/sites/default/files/webform/civil_works/contract_of_agreement/26rj0018_re-ib_contract.pdf",
+    "closedBridge": {
+      "id": "dumanhog-bridge",
+      "name": "Dumanhog Bridge (B00012SJ)",
+      "cebName": "Dumanhog Bridge (B00012SJ)",
+      "location": "Brgy. Dumanhog, Siquijor (Siquijor Circumferential Road)",
+      "cebLocation": "Brgy. Dumanhog, Siquijor (Siquijor Circumferential Road)",
+      "lat": 9.21266,
+      "lon": 123.4972,
+      "plusCode": "6QX56F7W+3V8",
+      "enStatus": "Temporarily closed to all vehicular traffic starting 1 December 2026 for DPWH permanent weak bridge replacement (Project ID 26RJ0018 RE-IB; 241-calendar-day contract duration; no reopening date printed on advisory).",
+      "cebStatus": "Temporaryong sirado sa tanang sakyanan sugod Disyembre 1, 2026 alang sa pagpuli sa tulay sa DPWH (Project ID 26RJ0018 RE-IB; 241 ka adlaw ang kontrata; walay petsa sa pag-abli balik sa pahibalo).",
+      "closedSegment": [
+        [9.21224, 123.49568],
+        [9.21266, 123.4972],
+        [9.21289, 123.4988]
+      ]
+    },
+    "routes": [
+      {
+        "id": "heavy-equipment",
+        "color": "#15803d",
+        "weight": 5,
+        "enName": "Heavy equipment (both directions)",
+        "cebName": "Dagkong ekipo (duha ka direksyon)",
+        "enShort": "Heavy equipment",
+        "cebShort": "Dagkong ekipo",
+        "enDirection": "Siquijor Town Proper ↔ Brgy. Caticugan",
+        "cebDirection": "Siquijor Town Proper ↔ Brgy. Caticugan",
+        "enSummary": "Designated two-way heavy-equipment bypass: Brgy. Caticugan Cross Section (near Caticugan Multi-purpose Building / Jhon2X Eatery) ↔ Caipilan ↔ Caitican ↔ Brgy. Bolos Cross Section ↔ Cross Section near BIT International College ↔ Siquijor Town Proper.",
+        "cebSummary": "Gitakdang duha-ka-direksyon nga agianan sa dagkong ekipo: Brgy. Caticugan Cross Section (duol sa Caticugan Multi-purpose Building / Jhon2X Eatery) ↔ Caipilan ↔ Caitican ↔ Brgy. Bolos Cross Section ↔ Cross Section duol sa BIT International College ↔ Siquijor Town Proper.",
+        "segments": [
+          [
+            [9.20884, 123.48671],
+            [9.20737, 123.48651],
+            [9.20576, 123.48632],
+            [9.20397, 123.48612],
+            [9.20224, 123.48658],
+            [9.20089, 123.48736],
+            [9.19993, 123.48898],
+            [9.19928, 123.49022],
+            [9.19755, 123.49217],
+            [9.19518, 123.49405],
+            [9.19434, 123.49548],
+            [9.19357, 123.4973],
+            [9.19184, 123.49925],
+            [9.19101, 123.50127],
+            [9.19107, 123.50315],
+            [9.19126, 123.50458]
+          ],
+          [
+            [9.19126, 123.50458],
+            [9.19389, 123.5051],
+            [9.19678, 123.50569],
+            [9.19967, 123.50647],
+            [9.20179, 123.50829],
+            [9.20416, 123.51011],
+            [9.20653, 123.51219],
+            [9.20872, 123.51362],
+            [9.21038, 123.51427],
+            [9.21122, 123.5144],
+            [9.2125, 123.51336],
+            [9.21385, 123.51219]
+          ]
+        ]
+      },
+      {
+        "id": "to-siquijor-town",
+        "color": "#dc2626",
+        "weight": 4,
+        "enName": "To Siquijor Town Proper",
+        "cebName": "Paingon sa Siquijor Town Proper",
+        "enShort": "To Siquijor Town",
+        "cebShort": "Paingon Siquijor",
+        "enDirection": "San Juan / Siquijor Airport / Caticugan → Siquijor Town Proper",
+        "cebDirection": "San Juan / Siquijor Airport / Caticugan → Siquijor Town Proper",
+        "enSummary": "Option 1: Turn right near Caticugan Multi-purpose Building (Jhon2X Eatery), head south past Caipilan, then turn left toward Umahan ni Juan and northeast via Canal into Siquijor Town Proper (or continue south via Bolos & BIT International College). Option 2: Continue to Lavajas Gas, Dumanhog (near Ana’s Bungalow Inn), turn right south to Umahan ni Juan, then northeast via Canal into Siquijor Town Proper.",
+        "cebSummary": "Opsyon 1: Liko sa tuo duol sa Caticugan Multi-purpose Building (Jhon2X Eatery), paubos sa Caipilan, dayon liko sa wala paingon sa Umahan ni Juan ug agi sa Canal ngadto sa Siquijor Town Proper (o padayon sa Bolos ug BIT International College). Opsyon 2: Padayon sa Lavajas Gas, Dumanhog (duol sa Ana’s Bungalow Inn), liko sa tuo paubos sa Umahan ni Juan, ug agi sa Canal ngadto sa Siquijor Town Proper.",
+        "segments": [
+          [
+            [9.20679, 123.48008],
+            [9.20775, 123.483],
+            [9.20884, 123.48671],
+            [9.20994, 123.49015],
+            [9.21103, 123.49282]
+          ],
+          [
+            [9.21103, 123.49282],
+            [9.20949, 123.49405],
+            [9.20833, 123.49451],
+            [9.20743, 123.49379],
+            [9.20589, 123.49412],
+            [9.20397, 123.4947],
+            [9.2023, 123.49496]
+          ],
+          [
+            [9.20884, 123.48671],
+            [9.20737, 123.48651],
+            [9.20576, 123.48632],
+            [9.20397, 123.48612],
+            [9.20224, 123.48658],
+            [9.20089, 123.48736],
+            [9.19993, 123.48898],
+            [9.20089, 123.491],
+            [9.20172, 123.49282],
+            [9.2023, 123.49496]
+          ],
+          [
+            [9.2023, 123.49496],
+            [9.20217, 123.49698],
+            [9.2032, 123.49815],
+            [9.2039, 123.49997],
+            [9.20461, 123.50185],
+            [9.20557, 123.50309],
+            [9.2073, 123.50458],
+            [9.20846, 123.50686],
+            [9.20974, 123.5092],
+            [9.2109, 123.51043],
+            [9.21244, 123.51108],
+            [9.21385, 123.51219]
+          ]
+        ]
+      },
+      {
+        "id": "to-airport-san-juan",
+        "color": "#d97706",
+        "weight": 4,
+        "enName": "To Caticugan / Airport / San Juan via Bolos",
+        "cebName": "Paingon sa Caticugan / Airport / San Juan agi sa Bolos",
+        "enShort": "To Airport / San Juan",
+        "cebShort": "Paingon Airport / San Juan",
+        "enDirection": "Siquijor Town Proper / Larena / Brgy. Polangyuta → Caticugan, Airport & San Juan",
+        "cebDirection": "Siquijor Town Proper / Larena / Brgy. Polangyuta → Caticugan, Airport ug San Juan",
+        "enSummary": "From Siquijor Town Proper: Turn left at Brgy. Calalinan (near White Eagle Gym Siquijor) south to Brgy. Bolos Cross Section. From Larena: Go straight at the Cross Section near BIT International College to Brgy. Bolos Cross Section. At Bolos Cross Section: continue south toward San Juan Town Proper via Bolos, or turn west/right (also for motorists from Brgy. Polangyuta) through Caitican & Caipilan to Caticugan Cross Section and Siquijor Airport.",
+        "cebSummary": "Gikan Siquijor Town Proper: Liko sa wala sa Brgy. Calalinan (duol sa White Eagle Gym Siquijor) paubos sa Brgy. Bolos Cross Section. Gikan Larena: Diretso sa Cross Section duol sa BIT International College paingon sa Brgy. Bolos Cross Section. Sa Bolos Cross Section: padayon pahabagatan paingon sa San Juan Town Proper via Bolos, o liko pakasadpan/tuo (lakip ang gikan Brgy. Polangyuta) agi sa Caitican ug Caipilan paingon sa Caticugan ug Siquijor Airport.",
+        "segments": [
+          [
+            [9.21385, 123.51219],
+            [9.2143, 123.5103],
+            [9.21398, 123.50608],
+            [9.21366, 123.5025],
+            [9.21308, 123.5001],
+            [9.21038, 123.50055],
+            [9.20833, 123.50094],
+            [9.20679, 123.50211],
+            [9.20557, 123.50309],
+            [9.20352, 123.50445],
+            [9.20102, 123.50569],
+            [9.19967, 123.50647],
+            [9.19678, 123.50569],
+            [9.19389, 123.5051],
+            [9.19126, 123.50458]
+          ],
+          [
+            [9.21122, 123.5144],
+            [9.21038, 123.51427],
+            [9.20872, 123.51362],
+            [9.20653, 123.51219],
+            [9.20416, 123.51011],
+            [9.20179, 123.50829],
+            [9.19967, 123.50647],
+            [9.19678, 123.50569],
+            [9.19389, 123.5051],
+            [9.19126, 123.50458]
+          ],
+          [
+            [9.19126, 123.50458],
+            [9.18876, 123.50393],
+            [9.18684, 123.50341]
+          ],
+          [
+            [9.19126, 123.50458],
+            [9.19107, 123.50315],
+            [9.19101, 123.50127],
+            [9.19184, 123.49925],
+            [9.19357, 123.4973],
+            [9.19434, 123.49548],
+            [9.19518, 123.49405],
+            [9.19755, 123.49217],
+            [9.19928, 123.49022],
+            [9.19993, 123.48898],
+            [9.20089, 123.48736],
+            [9.20224, 123.48658],
+            [9.20397, 123.48612],
+            [9.20576, 123.48632],
+            [9.20737, 123.48651],
+            [9.20884, 123.48671],
+            [9.20775, 123.483],
+            [9.20679, 123.48008]
+          ]
+        ]
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "caticugan-cross-section",
+        "step": 1,
+        "name": "Brgy. Caticugan Cross Section",
+        "cebName": "Brgy. Caticugan Cross Section",
+        "landmark": "Near Caticugan Multi-purpose Building / Jhon2X Eatery",
+        "cebLandmark": "Duol sa Caticugan Multi-purpose Building / Jhon2X Eatery",
+        "lat": 9.20884,
+        "lon": 123.48671,
+        "routes": [
+          "heavy-equipment",
+          "to-siquijor-town",
+          "to-airport-san-juan"
+        ],
+        "enAction": "TURN RIGHT (going to Siquijor Town Proper)",
+        "cebAction": "LIKO SA TUO (paingon sa Siquijor Town Proper)",
+        "enInstruction": "From San Juan or Siquijor Airport heading to Siquijor Town Proper, turn right near Caticugan Multi-purpose Building (Jhon2X Eatery). Heavy equipment enters and exits the two-way outer bypass here.",
+        "cebInstruction": "Gikan sa San Juan o Siquijor Airport paingon sa Siquijor Town Proper, liko sa tuo duol sa Caticugan Multi-purpose Building (Jhon2X Eatery). Dinhi usab moagi ang dagkong ekipo."
+      },
+      {
+        "id": "lavajas-gas-dumanhog",
+        "step": 2,
+        "name": "Lavajas Gas, Brgy. Dumanhog",
+        "cebName": "Lavajas Gas, Brgy. Dumanhog",
+        "landmark": "Near Ana’s Bungalow Inn, Siquijor Circumferential Road",
+        "cebLandmark": "Duol sa Ana’s Bungalow Inn, Siquijor Circumferential Road",
+        "lat": 9.21103,
+        "lon": 123.49282,
+        "routes": ["to-siquijor-town"],
+        "enAction": "TURN RIGHT (Option 2 to Siquijor Town Proper)",
+        "cebAction": "LIKO SA TUO (Opsyon 2 paingon sa Siquijor Town Proper)",
+        "enInstruction": "From San Juan or Siquijor Airport going to Siquijor Town Proper (Option 2), turn right near Lavajas Gas, Dumanhog (beside Ana’s Bungalow Inn) and head south to Umahan ni Juan, then northeast via Brgy. Canal.",
+        "cebInstruction": "Gikan sa San Juan o Siquijor Airport paingon sa Siquijor Town Proper (Opsyon 2), liko sa tuo duol sa Lavajas Gas, Dumanhog (tapad sa Ana’s Bungalow Inn) paubos sa Umahan ni Juan ug agi sa Brgy. Canal."
+      },
+      {
+        "id": "umahan-ni-juan",
+        "step": 3,
+        "name": "Umahan ni Juan Junction",
+        "cebName": "Krosing sa Umahan ni Juan",
+        "landmark": "Inland Dumanhog / Caipilan–Canal merge",
+        "cebLandmark": "Sumpay sa Dumanhog / Caipilan ug Canal",
+        "lat": 9.2023,
+        "lon": 123.49496,
+        "routes": ["to-siquijor-town"],
+        "enAction": "CONTINUE EAST-NORTHEAST via Brgy. Canal",
+        "cebAction": "PADAYON PASIDLAKAN-AMIHANAN agi sa Brgy. Canal",
+        "enInstruction": "Inland merge point for the Caticugan (Option 1) and Lavajas Gas (Option 2) detours heading toward Siquijor Town Proper via Brgy. Canal.",
+        "cebInstruction": "Dinhi magtagbo ang agianan gikan sa Caticugan (Opsyon 1) ug Lavajas Gas (Opsyon 2) paingon sa Siquijor Town Proper agi sa Brgy. Canal."
+      },
+      {
+        "id": "calalinan-white-eagle-gym",
+        "step": 4,
+        "name": "Brgy. Calalinan Turn-off",
+        "cebName": "Likuan sa Brgy. Calalinan",
+        "landmark": "Near White Eagle Gym Siquijor",
+        "cebLandmark": "Duol sa White Eagle Gym Siquijor",
+        "lat": 9.21308,
+        "lon": 123.5001,
+        "routes": ["to-airport-san-juan"],
+        "enAction": "TURN LEFT (from Siquijor Town Proper)",
+        "cebAction": "LIKO SA WALA (gikan sa Siquijor Town Proper)",
+        "enInstruction": "From Siquijor Town Proper going to Brgy. Calalinan, Caticugan, Siquijor Airport, or San Juan, turn left near White Eagle Gym Siquijor and proceed south to Brgy. Bolos Cross Section.",
+        "cebInstruction": "Gikan sa Siquijor Town Proper paingon sa Brgy. Calalinan, Caticugan, Siquijor Airport, o San Juan, liko sa wala duol sa White Eagle Gym Siquijor ug padayon pahabagatan ngadto sa Brgy. Bolos Cross Section."
+      },
+      {
+        "id": "bit-college-cross-section",
+        "step": 5,
+        "name": "Cross Section near BIT International College",
+        "cebName": "Cross Section duol sa BIT International College",
+        "landmark": "Near Prinsesa Beauty Salon And Spa, Siquijor",
+        "cebLandmark": "Duol sa Prinsesa Beauty Salon And Spa, Siquijor",
+        "lat": 9.21122,
+        "lon": 123.5144,
+        "routes": ["heavy-equipment", "to-airport-san-juan"],
+        "enAction": "GO STRAIGHT (from Larena to Siquijor Airport)",
+        "cebAction": "DIRETSO (gikan sa Larena paingon sa Siquijor Airport)",
+        "enInstruction": "From Larena heading to Siquijor Airport, go straight at the Cross Section near BIT International College toward Brgy. Bolos Cross Section. Heavy equipment between Siquijor Town Proper and Caticugan also connects here.",
+        "cebInstruction": "Gikan sa Larena paingon sa Siquijor Airport, diretso sa Cross Section duol sa BIT International College paingon sa Brgy. Bolos Cross Section. Dinhi usab moagi ang dagkong ekipo."
+      },
+      {
+        "id": "bolos-cross-section",
+        "step": 6,
+        "name": "Brgy. Bolos Cross Section",
+        "cebName": "Brgy. Bolos Cross Section",
+        "landmark": "Near Wevina Batutay / Bolos Elementary School",
+        "cebLandmark": "Duol sa Wevina Batutay / Bolos Elementary School",
+        "lat": 9.19126,
+        "lon": 123.50458,
+        "routes": ["heavy-equipment", "to-airport-san-juan"],
+        "enAction": "TURN RIGHT (from Polangyuta to Airport) · CONTINUE SOUTH (to San Juan)",
+        "cebAction": "LIKO SA TUO (gikan Polangyuta pa-Airport) · PADAYON HABAGATAN (pa-San Juan)",
+        "enInstruction": "Southern detour hub: from Brgy. Polangyuta going to Siquijor Airport, turn right (west) via Caitican and Caipilan to Caticugan; from Siquijor Town Proper or Larena, continue south toward San Juan Town Proper via Bolos or turn west toward Caticugan and Siquijor Airport.",
+        "cebInstruction": "Sentro sa detour sa habagatan: gikan sa Brgy. Polangyuta paingon sa Siquijor Airport, liko sa tuo (pakasadpan) agi sa Caitican ug Caipilan; gikan sa Siquijor Town Proper o Larena, padayon pahabagatan paingon sa San Juan via Bolos o liko pakasadpan paingon sa Caticugan ug Airport."
+      }
+    ],
+    "referencePoints": [
+      {
+        "id": "airport-siquijor",
+        "name": "Siquijor Airport (IQR)",
+        "cebName": "Tugpahanan sa Siquijor (IQR)",
+        "subtitle": "Brgy. Cang-alwang, Siquijor",
+        "lat": 9.20918,
+        "lon": 123.46763,
+        "osmId": "relation/21257867"
+      },
+      {
+        "id": "port-siquijor",
+        "name": "Port of Siquijor",
+        "cebName": "Pantalan sa Siquijor",
+        "subtitle": "Poblacion, Siquijor",
+        "lat": 9.21768,
+        "lon": 123.51223,
+        "osmId": "relation/13880435"
+      },
+      {
+        "id": "siquijor-provincial-hospital",
+        "name": "Siquijor Provincial Hospital",
+        "cebName": "Siquijor Provincial Hospital",
+        "subtitle": "Pangi / Caticugan detour corridor",
+        "lat": 9.20592,
+        "lon": 123.48451,
+        "osmId": "way/900658916"
+      },
+      {
+        "id": "bit-international-college",
+        "name": "BIT International College - Siquijor",
+        "cebName": "BIT International College - Siquijor",
+        "subtitle": "Siquijor Town Proper",
+        "lat": 9.21066,
+        "lon": 123.51442,
+        "osmId": "way/719075702"
+      }
+    ]
+  },
+  "updateLocations": [
+    {
+      "updateId": "20-peso-rice-program-2026-12",
+      "guideSlug": "20-peso-rice-program",
+      "name": "NFA Nonoc, Larena Redemption Site",
+      "cebName": "NFA Nonoc, Larena Redemption Site",
+      "municipality": "Larena",
+      "barangay": "Nonoc",
+      "lat": 9.23984,
+      "lon": 123.57645,
+      "color": "#0284c7",
+      "coordinateSource": "Google Plus Code 6QX56HQG+WHP (National Road, Nonoc, Larena; cross-checked 340 m east of OpenStreetMap way/718247888 Nonoc Elementary School)",
+      "cebCoordinateSource": "Google Plus Code 6QX56HQG+WHP (National Road, Nonoc, Larena; gitandi 340 m sidlakan sa OpenStreetMap way/718247888 Nonoc Elementary School)",
+      "osmUrl": "https://www.openstreetmap.org/?mlat=9.23984&mlon=123.57645#map=17/9.23984/123.57645",
+      "enPinSummary": "₱20/kilo Rice Program redemption site (Dec 21–29, 2026). Issuance 6:00 AM–2:00 PM per caption (6:00 AM–3:00 PM on poster), until supplies last. Up to 30 kg for senior citizens, PWDs, 4Ps, and solo parents.",
+      "cebPinSummary": "Lugar sa pagkuha sa ₱20/kilo nga bugas (Dis. 21–29, 2026). Pag-isyu 6:00 AM–2:00 PM sa caption (6:00 AM–3:00 PM sa poster), hangtod mahurot ang stock. Hangtod 30 kg alang sa senior citizens, PWD, 4Ps, ug solo parents.",
+      "nearbyReferences": [
+        {
+          "id": "nonoc-es",
+          "name": "Nonoc Elementary School",
+          "cebName": "Nonoc Elementary School",
+          "subtitle": "~340 m west along National Road (OSM way/718247888)",
+          "lat": 9.23971,
+          "lon": 123.57333
+        },
+        {
+          "id": "port-larena",
+          "name": "Port of Larena",
+          "cebName": "Pantalan sa Larena",
+          "subtitle": "~2.0 km northeast in North Poblacion (OSM relation/13880288)",
+          "lat": 9.25115,
+          "lon": 123.59099
+        }
+      ]
+    },
+    {
+      "updateId": "dumanhog-bridge-closure-2026-12",
+      "guideSlug": "airport-and-regional-transit",
+      "name": "Dumanhog Bridge (B00012SJ) — Closed",
+      "cebName": "Dumanhog Bridge (B00012SJ) — Sirado",
+      "municipality": "Siquijor",
+      "barangay": "Dumanhog",
+      "lat": 9.21266,
+      "lon": 123.4972,
+      "color": "#dc2626",
+      "hasDetourOverlay": true,
+      "coordinateSource": "Google Plus Code 6QX56F7W+3V8 & DPWH Siquijor DEO 26RJ0018 (RE-IB) detour map",
+      "cebCoordinateSource": "Google Plus Code 6QX56F7W+3V8 ug mapa sa detour sa DPWH Siquijor DEO 26RJ0018 (RE-IB)",
+      "osmUrl": "https://www.openstreetmap.org/?mlat=9.21266&mlon=123.49720#map=16/9.21266/123.49720",
+      "enPinSummary": "Closed to all vehicles starting 1 December 2026 for DPWH bridge replacement. Use designated alternate routes via Caticugan, Lavajas Gas, Calalinan, BIT International College, and Bolos.",
+      "cebPinSummary": "Sirado sa tanang sakyanan sugod Disyembre 1, 2026 alang sa pagpuli sa tulay sa DPWH. Gamita ang mga detour agi sa Caticugan, Lavajas Gas, Calalinan, BIT International College, ug Bolos.",
+      "nearbyReferences": []
+    },
+    {
+      "updateId": "capilay-spring-park-ordinance-2016-15",
+      "guideSlug": "san-juan-ordinance-2016-15",
+      "name": "Capilay Spring Park",
+      "cebName": "Capilay Spring Park",
+      "municipality": "San Juan",
+      "barangay": "Poblacion",
+      "lat": 9.15876,
+      "lon": 123.49345,
+      "color": "#7c3aed",
+      "coordinateSource": "OpenStreetMap way/105250292 & Google Plus Code 6QX55F5V+G94 (cross-checked with OSM way/1443414673 Capilay Spring)",
+      "cebCoordinateSource": "OpenStreetMap way/105250292 ug Google Plus Code 6QX55F5V+G94 (gitandi sa OSM way/1443414673 Capilay Spring)",
+      "osmUrl": "https://www.openstreetmap.org/way/105250292",
+      "enPinSummary": "Public advisory active: swimming is currently permitted only until 6:00 PM (no lifeguards at night). Natural Spring (Polpog) is strictly protected under Municipal Ordinance No. 2016-15.",
+      "cebPinSummary": "Aktibong pahibalo: ang paglangoy gitugotan lamang hangtod alas 6:00 sa gabii (walay lifeguard sa gabii). Hugot nga gipanalipdan ang Natural Spring (Polpog) ubos sa Ordinansa Blg. 2016-15.",
+      "nearbyReferences": [
+        {
+          "id": "capilay-spring-source",
+          "name": "Capilay Natural Spring (Polpog)",
+          "cebName": "Capilay Natural Spring (Polpog)",
+          "subtitle": "Protected potable water source — no swimming or wading (OSM way/1443414673)",
+          "lat": 9.15831,
+          "lon": 123.4932
+        },
+        {
+          "id": "san-juan-police",
+          "name": "San Juan Municipal Police Station",
+          "cebName": "Estasyon sa Pulis sa San Juan",
+          "subtitle": "~480 m north in Poblacion, San Juan (OSM facility record)",
+          "lat": 9.16306,
+          "lon": 123.49388
+        }
+      ]
+    },
+    {
+      "updateId": "bintangan-holy-mountain-road-2026-07",
+      "guideSlug": null,
+      "name": "Bintangan–Holy Mountain Road Area",
+      "cebName": "Dalan sa Bintangan–Holy Mountain",
+      "municipality": "Larena",
+      "barangay": "Bintangan",
+      "lat": 9.2279,
+      "lon": 123.6147,
+      "color": "#15803d",
+      "coordinateSource": "Barangay Bintangan reference area (PhilAtlas / Larena interior road corridor)",
+      "cebCoordinateSource": "Reperensya sa Barangay Bintangan (PhilAtlas / dalan sa Larena)",
+      "osmUrl": "https://www.openstreetmap.org/?mlat=9.22790&mlon=123.61470#map=15/9.22790/123.61470",
+      "enPinSummary": "Completed ₱39.98M road rehabilitation leading to the Holy Cross pilgrimage site in Brgy. Bintangan, Larena (reported complete 10 July 2026).",
+      "cebPinSummary": "Nahuman nga ₱39.98M nga pag-ayo sa dalan sa Brgy. Bintangan paingon sa Holy Cross pilgrimage site sa Larena (nahuman sa taho sa 10 Hulyo 2026).",
+      "nearbyReferences": []
+    },
+    {
+      "updateId": "airport-regional-transit-2026-12",
+      "guideSlug": null,
+      "name": "Siquijor Airport (IQR)",
+      "cebName": "Tugpahanan sa Siquijor (IQR)",
+      "municipality": "Siquijor",
+      "barangay": "Cang-alwang",
+      "lat": 9.20918,
+      "lon": 123.46763,
+      "color": "#b45309",
+      "coordinateSource": "OpenStreetMap relation/21257867 (Siquijor Airport)",
+      "cebCoordinateSource": "OpenStreetMap relation/21257867 (Tugpahanan sa Siquijor)",
+      "osmUrl": "https://www.openstreetmap.org/relation/21257867",
+      "enPinSummary": "Direct Sunlight Air ATR 72 flights from Mactan–Cebu (CEB) Terminal 1 (~55 min). Allow extra transfer time toward Siquijor Town Proper due to the Dumanhog Bridge detour.",
+      "cebPinSummary": "Direktang lupad sa Sunlight Air ATR 72 gikan Mactan–Cebu (CEB) Terminal 1 (~55 minutos). Paghatag og dugang oras paingon sa Siquijor Town Proper tungod sa detour sa Dumanhog Bridge.",
+      "nearbyReferences": []
+    },
+    {
+      "updateId": "lazi-tagbilaran-plaridel-ferry-2026-10",
+      "guideSlug": null,
+      "name": "Port of Lazi",
+      "cebName": "Pantalan sa Lazi",
+      "municipality": "Lazi",
+      "barangay": "Tigbawan",
+      "lat": 9.12317,
+      "lon": 123.63764,
+      "color": "#0f766e",
+      "coordinateSource": "OpenStreetMap way/1248729942 (Port of Lazi)",
+      "cebCoordinateSource": "OpenStreetMap way/1248729942 (Pantalan sa Lazi)",
+      "osmUrl": "https://www.openstreetmap.org/way/1248729942",
+      "enPinSummary": "Lazi–Tagbilaran–Plaridel ferry corridor gateway (65 m berth and 68-passenger terminal building in Brgy. Tigbawan, launched 23 October 2026).",
+      "cebPinSummary": "Pantalan alang sa ruta sa barko Lazi–Tagbilaran–Plaridel (65 m nga pantalan ug 68-passenger terminal sa Brgy. Tigbawan, gisugdan Oktubre 23, 2026).",
+      "nearbyReferences": []
+    }
+  ]
+}

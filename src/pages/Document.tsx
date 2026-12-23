@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router';
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -16,8 +16,12 @@ import { createMarkdownComponents } from '../lib/markdownComponents';
 import { getTypographyTheme } from '../lib/typographyThemes';
 import { SERVICE_CHECKLISTS } from '../data/checklists';
 import ChecklistWidget from '../components/ChecklistWidget';
+import { UPDATE_LOCATION_BY_GUIDE_SLUG } from '../lib/updateMaps';
 import { useLanguage } from '../hooks/useLanguage';
 import SEO from '../components/SEO';
+
+const DumanhogDetourMap = lazy(() => import('../components/DumanhogDetourMap'));
+const UpdateLocationMap = lazy(() => import('../components/UpdateLocationMap'));
 
 const BUDGET_PORTAL_URL = 'https://budget-bettersiquijor.vercel.app';
 const MUNICIPALITY_SLUGS = new Set([
@@ -94,6 +98,16 @@ export default function Document({
       ? SERVICE_CHECKLISTS.find(c => c.slug === documentSlug) || null
       : null;
 
+  const isDumanhogDetourPage =
+    categoryType === 'service' &&
+    category === 'tourism' &&
+    documentSlug === 'airport-and-regional-transit';
+
+  const matchingUpdateLocation =
+    !isDumanhogDetourPage && documentSlug
+      ? UPDATE_LOCATION_BY_GUIDE_SLUG[documentSlug] || null
+      : null;
+
   const isMunicipalityPage =
     categoryType === 'government' &&
     category === 'municipalities' &&
@@ -129,6 +143,37 @@ export default function Document({
             </>
           ) : doc ? (
             <>
+              {isDumanhogDetourPage && (
+                <Suspense
+                  fallback={
+                    <p className="mb-8 text-sm text-gray-600" role="status">
+                      {copy(
+                        'Loading interactive detour map…',
+                        'Gikarga ang mapa sa detour…'
+                      )}
+                    </p>
+                  }
+                >
+                  <DumanhogDetourMap />
+                </Suspense>
+              )}
+              {matchingUpdateLocation && (
+                <Suspense
+                  fallback={
+                    <p className="mb-8 text-sm text-gray-600" role="status">
+                      {copy(
+                        'Loading interactive location map…',
+                        'Gikarga ang mapa sa lokasyon…'
+                      )}
+                    </p>
+                  }
+                >
+                  <UpdateLocationMap
+                    mode="single"
+                    updateId={matchingUpdateLocation.updateId}
+                  />
+                </Suspense>
+              )}
               {matchingChecklist && (
                 <div className="mb-6">
                   <ChecklistWidget checklist={matchingChecklist} compact />

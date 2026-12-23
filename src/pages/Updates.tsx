@@ -1,3 +1,4 @@
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
 import {
   ArrowRight,
@@ -6,6 +7,7 @@ import {
   MapPin,
   Newspaper,
   RotateCcw,
+  Route,
   Search,
 } from 'lucide-react';
 import census from '../../data/records/census.json';
@@ -19,6 +21,7 @@ import {
   getCategoryLabel,
   type UpdateCategoryId,
 } from '../lib/updates';
+import { UPDATE_LOCATION_BY_ID } from '../lib/updateMaps';
 import {
   CategoryIcon,
   CategoryPill,
@@ -31,11 +34,16 @@ import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
 
+const UpdateLocationMap = lazy(() => import('../components/UpdateLocationMap'));
+
 const TOWN_NAMES = census.municipalities.map(m => m.name);
 
 export default function Updates() {
   const { bisaya, copy, label } = useLanguage();
   const { get, set, reset } = useFilters();
+  const [selectedMapUpdateId, setSelectedMapUpdateId] = useState<string | null>(
+    null
+  );
 
   const activeCategory = get('category') as '' | UpdateCategoryId;
   const activeTown = get('town');
@@ -76,6 +84,17 @@ export default function Updates() {
     item => item.urgency === 'advisory'
   ).length;
   const hasFilters = Boolean(activeCategory || activeTown || query);
+
+  function handleShowOnMap(updateId: string) {
+    setSelectedMapUpdateId(updateId);
+    const mapEl = document.getElementById('updates-map');
+    if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function handleJumpToUpdate(updateId: string) {
+    const cardEl = document.getElementById(updateId);
+    if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   return (
     <>
@@ -241,6 +260,29 @@ export default function Updates() {
           </div>
         </div>
 
+        {/* Interactive updates & detour overview map */}
+        <div className="mt-6">
+          <Suspense
+            fallback={
+              <p className="mb-8 text-sm text-gray-600" role="status">
+                {copy(
+                  'Loading interactive updates map…',
+                  'Gikarga ang interaktibong mapa sa mga balita…'
+                )}
+              </p>
+            }
+          >
+            <UpdateLocationMap
+              mode="feed"
+              visibleUpdateIds={filtered.map(item => item.id)}
+              totalUpdateCount={filtered.length}
+              selectedUpdateId={selectedMapUpdateId}
+              onSelectUpdate={setSelectedMapUpdateId}
+              onJumpToUpdate={handleJumpToUpdate}
+            />
+          </Suspense>
+        </div>
+
         {/* Feed results */}
         <div className="mt-8 space-y-6" aria-live="polite">
           {filtered.length === 0 ? (
@@ -271,6 +313,7 @@ export default function Updates() {
                 item.effectiveDate,
                 bisaya
               );
+              const mappedLoc = UPDATE_LOCATION_BY_ID[item.id];
 
               return (
                 <article
@@ -338,9 +381,25 @@ export default function Updates() {
                           to={item.to}
                           className="inline-flex items-center gap-1.5 rounded-md bg-primary-600 hover:bg-primary-700 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors"
                         >
+                          {mappedLoc?.hasDetourOverlay && (
+                            <Route className="w-4 h-4" aria-hidden="true" />
+                          )}
                           {bisaya ? item.ctaCeb : item.ctaEn}
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </Link>
+                        {mappedLoc && (
+                          <button
+                            type="button"
+                            onClick={() => handleShowOnMap(item.id)}
+                            className="inline-flex items-center gap-1.5 rounded-md border border-primary-300 bg-primary-50/70 hover:bg-primary-100 text-primary-800 px-3 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                          >
+                            <MapPin
+                              className="w-3.5 h-3.5"
+                              aria-hidden="true"
+                            />
+                            {copy('Show on map', 'Tan-awa sa mapa')}
+                          </button>
+                        )}
                         {item.secondaryTo && item.secondaryEn && (
                           <Link
                             to={item.secondaryTo}
