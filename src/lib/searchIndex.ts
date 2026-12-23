@@ -120,6 +120,43 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   rice: ['bugas', 'nfa', 'nonoc', 'larena', 'market', '4ps'],
   nfa: ['rice', 'bugas', 'nonoc', 'larena', 'market'],
   '4ps': ['rice', 'bugas', 'dswd', 'senior', 'pwd', 'solo parent'],
+  holiday: [
+    'holidays',
+    'proclamation',
+    '1006',
+    'pasko',
+    'christmas',
+    'non-working',
+    'dole',
+    'events',
+  ],
+  pasko: [
+    'christmas',
+    'holiday',
+    'holidays',
+    'proclamation',
+    '1006',
+    'december',
+    'events',
+  ],
+  christmas: [
+    'pasko',
+    'holiday',
+    'holidays',
+    'proclamation',
+    '1006',
+    'december',
+    'events',
+  ],
+  bakasyon: [
+    'holiday',
+    'holidays',
+    'proclamation',
+    '1006',
+    'christmas',
+    'events',
+  ],
+  sweldo: ['pay', 'wage', 'holiday', 'dole', 'job'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {

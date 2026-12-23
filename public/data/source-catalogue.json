@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-22",
-  "sourceCount": 190,
+  "reviewed": "2026-12-23",
+  "sourceCount": 193,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1533,6 +1533,48 @@
       "localPages": [
         "/services/citizen-services/20-peso-rice-program",
         "/services/business/public-markets"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "op-proclamation-1006-2025",
+      "name": "Office of the President — Proclamation No. 1006, s. 2025 (Regular Holidays and Special Non-Working Days for 2026)",
+      "publisher": "Office of the President of the Philippines (Malacañang Records Office)",
+      "url": "https://www.pdic.gov.ph/files/Proclamation%20No.%201006..pdf",
+      "sourceDate": "2025-09-03",
+      "reviewed": "2026-12-23",
+      "coverage": "Certified 3-page copy (PBBM009760) signed 3 September 2025 by President Ferdinand R. Marcos, Jr. and Executive Secretary Lucas P. Bersamin declaring the 2026 regular holidays, special (non-working) days, special (working) day, and additional special (non-working) days including Christmas Eve on Thursday, 24 December 2026.",
+      "sourceType": "primary-government",
+      "localPages": [
+        "/services/citizen-services/public-holidays-2026",
+        "/services/tourism/events"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "official-gazette-holidays-2026",
+      "name": "Official Gazette — Nationwide Holidays 2026",
+      "publisher": "Official Gazette of the Republic of the Philippines",
+      "url": "https://www.officialgazette.gov.ph/nationwide-holidays/2026/",
+      "sourceDate": "2026",
+      "reviewed": "2026-12-23",
+      "coverage": "Official Gazette nationwide holiday directory for 2026 implementing Proclamation No. 1006, s. 2025, referenced by the supplied public advisory.",
+      "sourceType": "primary-government",
+      "localPages": ["/services/citizen-services/public-holidays-2026"],
+      "localDocument": null
+    },
+    {
+      "id": "dole-labor-advisory-25-2026",
+      "name": "DOLE — December 2026 Holiday Pay Rules (Labor Advisory No. 25, Series of 2026)",
+      "publisher": "Department of Labor and Employment",
+      "url": "https://dole.gov.ph/news/dole-reminds-employers-of-december-holiday-pay-rules/",
+      "sourceDate": "2026-12-03",
+      "reviewed": "2026-12-23",
+      "coverage": "Private-sector wage computation rules for Special (Non-Working) Days on December 8, 24, and 31, 2026 and Regular Holidays on December 25 and 30, 2026 under Labor Advisory No. 25, Series of 2026.",
+      "sourceType": "primary-government",
+      "localPages": [
+        "/services/citizen-services/public-holidays-2026",
+        "/services/tourism/events"
       ],
       "localDocument": null
     },

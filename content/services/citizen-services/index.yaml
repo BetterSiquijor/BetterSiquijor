@@ -19,6 +19,9 @@ pages:
   - name: ₱20/kilo Rice Program (NFA Nonoc, Larena)
     slug: 20-peso-rice-program
     description: December 21–29, 2026 municipal schedule, requirements, and 30 kg beneficiary limit at NFA Nonoc, Larena.
+  - name: Public holidays in 2026 (Proclamation No. 1006)
+    slug: public-holidays-2026
+    description: Nationwide 2026 regular holidays and special (non-working) days including Christmas Eve (Dec 24), plus DOLE December pay rules.
   - name: SSS, Pag-IBIG, and GSIS in Siquijor
     slug: sss-pagibig-gsis
     description: On-island SSS and Pag-IBIG offices, nearest GSIS Dumaguete branch, and official online portals.

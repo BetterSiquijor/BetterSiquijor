@@ -174,10 +174,15 @@ function EntryCard({
                       'View schedule & requirements',
                       'Tan-awa ang iskedyul ug gikinahanglan'
                     )
-                  : copy(
-                      'Read full ordinance & advisory',
-                      'Basaha ang tibuok ordinansa ug pahibalo'
-                    )}{' '}
+                  : slug === 'events'
+                    ? copy(
+                        'View full 2026 holidays & pay rules',
+                        'Tan-awa ang mga holiday ug lagda sa sweldo'
+                      )
+                    : copy(
+                        'Read full ordinance & advisory',
+                        'Basaha ang tibuok ordinansa ug pahibalo'
+                      )}{' '}
               →
             </Link>
           )}

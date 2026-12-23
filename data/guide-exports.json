@@ -216,6 +216,17 @@
           "sources": ["siquijor-20-peso-rice-2026-12"]
         },
         {
+          "path": "content/services/citizen-services/public-holidays-2026.md",
+          "title": "Public holidays in 2026 (Proclamation No. 1006)",
+          "scope": "2026 nationwide regular holidays, special (non-working) days including December 24 Christmas Eve, and DOLE Labor Advisory No. 25, s. 2026 pay rules",
+          "reviewed": "2026-12-23",
+          "sources": [
+            "op-proclamation-1006-2025",
+            "official-gazette-holidays-2026",
+            "dole-labor-advisory-25-2026"
+          ]
+        },
+        {
           "path": "content/services/citizen-services/sss-pagibig-gsis.md",
           "title": "SSS, Pag-IBIG, and GSIS in Siquijor",
           "scope": "On-island SSS and Pag-IBIG offices, nearest GSIS Dumaguete branch, and official online portals",

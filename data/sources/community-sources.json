@@ -241,6 +241,26 @@
       "localPage": "/services/tourism/events"
     },
     {
+      "id": "sq-proc-1006-2025",
+      "publisher": "Office of the President of the Philippines (Malacañang Records Office)",
+      "title": "Proclamation No. 1006, s. 2025 (Regular Holidays & Special Non-Working Days for 2026)",
+      "url": "https://www.pdic.gov.ph/files/Proclamation%20No.%201006..pdf",
+      "sourceDate": "2025-09-03",
+      "reviewedAt": "2026-12-23",
+      "coverage": "Certified copy of Proclamation No. 1006, s. 2025 declaring Thursday, 24 December 2026 (Christmas Eve) an Additional Special (Non-Working) Day nationwide, alongside Christmas Day (25 Dec), Rizal Day (30 Dec), and Last Day of the Year (31 Dec).",
+      "localPage": "/services/tourism/events"
+    },
+    {
+      "id": "sq-dole-la-25-2026",
+      "publisher": "Department of Labor and Employment",
+      "title": "December 2026 Holiday Pay Rules (Labor Advisory No. 25, Series of 2026)",
+      "url": "https://dole.gov.ph/news/dole-reminds-employers-of-december-holiday-pay-rules/",
+      "sourceDate": "2026-12-03",
+      "reviewedAt": "2026-12-23",
+      "coverage": "DOLE Labor Advisory No. 25, Series of 2026 private-sector wage rules for December 8, 24, 25, 30, and 31, 2026.",
+      "localPage": "/services/tourism/events"
+    },
+    {
       "id": "sq-tti",
       "publisher": "TESDA",
       "title": "Technology institute directory",

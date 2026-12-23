@@ -4,6 +4,8 @@ Browse festivals, commemorations and past events by month.
 
 Kalendaryo sa mga kalihokan · Tan-awa ang mga pista, handumanan ug nangaging kalihokan matag bulan.
 
+Christmas Eve · Additional Special (Non-Working) Day (Proclamation No. 1006) · Public holiday · 2026-12-23 · Thursday, 24 December 2026 is declared an Additional Special (Non-Working) Day nationwide under Proclamation No. 1006, s. 2025 (signed 3 September 2025), ahead of Christmas Day (25 Dec, Regular Holiday), Rizal Day (30 Dec, Regular Holiday), and Last Day of the Year (31 Dec, Special Non-Working Day). Under DOLE Labor Advisory No. 25, s. 2026, “no work, no pay” applies unless company policy or CBA provides otherwise, and work earns 130% (150% on a rest day). · Gideklarar ang Huwebes, 24 Disyembre 2026 (Christmas Eve) isip Additional Special (Non-Working) Day sa tibuok nasod ubos sa Proclamation No. 1006, s. 2025 (gipirmahan 3 Septiyembre 2025), sa dili pa ang Adlaw sa Pasko (25 Dis., Regular Holiday), Rizal Day (30 Dis., Regular Holiday), ug Kataposang Adlaw sa Tuig (31 Dis., Special Non-Working Day). Ubos sa DOLE Labor Advisory No. 25, s. 2026, “no work, no pay” gawas kon lahi ang polisiya sa kompanya o CBA, ug 130% ang sweldo kon motrabaho (150% kon rest day). (sq-proc-1006-2025, sq-dole-la-25-2026)
+
 Siquijor Healing Festival · Annual · Holy Week at Mount Bandilaan Nature Park. The dates vary each year. · Semana Santa sa Mount Bandilaan Nature Park. Mag-usab ang petsa matag tuig. (sq-holy)
 
 Kadiwa sa Siquijor · Past event · Lazi · 29–31 May 2025 · Agricultural trade fair. · 29–31 Mayo 2025 · Pamaligya sa abot sa uma. (sq-fair)
@@ -15,6 +17,10 @@ Adlaw sa Probinsya sa Siquijor · Anniversary · 17 September · Siquijor became
 DepEd Siquijor · Mural contest · Past event · 20–21 October 2025 · Secondary school mural competition. · 20–21 Oktubre 2025 · Kompetisyon sa pagpintal og mural sa mga hayskul. (sq-mural)
 
 ## Sources
+
+sq-proc-1006-2025 · [Proclamation No. 1006, s. 2025 (Regular Holidays & Special Non-Working Days for 2026)](https://www.pdic.gov.ph/files/Proclamation%20No.%201006..pdf) · Office of the President of the Philippines (Malacañang Records Office) · 2025-09-03 · Reviewed 2026-12-23
+
+sq-dole-la-25-2026 · [December 2026 Holiday Pay Rules (Labor Advisory No. 25, Series of 2026)](https://dole.gov.ph/news/dole-reminds-employers-of-december-holiday-pay-rules/) · Department of Labor and Employment · 2026-12-03 · Reviewed 2026-12-23
 
 sq-holy · [Siquijor destination profile](https://www.tourism.gov.ph/destination/nir/siquijor/) · Department of Tourism · Undated · Reviewed 2026-12-12
 

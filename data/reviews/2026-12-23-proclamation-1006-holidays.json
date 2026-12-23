@@ -1,0 +1,21 @@
+{
+  "reviewDate": "2026-12-23",
+  "scope": "Proclamation No. 1006, s. 2025 declaring the Regular Holidays and Special (Non-Working) Days for 2026 — specifically highlighting Thursday, 24 December 2026 (Christmas Eve) as an Additional Special (Non-Working) Day — verified from two user-supplied document photographs (pages 1–2 of 3), the certified 3-page Malacañang Records Office PDF hosted on PDIC, and DOLE Labor Advisory No. 25, Series of 2026.",
+  "checks": [
+    {
+      "sources": [
+        "op-proclamation-1006-2025",
+        "official-gazette-holidays-2026",
+        "dole-labor-advisory-25-2026",
+        "sq-proc-1006-2025",
+        "sq-dole-la-25-2026"
+      ],
+      "result": "Verified pages 1–2 of the user-supplied images verbatim against the certified 3-page copy of Proclamation No. 1006, s. 2025 (signed 3 September 2025 by President Ferdinand R. Marcos, Jr. and Executive Secretary Lucas P. Bersamin; Malacañang Records Office PBBM009760) hosted at https://www.pdic.gov.ph/files/Proclamation%20No.%201006..pdf. Transcribed all Section 1 categories (10 Regular Holidays, 4 Special Non-Working Days, 1 Special Working Day on 25 February 2026, and 4 Additional Special Non-Working Days including Christmas Eve on Thursday, 24 December 2026) and Section 2 (separate proclamations for Eidul Fitr and Eidul Adha). Verified December 2026 private-sector holiday pay computations from DOLE's official news release on Labor Advisory No. 25, Series of 2026 (posted 3 December 2026). Published content/services/citizen-services/public-holidays-2026.md, added christmas-eve-2026 to the Local Events Calendar, and added a curated bilingual advisory card to Homepage Featured Updates and /updates."
+    }
+  ],
+  "limitations": [
+    "Uploaded photographs (pages 1–2 of Proclamation No. 1006) are not archived in the repository; all records link to the verified primary government certified PDF (pdic.gov.ph), the Official Gazette 2026 nationwide holidays portal, and the official DOLE December 2026 pay rules advisory.",
+    "Official Gazette (officialgazette.gov.ph/nationwide-holidays/2026/) restricts automated fetches in this environment, so word-for-word verification of all three pages (including the 3 September 2025 signing block on page 3) was performed directly against the certified Malacañang Records Office PDF on pdic.gov.ph while preserving the Official Gazette URL referenced by the user.",
+    "Proclamation No. 1006 leaves Eidul Fitr and Eidul Adha dates to separate presidential proclamations (Section 2); this guide reproduces Proclamation No. 1006 verbatim without mixing unverified dates or agency-specific Siquijor office closure hours that have not been individually announced."
+  ]
+}
