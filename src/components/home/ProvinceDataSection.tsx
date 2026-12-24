@@ -95,7 +95,7 @@ export default function ProvinceDataSection() {
           →
         </Link>
         <a
-          href="https://budget-bettersiquijor.vercel.app"
+          href="https://budget.bettersiquijor.org"
           target="_blank"
           rel="noopener noreferrer"
         >

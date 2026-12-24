@@ -11,7 +11,7 @@ import { Heading } from '../ui/Heading';
 import { Text } from '../ui/Text';
 import { useLanguage } from '../../hooks/useLanguage';
 
-const BUDGET_PORTAL_URL = 'https://budget-bettersiquijor.vercel.app';
+const BUDGET_PORTAL_URL = 'https://budget.bettersiquijor.org';
 
 interface BudgetFeature {
   title: string;

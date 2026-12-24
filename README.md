@@ -71,7 +71,7 @@ The [services index](https://bettersiquijor.org/services) contains 37 pages acro
 
 ### Companion budget portal
 
-[Budget BetterSiquijor](https://budget-bettersiquijor.vercel.app/) compares Siquijor’s FY 2027 National Expenditure Program and House Bill 10858 project lines side by side. It also covers [enacted appropriations for FY 2020–2026](https://budget-bettersiquijor.vercel.app/gaa). The portal uses the [BetterGov.ph Budget API](https://budget.bettergov.ph/docs) and has a [separate repository](https://github.com/BetterSiquijor/transparency-portal).
+[Budget BetterSiquijor](https://budget.bettersiquijor.org/) compares Siquijor’s FY 2027 National Expenditure Program and House Bill 10858 project lines side by side. It also covers [enacted appropriations for FY 2020–2026](https://budget.bettersiquijor.org/gaa). The portal uses the [BetterGov.ph Budget API](https://budget.bettergov.ph/docs) and has a [separate repository](https://github.com/BetterSiquijor/transparency-portal).
 
 ## Open data and sources
 

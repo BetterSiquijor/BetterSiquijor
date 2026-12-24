@@ -23,7 +23,7 @@ import SEO from '../components/SEO';
 const DumanhogDetourMap = lazy(() => import('../components/DumanhogDetourMap'));
 const UpdateLocationMap = lazy(() => import('../components/UpdateLocationMap'));
 
-const BUDGET_PORTAL_URL = 'https://budget-bettersiquijor.vercel.app';
+const BUDGET_PORTAL_URL = 'https://budget.bettersiquijor.org';
 const MUNICIPALITY_SLUGS = new Set([
   'enrique-villanueva',
   'larena',
