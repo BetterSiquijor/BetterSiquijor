@@ -31,7 +31,7 @@ export default function Report({
   issue.searchParams.set(
     'body',
     [
-      'https://bettersiquijor.vercel.app' + pathname,
+      'https://bettersiquijor.org' + pathname,
       record,
       source,
       '',
@@ -49,7 +49,7 @@ export default function Report({
 
   const plainReport = [
     `BetterSiquijor Correction Report`,
-    `Page: https://bettersiquijor.vercel.app${pathname}`,
+    `Page: https://bettersiquijor.org${pathname}`,
     record ? `Record: ${record}` : null,
     source ? `Current source: ${source}` : null,
     `What changed: ${note.trim() || '[Describe what changed]'}`,

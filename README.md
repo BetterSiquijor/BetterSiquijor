@@ -1,10 +1,10 @@
 # BetterSiquijor
 
-[BetterSiquijor](https://bettersiquijor.vercel.app/) is an independent, volunteer-run guide to Siquijor Province, Philippines. Find a local office, check ferry departures, look up a school or compare public records across the province’s six municipalities and 134 barangays.
+[BetterSiquijor](https://bettersiquijor.org/) is an independent, volunteer-run guide to Siquijor Province, Philippines. Find a local office, check ferry departures, look up a school or compare public records across the province’s six municipalities and 134 barangays.
 
 **BetterSiquijor is not an official government website.** Contact the responsible office directly for applications, payments and service requests.
 
-[Search the site](https://bettersiquijor.vercel.app/search) · [Emergency hotlines](https://bettersiquijor.vercel.app/hotlines) · [Barangay lookup](https://bettersiquijor.vercel.app/barangays) · [Public records](https://bettersiquijor.vercel.app/data) · [Sitemap](https://bettersiquijor.vercel.app/sitemap)
+[Search the site](https://bettersiquijor.org/search) · [Emergency hotlines](https://bettersiquijor.org/hotlines) · [Barangay lookup](https://bettersiquijor.org/barangays) · [Public records](https://bettersiquijor.org/data) · [Sitemap](https://bettersiquijor.org/sitemap)
 
 ## Help improve the guide
 
@@ -26,48 +26,48 @@ The homepage groups 12 community tools under **Life in Siquijor**. Choose **Engl
 
 The table describes the [community records reviewed on 12 December 2026](data/reviews/community-2026-12-12.json). Volunteers update these records manually. Times use Philippine time and a 12-hour AM/PM display.
 
-| Tool                                                                                                        | What you can find                                                                                                                                                           |
-| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Brownout Tracker](https://bettersiquijor.vercel.app/services/citizen-services/brownouts)                   | Filter interruption notices by area and compare PROSIELCO rates for six customer classes from January through November 2026. An empty schedule does not rule out an outage. |
-| [Public Market Directory](https://bettersiquijor.vercel.app/services/business/public-markets)               | Find the public markets in Siquijor town and Lazi. Two past Kadiwa venues are listed separately.                                                                            |
-| [Local Events Calendar](https://bettersiquijor.vercel.app/services/tourism/events)                          | Browse recurring observances and past events by month. Check this year’s dates with the organizer.                                                                          |
-| [Ferry Finder](https://bettersiquijor.vercel.app/services/tourism/ferries)                                  | Filter by departure port, destination and date. Compare port and operator timetables where they differ. Confirm sailings and fares with the operator.                       |
-| [Local Fare Guide](https://bettersiquijor.vercel.app/services/tourism/local-fares)                          | Browse 22 **historical** tricycle and multicab tourist fares. Current commuter rates still need supporting sources.                                                         |
-| [Scholarship Finder](https://bettersiquijor.vercel.app/services/education/scholarships)                     | Filter nine programs by category and application status. Closed calls and programs that need provider confirmation are labeled separately.                                  |
-| [TESDA Directory](https://bettersiquijor.vercel.app/services/education/tesda)                               | Find training centers, dated course lists and provincial contacts. Ask the provider about enrollment and available places.                                                  |
-| [Student Opportunities](https://bettersiquijor.vercel.app/services/education/student-opportunities)         | Explore learning resources, training programs and previous student competitions.                                                                                            |
-| [Barangay Officials Directory](https://bettersiquijor.vercel.app/government/departments/barangay-officials) | Search all 134 barangays. Five leaders appear in dated records. Confirm current officeholders with the municipality.                                                        |
-| [Municipality Comparison](https://bettersiquijor.vercel.app/government/municipalities/compare)              | Compare all six towns using 2024 population, listed schools and hospitals, and FY 2023 municipal revenue and development fund figures.                                      |
-| [Municipal Ordinance Library](https://bettersiquijor.vercel.app/government/transparency/ordinances)         | Search three summaries and excerpts by number, topic or town. Ask the municipal council for the full text and amendments.                                                   |
-| [Infrastructure Project Tracker](https://bettersiquijor.vercel.app/government/transparency/infrastructure)  | Review four project records. Bid ceilings, award notices and reported construction milestones have distinct labels.                                                         |
+| Tool                                                                                                 | What you can find                                                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Brownout Tracker](https://bettersiquijor.org/services/citizen-services/brownouts)                   | Filter interruption notices by area and compare PROSIELCO rates for six customer classes from January through November 2026. An empty schedule does not rule out an outage. |
+| [Public Market Directory](https://bettersiquijor.org/services/business/public-markets)               | Find the public markets in Siquijor town and Lazi. Two past Kadiwa venues are listed separately.                                                                            |
+| [Local Events Calendar](https://bettersiquijor.org/services/tourism/events)                          | Browse recurring observances and past events by month. Check this year’s dates with the organizer.                                                                          |
+| [Ferry Finder](https://bettersiquijor.org/services/tourism/ferries)                                  | Filter by departure port, destination and date. Compare port and operator timetables where they differ. Confirm sailings and fares with the operator.                       |
+| [Local Fare Guide](https://bettersiquijor.org/services/tourism/local-fares)                          | Browse 22 **historical** tricycle and multicab tourist fares. Current commuter rates still need supporting sources.                                                         |
+| [Scholarship Finder](https://bettersiquijor.org/services/education/scholarships)                     | Filter nine programs by category and application status. Closed calls and programs that need provider confirmation are labeled separately.                                  |
+| [TESDA Directory](https://bettersiquijor.org/services/education/tesda)                               | Find training centers, dated course lists and provincial contacts. Ask the provider about enrollment and available places.                                                  |
+| [Student Opportunities](https://bettersiquijor.org/services/education/student-opportunities)         | Explore learning resources, training programs and previous student competitions.                                                                                            |
+| [Barangay Officials Directory](https://bettersiquijor.org/government/departments/barangay-officials) | Search all 134 barangays. Five leaders appear in dated records. Confirm current officeholders with the municipality.                                                        |
+| [Municipality Comparison](https://bettersiquijor.org/government/municipalities/compare)              | Compare all six towns using 2024 population, listed schools and hospitals, and FY 2023 municipal revenue and development fund figures.                                      |
+| [Municipal Ordinance Library](https://bettersiquijor.org/government/transparency/ordinances)         | Search three summaries and excerpts by number, topic or town. Ask the municipal council for the full text and amendments.                                                   |
+| [Infrastructure Project Tracker](https://bettersiquijor.org/government/transparency/infrastructure)  | Review four project records. Bid ceilings, award notices and reported construction milestones have distinct labels.                                                         |
 
 To suggest a **Bisaya translation**, send the page link, the wording you saw and your proposed revision through either contribution channel above.
 
 ## Directories, maps and guides
 
-- [Emergency Hotlines](https://bettersiquijor.vercel.app/hotlines) lets you call or copy a number, filter by municipality or service and print an emergency card. The directory contains 16 provincial entries and 30 municipal entries across all six towns.
-- [Barangay Lookup Hub](https://bettersiquijor.vercel.app/barangays) shows each barangay’s PSA code, classification, 2024 population, schools and municipal contacts. The [2024 census records](data/records/census.json) cover 107,642 residents across Enrique Villanueva, Larena, Lazi, Maria, San Juan and Siquijor.
-- [Schools](https://bettersiquijor.vercel.app/services/education/find-school) and [colleges](https://bettersiquijor.vercel.app/services/education/colleges) cover 93 schools and four higher education institutions. The education map matches 86 schools and all four colleges to OpenStreetMap features.
-- [Hospitals](https://bettersiquijor.vercel.app/services/health/hospitals), [rural health units](https://bettersiquijor.vercel.app/services/health/rural-health-units), [police stations](https://bettersiquijor.vercel.app/services/public-safety/police-stations), [fire stations](https://bettersiquijor.vercel.app/services/public-safety/fire-stations) and [Coast Guard contacts](https://bettersiquijor.vercel.app/services/public-safety/coast-guard) are searchable by municipality. Map pins appear where coordinates are available.
-- The [gateway map](https://bettersiquijor.vercel.app/gateways) shows Siquijor Airport (IQR) and the ports of Siquijor, Larena and Lazi. The [waterways map](https://bettersiquijor.vercel.app/waterways) covers 1,058 features, including 28 named waterways and water bodies.
-- The [local records page](https://bettersiquijor.vercel.app/data) includes population and finance charts, 71 dated elected-office records, 24 office contacts and eight provincial finance, procurement and audit records.
-- [Search](https://bettersiquijor.vercel.app/search) runs in the browser across guides, community records, schools, barangays and municipal hotlines. It recognizes everyday English, Bisaya and Tagalog search terms.
+- [Emergency Hotlines](https://bettersiquijor.org/hotlines) lets you call or copy a number, filter by municipality or service and print an emergency card. The directory contains 16 provincial entries and 30 municipal entries across all six towns.
+- [Barangay Lookup Hub](https://bettersiquijor.org/barangays) shows each barangay’s PSA code, classification, 2024 population, schools and municipal contacts. The [2024 census records](data/records/census.json) cover 107,642 residents across Enrique Villanueva, Larena, Lazi, Maria, San Juan and Siquijor.
+- [Schools](https://bettersiquijor.org/services/education/find-school) and [colleges](https://bettersiquijor.org/services/education/colleges) cover 93 schools and four higher education institutions. The education map matches 86 schools and all four colleges to OpenStreetMap features.
+- [Hospitals](https://bettersiquijor.org/services/health/hospitals), [rural health units](https://bettersiquijor.org/services/health/rural-health-units), [police stations](https://bettersiquijor.org/services/public-safety/police-stations), [fire stations](https://bettersiquijor.org/services/public-safety/fire-stations) and [Coast Guard contacts](https://bettersiquijor.org/services/public-safety/coast-guard) are searchable by municipality. Map pins appear where coordinates are available.
+- The [gateway map](https://bettersiquijor.org/gateways) shows Siquijor Airport (IQR) and the ports of Siquijor, Larena and Lazi. The [waterways map](https://bettersiquijor.org/waterways) covers 1,058 features, including 28 named waterways and water bodies.
+- The [local records page](https://bettersiquijor.org/data) includes population and finance charts, 71 dated elected-office records, 24 office contacts and eight provincial finance, procurement and audit records.
+- [Search](https://bettersiquijor.org/search) runs in the browser across guides, community records, schools, barangays and municipal hotlines. It recognizes everyday English, Bisaya and Tagalog search terms.
 
-The [services index](https://bettersiquijor.vercel.app/services) contains 37 pages across seven categories. The [government index](https://bettersiquijor.vercel.app/government) contains 23 pages across four categories. These totals include the community tools above.
+The [services index](https://bettersiquijor.org/services) contains 37 pages across seven categories. The [government index](https://bettersiquijor.org/government) contains 23 pages across four categories. These totals include the community tools above.
 
-| Category                                                                        | Other guides and records                                                                                  |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [Health](https://bettersiquijor.vercel.app/services/health)                     | PhilHealth registration, member services and provincial health contacts                                   |
-| [Education](https://bettersiquijor.vercel.app/services/education)               | Basic education enrollment, school record requests and college courses                                    |
-| [Civil Documents](https://bettersiquijor.vercel.app/services/civil-documents)   | PSA certificates, National ID, marriage licenses and civil registry corrections                           |
-| [Tourism](https://bettersiquijor.vercel.app/services/tourism)                   | Destinations, visitor guidelines, provincial tourism contacts, flights and regional transit               |
-| [Business and Livelihood](https://bettersiquijor.vercel.app/services/business)  | DTI and BIR registration, municipal permits, PhilJobNet, PESO, property tax and agricultural registration |
-| [Citizen Services](https://bettersiquijor.vercel.app/services/citizen-services) | DSWD assistance, passports, utilities, licensing, IDs, SSS, Pag-IBIG and GSIS                             |
-| [Public Safety](https://bettersiquijor.vercel.app/services/public-safety)       | Emergency assistance, police clearance and NBI clearance                                                  |
-| [Departments](https://bettersiquijor.vercel.app/government/departments)         | Provincial and municipal officials, government offices, schools division and tourism office               |
-| [Municipalities](https://bettersiquijor.vercel.app/government/municipalities)   | Town profiles and barangay census tables                                                                  |
-| [Transparency](https://bettersiquijor.vercel.app/government/transparency)       | Provincial receipts, expenditures, procurement notices and audit catalogue entries                        |
-| [Sources](https://bettersiquijor.vercel.app/government/sources)                 | Source catalogue, downloads, review methods, province profile and corrections                             |
+| Category                                                                 | Other guides and records                                                                                  |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| [Health](https://bettersiquijor.org/services/health)                     | PhilHealth registration, member services and provincial health contacts                                   |
+| [Education](https://bettersiquijor.org/services/education)               | Basic education enrollment, school record requests and college courses                                    |
+| [Civil Documents](https://bettersiquijor.org/services/civil-documents)   | PSA certificates, National ID, marriage licenses and civil registry corrections                           |
+| [Tourism](https://bettersiquijor.org/services/tourism)                   | Destinations, visitor guidelines, provincial tourism contacts, flights and regional transit               |
+| [Business and Livelihood](https://bettersiquijor.org/services/business)  | DTI and BIR registration, municipal permits, PhilJobNet, PESO, property tax and agricultural registration |
+| [Citizen Services](https://bettersiquijor.org/services/citizen-services) | DSWD assistance, passports, utilities, licensing, IDs, SSS, Pag-IBIG and GSIS                             |
+| [Public Safety](https://bettersiquijor.org/services/public-safety)       | Emergency assistance, police clearance and NBI clearance                                                  |
+| [Departments](https://bettersiquijor.org/government/departments)         | Provincial and municipal officials, government offices, schools division and tourism office               |
+| [Municipalities](https://bettersiquijor.org/government/municipalities)   | Town profiles and barangay census tables                                                                  |
+| [Transparency](https://bettersiquijor.org/government/transparency)       | Provincial receipts, expenditures, procurement notices and audit catalogue entries                        |
+| [Sources](https://bettersiquijor.org/government/sources)                 | Source catalogue, downloads, review methods, province profile and corrections                             |
 
 ### Companion budget portal
 
@@ -75,7 +75,7 @@ The [services index](https://bettersiquijor.vercel.app/services) contains 37 pag
 
 ## Open data and sources
 
-Browse the [source catalogue](https://bettersiquijor.vercel.app/government/sources/catalogue) or inspect the [generated downloads](public/data/). The December 2026 catalogue contains 185 distinct source URLs. The [community source register](data/sources/community-sources.json) contains 51 entries, some of which share URLs with other registers.
+Browse the [source catalogue](https://bettersiquijor.org/government/sources/catalogue) or inspect the [generated downloads](public/data/). The December 2026 catalogue contains 185 distinct source URLs. The [community source register](data/sources/community-sources.json) contains 51 entries, some of which share URLs with other registers.
 
 | Dataset                  | Downloads                                                                                                                                                                 |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
