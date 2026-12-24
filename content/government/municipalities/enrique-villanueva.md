@@ -46,6 +46,8 @@ The barangay population figures sum to the municipality total. Classifications a
 
 [Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
 
+- **Paleng-QR Ph Plus:** Enrique Villanueva joined the Province of Siquijor, Lazi, and San Juan in adopting QR Ph digital payments for market vendors, local transport, and businesses — see [Paleng-QR Ph Plus & BSP Piso Caravan in Siquijor](/services/business/paleng-qr-and-piso-caravan).
+
 ## Source and dates
 
 - Philippine Statistics Authority: [Enrique Villanueva barangay listing](https://psa.gov.ph/classification/psgc/barangays/1806101000).

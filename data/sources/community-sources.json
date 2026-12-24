@@ -211,6 +211,26 @@
       "localPage": "/services/business/public-markets"
     },
     {
+      "id": "sq-bsp-paleng-qr-2026",
+      "publisher": "Bangko Sentral ng Pilipinas",
+      "title": "Probinsya ng Siquijor, ipinapatupad na ang Paleng-QR Ph Plus & BSP Piso Caravan",
+      "url": "https://www.facebook.com/100064575494538/posts/1637899878372513/?app=fbl",
+      "sourceDate": "2026-11",
+      "reviewedAt": "2026-12-24",
+      "coverage": "BSP announcement on Paleng-QR Ph Plus QR Ph payments in markets, public transport, and businesses, FSP transaction-account onboarding, BSP Dumaguete Branch financial literacy session, and BSP Piso Caravan Currency Exchange Partners (Provincial Government of Siquijor, Lazi, and San Juan).",
+      "localPage": "/services/business/public-markets"
+    },
+    {
+      "id": "sq-pia-paleng-qr-2026",
+      "publisher": "Philippine Information Agency",
+      "title": "Digital payment will help Siquijor vendors reach tourists (Paleng-QR Ph Plus)",
+      "url": "https://pia.gov.ph/news/digital-payment-will-help-siquijor-vendors-reach-tourists/",
+      "sourceDate": "2026-11-26",
+      "reviewedAt": "2026-12-24",
+      "coverage": "PIA-NIR Siquijor report on the November 2026 Paleng-QR Ph Plus launch by the Province of Siquijor and Enrique Villanueva, Lazi, and San Juan.",
+      "localPage": "/services/business/public-markets"
+    },
+    {
       "id": "sq-holy",
       "publisher": "Department of Tourism",
       "title": "Siquijor destination profile",

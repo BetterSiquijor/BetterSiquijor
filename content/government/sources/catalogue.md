@@ -146,6 +146,8 @@ Find the government and institutional publications behind Siquijor’s service g
 | Office of the President of the Philippines (Malacañang Records Office) | [Office of the President — Proclamation No. 1006, s. 2025 (Regular Holidays and Special Non-Working Days for 2026)](https://www.pdic.gov.ph/files/Proclamation%20No.%201006..pdf) | [View information](/services/citizen-services/public-holidays-2026) |
 | Official Gazette of the Republic of the Philippines | [Official Gazette — Nationwide Holidays 2026](https://www.officialgazette.gov.ph/nationwide-holidays/2026/) | [View information](/services/citizen-services/public-holidays-2026) |
 | Department of Labor and Employment | [DOLE — December 2026 Holiday Pay Rules (Labor Advisory No. 25, Series of 2026)](https://dole.gov.ph/news/dole-reminds-employers-of-december-holiday-pay-rules/) | [View information](/services/citizen-services/public-holidays-2026) |
+| Bangko Sentral ng Pilipinas | [Bangko Sentral ng Pilipinas — Probinsya ng Siquijor, ipinapatupad na ang Paleng-QR Ph Plus & BSP Piso Caravan](https://www.facebook.com/100064575494538/posts/1637899878372513/?app=fbl) | [View information](/services/business/paleng-qr-and-piso-caravan) |
+| Philippine Information Agency | [PIA-NIR Siquijor — Digital payment will help Siquijor vendors reach tourists (Paleng-QR Ph Plus launch)](https://pia.gov.ph/news/digital-payment-will-help-siquijor-vendors-reach-tourists/) | [View information](/services/business/paleng-qr-and-piso-caravan) |
 | Department of Trade and Industry | [BNRS Frequently Asked Questions](https://bnrs.dti.gov.ph/faq) | [View information](/services/business) |
 | Department of Trade and Industry | [BNRS Registration Guide](https://bnrs.dti.gov.ph/resources/registration-guide) | [View information](/services/business) |
 | Board of Investments / Department of Trade and Industry | [2026 Cost of Doing Business, 11 March 2026](https://boi.gov.ph/wp-content/uploads/2026/03/2026-Cost-of-Doing-Business_11March2026.pdf) | [View information](/services/business) |
@@ -214,4 +216,4 @@ Find the government and institutional publications behind Siquijor’s service g
 
 ## Dates and attribution
 
-Catalogue review: **December 23, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.
+Catalogue review: **December 24, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.

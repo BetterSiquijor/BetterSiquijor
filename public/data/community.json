@@ -814,6 +814,17 @@
   "listings": {
     "public-markets": [
       {
+        "id": "paleng-qr-siquijor",
+        "title": "Paleng-QR Ph Plus & BSP Piso Caravan · Siquijor",
+        "tag": "Digital payments & currency",
+        "town": null,
+        "asOf": "2026-12-24",
+        "localPage": "/services/business/paleng-qr-and-piso-caravan",
+        "en": "Province of Siquijor (with Enrique Villanueva, Lazi, and San Juan) is implementing BSP–DILG Paleng-QR Ph Plus to expand QR Ph cashless payments in public markets, public transport (tricycles), and local businesses, with FSP transaction-account onboarding and BSP Dumaguete Branch financial literacy sessions. The Provincial Government of Siquijor, Lazi, and San Juan also signed a Pledge of Commitment as BSP Piso Caravan Currency Exchange Partners where the public can exchange unfit and mutilated banknotes for clean, new bills.",
+        "ceb": "Gipatuman sa Probinsya sa Siquijor (uban sa Enrique Villanueva, Lazi, ug San Juan) ang BSP–DILG Paleng-QR Ph Plus aron mapalapad ang QR Ph nga cashless nga bayad sa mga merkado, pampublikong sakyanan (traysikol), ug mga negosyo, uban sa pag-abli og transaction account ug financial literacy session sa BSP Dumaguete Branch. Nipirma usab ang Provincial Government of Siquijor, Lazi, ug San Juan isip BSP Piso Caravan Currency Exchange Partners diin mahimong ipailis ang unfit ug mutilated nga kwarta og limpyo ug bag-ong banknote.",
+        "sourceIds": ["sq-bsp-paleng-qr-2026", "sq-pia-paleng-qr-2026"]
+      },
+      {
         "id": "nfa-nonoc-rice",
         "title": "₱20 Rice Program · NFA Nonoc Redemption Site",
         "tag": "Rice redemption",

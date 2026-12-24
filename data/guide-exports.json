@@ -267,6 +267,16 @@
           "scope": "Local Government Code RPT due dates and Department of Agriculture RSBSA registration",
           "reviewed": "2026-11-21",
           "sources": ["ra-7160-lgc", "blgf-rpt-2026", "da-rsbsa"]
+        },
+        {
+          "path": "content/services/business/paleng-qr-and-piso-caravan.md",
+          "title": "Paleng-QR Ph Plus & BSP Piso Caravan in Siquijor",
+          "scope": "QR Ph cashless payment rollout across Siquijor markets, public transport, and businesses, plus BSP Piso Caravan currency exchange partners (Province of Siquijor, Lazi, San Juan)",
+          "reviewed": "2026-12-24",
+          "sources": [
+            "bsp-paleng-qr-siquijor-2026",
+            "pia-paleng-qr-siquijor-2026"
+          ]
         }
       ]
     },

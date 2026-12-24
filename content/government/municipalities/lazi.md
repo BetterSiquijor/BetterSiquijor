@@ -50,6 +50,8 @@ The barangay population figures sum to the municipality total. Classifications a
 
 [Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
 
+- **Paleng-QR Ph Plus & BSP Piso Caravan:** Lazi adopted QR Ph digital payments for public markets and local transport and signed a Pledge of Commitment as a **BSP Piso Caravan Currency Exchange Partner** for exchanging unfit and mutilated banknotes — see [Paleng-QR Ph Plus & BSP Piso Caravan in Siquijor](/services/business/paleng-qr-and-piso-caravan).
+
 ## Source and dates
 
 - Philippine Statistics Authority: [Lazi barangay listing](https://psa.gov.ph/classification/psgc/barangays/1806103000).

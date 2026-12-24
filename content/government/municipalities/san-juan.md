@@ -48,6 +48,7 @@ The barangay population figures sum to the municipality total. Classifications a
 [Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Municipal ordinances (San Juan)](/government/transparency/ordinances?town=San%20Juan) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
 
 - **Capilay Spring Park (Poblacion) advisory:** Under the Municipal Government of San Juan’s notice on [Municipal Ordinance No. 2016-15](/government/transparency/san-juan-ordinance-2016-15), swimming is currently allowed **only until 6:00 PM** (no lifeguards on duty at night), while full enforcement of the 2016 ordinance awaits ongoing pool developments.
+- **Paleng-QR Ph Plus & BSP Piso Caravan:** San Juan adopted QR Ph digital payments for public markets and local transport and signed a Pledge of Commitment as a **BSP Piso Caravan Currency Exchange Partner** for exchanging unfit and mutilated banknotes — see [Paleng-QR Ph Plus & BSP Piso Caravan in Siquijor](/services/business/paleng-qr-and-piso-caravan).
 
 ## Source and dates
 

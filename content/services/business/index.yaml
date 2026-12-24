@@ -16,6 +16,9 @@ pages:
   - name: Real property tax (Amilyar) and RSBSA agriculture registration
     slug: property-tax-and-rsbsa
     description: Statutory quarterly due dates for Real Property Tax and how farmers and fisherfolk register in DA’s RSBSA registry.
+  - name: Paleng-QR Ph Plus & BSP Piso Caravan in Siquijor
+    slug: paleng-qr-and-piso-caravan
+    description: QR Ph cashless payments in Siquijor public markets and transport, plus BSP Piso Caravan unfit/mutilated currency exchange partners (Province, Lazi, San Juan).
   - name: Public Market Directory
     slug: public-markets
     description: Find public markets and previous Kadiwa venues.

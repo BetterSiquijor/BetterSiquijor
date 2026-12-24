@@ -1,0 +1,20 @@
+{
+  "reviewDate": "2026-12-24",
+  "scope": "Bangko Sentral ng Pilipinas (BSP) Paleng-QR Ph Plus rollout in Siquijor and BSP Piso Caravan Currency Exchange Partner Pledge of Commitment (Provincial Government of Siquijor, Lazi, and San Juan), verified from the user-supplied official BSP Facebook post and cross-checked with PIA-NIR Siquijor's 26 November 2026 launch report.",
+  "checks": [
+    {
+      "sources": [
+        "bsp-paleng-qr-siquijor-2026",
+        "pia-paleng-qr-siquijor-2026",
+        "sq-bsp-paleng-qr-2026",
+        "sq-pia-paleng-qr-2026"
+      ],
+      "result": "Transcribed the official BSP Facebook post (https://www.facebook.com/100064575494538/posts/1637899878372513/?app=fbl) covering QR Ph digital payments in public markets, public transport, and businesses; FSP transaction-account onboarding; financial literacy session by BSP Regional Economic Affairs Staff and the Branch Advocacy Team of BSP Dumaguete Branch; and the BSP Piso Caravan Currency Exchange Partner Pledge of Commitment signed by the Provincial Government of Siquijor, Lazi, and San Juan. Cross-checked against PIA-NIR Siquijor (26 November 2026), which confirms the November 2026 launch under DILG–BSP JMC No. 01, s. 2022 and executive orders from the Province of Siquijor and Enrique Villanueva, Lazi, and San Juan. Published content/services/business/paleng-qr-and-piso-caravan.md, added paleng-qr-siquijor to Public Market Directory, cross-linked from lazi.md, san-juan.md, and enrique-villanueva.md, and added a curated bilingual card to Homepage Featured Updates and /updates."
+    }
+  ],
+  "limitations": [
+    "Specific currency exchange counter room numbers, weekly operating hours, and per-person exchange caps at the Provincial Government of Siquijor, Lazi Municipal Hall, and San Juan Municipal Hall are not stated in the BSP post or PIA report; none were invented and visitors are advised to confirm with the respective LGU office.",
+    "The exact November 2026 launch date and individual municipal Executive Order numbers are not published in the cited BSP post or PIA article; only the verified month (November 2026) and participating LGUs are stated.",
+    "The list of participating private financial service providers (FSPs) is not enumerated in the BSP post or PIA article; none were guessed."
+  ]
+}

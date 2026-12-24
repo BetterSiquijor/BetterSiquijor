@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-23",
-  "sourceCount": 193,
+  "reviewed": "2026-12-24",
+  "sourceCount": 195,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1575,6 +1575,36 @@
       "localPages": [
         "/services/citizen-services/public-holidays-2026",
         "/services/tourism/events"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "bsp-paleng-qr-siquijor-2026",
+      "name": "Bangko Sentral ng Pilipinas — Probinsya ng Siquijor, ipinapatupad na ang Paleng-QR Ph Plus & BSP Piso Caravan",
+      "publisher": "Bangko Sentral ng Pilipinas",
+      "url": "https://www.facebook.com/100064575494538/posts/1637899878372513/?app=fbl",
+      "sourceDate": "2026-11",
+      "reviewed": "2026-12-24",
+      "coverage": "Official BSP announcement on Paleng-QR Ph Plus rollout in Siquijor (QR Ph payments in markets, public transport, and businesses; FSP transaction-account onboarding; BSP Regional Economic Affairs Staff and BSP Dumaguete Branch financial literacy session) and BSP Piso Caravan Currency Exchange Partner Pledge of Commitment signed by the Provincial Government of Siquijor, Lazi, and San Juan.",
+      "sourceType": "primary-government",
+      "localPages": [
+        "/services/business/paleng-qr-and-piso-caravan",
+        "/services/business/public-markets"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "pia-paleng-qr-siquijor-2026",
+      "name": "PIA-NIR Siquijor — Digital payment will help Siquijor vendors reach tourists (Paleng-QR Ph Plus launch)",
+      "publisher": "Philippine Information Agency",
+      "url": "https://pia.gov.ph/news/digital-payment-will-help-siquijor-vendors-reach-tourists/",
+      "sourceDate": "2026-11-26",
+      "reviewed": "2026-12-24",
+      "coverage": "Report on the November 2026 Paleng-QR Ph Plus launch by the Province of Siquijor and the municipalities of Enrique Villanueva, Lazi, and San Juan under DILG–BSP JMC No. 01, s. 2022.",
+      "sourceType": "primary-government",
+      "localPages": [
+        "/services/business/paleng-qr-and-piso-caravan",
+        "/services/business/public-markets"
       ],
       "localDocument": null
     },

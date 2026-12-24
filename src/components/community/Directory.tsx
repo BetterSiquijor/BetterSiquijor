@@ -170,10 +170,15 @@ function EntryCard({
                     'Tan-awa ang alternatibong agianan ug pahibalo'
                   )
                 : slug === 'public-markets'
-                  ? copy(
-                      'View schedule & requirements',
-                      'Tan-awa ang iskedyul ug gikinahanglan'
-                    )
+                  ? item.id === 'paleng-qr-siquijor'
+                    ? copy(
+                        'View QR Ph & Piso Caravan guide',
+                        'Tan-awa ang giya sa QR Ph ug Piso Caravan'
+                      )
+                    : copy(
+                        'View schedule & requirements',
+                        'Tan-awa ang iskedyul ug gikinahanglan'
+                      )
                   : slug === 'events'
                     ? copy(
                         'View full 2026 holidays & pay rules',
@@ -207,7 +212,11 @@ function EntryCard({
           {slug === 'public-markets' && (
             <Link
               className={linkStyle}
-              to={'/data?dataset=offices&q=' + encodeURIComponent(item.town!)}
+              to={
+                item.town
+                  ? '/data?dataset=offices&q=' + encodeURIComponent(item.town)
+                  : '/government/departments/office-directory'
+              }
             >
               {copy('Office directory', 'Mga opisina')}
             </Link>

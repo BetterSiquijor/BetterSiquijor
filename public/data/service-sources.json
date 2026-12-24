@@ -810,6 +810,28 @@
       "sourceDate": "2026-12-03",
       "coverage": "Private-sector wage computation rules for Special (Non-Working) Days on December 8, 24, and 31, 2026 and Regular Holidays on December 25 and 30, 2026 under Labor Advisory No. 25, Series of 2026.",
       "localPage": "/services/citizen-services/public-holidays-2026"
+    },
+    {
+      "id": "bsp-paleng-qr-siquijor-2026",
+      "title": "Bangko Sentral ng Pilipinas — Probinsya ng Siquijor, ipinapatupad na ang Paleng-QR Ph Plus & BSP Piso Caravan",
+      "url": "https://www.facebook.com/100064575494538/posts/1637899878372513/?app=fbl",
+      "publisher": "Bangko Sentral ng Pilipinas",
+      "sourceType": "primary-government",
+      "reviewed": "2026-12-24",
+      "sourceDate": "2026-11",
+      "coverage": "Official BSP announcement on Paleng-QR Ph Plus rollout in Siquijor (QR Ph payments in markets, public transport, and businesses; FSP transaction-account onboarding; BSP Regional Economic Affairs Staff and BSP Dumaguete Branch financial literacy session) and BSP Piso Caravan Currency Exchange Partner Pledge of Commitment signed by the Provincial Government of Siquijor, Lazi, and San Juan.",
+      "localPage": "/services/business/paleng-qr-and-piso-caravan"
+    },
+    {
+      "id": "pia-paleng-qr-siquijor-2026",
+      "title": "PIA-NIR Siquijor — Digital payment will help Siquijor vendors reach tourists (Paleng-QR Ph Plus launch)",
+      "url": "https://pia.gov.ph/news/digital-payment-will-help-siquijor-vendors-reach-tourists/",
+      "publisher": "Philippine Information Agency",
+      "sourceType": "primary-government",
+      "reviewed": "2026-12-24",
+      "sourceDate": "2026-11-26",
+      "coverage": "Report on the November 2026 Paleng-QR Ph Plus launch by the Province of Siquijor and the municipalities of Enrique Villanueva, Lazi, and San Juan under DILG–BSP JMC No. 01, s. 2022.",
+      "localPage": "/services/business/paleng-qr-and-piso-caravan"
     }
   ]
 }
