@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import {
+  SHOW_CHRISTMAS_THEME_TOGGLE,
   applyChristmasThemeToDom,
   getChristmasThemeActive,
   isChristmasSeasonAvailable,
@@ -16,6 +17,7 @@ export function useSeasonalTheme() {
   );
 
   const isSeasonAvailable = isChristmasSeasonAvailable();
+  const showThemeToggle = isSeasonAvailable && SHOW_CHRISTMAS_THEME_TOGGLE;
 
   useEffect(() => {
     applyChristmasThemeToDom(isChristmas);
@@ -23,6 +25,7 @@ export function useSeasonalTheme() {
 
   return {
     isSeasonAvailable,
+    showThemeToggle,
     isChristmas,
     toggleChristmasTheme: toggleChristmasThemePreference,
     setChristmasTheme: setChristmasThemePreference,

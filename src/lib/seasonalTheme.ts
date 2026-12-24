@@ -8,6 +8,13 @@
 
 export const SEASONAL_CHRISTMAS_ENABLED = true;
 
+/**
+ * Set to `true` to display the visitor theme toggle in the Navbar and Holiday
+ * Guide card. While `false`, the toggle UI is hidden and the seasonal theme
+ * stays active throughout the Christmas window.
+ */
+export const SHOW_CHRISTMAS_THEME_TOGGLE = false;
+
 const STORAGE_KEY = 'bettersiquijor.holidayTheme.pasko';
 const DEFAULT_THEME_COLOR = '#0066eb';
 const CHRISTMAS_THEME_COLOR = '#0a4d32';
@@ -42,6 +49,7 @@ function readUserPreference(): UserPreference {
 
 export function getChristmasThemeActive(): boolean {
   if (!isChristmasSeasonAvailable()) return false;
+  if (!SHOW_CHRISTMAS_THEME_TOGGLE) return true;
   const pref = readUserPreference();
   return pref !== 'off';
 }

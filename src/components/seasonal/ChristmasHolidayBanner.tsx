@@ -16,7 +16,8 @@ const BANNER_DISMISS_KEY = 'bettersiquijor.paskoBannerDismissed.2026';
 
 export default function ChristmasHolidayBanner() {
   const { copy } = useLanguage();
-  const { isChristmas, setChristmasTheme } = useSeasonalTheme();
+  const { isChristmas, showThemeToggle, setChristmasTheme } =
+    useSeasonalTheme();
   const [dismissed, setDismissed] = useState(() => {
     if (typeof window === 'undefined') return false;
     try {
@@ -162,24 +163,26 @@ export default function ChristmasHolidayBanner() {
               ))}
             </div>
 
-            <div className="mt-3 pt-2.5 border-t border-amber-200/60 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
-              <span>
-                {copy(
-                  'Temporary seasonal design active through Three Kings (Jan 6).',
-                  'Temporaryo nga disenyo sa Pasko hangtod sa Enero 6 (Three Kings).'
-                )}
-              </span>
-              <button
-                type="button"
-                onClick={() => setChristmasTheme(false)}
-                className="font-medium text-primary-700 hover:text-primary-800 hover:underline cursor-pointer"
-              >
-                {copy(
-                  'Prefer standard blue theme? Switch off',
-                  'Gusto sa kasagarang asul nga tema? I-off dinhi'
-                )}
-              </button>
-            </div>
+            {showThemeToggle && (
+              <div className="mt-3 pt-2.5 border-t border-amber-200/60 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+                <span>
+                  {copy(
+                    'Temporary seasonal design active through Three Kings (Jan 6).',
+                    'Temporaryo nga disenyo sa Pasko hangtod sa Enero 6 (Three Kings).'
+                  )}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setChristmasTheme(false)}
+                  className="font-medium text-primary-700 hover:text-primary-800 hover:underline cursor-pointer"
+                >
+                  {copy(
+                    'Prefer standard blue theme? Switch off',
+                    'Gusto sa kasagarang asul nga tema? I-off dinhi'
+                  )}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

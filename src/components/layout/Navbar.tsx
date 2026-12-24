@@ -19,7 +19,7 @@ const hasMultipleLanguages = Object.keys(LANGUAGES).length > 1;
 
 const Navbar: React.FC = () => {
   const { label, copy } = useLanguage();
-  const { isSeasonAvailable, isChristmas, toggleChristmasTheme } =
+  const { showThemeToggle, isChristmas, toggleChristmasTheme } =
     useSeasonalTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
@@ -75,7 +75,7 @@ const Navbar: React.FC = () => {
   return (
     <>
       <nav className="bg-white shadow-sm sticky top-0 z-50 relative">
-        {/* Top bar with seasonal theme toggle, language switcher, and links */}
+        {/* Top bar with language switcher and additional links */}
         <div
           className={
             isChristmas
@@ -83,47 +83,49 @@ const Navbar: React.FC = () => {
               : 'border-b border-gray-200'
           }
         >
-          <div className="container mx-auto px-4 flex justify-between items-center gap-3 min-h-10 py-1.5">
-            <div>
-              {isSeasonAvailable && (
-                <button
-                  id="holiday-theme-toggle"
-                  type="button"
-                  onClick={toggleChristmasTheme}
-                  aria-pressed={isChristmas}
-                  title={
-                    isChristmas
-                      ? copy(
-                          'Switch back to standard BetterSiquijor blue theme',
-                          'Ibalik sa kasagarang asul nga tema'
-                        )
-                      : copy(
-                          'Turn on temporary Pasko Christmas theme',
-                          'I-aktibo ang tema sa Pasko'
-                        )
-                  }
+          <div
+            className={`container mx-auto px-4 flex items-center gap-3 min-h-10 py-1.5 ${
+              showThemeToggle ? 'justify-between' : 'justify-end'
+            }`}
+          >
+            {showThemeToggle && (
+              <button
+                id="holiday-theme-toggle"
+                type="button"
+                onClick={toggleChristmasTheme}
+                aria-pressed={isChristmas}
+                title={
+                  isChristmas
+                    ? copy(
+                        'Switch back to standard BetterSiquijor blue theme',
+                        'Ibalik sa kasagarang asul nga tema'
+                      )
+                    : copy(
+                        'Turn on temporary Pasko Christmas theme',
+                        'I-aktibo ang tema sa Pasko'
+                      )
+                }
+                className={
+                  isChristmas
+                    ? 'inline-flex items-center gap-1.5 rounded-full bg-[#991b22] text-white px-2.5 py-0.5 text-xs font-semibold hover:bg-[#7f161c] transition-colors cursor-pointer shadow-2xs'
+                    : 'inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white text-gray-700 px-2.5 py-0.5 text-xs font-medium hover:border-primary-500 hover:text-primary-700 transition-colors cursor-pointer'
+                }
+              >
+                <Sparkles
                   className={
                     isChristmas
-                      ? 'inline-flex items-center gap-1.5 rounded-full bg-[#991b22] text-white px-2.5 py-0.5 text-xs font-semibold hover:bg-[#7f161c] transition-colors cursor-pointer shadow-2xs'
-                      : 'inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white text-gray-700 px-2.5 py-0.5 text-xs font-medium hover:border-primary-500 hover:text-primary-700 transition-colors cursor-pointer'
+                      ? 'h-3 w-3 text-[#fcd34d] shrink-0'
+                      : 'h-3 w-3 text-amber-500 shrink-0'
                   }
-                >
-                  <Sparkles
-                    className={
-                      isChristmas
-                        ? 'h-3 w-3 text-[#fcd34d] shrink-0'
-                        : 'h-3 w-3 text-amber-500 shrink-0'
-                    }
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {isChristmas
-                      ? copy('Pasko Theme: On', 'Tema sa Pasko: On')
-                      : copy('Pasko Theme: Off', 'Tema sa Pasko: Off')}
-                  </span>
-                </button>
-              )}
-            </div>
+                  aria-hidden="true"
+                />
+                <span>
+                  {isChristmas
+                    ? copy('Pasko Theme: On', 'Tema sa Pasko: On')
+                    : copy('Pasko Theme: Off', 'Tema sa Pasko: Off')}
+                </span>
+              </button>
+            )}
             <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
               <a
                 href="https://bettergov.ph/join-us"
