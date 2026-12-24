@@ -1,12 +1,16 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
-import { X, Menu, ChevronDown, Globe, Search } from 'lucide-react';
+import { X, Menu, ChevronDown, Globe, Search, Sparkles } from 'lucide-react';
 import { mainNavigation } from '../../data/navigation';
 import type { LanguageType } from '../../types/index';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../hooks/useLanguage';
+import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
 import { LANGUAGES } from '../../i18n/languages';
 import ErrorBoundary from '../ErrorBoundary';
+import ChristmasLightsTrim, {
+  HangingStringLights,
+} from '../seasonal/ChristmasLightsTrim';
 
 const QuickSearchModal = lazy(() => import('../QuickSearchModal'));
 
@@ -15,6 +19,8 @@ const hasMultipleLanguages = Object.keys(LANGUAGES).length > 1;
 
 const Navbar: React.FC = () => {
   const { label, copy } = useLanguage();
+  const { isSeasonAvailable, isChristmas, toggleChristmasTheme } =
+    useSeasonalTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -68,10 +74,56 @@ const Navbar: React.FC = () => {
 
   return (
     <>
-      <nav className="bg-white shadow-sm sticky top-0 z-50">
-        {/* Top bar with language switcher and additional links */}
-        <div className="border-b border-gray-200">
-          <div className="container mx-auto px-4 flex justify-end items-center min-h-10 py-1.5">
+      <nav className="bg-white shadow-sm sticky top-0 z-50 relative">
+        {/* Top bar with seasonal theme toggle, language switcher, and links */}
+        <div
+          className={
+            isChristmas
+              ? 'border-b border-primary-100 bg-[#fafdfb]'
+              : 'border-b border-gray-200'
+          }
+        >
+          <div className="container mx-auto px-4 flex justify-between items-center gap-3 min-h-10 py-1.5">
+            <div>
+              {isSeasonAvailable && (
+                <button
+                  id="holiday-theme-toggle"
+                  type="button"
+                  onClick={toggleChristmasTheme}
+                  aria-pressed={isChristmas}
+                  title={
+                    isChristmas
+                      ? copy(
+                          'Switch back to standard BetterSiquijor blue theme',
+                          'Ibalik sa kasagarang asul nga tema'
+                        )
+                      : copy(
+                          'Turn on temporary Pasko Christmas theme',
+                          'I-aktibo ang tema sa Pasko'
+                        )
+                  }
+                  className={
+                    isChristmas
+                      ? 'inline-flex items-center gap-1.5 rounded-full bg-[#991b22] text-white px-2.5 py-0.5 text-xs font-semibold hover:bg-[#7f161c] transition-colors cursor-pointer shadow-2xs'
+                      : 'inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white text-gray-700 px-2.5 py-0.5 text-xs font-medium hover:border-primary-500 hover:text-primary-700 transition-colors cursor-pointer'
+                  }
+                >
+                  <Sparkles
+                    className={
+                      isChristmas
+                        ? 'h-3 w-3 text-[#fcd34d] shrink-0'
+                        : 'h-3 w-3 text-amber-500 shrink-0'
+                    }
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {isChristmas
+                      ? copy('Pasko Theme: On', 'Tema sa Pasko: On')
+                      : copy('Pasko Theme: Off', 'Tema sa Pasko: Off')}
+                  </span>
+                </button>
+              )}
+            </div>
             <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
               <a
                 href="https://bettergov.ph/join-us"
@@ -130,15 +182,26 @@ const Navbar: React.FC = () => {
             <div className="flex items-center min-w-0">
               <Link to="/" className="flex items-center min-w-0">
                 <img
-                  src="/better-siquijor.svg"
+                  src={
+                    isChristmas
+                      ? '/better-siquijor-christmas.svg'
+                      : '/better-siquijor.svg'
+                  }
                   alt=""
                   width={48}
                   height={48}
                   className="h-12 w-12 mr-3 shrink-0"
                 />
                 <div className="min-w-0">
-                  <div className="text-black font-bold">
-                    {import.meta.env.VITE_GOVERNMENT_NAME || 'BetterSiquijor'}
+                  <div className="flex items-center gap-2 whitespace-nowrap">
+                    <span className="text-black font-bold">
+                      {import.meta.env.VITE_GOVERNMENT_NAME || 'BetterSiquijor'}
+                    </span>
+                    {isChristmas && (
+                      <span className="inline-flex items-center rounded bg-[#fef3c7] text-[#7c2d12] border border-[#fcd34d] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase leading-none">
+                        {copy('Pasko', 'Pasko')}
+                      </span>
+                    )}
                   </div>
                   <div className="text-xs text-gray-800 leading-snug xl:max-w-[230px] 2xl:max-w-none">
                     {t('site_description')}
@@ -348,6 +411,12 @@ const Navbar: React.FC = () => {
             )}
           </div>
         </div>
+        {isChristmas && (
+          <>
+            <ChristmasLightsTrim />
+            <HangingStringLights />
+          </>
+        )}
       </nav>
       {searchOpen && (
         <ErrorBoundary fallback={null}>

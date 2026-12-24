@@ -1,12 +1,14 @@
 import { useLanguage } from '../../hooks/useLanguage';
+import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
 import React from 'react';
-import { Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
+import { Facebook, Twitter, Instagram, Youtube, Sparkles } from 'lucide-react';
 import { footerNavigation } from '../../data/navigation';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 const Footer: React.FC = () => {
   const { label, copy } = useLanguage();
+  const { isChristmas } = useSeasonalTheme();
   const { t } = useTranslation('common');
 
   const getSocialIcon = (label: string) => {
@@ -25,13 +27,46 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer
+      className={
+        isChristmas
+          ? 'bg-[#061c13] text-white border-t-2 border-[#fcd34d]/30'
+          : 'bg-gray-900 text-white'
+      }
+    >
       <div className="container mx-auto px-4 pt-12 pb-8">
+        {isChristmas && (
+          <div className="mb-8 rounded-lg border border-[#fcd34d]/25 bg-white/5 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+            <p className="text-[#fef3c7] font-medium flex items-center gap-2">
+              <Sparkles
+                className="h-4 w-4 text-[#fcd34d] shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                {copy(
+                  'Maayong Pasko ug Bulahang Bag-ong Tuig, Siquijor! Wishing all 134 barangays safe travels and warm celebrations.',
+                  'Maayong Pasko ug Bulahang Bag-ong Tuig sa tanang 134 ka barangay sa Siquijor!'
+                )}
+              </span>
+            </p>
+            <Link
+              to="/services/citizen-services/public-holidays-2026"
+              className="text-[#fcd34d] hover:text-[#fde68a] font-semibold underline shrink-0"
+            >
+              {copy('2026 Holiday Calendar →', 'Kalendaryo sa Holiday 2026 →')}
+            </Link>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center mb-4">
               <img
-                src="/better-siquijor.svg"
+                src={
+                  isChristmas
+                    ? '/better-siquijor-christmas.svg'
+                    : '/better-siquijor.svg'
+                }
                 alt=""
                 width={48}
                 height={48}
@@ -92,7 +127,13 @@ const Footer: React.FC = () => {
           ))}
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-8">
+        <div
+          className={
+            isChristmas
+              ? 'border-t border-white/10 mt-8 pt-8'
+              : 'border-t border-gray-800 mt-8 pt-8'
+          }
+        >
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm mb-4 md:mb-0">
               {t('footer.copyright')}

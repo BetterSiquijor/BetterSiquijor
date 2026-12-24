@@ -1,5 +1,6 @@
 import CommunityLinks from '../components/home/CommunityLinks';
 import Hero from '../components/sections/Hero';
+import ChristmasHolidayBanner from '../components/seasonal/ChristmasHolidayBanner';
 import LatestUpdatesSection from '../components/home/LatestUpdatesSection';
 import MyAreaCard from '../components/home/MyAreaCard';
 import QuickHubsSection from '../components/home/QuickHubsSection';
@@ -19,6 +20,7 @@ const Home: React.FC = () => {
       />
       <main className="flex-grow">
         <Hero />
+        <ChristmasHolidayBanner />
         <LatestUpdatesSection />
         <MyAreaCard />
         <CommunityLinks />

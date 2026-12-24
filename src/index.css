@@ -154,6 +154,83 @@ a[href^='tel:'] {
   outline: 3px solid #0066eb;
   outline-offset: 3px;
 }
+
+/* Temporary Christmas / Pasko sa Siquijor theme (active when <html data-holiday-theme="christmas">) */
+:root[data-holiday-theme='christmas'] {
+  --color-primary-50: #eef7f2;
+  --color-primary-100: #d5ebe0;
+  --color-primary-200: #add8c2;
+  --color-primary-300: #77be9c;
+  --color-primary-400: #3f9f74;
+  --color-primary-500: #147a50;
+  --color-primary-600: #0e6340;
+  --color-primary-700: #0a4d32;
+  --color-primary-800: #073824;
+  --color-primary-900: #042216;
+}
+
+:root[data-holiday-theme='christmas'] :focus-visible {
+  outline-color: #0e6340;
+}
+
+@keyframes parolSway {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes fireflyTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes bulbGlow {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pasko-parol-sway {
+  transform-origin: 50% 0%;
+  animation: parolSway 7s ease-in-out infinite;
+}
+
+.pasko-parol-sway-delayed {
+  transform-origin: 50% 0%;
+  animation: parolSway 8.5s ease-in-out -3.2s infinite;
+}
+
+.pasko-twinkle {
+  animation: fireflyTwinkle 4.4s ease-in-out infinite;
+}
+
+.pasko-twinkle-delayed {
+  animation: fireflyTwinkle 5.2s ease-in-out -2.1s infinite;
+}
+
+.pasko-bulb-a {
+  animation: bulbGlow 3.2s ease-in-out infinite;
+}
+
+.pasko-bulb-b {
+  animation: bulbGlow 3.2s ease-in-out -1.6s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
