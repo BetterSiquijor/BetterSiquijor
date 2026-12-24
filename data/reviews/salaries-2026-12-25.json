@@ -1,0 +1,37 @@
+{
+  "reviewed": "2026-12-25",
+  "sourceId": "bettergov-44-coa-rosa",
+  "scope": "Checked all 11 BetterGov.ph dataset 44 tables against the 1 December 2026 manifest. Searched the agency, position, mother unit and annex fields for Siquijor and the six municipalities. Compared the elected-office directory and House of Representatives entries. Part II starts in 2009. The only identifiable Siquijor payers are Siquijor State College and Metro Siquijor Water District. San Juan WD entries refer to other provinces.",
+  "affiliations": "Eight ranked records have Province of Siquijor as mother unit (2013–2016 and 2023–2025). All eight amounts reconcile to SSC board roles in Parts II and VI. The 2021–2025 House affiliations for Jake Vincent Villa and Zaldy Samson Villa also trace to SSC board roles. Neither these affiliations nor the names in a later directory establish pay for an elected office.",
+  "salarySchedules": "DBM Local Budget Circular 172, PDF pages 11 and 13–15. Copied the eight monthly steps for each grade. Checked against Annex A-1 and the percentages on page 2. Matched DOF Department Order 074.2024, PDF pages 5 and 26, to the seven PSA codes. Used the DBM manual, pages 9-6 and 9-7, for the positions outside Metro Manila. The 2021 IOS-LGU Part I index labels the provincial SG 28 row Provincial Vice Mayor on printed page 45. The manual and Circular 157 identify the position as provincial vice governor. Local ordinances, salary steps and individual payrolls were not verified.",
+  "gradeCrossChecks": [
+    "https://www.dbm.gov.ph/wp-content/uploads/OPCCB/LBC/PART1-IOS-LGU-2021.pdf#page=42",
+    "https://www.dbm.gov.ph/wp-content/uploads/Issuances/2024/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-157-DATED-MAY-03-2024.pdf#page=12"
+  ],
+  "personalServices": "Checked BetterGov.ph dataset 45 historical line items and LGU identities against COA Volume III-B PDFs. Matched by PSGC and LGU level, including both Enrique Villanueva identifiers. The Parquet page field can point to the balance sheet. The site cites the Personal Services column in the income and expenses statement instead. Forty amounts agree. For 2005, the continuation on PDF page 319 gives E. Villanueva as 10,619.1 thousand pesos where the extract is blank. In 2007, the report omits Larena on PDF page 317. The municipal subtotal is never used for the provincial government.",
+  "reconciliation": "Part II is the unit of record. Part VI explains the same compensation by position. Match on reporting year, agency and published name, retaining the original readings. The college has three positions in one 2021 record and two in one 2022 record. All available Part VI amounts reconcile to Part II within each record. Four blank Part VI totals correspond to explicit Part II zeros.",
+  "agencyTotals": [
+    {
+      "agency": "Siquijor State College",
+      "rows": 258,
+      "amountPhp": "85388600.41"
+    },
+    {
+      "agency": "Metro Siquijor Water District",
+      "rows": 113,
+      "amountPhp": "28154722.49"
+    }
+  ],
+  "agencyVariants": "The agency annex identifies Metro Siquijor WD as Metro Siquijor in 2011 and 2012. One 2010 Part VI label reads Metro Siquijor WD - 12 with months left blank.",
+  "nameVariants": "Seven 2013 college names differ between Parts II and VI. The pairs below were checked against year, agency, surname, given name, position and amount. These links apply only to this report.",
+  "college2013PartIIToVI": {
+    "BRILLANTES, ALEX B.": "BRILLANTES, ALEX JR B.",
+    "DE GUIA, EMMANUEL": "DE GUIA, EMMANUEL .",
+    "GO-SOCO, BUENAVENTURA C.": "GO-SOCO, BUENAVENTURA JR C.",
+    "LICUANAN, PATRICIA BENITEZ": "LICUANAN, PATRICIA B.",
+    "MARTINEZ, BALDOMERO R.": "MARTINEZ, BALDOMERO JR. R.",
+    "PARADELA, EDILBERTO": "PARADELA, EDILBERTO .",
+    "RICAFORT, NONA SALDANA": "RICAFORT, NONA S."
+  },
+  "limitations": "Source names and positions vary across years and report parts. Some 2012 college positions list 15 months. No monthly rates, current tenure, distinct-person counts or provincial payroll totals are inferred."
+}

@@ -26,6 +26,16 @@ This folder contains the editable records used by BetterSiquijor. Public downloa
 
 The React data tables import `records/` directly. The school directory imports generated `derived/schools.json`; `scripts/lib/schools.mjs` combines the two original school files by DepEd ID, preserves different source values, and excludes secondary-focused references from elementary-level counts. Original school JSON exports remain unchanged. `scripts/build-data.mjs` generates the public JSON/CSV files and guide downloads from these records and the Markdown pages. It also generates the 2025 financial extract page. `scripts/update-source-catalogue.mjs` generates the source catalogue.
 
+## Salaries and allowances
+
+The [local government data](records/local-government-pay.json) keeps DBM monthly salary schedules and COA annual Personal Services expenses separate from individual records. Verify grades, income classes, annexes and all eight steps against the PDFs in the [register](sources/salary-sources.json). Check the provincial and municipal statements separately, including continuation pages. Keep missing amounts null. A salary schedule alone cannot verify the local ordinance, step or pay of any officeholder.
+
+[BetterGov.ph dataset 44](https://data.bettergov.ph/datasets/44) supplies the independent extraction of COA ROSA. The [source register](sources/salary-sources.json) pins the Parquet files and their SHA-256 checksums. [Review notes](reviews/salaries-2026-12-25.json) document the agency totals, variant names and reporting limits.
+
+Run `npm run data:import:salaries` to refresh [the local records](records/salaries.json) from those files. To use downloaded copies of `salaries_by_agency.parquet` and `details_position_breakdown.parquet`, run `npm run data:import:salaries -- /path/to/directory`. The importer verifies both files and reconciles the records before writing. For a new edition, compare its manifest, coverage, agency labels and totals, then update the register, review notes, checks and [guide](../content/government/transparency/salaries.md).
+
+Run `npm run build` to regenerate the CSV and JSON downloads and check them. Routine builds use the checked-in extract offline. The CSV has one row per Part II agency record. The JSON nests Part VI position details under that same record. Sum only the Part II `amountPhp` fields. Monetary values are decimal strings in pesos, with `null` for blank fields.
+
 ## Community tools
 
 Edit `records/community.json` and `sources/community-sources.json` together. See `reviews/community-2026-12-12.json` for the first review. Navigation and English and Bisaya page labels live in `../src/data/community.json`. The build regenerates the twelve Markdown search pages, public JSON downloads and source catalogue. Run `npm run build` to check the references and generated output.

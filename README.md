@@ -51,6 +51,7 @@ To suggest a **Bisaya translation**, send the page link, the wording you saw and
 - [Hospitals](https://bettersiquijor.org/services/health/hospitals), [rural health units](https://bettersiquijor.org/services/health/rural-health-units), [police stations](https://bettersiquijor.org/services/public-safety/police-stations), [fire stations](https://bettersiquijor.org/services/public-safety/fire-stations) and [Coast Guard contacts](https://bettersiquijor.org/services/public-safety/coast-guard) are searchable by municipality. Map pins appear where coordinates are available.
 - The [gateway map](https://bettersiquijor.org/gateways) shows Siquijor Airport (IQR) and the ports of Siquijor, Larena and Lazi. The [waterways map](https://bettersiquijor.org/waterways) covers 1,058 features, including 28 named waterways and water bodies.
 - The [local records page](https://bettersiquijor.org/data) includes population and finance charts, 71 dated elected-office records, 24 office contacts and eight provincial finance, procurement and audit records.
+- [Salaries and allowances](https://bettersiquijor.org/data?dataset=salaries) covers DBM salary schedules and historical personnel spending for the province and six municipalities. A separate view shows 371 reported payments at the state college and water district. See the [import and review instructions](data/README.md#salaries-and-allowances).
 - [Search](https://bettersiquijor.org/search) runs in the browser across guides, community records, schools, barangays and municipal hotlines. It recognizes everyday English, Bisaya and Tagalog search terms.
 
 The [services index](https://bettersiquijor.org/services) contains 37 pages across seven categories. The [government index](https://bettersiquijor.org/government) contains 23 pages across four categories. These totals include the community tools above.
@@ -75,7 +76,7 @@ The [services index](https://bettersiquijor.org/services) contains 37 pages acro
 
 ## Open data and sources
 
-Browse the [source catalogue](https://bettersiquijor.org/government/sources/catalogue) or inspect the [generated downloads](public/data/). The December 2026 catalogue contains 185 distinct source URLs. The [community source register](data/sources/community-sources.json) contains 51 entries, some of which share URLs with other registers.
+Browse the [source catalogue](https://bettersiquijor.org/government/sources/catalogue) or inspect the [generated downloads](public/data/). The [catalogue JSON](public/data/source-catalogue.json) gives the review date and number of distinct source URLs. Some entries in the [community source register](data/sources/community-sources.json) share URLs with other registers.
 
 | Dataset                  | Downloads                                                                                                                                                                 |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -84,6 +85,7 @@ Browse the [source catalogue](https://bettersiquijor.org/government/sources/cata
 | Education                | [Schools](public/data/schools.csv), [colleges](public/data/colleges.csv) and [education map data](public/data/education-facilities-osm.geojson)                           |
 | Health and public safety | [Facilities](public/data/facilities.csv) and [hotlines](public/data/emergency-hotlines.csv)                                                                               |
 | Government and finance   | [Officials](public/data/officials.json), [offices](public/data/offices.json) and [financial records](public/data/financial-records.json)                                  |
+| Salaries and allowances  | [Agency records](public/data/salaries.csv), [itemized JSON](public/data/salaries.json) and [sources](public/data/salary-sources.json)                                     |
 | Service guides           | [General services](public/data/service-guides.json), [business](public/data/business-service-guides.json) and [citizen services](public/data/citizen-service-guides.json) |
 | Source catalogue         | [CSV](public/data/source-catalogue.csv), [JSON](public/data/source-catalogue.json) and [archived documents](public/documents/)                                            |
 

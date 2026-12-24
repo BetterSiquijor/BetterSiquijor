@@ -55,6 +55,7 @@
 - [Departments and officials](/government/departments)
 - [Municipalities](/government/municipalities)
 - [Transparency resources](/government/transparency)
+- [Salaries and allowances](/data?dataset=salaries)
 - [Sources and updates](/government/sources)
 
 ## Project information

@@ -7,6 +7,7 @@ import { writeHotlineDirectory } from './lib/hotlines.mjs';
 import { writeEducationOsm } from './lib/education-osm.mjs';
 import { writeWaterwaysOsm } from './lib/waterways-osm.mjs';
 import { writeUpdates } from './lib/updates.mjs';
+import { salaryCsv } from './lib/salaries.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const write = (name, value) =>
@@ -27,6 +28,8 @@ for (const name of [
   'officials',
   'offices',
   'financial-records',
+  'salaries',
+  'local-government-pay',
   'community',
   'update-maps',
 ]) {
@@ -38,6 +41,7 @@ for (const name of [
   'census-sources',
   'officials-sources',
   'financial-sources',
+  'salary-sources',
   'service-sources',
   'business-service-sources',
   'citizen-service-sources',
@@ -46,6 +50,10 @@ for (const name of [
   write(`${name}.json`, read(`data/sources/${name}.json`));
 }
 
+writeFileSync(
+  'public/data/salaries.csv',
+  salaryCsv(read('data/records/salaries.json'))
+);
 const census = read('data/records/census.json');
 const csvCell = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
 const columns = [

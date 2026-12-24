@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import * as yaml from 'js-yaml';
 import { createHash } from 'node:crypto';
+import {
+  salaryCsv,
+  validateSalaries,
+  validateLocalPay,
+} from './lib/salaries.mjs';
 
 const readJSON = path => JSON.parse(readFileSync(path, 'utf8'));
 const census = readJSON('public/data/census.json');
@@ -158,6 +163,8 @@ for (const name of [
   'officials',
   'offices',
   'financial-records',
+  'salaries',
+  'local-government-pay',
   'community',
   'update-maps',
 ]) {
@@ -167,12 +174,21 @@ for (const name of [
     `${name}: regenerate public downloads after editing canonical data`
   );
 }
+const salaries = readJSON('data/records/salaries.json');
+validateSalaries(salaries);
+validateLocalPay(readJSON('data/records/local-government-pay.json'), census);
+assert.equal(
+  readFileSync('public/data/salaries.csv', 'utf8'),
+  salaryCsv(salaries),
+  'Salary CSV matches Part II records'
+);
 const sourceRegisters = [
   'college-sources',
   'facility-sources',
   'census-sources',
   'officials-sources',
   'financial-sources',
+  'salary-sources',
   'service-sources',
   'business-service-sources',
   'citizen-service-sources',
@@ -397,7 +413,7 @@ for (const loc of updateMaps.updateLocations) {
 }
 
 console.log(
-  `Data integrity passed: ${barangays.length} barangays, ${officials.officials.length} officials, ${offices.offices.length} offices, 74 financial fields across two distinct periods, 5 notices, ${updatesFeed.updates.length} updates, ${updateMaps.updateLocations.length} mapped update locations, ${pages.length} indexed pages.`
+  `Data integrity passed: ${barangays.length} barangays, ${officials.officials.length} officials, ${offices.offices.length} offices, ${salaries.records.length} salary records, 74 financial fields across two distinct periods, 5 notices, ${updatesFeed.updates.length} updates, ${updateMaps.updateLocations.length} mapped update locations, ${pages.length} indexed pages.`
 );
 console.log(
   'Checks validate local consistency and provenance fields; factual changes still require primary-source review.'

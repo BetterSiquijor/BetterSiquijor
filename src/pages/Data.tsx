@@ -24,9 +24,13 @@ export default function Data() {
   const { copy } = useLanguage();
   const [params, setParams] = useSearchParams();
   const requestedDataset = params.get('dataset') || 'barangays';
-  const dataset = ['barangays', 'officials', 'offices', 'finances'].includes(
-    requestedDataset
-  )
+  const dataset = [
+    'barangays',
+    'officials',
+    'offices',
+    'finances',
+    'salaries',
+  ].includes(requestedDataset)
     ? requestedDataset
     : 'barangays';
   const query = (params.get('q') || '').slice(0, 120);
@@ -50,10 +54,17 @@ export default function Data() {
   return (
     <>
       <SEO
-        title={copy('Local records', 'Mga lokal nga rekord')}
+        title={
+          dataset === 'salaries'
+            ? copy(
+                'Siquijor salaries and allowances',
+                'Mga sweldo ug allowance sa Siquijor'
+              )
+            : copy('Local records', 'Mga lokal nga rekord')
+        }
         description={copy(
-          'Find Siquijor barangays, officials, office contacts, and provincial financial records.',
-          'Pangita og mga barangay, opisyal, kontak sa opisina, ug rekord sa panalapi sa probinsya sa Siquijor.'
+          'Find Siquijor barangays, officials, office contacts, salaries and provincial financial records.',
+          'Pangita og mga barangay, opisyal, kontak sa opisina, sweldo ug rekord sa panalapi sa probinsya sa Siquijor.'
         )}
       />
       <Section>

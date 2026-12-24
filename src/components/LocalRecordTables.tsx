@@ -1,10 +1,14 @@
+import { lazy } from 'react';
 import Report from './Report';
 import { formatTime } from '../lib/formatTime';
 import { useSearchParams, Link } from 'react-router';
 import officials from '../../data/records/officials.json';
 import offices from '../../data/records/offices.json';
 import finances from '../../data/records/financial-records.json';
+import { useLanguage } from '../hooks/useLanguage';
 import { FinancialBreakdownChart } from './DataCharts';
+
+const SalaryRecords = lazy(() => import('./SalaryRecords'));
 
 const localDatasets = [
   { id: 'barangays', label: 'Barangays', count: 134 },
@@ -15,8 +19,13 @@ const localDatasets = [
     label: 'Financial records',
     count: finances.records.length,
   },
+  {
+    id: 'salaries',
+    label: 'Salaries and allowances',
+  },
 ];
 export function DatasetNavigation() {
+  const { label } = useLanguage();
   const [params] = useSearchParams();
   const selected = params.get('dataset') || 'barangays';
   return (
@@ -28,7 +37,8 @@ export function DatasetNavigation() {
           aria-current={selected === d.id ? 'page' : undefined}
           className={`border rounded-md px-4 py-2 text-sm font-medium ${selected === d.id ? 'bg-primary-600 text-white border-primary-600' : 'border-gray-300 text-primary-700 hover:bg-primary-50'}`}
         >
-          {d.label} ({d.count})
+          {label(d.label)}
+          {d.count !== undefined && ` (${d.count})`}
         </Link>
       ))}
     </nav>
@@ -73,6 +83,7 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
     else next.delete('q');
     setParams(next, { replace: true });
   }
+  if (dataset === 'salaries') return <SalaryRecords />;
   if (dataset === 'officials') {
     const rows = officials.officials.filter(o =>
       matches(

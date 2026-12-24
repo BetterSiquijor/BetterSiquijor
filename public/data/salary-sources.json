@@ -1,0 +1,130 @@
+{
+  "sources": [
+    {
+      "id": "bettergov-44-coa-rosa",
+      "title": "Philippine Government Officials’ Salaries (COA ROSA), CY 2002 and 2009–2025",
+      "publisher": "BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/44",
+      "sourceType": "independent-extraction",
+      "originalPublisher": "Commission on Audit (COA)",
+      "originalPublication": "Report on Salaries and Allowances (ROSA), Parts II and VI",
+      "sourceDate": "2026-12-01",
+      "reviewed": "2026-12-25",
+      "recordPeriod": "2009–2025",
+      "coverage": "Gross direct compensation for officials and board members at Siquijor State College and Metro Siquijor Water District. Excludes other agencies, consolidated person totals and indirect benefits.",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "datasetCard": "https://huggingface.co/datasets/bettergovph/coa-salaries",
+      "manifest": "https://huggingface.co/datasets/bettergovph/coa-salaries/raw/main/manifest.json",
+      "resources": {
+        "salaries_by_agency": {
+          "id": 564,
+          "part": "II",
+          "localRows": 371,
+          "url": "https://huggingface.co/datasets/bettergovph/coa-salaries/resolve/main/data/salaries_by_agency.parquet?download=true",
+          "sha256": "c6ad6c62d3bd0ba55e891d5bc40456b1549807e77aeddd711ae1cfbea3f44837"
+        },
+        "details_position_breakdown": {
+          "id": 568,
+          "part": "VI",
+          "localRows": 374,
+          "url": "https://huggingface.co/datasets/bettergovph/coa-salaries/resolve/main/data/details_position_breakdown.parquet?download=true",
+          "sha256": "927ad851c73801f0efba8539d191c75f7dbce40ece97fbfa7ae8ce73caa7bb2f"
+        }
+      },
+      "localPage": "/data?dataset=salaries&view=reported"
+    },
+    {
+      "id": "dbm-lbc-172",
+      "publisher": "Department of Budget and Management",
+      "title": "Local Budget Circular No. 172, third tranche of the updated LGU salary schedule",
+      "url": "https://www.dbm.gov.ph/wp-content/uploads/Issuances/2026/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-172-DATED-JULY-16-2026.pdf",
+      "sourceDate": "2026-07-16",
+      "sourceSha256": "ba7a8b55002edc82d3af84271ee9d091d9386ca34cd52ba833d4ea462e0fee92",
+      "coverage": "Sections 5 and 13 on adoption. Annexes A-3, A-5, A-6 and A-7, PDF pages 11 and 13–15, monthly basic pay in pesos by salary grade and step.",
+      "reviewed": "2026-12-25",
+      "localPage": "/data?dataset=salaries"
+    },
+    {
+      "id": "dbm-lgus-grades",
+      "publisher": "Department of Budget and Management",
+      "title": "Manual on Position Classification and Compensation, Chapter 9",
+      "url": "https://www.dbm.gov.ph/wp-content/uploads/2012/03/Manual-on-PCC-Chapter-9.pdf",
+      "sourceDate": null,
+      "sourceSha256": "ac640dd5938cec73ed435f229638b4c00f74d1f4cf16e9fbd5fb07b53f54e9d8",
+      "coverage": "Sections 9.2.1.3.1 and 9.2.1.3.3, pages 9-6 and 9-7. Provincial and municipal elective positions outside Metropolitan Manila.",
+      "reviewed": "2026-12-25",
+      "localPage": "/data?dataset=salaries"
+    },
+    {
+      "id": "dof-074-2024",
+      "publisher": "Department of Finance",
+      "title": "Department Order No. 074.2024, first general income reclassification",
+      "url": "https://bir-cdn.bir.gov.ph/BIR/pdf/DOF%20NO.%2074-2024.pdf",
+      "sourceDate": "2024-11-05",
+      "sourceSha256": "3ad5f4a8386ca18378fb34a1198360426fd94e7892804abe4bcb64ee6aaabf00",
+      "coverage": "Annex A, PDF pages 5 and 26, new income classes for Siquijor Province and its six municipalities from 1 January 2025.",
+      "reviewed": "2026-12-25",
+      "localPage": "/data?dataset=salaries"
+    },
+    {
+      "id": "bettergov-45-coa-lgu",
+      "publisher": "BetterGov.ph",
+      "title": "COA Annual Financial Reports, historical local government expenses",
+      "url": "https://data.bettergov.ph/datasets/45",
+      "originalPublisher": "Commission on Audit (COA)",
+      "sourceType": "independent-extraction",
+      "sourceDate": "2026-12-03",
+      "recordPeriod": "2002–2007",
+      "coverage": "Personal Services column of the provincial and municipal statements of income and expenses, Volume III-B. Reported thousands converted to pesos. See each entry for the PDF page.",
+      "datasetCard": "https://huggingface.co/datasets/bettergovph/coa-audits",
+      "license": "CC0 1.0",
+      "resources": [
+        {
+          "name": "lgus_enriched.parquet",
+          "sha256": "9d1921663b7b0108e5a0c805e0279155cf8a06573c1856a10add14f3375426b9",
+          "url": "https://huggingface.co/datasets/bettergovph/coa-audits/resolve/main/data/lgus_enriched.parquet?download=true"
+        },
+        {
+          "name": "lgu_historical_line_items.parquet",
+          "sha256": "323d68163b2d625650eb9400348d0f3163b16ff7881d3cb9c66054eaad5237e6",
+          "url": "https://huggingface.co/datasets/bettergovph/coa-audits/resolve/main/data/lgu_historical_line_items.parquet?download=true"
+        }
+      ],
+      "reports": [
+        {
+          "year": 2002,
+          "url": "https://huggingface.co/datasets/bettergovph/coa-audits/resolve/main/pdfs/lgu/2002_Volume_III-B.pdf",
+          "sha256": "dbadc51e2454f92a3be7e72537aa2d9667901188b6821a7af297a72c540f3009"
+        },
+        {
+          "year": 2003,
+          "url": "https://huggingface.co/datasets/bettergovph/coa-audits/resolve/main/pdfs/lgu/2003_Volume_III-B.pdf",
+          "sha256": "3648ef71585c329c6292fed22dd656fcf0f86ec6b579cfd0e94395b0cd104bfb"
+        },
+        {
+          "year": 2004,
+          "url": "https://huggingface.co/datasets/bettergovph/coa-audits/resolve/main/pdfs/lgu/2004_Volume_III-B.pdf",
+          "sha256": "0631db61f858b900577f71185b27ac323a8d13ca57bcb78849219acae69a5d5d"
+        },
+        {
+          "year": 2005,
+          "url": "https://huggingface.co/datasets/bettergovph/coa-audits/resolve/main/pdfs/lgu/2005_Volume_III-B.pdf",
+          "sha256": "22bd568dcf1ee625e7be92fbb3f7d01728442c6c14480c785bdd8453b1f9f50e"
+        },
+        {
+          "year": 2006,
+          "url": "https://huggingface.co/datasets/bettergovph/coa-audits/resolve/main/pdfs/lgu/2006_Volume_III-B.pdf",
+          "sha256": "2b46a88673d9d2bdd201f8d0531295caa59d30c3f677bd02d01689a1fd8a382b"
+        },
+        {
+          "year": 2007,
+          "url": "https://huggingface.co/datasets/bettergovph/coa-audits/resolve/main/pdfs/lgu/2007_Volume_III-B.pdf",
+          "sha256": "e82a7232760b9d1092c4222530938bcecdaf9e1872451aae24fbc5f195e2ef40"
+        }
+      ],
+      "reviewed": "2026-12-25",
+      "localPage": "/data?dataset=salaries"
+    }
+  ]
+}

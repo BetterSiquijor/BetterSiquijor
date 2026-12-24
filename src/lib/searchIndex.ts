@@ -255,6 +255,19 @@ const documentEntries: SearchEntry[] = Object.entries(documents).map(
 
 const hubEntries: SearchEntry[] = [
   {
+    id: 'hub:/data?dataset=salaries',
+    url: '/data?dataset=salaries',
+    title: 'Siquijor salaries and allowances',
+    cebTitle: 'Mga sweldo ug allowance sa Siquijor',
+    description:
+      'Compare provincial and municipal salary schedules, historical personnel spending and individual COA records.',
+    cebDescription:
+      'Itandi ang mga iskedyul sa sweldo sa probinsya ug unom ka lungsod ug susiha ang mga rekord sa COA.',
+    type: 'tools',
+    content:
+      'COA ROSA salary salaries compensation allowances sweldo suweldo sahod bayad gross pay officials MSWD SSC SiSC Siquijor State College Metro Siquijor Water District BetterGov dataset 44 DBM salary grades governor vice mayor board councilor Enrique Villanueva Larena Lazi Maria San Juan Siquijor',
+  },
+  {
     id: 'hub:/updates',
     url: '/updates',
     title: 'Siquijor Updates & Public Advisories',

@@ -1,0 +1,401 @@
+{
+  "currency": "PHP",
+  "scheduleYear": 2026,
+  "scheduleSourceIds": ["dbm-lbc-172", "dbm-lgus-grades", "dof-074-2024"],
+  "scheduleNote": "DBM third tranche by income class, monthly basic pay in pesos for steps 1 through 8. Actual steps, adoption and amounts paid to individuals are unverified.",
+  "spendingSourceId": "bettergov-45-coa-lgu",
+  "spendingNote": "Annual Personal Services expenses for the entire local government in PHP. The year identifies Volume III-B of the COA Annual Financial Report. Null means no verified figure.",
+  "schedules": [
+    {
+      "annex": "A-3",
+      "sourcePage": 11,
+      "level": "province",
+      "incomeClass": "3rd",
+      "positions": [
+        {
+          "office": "Governor",
+          "grade": 30,
+          "monthlyPhpByStep": [
+            189646, 192634, 195486, 198383, 201322, 204502, 207536, 210816
+          ]
+        },
+        {
+          "office": "Vice governor",
+          "grade": 28,
+          "monthlyPhpByStep": [
+            150416, 152777, 155176, 157317, 159791, 162305, 164394, 166983
+          ]
+        },
+        {
+          "office": "Provincial board member",
+          "grade": 27,
+          "monthlyPhpByStep": [
+            134046, 136146, 138280, 140315, 142518, 144212, 146477, 148779
+          ]
+        }
+      ]
+    },
+    {
+      "annex": "A-5",
+      "sourcePage": 13,
+      "level": "municipality",
+      "incomeClass": "3rd",
+      "positions": [
+        {
+          "office": "Mayor",
+          "grade": 27,
+          "monthlyPhpByStep": [
+            119152, 121018, 122915, 124725, 126682, 128188, 130202, 132248
+          ]
+        },
+        {
+          "office": "Vice mayor",
+          "grade": 25,
+          "monthlyPhpByStep": [
+            93314, 94775, 96261, 97770, 99305, 100863, 102449, 104058
+          ]
+        },
+        {
+          "office": "Municipal councilor",
+          "grade": 24,
+          "monthlyPhpByStep": [
+            82082, 83367, 84673, 86000, 87348, 88718, 90026, 91441
+          ]
+        }
+      ]
+    },
+    {
+      "annex": "A-6",
+      "sourcePage": 14,
+      "level": "municipality",
+      "incomeClass": "4th",
+      "positions": [
+        {
+          "office": "Mayor",
+          "grade": 27,
+          "monthlyPhpByStep": [
+            111705, 113455, 115233, 116930, 118765, 120176, 122064, 123983
+          ]
+        },
+        {
+          "office": "Vice mayor",
+          "grade": 25,
+          "monthlyPhpByStep": [
+            87482, 88852, 90245, 91659, 93098, 94559, 96046, 97555
+          ]
+        },
+        {
+          "office": "Municipal councilor",
+          "grade": 24,
+          "monthlyPhpByStep": [
+            76952, 78157, 79381, 80625, 81889, 83174, 84400, 85726
+          ]
+        }
+      ]
+    },
+    {
+      "annex": "A-7",
+      "sourcePage": 15,
+      "level": "municipality",
+      "incomeClass": "5th",
+      "positions": [
+        {
+          "office": "Mayor",
+          "grade": 27,
+          "monthlyPhpByStep": [
+            104258, 105891, 107551, 109134, 110847, 112165, 113926, 115717
+          ]
+        },
+        {
+          "office": "Vice mayor",
+          "grade": 25,
+          "monthlyPhpByStep": [
+            81650, 82928, 84228, 85548, 86892, 88255, 89643, 91051
+          ]
+        },
+        {
+          "office": "Municipal councilor",
+          "grade": 24,
+          "monthlyPhpByStep": [
+            71822, 72946, 74089, 75250, 76430, 77629, 78773, 80011
+          ]
+        }
+      ]
+    }
+  ],
+  "governments": [
+    {
+      "slug": "province",
+      "psgc": "1806100000",
+      "name": "Siquijor",
+      "level": "province",
+      "incomeClass": "3rd",
+      "personalServices": [
+        {
+          "year": 2002,
+          "amountPhp": 82544500,
+          "sourcePage": 185
+        },
+        {
+          "year": 2003,
+          "amountPhp": 85139800,
+          "sourcePage": 247
+        },
+        {
+          "year": 2004,
+          "amountPhp": 78193600,
+          "sourcePage": 241
+        },
+        {
+          "year": 2005,
+          "amountPhp": 81341000,
+          "sourcePage": 255
+        },
+        {
+          "year": 2006,
+          "amountPhp": 86669930,
+          "sourcePage": 235
+        },
+        {
+          "year": 2007,
+          "amountPhp": 90782240,
+          "sourcePage": 251
+        }
+      ]
+    },
+    {
+      "slug": "enrique-villanueva",
+      "psgc": "1806101000",
+      "name": "Enrique Villanueva",
+      "level": "municipality",
+      "incomeClass": "5th",
+      "personalServices": [
+        {
+          "year": 2002,
+          "amountPhp": 8769500,
+          "sourcePage": 239
+        },
+        {
+          "year": 2003,
+          "amountPhp": 9517900,
+          "sourcePage": 311
+        },
+        {
+          "year": 2004,
+          "amountPhp": 10138600,
+          "sourcePage": 302
+        },
+        {
+          "year": 2005,
+          "amountPhp": 10619100,
+          "sourcePage": 319
+        },
+        {
+          "year": 2006,
+          "amountPhp": 11369000,
+          "sourcePage": 299
+        },
+        {
+          "year": 2007,
+          "amountPhp": 12439190,
+          "sourcePage": 317
+        }
+      ]
+    },
+    {
+      "slug": "larena",
+      "psgc": "1806102000",
+      "name": "Larena",
+      "level": "municipality",
+      "incomeClass": "4th",
+      "personalServices": [
+        {
+          "year": 2002,
+          "amountPhp": 13180600,
+          "sourcePage": 239
+        },
+        {
+          "year": 2003,
+          "amountPhp": 14791800,
+          "sourcePage": 311
+        },
+        {
+          "year": 2004,
+          "amountPhp": 14069700,
+          "sourcePage": 302
+        },
+        {
+          "year": 2005,
+          "amountPhp": 13948500,
+          "sourcePage": 317
+        },
+        {
+          "year": 2006,
+          "amountPhp": 15156710,
+          "sourcePage": 299
+        },
+        {
+          "year": 2007,
+          "amountPhp": null,
+          "sourcePage": 317
+        }
+      ]
+    },
+    {
+      "slug": "lazi",
+      "psgc": "1806103000",
+      "name": "Lazi",
+      "level": "municipality",
+      "incomeClass": "4th",
+      "personalServices": [
+        {
+          "year": 2002,
+          "amountPhp": 14264300,
+          "sourcePage": 239
+        },
+        {
+          "year": 2003,
+          "amountPhp": 15181500,
+          "sourcePage": 311
+        },
+        {
+          "year": 2004,
+          "amountPhp": 14859000,
+          "sourcePage": 302
+        },
+        {
+          "year": 2005,
+          "amountPhp": 15556000,
+          "sourcePage": 317
+        },
+        {
+          "year": 2006,
+          "amountPhp": 13766040,
+          "sourcePage": 299
+        },
+        {
+          "year": 2007,
+          "amountPhp": 16817830,
+          "sourcePage": 317
+        }
+      ]
+    },
+    {
+      "slug": "maria",
+      "psgc": "1806104000",
+      "name": "Maria",
+      "level": "municipality",
+      "incomeClass": "4th",
+      "personalServices": [
+        {
+          "year": 2002,
+          "amountPhp": 12005400,
+          "sourcePage": 239
+        },
+        {
+          "year": 2003,
+          "amountPhp": 14391400,
+          "sourcePage": 311
+        },
+        {
+          "year": 2004,
+          "amountPhp": 14802200,
+          "sourcePage": 302
+        },
+        {
+          "year": 2005,
+          "amountPhp": 14111100,
+          "sourcePage": 317
+        },
+        {
+          "year": 2006,
+          "amountPhp": 13845280,
+          "sourcePage": 299
+        },
+        {
+          "year": 2007,
+          "amountPhp": 15202960,
+          "sourcePage": 317
+        }
+      ]
+    },
+    {
+      "slug": "san-juan",
+      "psgc": "1806105000",
+      "name": "San Juan",
+      "level": "municipality",
+      "incomeClass": "4th",
+      "personalServices": [
+        {
+          "year": 2002,
+          "amountPhp": 11833200,
+          "sourcePage": 239
+        },
+        {
+          "year": 2003,
+          "amountPhp": 10730100,
+          "sourcePage": 311
+        },
+        {
+          "year": 2004,
+          "amountPhp": 12195200,
+          "sourcePage": 302
+        },
+        {
+          "year": 2005,
+          "amountPhp": 11780900,
+          "sourcePage": 317
+        },
+        {
+          "year": 2006,
+          "amountPhp": 11397200,
+          "sourcePage": 299
+        },
+        {
+          "year": 2007,
+          "amountPhp": 12818830,
+          "sourcePage": 317
+        }
+      ]
+    },
+    {
+      "slug": "siquijor",
+      "psgc": "1806106000",
+      "name": "Siquijor",
+      "level": "municipality",
+      "incomeClass": "3rd",
+      "personalServices": [
+        {
+          "year": 2002,
+          "amountPhp": 14463200,
+          "sourcePage": 239
+        },
+        {
+          "year": 2003,
+          "amountPhp": 16211400,
+          "sourcePage": 311
+        },
+        {
+          "year": 2004,
+          "amountPhp": 15265700,
+          "sourcePage": 302
+        },
+        {
+          "year": 2005,
+          "amountPhp": 16117100,
+          "sourcePage": 317
+        },
+        {
+          "year": 2006,
+          "amountPhp": 16191860,
+          "sourcePage": 299
+        },
+        {
+          "year": 2007,
+          "amountPhp": 17363460,
+          "sourcePage": 317
+        }
+      ]
+    }
+  ]
+}

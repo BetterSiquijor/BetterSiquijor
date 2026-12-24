@@ -11,6 +11,7 @@ Find the government and institutional publications behind Siquijor’s service g
 - [Education facilities map data (OpenStreetMap GeoJSON)](/data/education-facilities-osm.geojson) and [named facilities CSV](/data/education-facilities-osm.csv).
 - [Emergency and disaster hotlines (JSON)](/data/emergency-hotlines.json) and [CSV](/data/emergency-hotlines.csv).
 - [Provincial financial records (JSON)](/data/financial-records.json).
+- [Salaries and allowances](/data?dataset=salaries) ([province and municipalities](/data/local-government-pay.json), [individual CSV](/data/salaries.csv), [itemized JSON](/data/salaries.json), [sources](/data/salary-sources.json)).
 - [Community directories (JSON)](/data/community.json) and [their sources](/data/community-sources.json).
 - [Source catalogue (JSON)](/data/source-catalogue.json) and [CSV](/data/source-catalogue.csv).
 
@@ -67,6 +68,11 @@ Find the government and institutional publications behind Siquijor’s service g
 | PhilGEPS / Province of Siquijor | [Supply and Delivery of Various Medical & Laboratory Supplies - LMCH (604)](https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=11385019) | [View information](/government/transparency) |
 | PhilGEPS / Province of Siquijor | [Supply and Delivery of Various Poly Ethylene Pipes & Other Goods - PGO (605)](https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=11385096) | [View information](/government/transparency) |
 | Commission on Audit | [Siquijor Compliance Audit Report 2022 — 20% Development Fund](https://www.coa.gov.ph/wpfd_file/siquijor-compliance-audit-report-2022/) | [View information](/government/transparency) |
+| BetterGov.ph | [Philippine Government Officials’ Salaries (COA ROSA), CY 2002 and 2009–2025](https://data.bettergov.ph/datasets/44) | [View information](/data?dataset=salaries&view=reported) |
+| Department of Budget and Management | [Local Budget Circular No. 172, third tranche of the updated LGU salary schedule](https://www.dbm.gov.ph/wp-content/uploads/Issuances/2026/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-172-DATED-JULY-16-2026.pdf) | [View information](/data?dataset=salaries) |
+| Department of Budget and Management | [Manual on Position Classification and Compensation, Chapter 9](https://www.dbm.gov.ph/wp-content/uploads/2012/03/Manual-on-PCC-Chapter-9.pdf) | [View information](/data?dataset=salaries) |
+| Department of Finance | [Department Order No. 074.2024, first general income reclassification](https://bir-cdn.bir.gov.ph/BIR/pdf/DOF%20NO.%2074-2024.pdf) | [View information](/data?dataset=salaries) |
+| BetterGov.ph | [COA Annual Financial Reports, historical local government expenses](https://data.bettergov.ph/datasets/45) | [View information](/data?dataset=salaries) |
 | Philippine Statistics Authority | [PSA — Birth Certificate (undated service page)](https://psa.gov.ph/birth-certificate) | [View information](/services) |
 | Philippine Statistics Authority | [PSA — Marriage Certificate (undated service page)](https://psa.gov.ph/marriage-certificate) | [View information](/services) |
 | Philippine Statistics Authority | [PSA — Death Certificate (undated service page)](https://psa.gov.ph/death-certificate) | [View information](/services) |
@@ -216,4 +222,4 @@ Find the government and institutional publications behind Siquijor’s service g
 
 ## Dates and attribution
 
-Catalogue review: **December 24, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.
+Catalogue review: **December 25, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.

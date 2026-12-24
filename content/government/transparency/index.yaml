@@ -7,6 +7,9 @@ pages:
   - name: Provincial income and spending, 2024
     slug: full-disclosure
     description: Explore receipts, expenditures, and cash balances for the provincial government.
+  - name: Salaries and allowances
+    slug: salaries
+    description: Compare salary schedules for the province and all six towns, then look up individual COA records.
   - name: Provincial compliance audit catalogue
     slug: audit-reports
     description: View COA’s catalogue entry for the 2022 Development Fund compliance audit.

@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-24",
-  "sourceCount": 195,
+  "reviewed": "2026-12-25",
+  "sourceCount": 200,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -610,6 +610,66 @@
       "coverage": "Siquijor Compliance Audit Report 2022 — 20% Development Fund",
       "sourceType": "primary-government",
       "localPages": ["/government/transparency"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-44-coa-rosa",
+      "name": "Philippine Government Officials’ Salaries (COA ROSA), CY 2002 and 2009–2025",
+      "publisher": "BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/44",
+      "sourceDate": "2026-12-01",
+      "reviewed": "2026-12-25",
+      "coverage": "Gross direct compensation for officials and board members at Siquijor State College and Metro Siquijor Water District. Excludes other agencies, consolidated person totals and indirect benefits.",
+      "sourceType": "independent-extraction",
+      "localPages": ["/data?dataset=salaries&view=reported"],
+      "localDocument": null
+    },
+    {
+      "id": "dbm-lbc-172",
+      "name": "Local Budget Circular No. 172, third tranche of the updated LGU salary schedule",
+      "publisher": "Department of Budget and Management",
+      "url": "https://www.dbm.gov.ph/wp-content/uploads/Issuances/2026/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-172-DATED-JULY-16-2026.pdf",
+      "sourceDate": "2026-07-16",
+      "reviewed": "2026-12-25",
+      "coverage": "Sections 5 and 13 on adoption. Annexes A-3, A-5, A-6 and A-7, PDF pages 11 and 13–15, monthly basic pay in pesos by salary grade and step.",
+      "sourceType": "primary-government",
+      "localPages": ["/data?dataset=salaries"],
+      "localDocument": null
+    },
+    {
+      "id": "dbm-lgus-grades",
+      "name": "Manual on Position Classification and Compensation, Chapter 9",
+      "publisher": "Department of Budget and Management",
+      "url": "https://www.dbm.gov.ph/wp-content/uploads/2012/03/Manual-on-PCC-Chapter-9.pdf",
+      "sourceDate": null,
+      "reviewed": "2026-12-25",
+      "coverage": "Sections 9.2.1.3.1 and 9.2.1.3.3, pages 9-6 and 9-7. Provincial and municipal elective positions outside Metropolitan Manila.",
+      "sourceType": "primary-government",
+      "localPages": ["/data?dataset=salaries"],
+      "localDocument": null
+    },
+    {
+      "id": "dof-074-2024",
+      "name": "Department Order No. 074.2024, first general income reclassification",
+      "publisher": "Department of Finance",
+      "url": "https://bir-cdn.bir.gov.ph/BIR/pdf/DOF%20NO.%2074-2024.pdf",
+      "sourceDate": "2024-11-05",
+      "reviewed": "2026-12-25",
+      "coverage": "Annex A, PDF pages 5 and 26, new income classes for Siquijor Province and its six municipalities from 1 January 2025.",
+      "sourceType": "primary-government",
+      "localPages": ["/data?dataset=salaries"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-45-coa-lgu",
+      "name": "COA Annual Financial Reports, historical local government expenses",
+      "publisher": "BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/45",
+      "sourceDate": "2026-12-03",
+      "reviewed": "2026-12-25",
+      "coverage": "Personal Services column of the provincial and municipal statements of income and expenses, Volume III-B. Reported thousands converted to pesos. See each entry for the PDF page.",
+      "sourceType": "independent-extraction",
+      "localPages": ["/data?dataset=salaries"],
       "localDocument": null
     },
     {
