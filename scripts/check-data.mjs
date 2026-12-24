@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import * as yaml from 'js-yaml';
+import { readFileSync, existsSync } from 'node:fs';
+import { collectRoutes } from './lib/routes.mjs';
 import { createHash } from 'node:crypto';
 import {
   salaryCsv,
@@ -241,49 +241,7 @@ for (const group of readJSON('data/guide-exports.json').groups) {
   }
 }
 
-const routes = new Set([
-  '/',
-  '/updates',
-  '/services',
-  '/government',
-  '/search',
-  '/data',
-  '/hotlines',
-  '/barangays',
-  '/waterways',
-  '/gateways',
-  '/map',
-  '/checklists',
-  '/readiness',
-  '/verify',
-  '/essentials',
-  '/services/health/rural-health-units',
-  '/services/public-safety/fire-stations',
-  '/services/public-safety/coast-guard',
-  '/services/tourism/gateways',
-]);
-const pages = [];
-for (const group of ['services', 'government']) {
-  const categories = yaml.load(
-    readFileSync(`src/data/${group}.yaml`, 'utf8')
-  ).categories;
-  for (const c of categories) {
-    routes.add(`/${group}/${c.slug}`);
-    const index = yaml.load(
-      readFileSync(`content/${group}/${c.slug}/index.yaml`, 'utf8')
-    );
-    for (const page of index.pages) {
-      const file = `content/${group}/${c.slug}/${page.slug}.md`;
-      assert(existsSync(file), `Indexed page exists: ${file}`);
-      pages.push(file);
-      routes.add(`/${group}/${c.slug}/${page.slug}`);
-    }
-  }
-}
-for (const f of readdirSync('content/pages').filter(f => f.endsWith('.md'))) {
-  pages.push(`content/pages/${f}`);
-  routes.add('/' + f.slice(0, -3));
-}
+const { routes, pages } = collectRoutes();
 for (const file of pages) {
   const body = readFileSync(file, 'utf8');
   assert(

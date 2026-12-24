@@ -20,8 +20,12 @@ import { UPDATE_LOCATION_BY_GUIDE_SLUG } from '../lib/updateMaps';
 import { useLanguage } from '../hooks/useLanguage';
 import SEO from '../components/SEO';
 
-const DumanhogDetourMap = lazy(() => import('../components/DumanhogDetourMap'));
-const UpdateLocationMap = lazy(() => import('../components/UpdateLocationMap'));
+const DumanhogDetourMap = lazy(
+  () => import('../components/maps/DumanhogDetourMap')
+);
+const UpdateLocationMap = lazy(
+  () => import('../components/maps/UpdateLocationMap')
+);
 
 const BUDGET_PORTAL_URL = 'https://budget.bettersiquijor.org';
 const MUNICIPALITY_SLUGS = new Set([

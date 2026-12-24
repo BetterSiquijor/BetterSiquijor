@@ -1,3 +1,4 @@
+import { generatedJson } from './lib/generated-json.mjs';
 import fs from 'node:fs';
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const records = [];
@@ -61,11 +62,11 @@ const catalogueReviewLabel = new Intl.DateTimeFormat('en-PH', {
 }).format(new Date(catalogueReviewed));
 fs.writeFileSync(
   'public/data/source-catalogue.json',
-  JSON.stringify(
-    { reviewed: catalogueReviewed, sourceCount: sources.length, sources },
-    null,
-    2
-  ) + '\n'
+  await generatedJson({
+    reviewed: catalogueReviewed,
+    sourceCount: sources.length,
+    sources,
+  })
 );
 const csvCell = s => '"' + String(s ?? '').replaceAll('"', '""') + '"';
 const headers = [

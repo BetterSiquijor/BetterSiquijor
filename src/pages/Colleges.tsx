@@ -3,7 +3,9 @@ import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import directory from '../../data/records/colleges.json';
 import register from '../../data/sources/college-sources.json';
 import educationOsm from '../../data/derived/education-osm.json';
-import EducationMap, { type EducationMapPin } from '../components/EducationMap';
+import EducationMap, {
+  type EducationMapPin,
+} from '../components/maps/EducationMap';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';

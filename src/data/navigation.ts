@@ -1,74 +1,79 @@
-import type { NavigationItem } from '../types';
-import { serviceCategories, governmentCategories } from './yamlLoader';
+import { paths } from './routes';
+import { directories, type Group } from './yamlLoader';
 
-export const mainNavigation: NavigationItem[] = [
-  { label: 'Updates', href: '/updates' },
-  { label: 'Data', href: '/data' },
-  { label: 'Hotlines', href: '/hotlines' },
-  { label: 'Barangays', href: '/barangays' },
-  { label: 'Island Map', href: '/map' },
-  {
-    label: 'Services',
-    href: '/services',
-    children: serviceCategories.categories.map(category => ({
-      label: category.category,
-      href: `/services/${category.slug}`,
-    })),
-  },
-  {
-    label: 'Government',
-    href: '/government',
-    children: governmentCategories.categories.map(category => ({
-      label: category.category,
-      href: `/government/${category.slug}`,
-    })),
-  },
+export interface NavLink {
+  label: string;
+  href: string;
+  children?: NavLink[];
+}
+
+const categories = (group: Group) =>
+  directories[group].map(item => ({
+    label: item.category,
+    href: `/${group}/${item.slug}`,
+  }));
+
+export const recordLinks = [
+  { label: 'Officials', href: '/data?dataset=officials' },
+  { label: 'Office contacts', href: '/data?dataset=offices' },
+  { label: 'Financial records', href: '/data?dataset=finances' },
+  { label: 'Salaries and allowances', href: '/data?dataset=salaries' },
 ];
 
-export const footerNavigation: {
-  mainSections: { title: string; links: { label: string; href: string }[] }[];
-  socialLinks: { label: string; href: string }[];
-} = {
-  mainSections: [
-    {
-      title: 'About',
-      links: [
-        { label: 'Updates & Advisories', href: '/updates' },
-        { label: 'About BetterSiquijor', href: '/about' },
-        { label: 'Local records', href: '/data' },
-        { label: 'Unified Island Map', href: '/map' },
-        { label: 'Service Checklists', href: '/checklists' },
-        { label: 'Typhoon & Sea Readiness', href: '/readiness' },
-        { label: 'Island Essentials', href: '/essentials' },
-        { label: 'Verify Siquijor Data', href: '/verify' },
-        { label: 'Sources & Methodology', href: '/government/sources' },
-        { label: 'Accessibility', href: '/accessibility' },
-        { label: 'Privacy', href: '/privacy' },
-        {
-          label: 'Suggest a Correction',
-          href: '/government/sources/corrections',
-        },
-      ],
-    },
-    {
-      title: 'Services',
-      links: [
-        { label: 'All Services', href: '/services' },
-        ...serviceCategories.categories.map(category => ({
-          label: category.category,
-          href: `/services/${category.slug}`,
-        })),
-      ],
-    },
-    {
-      title: 'Government',
-      links: governmentCategories.categories.map(category => ({
-        label: category.category,
-        href: `/government/${category.slug}`,
-      })),
-    },
-  ],
-  socialLinks: [
-    { label: 'Facebook', href: 'https://facebook.com/bettersiquijor' },
-  ],
-};
+export const mainNavigation: NavLink[] = [
+  { label: 'Updates', href: paths.updates },
+  { label: 'Services', href: paths.services, children: categories('services') },
+  {
+    label: 'Government',
+    href: paths.government,
+    children: categories('government'),
+  },
+  {
+    label: 'Local records',
+    href: paths.data,
+    children: [{ label: 'Barangays', href: paths.barangays }, ...recordLinks],
+  },
+  { label: 'Island Map', href: paths.map },
+];
+
+export const footerNavigation = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'Updates & Advisories', href: paths.updates },
+      { label: 'Barangays', href: paths.barangays },
+      { label: 'Island Map', href: paths.map },
+      { label: 'Waterways & Waterfalls', href: paths.waterways },
+      { label: 'Ports & airport', href: paths.gateways },
+      { label: 'Search', href: paths.search },
+    ],
+  },
+  {
+    title: 'Services',
+    links: [
+      { label: 'All Services', href: paths.services },
+      { label: 'Emergency hotlines', href: paths.hotlines },
+      { label: 'Service Checklists', href: paths.checklists },
+      { label: 'Typhoon & Sea Readiness', href: paths.readiness },
+      { label: 'Island Essentials', href: paths.essentials },
+      {
+        label: 'Office contacts',
+        href: '/government/departments/office-directory',
+      },
+    ],
+  },
+  {
+    title: 'About',
+    links: [
+      { label: 'About BetterSiquijor', href: '/about' },
+      { label: 'Government', href: paths.government },
+      { label: 'Local records', href: paths.data },
+      { label: 'Sources & Methodology', href: '/government/sources' },
+      { label: 'Verify Siquijor Data', href: paths.verify },
+      {
+        label: 'Suggest a Correction',
+        href: '/government/sources/corrections',
+      },
+    ],
+  },
+];

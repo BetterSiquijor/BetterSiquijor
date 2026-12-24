@@ -1,3 +1,4 @@
+import { generatedJson } from './generated-json.mjs';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -98,14 +99,14 @@ export function buildHotlineDirectory() {
 /**
  * Generates public hotline JSON, CSV, and verbatim copies of the supplied source files.
  */
-export function writeHotlineDirectory() {
+export async function writeHotlineDirectory() {
   const directory = buildHotlineDirectory();
   mkdirSync('public/data/hotlines', { recursive: true });
   mkdirSync('data/derived', { recursive: true });
   for (const input of HOTLINE_INPUTS) {
     writeFileSync(`public/data/${input.publicPath}`, readFileSync(input.file));
   }
-  const serialized = JSON.stringify(directory, null, 2) + '\n';
+  const serialized = await generatedJson(directory);
   writeFileSync('public/data/emergency-hotlines.json', serialized);
   writeFileSync('data/derived/hotlines.json', serialized);
 

@@ -19,5 +19,21 @@ coverage
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
-content/government/municipalities/*.md
-content/government/sources/catalogue.md
+
+# Regenerated downloads, derived records and verbatim source documents
+public/data/
+public/documents/
+data/derived/
+data/schools/
+data/hotlines/
+*.geojson
+
+# Preserve published table spacing and verbatim guide exports
+content/government/**/*.md
+content/services/**/*.md
+
+# Original data snapshots with deliberate whitespace and numeric formatting
+data/records/census.json
+data/records/facilities.json
+data/records/offices.json
+data/reviews/2026-11-17.json

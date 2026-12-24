@@ -2,7 +2,9 @@ import { Link, useSearchParams } from 'react-router';
 import { ExternalLink, MapPin } from 'lucide-react';
 import schoolData from '../../data/derived/schools.json';
 import educationOsm from '../../data/derived/education-osm.json';
-import EducationMap, { type EducationMapPin } from '../components/EducationMap';
+import EducationMap, {
+  type EducationMapPin,
+} from '../components/maps/EducationMap';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';

@@ -5,14 +5,28 @@
 - [Home](/)
 - [Updates and public advisories](/updates)
 - [Emergency hotlines](/hotlines)
+- [Island map](/map)
 - [Barangay lookup hub](/barangays)
 - [Ports and airport map](/gateways)
 - [Waterways map](/waterways)
 - [Services and information](/services)
+- [Service checklists](/checklists)
+- [Typhoon and sea readiness](/readiness)
+- [Island essentials](/essentials)
 - [Government information](/government)
 - [Local records](/data)
 - [Search](/search)
 - [About BetterSiquijor](/about)
+
+## Service categories
+
+- [Health](/services/health)
+- [Education](/services/education)
+- [Civil documents](/services/civil-documents)
+- [Tourism](/services/tourism)
+- [Business and livelihood](/services/business)
+- [Citizen services](/services/citizen-services)
+- [Public safety](/services/public-safety)
 
 ## Community directories
 
@@ -55,11 +69,16 @@
 - [Departments and officials](/government/departments)
 - [Municipalities](/government/municipalities)
 - [Transparency resources](/government/transparency)
+- [Officials](/data?dataset=officials)
+- [Office contacts](/data?dataset=offices)
+- [Financial records](/data?dataset=finances)
 - [Salaries and allowances](/data?dataset=salaries)
 - [Sources and updates](/government/sources)
 
 ## Project information
 
+- [Verify Siquijor data](/verify)
+- [Suggest a correction](/government/sources/corrections)
 - [Privacy](/privacy)
 - [Accessibility](/accessibility)
 - [Source code and corrections](https://github.com/BetterSiquijor/BetterSiquijor)

@@ -1,5 +1,5 @@
-import census from '../../data/records/census.json';
-import finances from '../../data/records/financial-records.json';
+import census from '../../../data/records/census.json';
+import finances from '../../../data/records/financial-records.json';
 
 const fmt = (n: number) => n.toLocaleString('en-PH');
 

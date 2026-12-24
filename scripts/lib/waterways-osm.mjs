@@ -19,9 +19,19 @@ function featureCategory(props, geomType) {
   const w = props.water;
   if (ww === 'waterfall') return 'waterfall';
   if (ww === 'river' || w === 'river') return 'river';
-  if (ww === 'stream' || ww === 'tidal_channel' || ww === 'flowline' || ww === 'stream_end')
+  if (
+    ww === 'stream' ||
+    ww === 'tidal_channel' ||
+    ww === 'flowline' ||
+    ww === 'stream_end'
+  )
     return 'stream';
-  if (ww === 'canal' || ww === 'ditch' || ww === 'drain' || ww === 'flow_control')
+  if (
+    ww === 'canal' ||
+    ww === 'ditch' ||
+    ww === 'drain' ||
+    ww === 'flow_control'
+  )
     return 'drainage';
   if (w || geomType === 'Polygon' || geomType === 'MultiPolygon')
     return 'waterbody';

@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router';
 import { NuqsAdapter } from 'nuqs/adapters/react';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/layout/Navbar';
@@ -8,12 +9,13 @@ import ErrorBoundary from './components/ErrorBoundary';
 import communityPages from './data/community.json';
 import Report from './components/Report';
 import { useLanguage } from './hooks/useLanguage';
-const Community = lazy(() => import('./pages/Community'));
+import { facilityRoutes, paths } from './data/routes';
 import Home from './pages/Home';
 import ScrollToTop from './components/ui/ScrollToTop';
-import Services from './pages/Services';
+
+const Directory = lazy(() => import('./pages/Directory'));
+const Community = lazy(() => import('./pages/Community'));
 const Document = lazy(() => import('./pages/Document'));
-import Government from './pages/Government';
 const Search = lazy(() => import('./pages/Search'));
 const Data = lazy(() => import('./pages/Data'));
 const Schools = lazy(() => import('./pages/Schools'));
@@ -28,8 +30,6 @@ const Readiness = lazy(() => import('./pages/Readiness'));
 const VerifyData = lazy(() => import('./pages/VerifyData'));
 const Essentials = lazy(() => import('./pages/Essentials'));
 const Updates = lazy(() => import('./pages/Updates'));
-
-import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
 function App() {
   const { copy } = useLanguage();
@@ -46,12 +46,6 @@ function App() {
             </a>
             <Navbar />
             <OfflineBanner />
-            <div className="bg-primary-50 text-primary-800 text-sm py-2 px-4 text-center">
-              {copy(
-                'Independent, volunteer-run portal for Siquijor Province. Not an official government website.',
-                'Gidumala sa mga boluntaryo sa Siquijor. Dili kini opisyal nga website sa gobyerno.'
-              )}
-            </div>
             <div id="main-content" tabIndex={-1} className="flex-grow">
               <ScrollToTop />
               <ErrorBoundary>
@@ -63,7 +57,7 @@ function App() {
                   }
                 >
                   <Routes>
-                    <Route path="/" element={<Home />} />
+                    <Route path={paths.home} element={<Home />} />
                     {(
                       Object.keys(communityPages) as Array<
                         keyof typeof communityPages
@@ -75,66 +69,53 @@ function App() {
                         element={<Community key={slug} slug={slug} />}
                       />
                     ))}
-                    <Route path="/services/:category" element={<Services />} />
-                    <Route path="/services" element={<Services />} />
+                    {facilityRoutes.map(({ id, to }) => (
+                      <Route
+                        key={id}
+                        path={to}
+                        element={<Facilities kind={id} />}
+                      />
+                    ))}
+                    <Route path={paths.services}>
+                      <Route index element={<Directory group="services" />} />
+                      <Route
+                        path=":category"
+                        element={<Directory group="services" />}
+                      />
+                      <Route
+                        path=":category/:documentSlug"
+                        element={<Document categoryType="service" />}
+                      />
+                      <Route
+                        path="education/find-school"
+                        element={<Schools />}
+                      />
+                      <Route path="education/colleges" element={<Colleges />} />
+                    </Route>
+                    <Route path={paths.government}>
+                      <Route index element={<Directory group="government" />} />
+                      <Route
+                        path=":category"
+                        element={<Directory group="government" />}
+                      />
+                      <Route
+                        path=":category/:documentSlug"
+                        element={<Document categoryType="government" />}
+                      />
+                    </Route>
+                    <Route path={paths.search} element={<Search />} />
+                    <Route path={paths.data} element={<Data />} />
+                    <Route path={paths.hotlines} element={<Hotlines />} />
+                    <Route path={paths.barangays} element={<Barangays />} />
+                    <Route path={paths.waterways} element={<Waterways />} />
+                    <Route path={paths.map} element={<IslandMap />} />
+                    <Route path={paths.checklists} element={<Checklists />} />
+                    <Route path={paths.readiness} element={<Readiness />} />
+                    <Route path={paths.verify} element={<VerifyData />} />
+                    <Route path={paths.essentials} element={<Essentials />} />
+                    <Route path={paths.updates} element={<Updates />} />
                     <Route
-                      path="/services/education/find-school"
-                      element={<Schools />}
-                    />
-                    <Route
-                      path="/services/education/colleges"
-                      element={<Colleges />}
-                    />
-                    <Route
-                      path="/services/health/hospitals"
-                      element={<Facilities kind="hospitals" />}
-                    />
-                    <Route
-                      path="/services/health/rural-health-units"
-                      element={<Facilities kind="rhu" />}
-                    />
-                    <Route
-                      path="/services/public-safety/police-stations"
-                      element={<Facilities kind="police" />}
-                    />
-                    <Route
-                      path="/services/public-safety/fire-stations"
-                      element={<Facilities kind="fire" />}
-                    />
-                    <Route
-                      path="/services/public-safety/coast-guard"
-                      element={<Facilities kind="coast-guard" />}
-                    />
-                    <Route
-                      path="/services/tourism/gateways"
-                      element={<Facilities kind="ports" />}
-                    />
-                    <Route
-                      path="/services/:category/:documentSlug"
-                      element={<Document categoryType="service" />}
-                    />
-                    <Route
-                      path="/government/:category"
-                      element={<Government />}
-                    />
-                    <Route path="/government" element={<Government />} />
-                    <Route
-                      path="/government/:category/:documentSlug"
-                      element={<Document categoryType="government" />}
-                    />
-                    <Route path="/search" element={<Search />} />
-                    <Route path="/data" element={<Data />} />
-                    <Route path="/hotlines" element={<Hotlines />} />
-                    <Route path="/barangays" element={<Barangays />} />
-                    <Route path="/waterways" element={<Waterways />} />
-                    <Route path="/map" element={<IslandMap />} />
-                    <Route path="/checklists" element={<Checklists />} />
-                    <Route path="/readiness" element={<Readiness />} />
-                    <Route path="/verify" element={<VerifyData />} />
-                    <Route path="/essentials" element={<Essentials />} />
-                    <Route path="/updates" element={<Updates />} />
-                    <Route
-                      path="/gateways"
+                      path={paths.gateways}
                       element={<Facilities kind="ports" />}
                     />
                     <Route path="/:lang/:documentSlug" element={<Document />} />

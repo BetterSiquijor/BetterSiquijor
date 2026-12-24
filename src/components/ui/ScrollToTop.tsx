@@ -6,7 +6,7 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.getElementById('main-content')?.focus({preventScroll:true});
+    document.getElementById('main-content')?.focus({ preventScroll: true });
   }, [pathname]);
 
   return null;

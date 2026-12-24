@@ -11,14 +11,18 @@ import {
   RotateCcw,
   Route,
 } from 'lucide-react';
-import { useLanguage } from '../hooks/useLanguage';
-import { formatDistanceKm, googleDirectionsUrl, haversineKm } from '../lib/geo';
-import { attachSiquijorBaseLayers } from '../lib/leafletTiles';
+import { useLanguage } from '../../hooks/useLanguage';
+import {
+  formatDistanceKm,
+  googleDirectionsUrl,
+  haversineKm,
+} from '../../lib/geo';
+import { attachSiquijorBaseLayers } from '../../lib/leafletTiles';
 import {
   DUMANHOG_DETOUR,
   UPDATE_MAPS_COORDINATE_NOTES,
   type DetourRouteId,
-} from '../lib/updateMaps';
+} from '../../lib/updateMaps';
 
 type RouteFilter = 'all' | DetourRouteId;
 

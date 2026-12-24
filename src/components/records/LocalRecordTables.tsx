@@ -1,11 +1,11 @@
 import { lazy } from 'react';
-import Report from './Report';
-import { formatTime } from '../lib/formatTime';
+import Report from '../Report';
+import { formatTime } from '../../lib/formatTime';
 import { useSearchParams, Link } from 'react-router';
-import officials from '../../data/records/officials.json';
-import offices from '../../data/records/offices.json';
-import finances from '../../data/records/financial-records.json';
-import { useLanguage } from '../hooks/useLanguage';
+import officials from '../../../data/records/officials.json';
+import offices from '../../../data/records/offices.json';
+import finances from '../../../data/records/financial-records.json';
+import { useLanguage } from '../../hooks/useLanguage';
 import { FinancialBreakdownChart } from './DataCharts';
 
 const SalaryRecords = lazy(() => import('./SalaryRecords'));

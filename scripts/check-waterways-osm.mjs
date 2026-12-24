@@ -32,9 +32,8 @@ assert.equal(
 );
 
 const actualCsvRows =
-  readFileSync('public/data/waterways-osm.csv', 'utf8')
-    .trim()
-    .split(/\r?\n/).length - 1;
+  readFileSync('public/data/waterways-osm.csv', 'utf8').trim().split(/\r?\n/)
+    .length - 1;
 assert.equal(
   actualCsvRows,
   csvRows.length,

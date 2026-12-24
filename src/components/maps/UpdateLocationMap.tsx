@@ -12,19 +12,23 @@ import {
   RotateCcw,
   Route,
 } from 'lucide-react';
-import { useLanguage } from '../hooks/useLanguage';
-import { formatDistanceKm, googleDirectionsUrl, haversineKm } from '../lib/geo';
+import { useLanguage } from '../../hooks/useLanguage';
+import {
+  formatDistanceKm,
+  googleDirectionsUrl,
+  haversineKm,
+} from '../../lib/geo';
 import {
   attachSiquijorBaseLayers,
   SIQUIJOR_ISLAND_BOUNDS,
-} from '../lib/leafletTiles';
+} from '../../lib/leafletTiles';
 import {
   DUMANHOG_DETOUR,
   UPDATE_LOCATION_BY_ID,
   UPDATE_LOCATIONS,
   type UpdateLocation,
-} from '../lib/updateMaps';
-import { ALL_UPDATES, formatIsoDate } from '../lib/updates';
+} from '../../lib/updateMaps';
+import { ALL_UPDATES, formatIsoDate } from '../../lib/updates';
 
 type UpdateLocationMapProps =
   | {

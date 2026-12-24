@@ -1,8 +1,8 @@
 import { Link, useSearchParams } from 'react-router';
 import { Download } from 'lucide-react';
-import pay from '../../data/records/local-government-pay.json';
-import register from '../../data/sources/salary-sources.json';
-import { useLanguage } from '../hooks/useLanguage';
+import pay from '../../../data/records/local-government-pay.json';
+import register from '../../../data/sources/salary-sources.json';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const sources = new Map(register.sources.map(s => [s.id, s]));
 const scheduleUrl = sources.get('dbm-lbc-172')!.url;

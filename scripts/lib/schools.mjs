@@ -1,3 +1,4 @@
+import { generatedJson } from './generated-json.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -218,11 +219,11 @@ export function buildSchoolDirectory() {
   };
 }
 
-export function writeSchoolDirectory() {
+export async function writeSchoolDirectory() {
   const directory = buildSchoolDirectory();
   mkdirSync('data/derived', { recursive: true });
   mkdirSync('public/data/schools', { recursive: true });
-  const json = JSON.stringify(directory, null, 2) + '\n';
+  const json = await generatedJson(directory);
   writeFileSync('data/derived/schools.json', json);
   writeFileSync('public/data/schools.json', json);
   for (const source of directory.metadata.sources)

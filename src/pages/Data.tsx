@@ -6,10 +6,10 @@ import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import LocalRecordTables, {
   DatasetNavigation,
-} from '../components/LocalRecordTables';
+} from '../components/records/LocalRecordTables';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
-import { CensusPopulationChart } from '../components/DataCharts';
+import { CensusPopulationChart } from '../components/records/DataCharts';
 
 const records = census.municipalities.flatMap(m =>
   m.barangays.map(b => ({

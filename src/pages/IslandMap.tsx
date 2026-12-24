@@ -14,7 +14,9 @@ import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
-import FacilityMap, { type FacilityMapPin } from '../components/FacilityMap';
+import FacilityMap, {
+  type FacilityMapPin,
+} from '../components/maps/FacilityMap';
 
 type LayerId =
   'advisories' | 'health' | 'safety' | 'gateways' | 'schools' | 'waterways';

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 
 export function writeColleges() {
   const directory = JSON.parse(
@@ -7,10 +7,7 @@ export function writeColleges() {
   const register = JSON.parse(
     readFileSync('data/sources/college-sources.json', 'utf8')
   );
-  writeFileSync(
-    'public/data/colleges.json',
-    JSON.stringify(directory, null, 2) + '\n'
-  );
+  copyFileSync('data/records/colleges.json', 'public/data/colleges.json');
   const columns = [
     'name',
     'sector',

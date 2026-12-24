@@ -1,16 +1,13 @@
 import CommunityLinks from '../components/home/CommunityLinks';
-import Hero from '../components/sections/Hero';
+import Hero from '../components/home/Hero';
 import ChristmasHolidayBanner from '../components/seasonal/ChristmasHolidayBanner';
 import LatestUpdatesSection from '../components/home/LatestUpdatesSection';
 import MyAreaCard from '../components/home/MyAreaCard';
 import QuickHubsSection from '../components/home/QuickHubsSection';
-import ServicesSection from '../components/home/ServicesSection';
-import GovernmentActivitySection from '../components/home/GovernmentActivitySection';
-import BudgetPortalSection from '../components/home/BudgetPortalSection';
 import SEO from '../components/SEO';
 import ProvinceDataSection from '../components/home/ProvinceDataSection';
 
-const Home: React.FC = () => {
+export default function Home() {
   return (
     <>
       <SEO
@@ -20,18 +17,15 @@ const Home: React.FC = () => {
       />
       <main className="flex-grow">
         <Hero />
-        <ChristmasHolidayBanner />
-        <LatestUpdatesSection />
-        <MyAreaCard />
-        <CommunityLinks />
         <QuickHubsSection />
-        <ServicesSection />
-        <GovernmentActivitySection />
-        <BudgetPortalSection />
+        <ChristmasHolidayBanner />
+        <div className="container mx-auto grid items-start gap-7 px-4 py-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(340px,1fr)] lg:gap-12 lg:py-10">
+          <LatestUpdatesSection />
+          <MyAreaCard />
+        </div>
+        <CommunityLinks />
         <ProvinceDataSection />
       </main>
     </>
   );
-};
-
-export default Home;
+}

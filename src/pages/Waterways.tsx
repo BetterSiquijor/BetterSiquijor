@@ -295,21 +295,19 @@ export default function Waterways() {
     mapRef.current?.fitBounds(SIQUIJOR_BOUNDS, { padding: [16, 16] });
   }
 
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const filteredNamed = useMemo(
-    () =>
-      waterwaysSummary.namedFeatures.filter(
-        f =>
-          (!municipality || f.municipality === municipality) &&
-          enabledCategories[f.category as CategoryKey] &&
-          words.every(w =>
-            `${f.name} ${f.municipality} ${f.barangay || ''} ${f.category} ${f.waterwayTag || ''}`
-              .toLowerCase()
-              .includes(w)
-          )
-      ),
-    [municipality, query, enabledCategories]
-  );
+  const filteredNamed = useMemo(() => {
+    const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    return waterwaysSummary.namedFeatures.filter(
+      f =>
+        (!municipality || f.municipality === municipality) &&
+        enabledCategories[f.category as CategoryKey] &&
+        words.every(w =>
+          `${f.name} ${f.municipality} ${f.barangay || ''} ${f.category} ${f.waterwayTag || ''}`
+            .toLowerCase()
+            .includes(w)
+        )
+    );
+  }, [municipality, query, enabledCategories]);
 
   const visibleCount = useMemo(() => {
     if (!geojson) return waterwaysSummary.metadata.featureCount;

@@ -1,3 +1,4 @@
+import { facilityRoutes, type FacilityView, paths } from '../data/routes';
 import { Link, useSearchParams } from 'react-router';
 import { MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
 import directory from '../../data/records/facilities.json';
@@ -8,11 +9,10 @@ import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
-import FacilityMap, { type FacilityMapPin } from '../components/FacilityMap';
+import FacilityMap, {
+  type FacilityMapPin,
+} from '../components/maps/FacilityMap';
 import ReportIssueLink from '../components/ui/ReportIssueLink';
-
-type FacilityView =
-  'hospitals' | 'rhu' | 'police' | 'fire' | 'coast-guard' | 'ports';
 
 type OsmCoord = {
   lat: number;
@@ -45,50 +45,6 @@ const date = new Intl.DateTimeFormat('en-PH', {
   year: 'numeric',
   timeZone: 'Asia/Manila',
 }).format(new Date(directory.metadata.reviewedAt));
-
-const VIEW_TABS: {
-  id: FacilityView;
-  label: string;
-  to: string;
-  color: string;
-}[] = [
-  {
-    id: 'hospitals',
-    label: 'Hospitals',
-    to: '/services/health/hospitals',
-    color: '#0066eb',
-  },
-  {
-    id: 'rhu',
-    label: 'Rural Health Units',
-    to: '/services/health/rural-health-units',
-    color: '#0f766e',
-  },
-  {
-    id: 'police',
-    label: 'Police stations',
-    to: '/services/public-safety/police-stations',
-    color: '#1d4ed8',
-  },
-  {
-    id: 'fire',
-    label: 'Fire stations (BFP)',
-    to: '/services/public-safety/fire-stations',
-    color: '#dc2626',
-  },
-  {
-    id: 'coast-guard',
-    label: 'Coast Guard',
-    to: '/services/public-safety/coast-guard',
-    color: '#0369a1',
-  },
-  {
-    id: 'ports',
-    label: 'Ports & Airport',
-    to: '/gateways',
-    color: '#b45309',
-  },
-];
 
 type SimpleFacility = {
   id: string;
@@ -259,7 +215,7 @@ export default function Facilities({ kind }: { kind: FacilityView }) {
   const [params, setParams] = useSearchParams();
   const requestedView = params.get('view') as FacilityView | null;
   const activeView: FacilityView =
-    requestedView && VIEW_TABS.some(t => t.id === requestedView)
+    requestedView && facilityRoutes.some(t => t.id === requestedView)
       ? requestedView
       : kind;
 
@@ -280,7 +236,7 @@ export default function Facilities({ kind }: { kind: FacilityView }) {
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  const activeTabMeta = VIEW_TABS.find(t => t.id === activeView)!;
+  const activeTabMeta = facilityRoutes.find(t => t.id === activeView)!;
 
   const isCanonicalView = activeView === 'hospitals' || activeView === 'police';
   const canonicalEntries = directory.facilities.filter(f =>
@@ -447,10 +403,10 @@ export default function Facilities({ kind }: { kind: FacilityView }) {
           aria-label="Facility directories"
           className="flex flex-wrap gap-2.5 mb-7"
         >
-          {VIEW_TABS.map(tab => (
+          {facilityRoutes.map(tab => (
             <Link
               key={tab.id}
-              to={tab.to}
+              to={tab.id === 'ports' ? paths.gateways : tab.to}
               aria-current={activeView === tab.id ? 'page' : undefined}
               className={`border rounded-md px-3.5 py-2 text-sm font-medium ${
                 activeView === tab.id

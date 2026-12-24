@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ChevronDown, Download, Search } from 'lucide-react';
-import salaries from '../../data/records/salaries.json';
-import { useLanguage } from '../hooks/useLanguage';
+import salaries from '../../../data/records/salaries.json';
+import { useLanguage } from '../../hooks/useLanguage';
 import LocalGovernmentPay from './LocalGovernmentPay';
 
 type Salary = (typeof salaries.records)[number];

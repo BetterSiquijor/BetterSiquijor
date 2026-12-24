@@ -1,3 +1,4 @@
+import { generatedJson } from './generated-json.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import * as yaml from 'js-yaml';
 
@@ -499,11 +500,11 @@ export function buildUpdatesFeed({
   };
 }
 
-export function writeUpdates() {
+export async function writeUpdates() {
   const feed = buildUpdatesFeed();
   mkdirSync('data/derived', { recursive: true });
   mkdirSync('public/data', { recursive: true });
-  const serialized = JSON.stringify(feed, null, 2) + '\n';
+  const serialized = await generatedJson(feed);
   writeFileSync('data/derived/updates.json', serialized);
   writeFileSync('public/data/updates.json', serialized);
   console.log(

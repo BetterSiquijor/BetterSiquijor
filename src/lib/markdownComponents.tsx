@@ -98,7 +98,6 @@ export function createMarkdownComponents(theme: TypographyTheme) {
             child?.props?.className?.includes('task-list-item')
         );
 
-
       // For task lists, don't wrap with ul - just return children directly
       if (hasTaskItems) {
         return <>{children}</>;

@@ -34,7 +34,9 @@ import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
 
-const UpdateLocationMap = lazy(() => import('../components/UpdateLocationMap'));
+const UpdateLocationMap = lazy(
+  () => import('../components/maps/UpdateLocationMap')
+);
 
 const TOWN_NAMES = census.municipalities.map(m => m.name);
 

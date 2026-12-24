@@ -1,65 +1,114 @@
 import { Link } from 'react-router';
-import { CalendarDays, GraduationCap, Landmark, Ship } from 'lucide-react';
-import { Card, CardContent } from '@bettergov/kapwa/card';
+import {
+  ArrowRight,
+  CalendarDays,
+  GraduationCap,
+  Landmark,
+  Ship,
+} from 'lucide-react';
 import pages from '../../data/community.json';
 import { useLanguage } from '../../hooks/useLanguage';
 import Section from '../ui/Section';
-import { Heading } from '../ui/Heading';
 
 export default function CommunityLinks() {
-  const { copy } = useLanguage();
+  const { copy, label } = useLanguage();
+  function tool(slug: keyof typeof pages) {
+    const page = pages[slug];
+    return [
+      copy(page.title, page.cebTitle),
+      `/${page.category}/${slug}`,
+    ] as const;
+  }
+
   const groups = [
     [
       CalendarDays,
       copy('Everyday services', 'Adlaw-adlaw nga serbisyo'),
-      ['brownouts', 'public-markets', 'events'],
+      [
+        tool('brownouts'),
+        tool('public-markets'),
+        tool('events'),
+        [label('Island Essentials'), '/essentials'],
+        [label('Service Checklists'), '/checklists'],
+      ],
     ],
-    [Ship, copy('Getting around', 'Pagbiyahe'), ['ferries', 'local-fares']],
+    [
+      Ship,
+      copy('Getting around', 'Pagbiyahe'),
+      [
+        tool('ferries'),
+        tool('local-fares'),
+        [label('Ports & airport'), '/gateways'],
+        [
+          label('Flights & transit'),
+          '/services/tourism/airport-and-regional-transit',
+        ],
+        [label('Typhoon & Sea Readiness'), '/readiness'],
+      ],
+    ],
     [
       GraduationCap,
-      copy('Students and training', 'Pagtuon ug pagbansay'),
-      ['scholarships', 'tesda', 'student-opportunities'],
+      copy('Education & training', 'Pagtuon ug pagbansay'),
+      [
+        [label('Find a school'), '/services/education/find-school'],
+        [label('Colleges in Siquijor'), '/services/education/colleges'],
+        tool('scholarships'),
+        tool('tesda'),
+        tool('student-opportunities'),
+      ],
     ],
     [
       Landmark,
       copy('Local government', 'Lokal nga gobyerno'),
-      ['barangay-officials', 'compare', 'ordinances', 'infrastructure'],
+      [
+        [label('Office contacts'), '/government/departments/office-directory'],
+        tool('barangay-officials'),
+        tool('compare'),
+        tool('ordinances'),
+        tool('infrastructure'),
+      ],
     ],
   ] as const;
   return (
-    <Section id="community">
-      <Heading level={2}>
-        {copy('Life in Siquijor', 'Kinabuhi sa Siquijor')}
-      </Heading>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {groups.map(([Icon, title, slugs]) => (
-          <Card key={title} className="border-t-4 border-primary-500">
-            <CardContent className="p-5">
-              <h3 className="flex items-center gap-2 font-bold text-lg mb-3">
-                <Icon
-                  className="h-5 w-5 text-primary-600 shrink-0"
-                  aria-hidden="true"
-                />
-                {title}
-              </h3>
-              <ul className="divide-y divide-gray-100">
-                {slugs.map(slug => {
-                  const p = pages[slug];
-                  return (
-                    <li key={slug}>
-                      <Link
-                        className="flex justify-between items-center gap-3 py-2 text-sm text-primary-700 hover:underline"
-                        to={'/' + p.category + '/' + slug}
-                      >
-                        {copy(p.title, p.cebTitle)}
-                        <span aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </CardContent>
-          </Card>
+    <Section
+      id="community"
+      className="border-y border-gray-200 bg-gray-50 py-9"
+    >
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+          {copy('Life in Siquijor', 'Kinabuhi sa Siquijor')}
+        </h2>
+        <Link
+          className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700 hover:underline"
+          to="/services"
+        >
+          {label('All Services')}{' '}
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+        {groups.map(([Icon, title, links]) => (
+          <div key={title}>
+            <h3 className="mb-2 flex items-center gap-2 font-bold text-gray-900">
+              <Icon
+                className="size-5 shrink-0 text-primary-600"
+                aria-hidden="true"
+              />
+              {title}
+            </h3>
+            <ul>
+              {links.map(([name, href]) => (
+                <li key={href}>
+                  <Link
+                    className="inline-block py-2 text-sm text-primary-700 hover:underline"
+                    to={href}
+                  >
+                    {name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
     </Section>

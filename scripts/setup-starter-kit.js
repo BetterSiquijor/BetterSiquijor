@@ -104,11 +104,11 @@ async function setupStarterKit() {
     'src/data/government.yaml',
     'src/data/services.yaml',
     'src/data/navigation.ts',
-    'src/i18n/locales/en.json',
-    'src/i18n/locales/fil.json',
-    'STARTER-KIT-README.md',
-    'CONTENT-GUIDE.md',
-    'DEPLOYMENT-GUIDE.md',
+    'docs/starter-kit/locales/en.json',
+    'docs/starter-kit/locales/fil.json',
+    'docs/starter-kit/STARTER-KIT-README.md',
+    'docs/starter-kit/CONTENT-GUIDE.md',
+    'docs/starter-kit/DEPLOYMENT-GUIDE.md',
   ];
 
   // Update files
@@ -205,12 +205,20 @@ pages:
   console.log('2. Customize the content in content/ with your local services');
   console.log('3. Update images and branding in public/ folder');
   console.log('4. Run "npm run dev" to start development server');
-  console.log('5. Follow the DEPLOYMENT-GUIDE.md to deploy your website');
+  console.log(
+    '5. Follow docs/starter-kit/DEPLOYMENT-GUIDE.md to deploy your website'
+  );
 
   console.log('\n📚 Documentation:');
-  console.log('- STARTER-KIT-README.md - Complete setup guide');
-  console.log('- CONTENT-GUIDE.md - Content writing guidelines');
-  console.log('- DEPLOYMENT-GUIDE.md - Deployment instructions');
+  console.log(
+    '- docs/starter-kit/STARTER-KIT-README.md - Complete setup guide'
+  );
+  console.log(
+    '- docs/starter-kit/CONTENT-GUIDE.md - Content writing guidelines'
+  );
+  console.log(
+    '- docs/starter-kit/DEPLOYMENT-GUIDE.md - Deployment instructions'
+  );
 
   rl.close();
 }

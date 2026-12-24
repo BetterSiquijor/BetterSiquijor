@@ -188,7 +188,6 @@
     "Offices": "Mga opisina",
     "Officials": "Mga opisyal",
     "Facility": "Pasilidad",
-    "Office": "Opisina",
     "College": "Kolehiyo",
     "Community tool": "Himan sa komunidad",
     "Unified Island Map": "Hiniusa nga mapa sa isla",
@@ -202,7 +201,15 @@
     "Public holiday": "Opisyal nga holiday",
     "Public holidays in 2026 (Proclamation No. 1006)": "Mga opisyal nga holiday sa 2026 (Proclamation No. 1006)",
     "Digital payments & currency": "Digital nga bayad ug salapi",
-    "Paleng-QR Ph Plus & BSP Piso Caravan in Siquijor": "Paleng-QR Ph Plus ug BSP Piso Caravan sa Siquijor"
+    "Paleng-QR Ph Plus & BSP Piso Caravan in Siquijor": "Paleng-QR Ph Plus ug BSP Piso Caravan sa Siquijor",
+    "Ferries": "Mga barko",
+    "Brownouts": "Mga brownout",
+    "Explore": "Susiha",
+    "Island Map": "Mapa sa isla",
+    "Rural Health Units": "Mga yunit sa panglawas",
+    "Fire stations (BFP)": "Mga estasyon sa bombero (BFP)",
+    "Coast Guard": "Gwardiya sa baybayon",
+    "Ports & Airport": "Pantalan ug tugpahanan"
   },
   "guides": {
     "salaries": "Itandi ang mga iskedyul sa batakang sweldo sa probinsya ug unom ka lungsod. Lahi kini sa aktuwal nga bayad nga gireport sa COA alang sa Siquijor State College ug Metro Siquijor Water District.",

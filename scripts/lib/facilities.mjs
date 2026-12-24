@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 
 export function writeFacilities() {
   const directory = JSON.parse(
@@ -7,10 +7,7 @@ export function writeFacilities() {
   const sources = JSON.parse(
     readFileSync('data/sources/facility-sources.json', 'utf8')
   );
-  writeFileSync(
-    'public/data/facilities.json',
-    JSON.stringify(directory, null, 2) + '\n'
-  );
+  copyFileSync('data/records/facilities.json', 'public/data/facilities.json');
   const columns = [
     'name',
     'type',

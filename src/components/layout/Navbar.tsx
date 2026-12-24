@@ -1,9 +1,16 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
-import { X, Menu, ChevronDown, Globe, Search, Sparkles } from 'lucide-react';
-import { mainNavigation } from '../../data/navigation';
-import type { LanguageType } from '../../types/index';
-import { Link } from 'react-router';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import {
+  ChevronDown,
+  Globe,
+  Menu,
+  Phone,
+  Search,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { Link, NavLink } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { mainNavigation } from '../../data/navigation';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
 import { LANGUAGES } from '../../i18n/languages';
@@ -14,403 +21,288 @@ import ChristmasLightsTrim, {
 
 const QuickSearchModal = lazy(() => import('../QuickSearchModal'));
 
-const isMeilisearchEnabled = true;
-const hasMultipleLanguages = Object.keys(LANGUAGES).length > 1;
-
-const Navbar: React.FC = () => {
+export default function Navbar() {
   const { label, copy } = useLanguage();
+  const { i18n } = useTranslation();
   const { showThemeToggle, isChristmas, toggleChristmasTheme } =
     useSeasonalTheme();
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [submenu, setSubmenu] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
-  const { t, i18n } = useTranslation('common');
+  const nav = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const searchButton = useRef<HTMLButtonElement>(null);
+
+  function closeMenu() {
+    setMobileOpen(false);
+    setSubmenu('');
+  }
+
+  function openSearch() {
+    closeMenu();
+    setSearchOpen(true);
+  }
 
   useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setSearchOpen(prev => !prev);
-      } else if (
-        e.key === '/' &&
-        !searchOpen &&
-        !(
-          document.activeElement instanceof HTMLInputElement ||
-          document.activeElement instanceof HTMLTextAreaElement ||
-          document.activeElement instanceof HTMLSelectElement ||
-          (document.activeElement as HTMLElement | null)?.isContentEditable
-        )
-      ) {
-        e.preventDefault();
-        setSearchOpen(true);
+    function onKeyDown(event: KeyboardEvent) {
+      const target = event.target;
+      if (event.key === 'Escape') {
+        if (submenu) {
+          nav.current
+            ?.querySelector<HTMLButtonElement>(
+              '[aria-expanded="true"][data-submenu]'
+            )
+            ?.focus();
+          setSubmenu('');
+        } else if (mobileOpen) {
+          closeMenu();
+          menuButton.current?.focus();
+        }
+        return;
+      }
+      const shortcut =
+        (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
+      const typing =
+        target instanceof HTMLElement &&
+        (target.isContentEditable || target.matches('input, textarea, select'));
+      if (shortcut || (event.key === '/' && !typing && !searchOpen)) {
+        event.preventDefault();
+        closeMenu();
+        setSearchOpen(!searchOpen);
       }
     }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [searchOpen]);
-
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-    if (isOpen) {
-      setActiveMenu(null);
+    function closeOutside(event: Event) {
+      if (event.target instanceof Node && !nav.current?.contains(event.target))
+        closeMenu();
     }
-  };
-
-  const closeMenu = () => {
-    setIsOpen(false);
-    setActiveMenu(null);
-  };
-
-  const toggleSubmenu = (menuLabel: string) => {
-    setActiveMenu(activeMenu === menuLabel ? null : menuLabel);
-  };
-
-  const changeLanguage = (newLanguage: LanguageType) => {
-    i18n.changeLanguage(newLanguage);
-  };
-
-  const navKey = (rawLabel: string) =>
-    `navbar.${rawLabel.replace(/\s+/g, '').toLowerCase()}`;
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+    };
+  }, [mobileOpen, submenu, searchOpen]);
 
   return (
     <>
-      <nav className="bg-white shadow-sm sticky top-0 z-50 relative">
-        {/* Top bar with language switcher and additional links */}
-        <div
-          className={
-            isChristmas
-              ? 'border-b border-primary-100 bg-[#fafdfb]'
-              : 'border-b border-gray-200'
-          }
-        >
-          <div
-            className={`container mx-auto px-4 flex items-center gap-3 min-h-10 py-1.5 ${
-              showThemeToggle ? 'justify-between' : 'justify-end'
-            }`}
-          >
+      <div className="border-b border-gray-200 bg-gray-50 text-xs text-gray-700">
+        <div className="container mx-auto flex min-h-9 items-center justify-between gap-3 px-4 py-1">
+          <p>
+            <span className="hidden sm:inline">
+              {copy(
+                'Independent, volunteer-run portal. ',
+                'Gidumala sa mga boluntaryo. '
+              )}
+            </span>
+            {copy(
+              'Not an official government website.',
+              'Dili kini opisyal nga website sa gobyerno.'
+            )}
+          </p>
+          <div className="flex items-center gap-5 shrink-0">
             {showThemeToggle && (
               <button
-                id="holiday-theme-toggle"
                 type="button"
-                onClick={toggleChristmasTheme}
                 aria-pressed={isChristmas}
-                title={
-                  isChristmas
-                    ? copy(
-                        'Switch back to standard BetterSiquijor blue theme',
-                        'Ibalik sa kasagarang asul nga tema'
-                      )
-                    : copy(
-                        'Turn on temporary Pasko Christmas theme',
-                        'I-aktibo ang tema sa Pasko'
-                      )
-                }
-                className={
-                  isChristmas
-                    ? 'inline-flex items-center gap-1.5 rounded-full bg-[#991b22] text-white px-2.5 py-0.5 text-xs font-semibold hover:bg-[#7f161c] transition-colors cursor-pointer shadow-2xs'
-                    : 'inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white text-gray-700 px-2.5 py-0.5 text-xs font-medium hover:border-primary-500 hover:text-primary-700 transition-colors cursor-pointer'
-                }
+                onClick={toggleChristmasTheme}
+                className="flex items-center gap-1"
               >
-                <Sparkles
-                  className={
-                    isChristmas
-                      ? 'h-3 w-3 text-[#fcd34d] shrink-0'
-                      : 'h-3 w-3 text-amber-500 shrink-0'
-                  }
-                  aria-hidden="true"
-                />
-                <span>
-                  {isChristmas
-                    ? copy('Pasko Theme: On', 'Tema sa Pasko: On')
-                    : copy('Pasko Theme: Off', 'Tema sa Pasko: Off')}
-                </span>
+                <Sparkles className="size-4" aria-hidden="true" /> Pasko
               </button>
             )}
-            <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
-              <a
-                href="https://bettergov.ph/join-us"
-                className="hidden sm:inline text-xs text-primary-600 hover:text-primary-700 font-semibold transition-colors whitespace-nowrap"
-                target="_blank"
-                rel="noopener noreferrer"
+            <Link className="hidden md:inline hover:underline" to="/about">
+              {label('About')}
+            </Link>
+            <Link
+              className="hidden md:inline hover:underline"
+              to="/government/departments/office-directory"
+            >
+              {label('Office contacts')}
+            </Link>
+            <label className="flex items-center gap-1 font-semibold text-primary-700">
+              <Globe className="size-3.5" aria-hidden="true" />
+              <select
+                aria-label={copy('Display language', 'Pinulongan')}
+                value={i18n.resolvedLanguage}
+                onChange={event => i18n.changeLanguage(event.target.value)}
+                className="cursor-pointer bg-transparent py-1.5"
               >
-                🚀 {copy('Join Us', 'Apil kanamo')}
-              </a>
-              <Link
-                to="/verify"
-                className="text-xs text-gray-800 hover:text-primary-600 transition-colors whitespace-nowrap"
-              >
-                {copy('Help Verify Data', 'Tabang sa datos')}
-              </Link>
-              <a
-                href="https://www.gov.ph"
-                className="text-xs text-gray-800 hover:text-primary-600 transition-colors whitespace-nowrap"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {copy('Official Gov.ph', 'Opisyal nga Gov.ph')}
-              </a>
-
-              <Link
-                to="/government/departments/office-directory"
-                className="text-xs text-gray-800 hover:text-primary-600 transition-colors whitespace-nowrap"
-              >
-                {copy('Office contacts', 'Kontak sa opisina')}
-              </Link>
-              {hasMultipleLanguages && (
-                <div className="hidden xl:block">
-                  <select
-                    aria-label={copy('Display language', 'Pinulongan')}
-                    value={i18n.resolvedLanguage}
-                    onChange={e =>
-                      changeLanguage(e.target.value as LanguageType)
-                    }
-                    className="text-xs border border-gray-300 rounded px-2 py-1 bg-white text-gray-700 hover:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600 focus:border-primary-600"
-                  >
-                    {Object.entries(LANGUAGES).map(([code, lang]) => (
-                      <option key={code} value={code}>
-                        {lang.nativeName}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </div>
+                {Object.entries(LANGUAGES).map(([code, lang]) => (
+                  <option key={code} value={code}>
+                    {lang}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
         </div>
-
-        {/* Main navigation */}
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center gap-4 xl:gap-6 py-4">
-            <div className="flex items-center min-w-0">
-              <Link to="/" className="flex items-center min-w-0">
-                <img
-                  src={
-                    isChristmas
-                      ? '/better-siquijor-christmas.svg'
-                      : '/better-siquijor.svg'
-                  }
-                  alt=""
-                  width={48}
-                  height={48}
-                  className="h-12 w-12 mr-3 shrink-0"
-                />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 whitespace-nowrap">
-                    <span className="text-black font-bold">
-                      {import.meta.env.VITE_GOVERNMENT_NAME || 'BetterSiquijor'}
-                    </span>
-                    {isChristmas && (
-                      <span className="inline-flex items-center rounded bg-[#fef3c7] text-[#7c2d12] border border-[#fcd34d] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase leading-none">
-                        {copy('Pasko', 'Pasko')}
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-xs text-gray-800 leading-snug xl:max-w-[230px] 2xl:max-w-none">
-                    {t('site_description')}
-                  </div>
-                </div>
-              </Link>
-            </div>
-
-            {/* Desktop navigation */}
-            <div className="hidden xl:flex items-center space-x-4 2xl:space-x-5 pr-2">
-              {mainNavigation.map(item => (
-                <div key={item.label} className="relative group">
-                  <Link
-                    to={item.href}
-                    className="flex items-center whitespace-nowrap text-sm text-gray-700 hover:text-primary-600 font-medium transition-colors"
-                  >
-                    {t(navKey(item.label), { defaultValue: item.label })}
+      </div>
+      <nav
+        ref={nav}
+        aria-label={copy('Main navigation', 'Pangunang menu')}
+        className="sticky top-0 z-50 bg-white shadow-sm"
+      >
+        <div className="container mx-auto flex items-center justify-between gap-2 px-4 py-3">
+          <Link
+            to="/"
+            onClick={closeMenu}
+            className="flex items-center gap-1.5 sm:gap-2.5"
+          >
+            <img
+              src={
+                isChristmas
+                  ? '/better-siquijor-christmas.svg'
+                  : '/better-siquijor.svg'
+              }
+              alt=""
+              width={42}
+              height={42}
+              className="size-8 sm:size-10"
+            />
+            <span className="font-bold tracking-tight text-gray-900 text-base sm:text-xl">
+              {import.meta.env.VITE_GOVERNMENT_NAME || 'BetterSiquijor'}
+            </span>
+          </Link>
+          <div className="flex items-center gap-1 sm:gap-2 xl:order-last">
+            <button
+              type="button"
+              ref={searchButton}
+              onClick={openSearch}
+              aria-label={label('Search')}
+              className="flex size-10 items-center justify-center gap-2 rounded-lg text-gray-800 hover:bg-gray-100 sm:w-auto sm:px-3 xl:border xl:border-gray-200"
+            >
+              <Search aria-hidden="true" className="size-5 sm:size-4" />
+              <span className="hidden sm:inline text-sm font-medium">
+                {label('Search')}
+              </span>
+              <kbd
+                aria-hidden="true"
+                className="hidden 2xl:inline rounded border border-gray-200 px-1 text-xs text-gray-700"
+              >
+                Ctrl K
+              </kbd>
+            </button>
+            <Link
+              to="/hotlines"
+              aria-label={label('Emergency hotlines')}
+              onClick={closeMenu}
+              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg bg-red-50 px-2 sm:px-4 text-sm font-semibold text-red-800 hover:bg-red-100"
+            >
+              <Phone className="size-4" aria-hidden="true" />
+              <span className="hidden min-[390px]:inline whitespace-nowrap">
+                {label('Hotlines')}
+              </span>
+            </Link>
+            <button
+              type="button"
+              ref={menuButton}
+              aria-label={
+                mobileOpen
+                  ? copy('Close main menu', 'Isira ang menu')
+                  : copy('Open main menu', 'Ablihi ang menu')
+              }
+              onClick={() => (mobileOpen ? closeMenu() : setMobileOpen(true))}
+              aria-expanded={mobileOpen}
+              aria-controls="navigation-links"
+              className="flex size-10 items-center justify-center rounded-lg hover:bg-gray-100 xl:hidden"
+            >
+              {mobileOpen ? (
+                <X aria-hidden="true" />
+              ) : (
+                <Menu aria-hidden="true" />
+              )}
+            </button>
+          </div>
+          <div
+            id="navigation-links"
+            className={`${mobileOpen ? 'block' : 'hidden'} absolute inset-x-0 top-full z-50 max-h-[75dvh] overflow-y-auto bg-white px-4 pb-3 shadow-lg xl:static xl:flex xl:max-h-none xl:items-center xl:gap-2 xl:overflow-visible xl:p-0 xl:shadow-none`}
+          >
+            {mainNavigation.map(item => {
+              const expanded = submenu === item.href;
+              const id = 'links-' + item.href.slice(1);
+              return (
+                <div
+                  key={item.href}
+                  className="relative"
+                  onBlur={event => {
+                    if (
+                      expanded &&
+                      !event.currentTarget.contains(event.relatedTarget)
+                    )
+                      setSubmenu('');
+                  }}
+                >
+                  <div className="flex items-center">
+                    <NavLink
+                      to={item.href}
+                      onClick={closeMenu}
+                      className={({ isActive }) =>
+                        `flex-1 px-3 py-3 text-sm font-semibold hover:text-primary-600 ${isActive ? 'text-primary-700 underline underline-offset-8' : 'text-gray-800'}`
+                      }
+                    >
+                      {label(item.label)}
+                    </NavLink>
                     {item.children && (
-                      <ChevronDown
-                        aria-hidden="true"
-                        className="ml-1 h-4 w-4 shrink-0 text-gray-800 group-hover:text-primary-600 transition-colors"
-                      />
-                    )}
-                  </Link>
-                  {item.children && (
-                    <div className="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
-                      <div
-                        className="py-1"
-                        role="menu"
-                        aria-orientation="vertical"
+                      <button
+                        type="button"
+                        data-submenu
+                        aria-controls={id}
+                        aria-expanded={expanded}
+                        aria-label={
+                          copy('Show links for ', 'Mga link sa ') +
+                          label(item.label)
+                        }
+                        onClick={() => setSubmenu(expanded ? '' : item.href)}
+                        className="-ml-2 rounded-md p-3 text-gray-700 hover:bg-primary-50 xl:px-1"
                       >
-                        {item.children.map(child => (
-                          <Link
-                            key={child.label}
-                            to={child.href}
-                            className="text-left block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600"
-                            role="menuitem"
-                          >
-                            {label(child.label)}
-                          </Link>
-                        ))}
-                      </div>
+                        <ChevronDown
+                          className={`size-4 ${expanded ? 'rotate-180' : ''}`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    )}
+                  </div>
+                  {item.children && (
+                    <div
+                      id={id}
+                      hidden={!expanded}
+                      className="bg-gray-50 p-2 xl:absolute xl:left-0 xl:top-full xl:w-64 xl:rounded-lg xl:border xl:border-gray-200 xl:bg-white xl:shadow-xl"
+                    >
+                      {item.children.map(child => (
+                        <Link
+                          key={child.href}
+                          to={child.href}
+                          onClick={closeMenu}
+                          className="block rounded-md px-3 py-2.5 text-sm font-medium text-gray-800 hover:bg-primary-50 hover:text-primary-700"
+                        >
+                          {label(child.label)}
+                        </Link>
+                      ))}
                     </div>
                   )}
                 </div>
+              );
+            })}
+            <div className="grid border-t border-gray-200 pt-1 xl:hidden">
+              {[
+                ['Emergency hotlines', '/hotlines'],
+                ['Barangays', '/barangays'],
+                ['Office contacts', '/government/departments/office-directory'],
+                ['About', '/about'],
+                ['Sitemap', '/sitemap'],
+              ].map(([name, href]) => (
+                <Link
+                  key={href}
+                  to={href}
+                  onClick={closeMenu}
+                  className="px-3 py-3 text-sm font-medium text-gray-800 hover:bg-primary-50"
+                >
+                  {label(name)}
+                </Link>
               ))}
             </div>
-            <div className="hidden xl:flex items-center space-x-4 shrink-0">
-              <Link
-                to="/about"
-                className="flex items-center whitespace-nowrap text-sm text-gray-700 hover:text-primary-600 font-medium transition-colors"
-              >
-                {label('About')}
-              </Link>
-              {isMeilisearchEnabled && (
-                <button
-                  type="button"
-                  onClick={() => setSearchOpen(true)}
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-gray-300 bg-gray-50 px-3 py-1.5 text-sm text-gray-700 hover:border-primary-500 hover:text-primary-700 transition-colors"
-                >
-                  <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{label('Search')}</span>
-                  <kbd className="whitespace-nowrap text-[11px] font-mono bg-white border border-gray-200 rounded px-1.5 py-0.5 text-gray-500">
-                    Ctrl K
-                  </kbd>
-                </button>
-              )}
-            </div>
-
-            {/* Mobile search + menu buttons */}
-            <div className="xl:hidden flex items-center gap-1">
-              {isMeilisearchEnabled && (
-                <button
-                  type="button"
-                  onClick={() => setSearchOpen(true)}
-                  aria-label={label('Search')}
-                  className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-primary-600 hover:bg-gray-100"
-                >
-                  <Search className="h-5 w-5" aria-hidden="true" />
-                </button>
-              )}
-              <button
-                onClick={toggleMenu}
-                aria-expanded={isOpen}
-                aria-controls="mobile-navigation"
-                className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-primary-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
-              >
-                <span className="sr-only">
-                  {copy('Open main menu', 'Ablihi ang menu')}
-                </span>
-                {isOpen ? (
-                  <X className="block h-6 w-6" aria-hidden="true" />
-                ) : (
-                  <Menu className="block h-6 w-6" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile menu */}
-        <div
-          id="mobile-navigation"
-          className={`xl:hidden max-h-[65vh] overflow-y-auto ${isOpen ? 'block' : 'hidden'}`}
-        >
-          <div className="container mx-auto px-2 pt-2 pb-4 space-y-1 border-t border-gray-200 bg-white">
-            {mainNavigation.map(item => (
-              <div key={item.label}>
-                {item.children ? (
-                  <button
-                    onClick={() => toggleSubmenu(item.label)}
-                    aria-expanded={activeMenu === item.label}
-                    className="w-full flex justify-between items-center px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
-                  >
-                    {t(navKey(item.label), { defaultValue: item.label })}
-                    {item.children && (
-                      <ChevronDown
-                        aria-hidden="true"
-                        className={`h-5 w-5 transition-transform ${
-                          activeMenu === item.label
-                            ? 'transform rotate-180'
-                            : ''
-                        }`}
-                      />
-                    )}
-                  </button>
-                ) : (
-                  <Link
-                    to={item.href}
-                    onClick={closeMenu}
-                    className="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
-                  >
-                    {t(navKey(item.label), { defaultValue: item.label })}
-                  </Link>
-                )}
-                {item.children && activeMenu === item.label && (
-                  <div className="pl-6 py-2 space-y-1 bg-gray-50">
-                    {item.children.map(child => (
-                      <Link
-                        key={child.label}
-                        to={child.href}
-                        onClick={closeMenu}
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-500"
-                      >
-                        {label(child.label)}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-            <a
-              href="https://bettergov.ph/join-us"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenu}
-              className="block px-4 py-2 text-base font-semibold text-primary-600 hover:bg-primary-50 hover:text-primary-700"
-            >
-              🚀 {copy('Join Us', 'Apil kanamo')}
-            </a>
-            <Link
-              to="/about"
-              onClick={closeMenu}
-              className="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
-            >
-              {label('About')}
-            </Link>
-            {isMeilisearchEnabled && (
-              <Link
-                to="/search"
-                onClick={closeMenu}
-                className="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
-              >
-                {label('Search')}
-              </Link>
-            )}
-            <Link
-              to="/sitemap"
-              onClick={closeMenu}
-              className="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
-            >
-              {label('Sitemap')}
-            </Link>
-            {hasMultipleLanguages && (
-              <div className="px-4 py-3 border-t border-gray-200">
-                <div className="flex items-center">
-                  <Globe
-                    className="h-5 w-5 text-gray-800 mr-2"
-                    aria-hidden="true"
-                  />
-                  <select
-                    aria-label={copy('Display language', 'Pinulongan')}
-                    value={i18n.resolvedLanguage}
-                    onChange={e =>
-                      changeLanguage(e.target.value as LanguageType)
-                    }
-                    className="text-sm border border-gray-300 rounded px-2 py-1 bg-white text-gray-700 hover:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600 focus:border-primary-600"
-                  >
-                    {Object.entries(LANGUAGES).map(([code, lang]) => (
-                      <option key={code} value={code}>
-                        {lang.nativeName}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            )}
           </div>
         </div>
         {isChristmas && (
@@ -423,12 +315,15 @@ const Navbar: React.FC = () => {
       {searchOpen && (
         <ErrorBoundary fallback={null}>
           <Suspense fallback={null}>
-            <QuickSearchModal onClose={() => setSearchOpen(false)} />
+            <QuickSearchModal
+              onClose={() => {
+                setSearchOpen(false);
+                searchButton.current?.focus();
+              }}
+            />
           </Suspense>
         </ErrorBoundary>
       )}
     </>
   );
-};
-
-export default Navbar;
+}

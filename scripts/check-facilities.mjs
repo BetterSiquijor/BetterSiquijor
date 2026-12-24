@@ -76,7 +76,11 @@ assert(
   'Keep hospital-published email distinct'
 );
 const maria = data.facilities.find(f => f.id === 'maria-police');
-assert.equal(maria.barangay, 'Poblacion Sur', 'Use the directly read station Facebook address');
+assert.equal(
+  maria.barangay,
+  'Poblacion Sur',
+  'Use the directly read station Facebook address'
+);
 assert(maria.addressSourceIds.includes('maria-police-facebook'));
 for (const s of sources.sources)
   if (s.sourceSha256)

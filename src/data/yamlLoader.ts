@@ -1,123 +1,51 @@
-import citizenServicesIndex from '../../content/services/citizen-services/index.yaml?raw';
-import * as yaml from 'js-yaml';
+import { load } from 'js-yaml';
+import government from './government.yaml?raw';
+import services from './services.yaml?raw';
+import { facilityRoutes } from './routes';
 
-// Type definitions for the services data
-export interface Subcategory {
-  name: string;
-  slug: string;
-  description?: string;
-}
+export type Group = 'services' | 'government';
 
-export interface Category {
+interface Category {
   category: string;
   slug: string;
   description: string;
   icon: string;
-  subcategories?: Subcategory[]; // Keep for backward compatibility
 }
 
-export interface CategoryData {
-  categories: Category[];
-  description: string;
-}
-
-export interface CategoryIndexData {
+interface CategoryIndex {
   title?: string;
   description?: string;
   layout?: 'grid' | 'list';
-  pages: Subcategory[];
+  pages: { name: string; slug: string; description?: string }[];
 }
 
-// Import the YAML file as raw text
-import servicesYamlContent from './services.yaml?raw';
-import governmentActivitiesYamlContent from './government.yaml?raw';
+const categories = (source: string) =>
+  (load(source) as { categories: Category[] }).categories;
 
-import businessIndex from '../../content/services/business/index.yaml?raw';
-import publicSafetyIndex from '../../content/services/public-safety/index.yaml?raw';
-
-// Statically registered category indexes keep content routes explicit.
-import categoryIndex0 from '../../content/services/health/index.yaml?raw';
-import categoryIndex1 from '../../content/services/education/index.yaml?raw';
-import categoryIndex2 from '../../content/services/civil-documents/index.yaml?raw';
-import categoryIndex3 from '../../content/services/tourism/index.yaml?raw';
-import categoryIndex4 from '../../content/government/departments/index.yaml?raw';
-import categoryIndex5 from '../../content/government/municipalities/index.yaml?raw';
-import categoryIndex6 from '../../content/government/transparency/index.yaml?raw';
-import categoryIndex7 from '../../content/government/sources/index.yaml?raw';
-
-const categoryIndexMap: { [key: string]: string } = {
-  'public-safety': publicSafetyIndex,
-  business: businessIndex,
-  'citizen-services': citizenServicesIndex,
-  health: categoryIndex0,
-  education: categoryIndex1,
-  'civil-documents': categoryIndex2,
-  tourism: categoryIndex3,
-  departments: categoryIndex4,
-  municipalities: categoryIndex5,
-  transparency: categoryIndex6,
-  sources: categoryIndex7,
+export const directories = {
+  services: categories(services),
+  government: categories(government),
 };
 
-// Parse the YAML content
-export const serviceCategories: CategoryData = yaml.load(
-  servicesYamlContent
-) as CategoryData;
+// Include the group in the key so categories in different directories can share a slug.
+const files = import.meta.glob<string>('../../content/*/*/index.yaml', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 
-export const governmentCategories: CategoryData = yaml.load(
-  governmentActivitiesYamlContent
-) as CategoryData;
-
-export interface CategoryIndex {
-  title?: string;
-  description?: string;
-  layout: 'grid' | 'list';
-  pages: Subcategory[];
-}
-
-// Function to load category index data
-export async function loadCategoryIndex(
-  categorySlug: string
-): Promise<CategoryIndex> {
-  const yamlContent = categoryIndexMap[categorySlug];
-  if (!yamlContent) {
-    return { layout: 'list', pages: [] };
+export function categoryIndex(group: Group, slug: string): CategoryIndex {
+  const index = load(
+    files[`../../content/${group}/${slug}/index.yaml`]
+  ) as CategoryIndex;
+  // Some interactive directories have no Markdown counterpart.
+  const prefix = `/${group}/${slug}/`;
+  for (const { label, to } of facilityRoutes) {
+    if (!to.startsWith(prefix)) continue;
+    const pageSlug = to.slice(prefix.length);
+    if (!index.pages.some(page => page.slug === pageSlug)) {
+      index.pages.push({ name: label, slug: pageSlug });
+    }
   }
-  try {
-    const indexData: CategoryIndexData = yaml.load(
-      yamlContent
-    ) as CategoryIndexData;
-    return {
-      title: indexData.title,
-      description: indexData.description,
-      layout: indexData.layout ?? 'list',
-      pages: indexData.pages || [],
-    };
-  } catch (parseError) {
-    console.warn(
-      `Failed to parse YAML content for category ${categorySlug}:`,
-      parseError
-    );
-    return { layout: 'list', pages: [] };
-  }
-}
-
-// Function to get subcategories for a category (with caching)
-const categoryCache = new Map<string, CategoryIndex>();
-
-export async function getCategorySubcategories(
-  categorySlug: string
-): Promise<CategoryIndex> {
-  if (categoryCache.has(categorySlug)) {
-    return categoryCache.get(categorySlug)!;
-  }
-
-  const result = await loadCategoryIndex(categorySlug);
-  categoryCache.set(categorySlug, result);
-  return result;
-}
-
-/** Returns true if a slug has a registered index in categoryIndexMap */
-export function isNestedCategory(slug: string): boolean {
-  return slug in categoryIndexMap;
+  return index;
 }

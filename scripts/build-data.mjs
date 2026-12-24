@@ -1,5 +1,6 @@
+import { generatedJson } from './lib/generated-json.mjs';
 import { writeCommunity } from './lib/community.mjs';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { writeFacilities } from './lib/facilities.mjs';
 import { writeColleges } from './lib/colleges.mjs';
 import { writeSchoolDirectory } from './lib/schools.mjs';
@@ -10,30 +11,28 @@ import { writeUpdates } from './lib/updates.mjs';
 import { salaryCsv } from './lib/salaries.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
-const write = (name, value) =>
-  writeFileSync(`public/data/${name}`, JSON.stringify(value, null, 2) + '\n');
+const write = async (name, value) =>
+  writeFileSync(`public/data/${name}`, await generatedJson(value));
 mkdirSync('public/data', { recursive: true });
-writeSchoolDirectory();
+await writeSchoolDirectory();
 writeFacilities();
 writeColleges();
-writeHotlineDirectory();
+await writeHotlineDirectory();
 writeEducationOsm();
 writeWaterwaysOsm();
 writeCommunity();
-writeUpdates();
+await writeUpdates();
 
 // Editable records live under data/. public/data is generated for visitors.
 for (const name of [
-  'census',
   'officials',
   'offices',
-  'financial-records',
   'salaries',
   'local-government-pay',
   'community',
   'update-maps',
 ]) {
-  write(`${name}.json`, read(`data/records/${name}.json`));
+  copyFileSync(`data/records/${name}.json`, `public/data/${name}.json`);
 }
 for (const name of [
   'college-sources',
@@ -47,7 +46,7 @@ for (const name of [
   'citizen-service-sources',
   'community-sources',
 ]) {
-  write(`${name}.json`, read(`data/sources/${name}.json`));
+  copyFileSync(`data/sources/${name}.json`, `public/data/${name}.json`);
 }
 
 writeFileSync(
@@ -55,6 +54,7 @@ writeFileSync(
   salaryCsv(read('data/records/salaries.json'))
 );
 const census = read('data/records/census.json');
+await write('census.json', census);
 const csvCell = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
 const columns = [
   'municipality',
@@ -98,10 +98,11 @@ for (const group of read('data/guide-exports.json').groups) {
     return result;
   });
   exportedGuideCount += guides.length;
-  write(group.exportFile, { ...group.metadata, guides });
+  await write(group.exportFile, { ...group.metadata, guides });
 }
 
 const financial = read('data/records/financial-records.json');
+await write('financial-records.json', financial);
 const latestReceipts = financial.records.find(
   r => r.id === 'siquijor-provincial-sre-2025-page1'
 );

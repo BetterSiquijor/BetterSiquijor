@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router';
 import { ChevronRight, Home } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
 
 interface BreadcrumbItem {
   label: string;
@@ -14,6 +15,7 @@ interface BreadcrumbsProps {
 
 const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' }) => {
   const location = useLocation();
+  const { label, copy } = useLanguage();
 
   // Generate breadcrumbs from current path if no items provided
   const generateBreadcrumbs = (): BreadcrumbItem[] => {
@@ -44,8 +46,8 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' }) => {
 
   return (
     <nav
-      className={`flex items-center space-x-1 text-sm text-gray-600 ${className}`}
-      aria-label="Breadcrumb"
+      className={`flex flex-wrap items-center gap-1 text-sm text-gray-700 ${className}`}
+      aria-label={copy('Breadcrumb', 'Dalan sa panid')}
     >
       {breadcrumbItems.map((item, index) => (
         <React.Fragment key={index}>
@@ -56,11 +58,11 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' }) => {
               to={item.href}
               className="hover:text-primary-600 transition-colors duration-200"
             >
-              {item.label.charAt(0).toUpperCase() + item.label.slice(1)}
+              {label(item.label)}
             </Link>
           ) : (
             <span className="text-gray-900 font-medium" aria-current="page">
-              {item.label.charAt(0).toUpperCase() + item.label.slice(1)}
+              {label(item.label)}
             </span>
           )}
         </React.Fragment>

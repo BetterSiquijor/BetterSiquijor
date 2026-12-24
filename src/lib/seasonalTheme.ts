@@ -9,8 +9,8 @@
 export const SEASONAL_CHRISTMAS_ENABLED = true;
 
 /**
- * Set to `true` to display the visitor theme toggle in the Navbar and Holiday
- * Guide card. While `false`, the toggle UI is hidden and the seasonal theme
+ * Set to `true` to display the visitor theme toggle in the Navbar.
+ * While `false`, the toggle UI is hidden and the seasonal theme
  * stays active throughout the Christmas window.
  */
 export const SHOW_CHRISTMAS_THEME_TOGGLE = false;
