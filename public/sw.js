@@ -1,9 +1,10 @@
-const CACHE_NAME = 'bettersiquijor-v1';
+const CACHE_NAME = 'bettersiquijor-v2';
 
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',
   '/better-siquijor.svg',
+  '/better-siquijor.png',
   '/locales/en/common.json',
   '/locales/ceb/common.json',
   '/data/emergency-hotlines.json',

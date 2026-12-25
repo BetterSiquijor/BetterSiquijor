@@ -1,9 +1,9 @@
 # BetterSiquijor logo
 
-The shared logo is `public/better-siquijor.svg`. The header, footer and favicon all use this asset. Edit the SVG to change the artwork; no runtime map request or image generation service is involved.
+The shared logo assets are `public/better-siquijor.svg` (512 × 512 vector SVG) and `public/better-siquijor.png` (2048 × 2048 transparent PNG). The header, footer, favicon, Apple touch icon, web manifest, and social preview image all use these assets; no runtime map request or image generation service is involved.
 
-The white island follows the Siquijor polygon in `siquijor-natural-earth.geojson`, downloaded on 18 November 2026 from [GISGP’s Siquijor GeoJSON](https://gisgp-files.s3.eu-west-1.amazonaws.com/downloads/regions/philippines/siquijor/siquijor-boundary.geojson). GISGP identifies it as a conversion of Natural Earth’s 1:10m admin-1 data. [Natural Earth’s terms](https://www.naturalearthdata.com/about/terms-of-use/) place its map data in the public domain.
+The royal-blue (`#0037A5`) island silhouette follows the main Siquijor island coastline from `Siquijor_Barangays_Namria.shp` (union of all 134 barangays, projected from EPSG:4326 to WGS 84 / UTM zone 51N, north-up with equal scale on both axes, 36,035 vertices and a closing segment with no path simplification, stroke, or curve fitting).
 
-The polygon is displayed north-up, with longitude scaled by the cosine of the mean latitude. Its aspect ratio is preserved inside a 92 × 72 box, centred horizontally with its northernmost point at SVG y=22. Coordinates are rounded to two decimal places. This is a generalised coastline used as a brand illustration.
+The golden Philippine sun (`#FFC400`) rising behind the island and the white (`#FFFFFF`) coconut palm blending into breaking ocean waves are original vector artwork.
 
-The palm, sun, waves and firefly sparkles are original vector artwork. They are decorative elements, not mapped locations. The logo uses the template’s blue, white and a gold accent.
+_(The earlier Natural Earth extract in `siquijor-natural-earth.geojson` is retained for historical reference.)_

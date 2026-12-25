@@ -14,9 +14,15 @@ export default function Footer() {
           <div className="col-span-full lg:col-auto">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-lg font-bold text-white"
+              className="inline-flex items-center gap-2.5 text-lg font-bold text-white"
             >
-              <img src="/better-siquijor.svg" alt="" width={36} height={36} />
+              <img
+                src="/better-siquijor.svg"
+                alt=""
+                width={36}
+                height={36}
+                className="size-9 rounded-lg bg-white p-1"
+              />
               {t('site_name')}
             </Link>
             <p className="mt-3 max-w-lg leading-relaxed">
