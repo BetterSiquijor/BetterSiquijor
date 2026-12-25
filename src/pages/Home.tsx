@@ -1,5 +1,6 @@
 import CommunityLinks from '../components/home/CommunityLinks';
 import Hero from '../components/home/Hero';
+import LiveIslandBar from '../components/home/LiveIslandBar';
 import ChristmasHolidayBanner from '../components/seasonal/ChristmasHolidayBanner';
 import LatestUpdatesSection from '../components/home/LatestUpdatesSection';
 import MyAreaCard from '../components/home/MyAreaCard';
@@ -16,6 +17,7 @@ export default function Home() {
         keywords="Siquijor, updates, public advisories, news, government services, national budget, emergency hotlines, barangays, ports, Siquijor Airport, schools, hospitals, public records"
       />
       <main className="flex-grow">
+        <LiveIslandBar />
         <Hero />
         <QuickHubsSection />
         <ChristmasHolidayBanner />
