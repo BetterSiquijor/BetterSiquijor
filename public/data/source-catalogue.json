@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-25",
-  "sourceCount": 204,
+  "sourceCount": 206,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -950,14 +950,14 @@
     },
     {
       "id": "pdrrmo-facebook",
-      "name": "PDRRMO Siquijor — Official Facebook page Intro",
+      "name": "PDRRMO Siquijor — Official Facebook page Intro & PDRRMO Hotline Numbers card",
       "publisher": "Provincial Disaster Risk Reduction and Management Office, Siquijor",
       "url": "https://www.facebook.com/pdrrmo.siquijor/",
       "sourceDate": null,
-      "reviewed": "2026-11-18",
-      "coverage": "PDRRMO Siquijor — Official Facebook page Intro",
+      "reviewed": "2026-12-25",
+      "coverage": "Official PDRRMO Siquijor page Intro (pdrrmosiquijor07@gmail.com, 0953 209 9165) supplemented by the user-supplied Province of Siquijor / Bagong Pilipinas PDRRMO Hotline Numbers card confirming Globe/TM (0953 209 9165) and Smart/TNT/Sun (0961 617 5474).",
       "sourceType": "office-published-social",
-      "localPages": ["/services"],
+      "localPages": ["/services/public-safety/emergency-response"],
       "localDocument": null
     },
     {
@@ -1723,6 +1723,35 @@
       "localPages": [
         "/services/citizen-services/isla-dilaab-power-plant",
         "/government/transparency/infrastructure"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "st-francis-parish-mass-2026",
+      "name": "St. Francis of Assisi Parish, Siquijor (Diocese of Dumaguete) — Official Facebook Page & Schedule of Daily Masses Graphic",
+      "publisher": "St. Francis of Assisi Parish, Siquijor (Diocese of Dumaguete)",
+      "url": "https://www.facebook.com/stfrancisofassisiparishsiquijor",
+      "sourceDate": null,
+      "reviewed": "2026-12-25",
+      "coverage": "User-supplied Diocese of Dumaguete / St. Francis of Assisi Parish graphic listing Daily Mass (Mon–Sat 6:00 AM, St. Francis of Assisi Parish), Saturday Anticipated Mass (5:00 PM, St. Joseph Chapel, Candanay Norte), and Sunday Masses (6:00 AM, 8:00 AM, 6:00 PM at St. Francis of Assisi Parish with LIVE indicator; 10:00 AM San Antonio de Padua Chapel, San Antonio; 4:00 PM Sto. Niño Chapel, Cang-alwang).",
+      "sourceType": "institution-published-social",
+      "localPages": [
+        "/services/tourism/st-francis-of-assisi-parish-mass-schedule",
+        "/services/tourism/events"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "osm-st-francis-church",
+      "name": "OpenStreetMap — St. Francis of Assisi Parish Church (way/547595467, Poblacion, Siquijor)",
+      "publisher": "OpenStreetMap Contributors",
+      "url": "https://www.openstreetmap.org/way/547595467",
+      "sourceDate": null,
+      "reviewed": "2026-12-25",
+      "coverage": "Church footprint and coordinates (9.21502, 123.51396) in Poblacion, Siquijor cross-checked with Wikidata Q50413518 and nearby Siquijor Fire Station and Port of Siquijor.",
+      "sourceType": "open-geodata",
+      "localPages": [
+        "/services/tourism/st-francis-of-assisi-parish-mass-schedule"
       ],
       "localDocument": null
     },

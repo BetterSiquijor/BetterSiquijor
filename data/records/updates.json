@@ -29,6 +29,87 @@
   ],
   "updates": [
     {
+      "id": "maria-rescue-pdrrmo-hotlines-2026-12",
+      "publishedAt": "2026-12-25",
+      "effectiveDate": null,
+      "category": "Civic & Public Services",
+      "urgency": "update",
+      "towns": [
+        "Enrique Villanueva",
+        "Larena",
+        "Lazi",
+        "Maria",
+        "San Juan",
+        "Siquijor"
+      ],
+      "covers": ["guide:content/services/public-safety/emergency-response.md"],
+      "title": "Maria Emergency Rescue Team hotlines & PDRRMO Globe/Smart numbers updated",
+      "cebTitle": "Gi-update ang mga hotline sa Maria Emergency Rescue Team ug PDRRMO (Globe/Smart)",
+      "summary": "Updated emergency contacts from the Municipality of Maria Emergency Rescue Team card (adding RHU and PNP local landlines and updated BFP and Coast Guard mobile lines) and the Province of Siquijor PDRRMO Hotline Numbers card confirming Globe/TM and Smart/TNT/Sun numbers.",
+      "cebSummary": "Gi-update ang mga kontak sa emerhensiya gikan sa kard sa Maria Emergency Rescue Team (dugang lokal nga landline sa RHU ug PNP ug bag-ong mobile number sa BFP ug PCG Maria) ug sa opisyal nga kard sa PDRRMO Siquijor alang sa Globe/TM ug Smart/TNT/Sun.",
+      "highlights": [
+        {
+          "en": "Province of Siquijor PDRRMO: 0953 209 9165 (Globe/TM) · 0961 617 5474 (Smart/TNT/Sun). For immediate life-threatening emergencies, call 911.",
+          "ceb": "PDRRMO sa Probinsya sa Siquijor: 0953 209 9165 (Globe/TM) · 0961 617 5474 (Smart/TNT/Sun). Sa dinaliang emerhensiya, tawag dayon sa 911."
+        },
+        {
+          "en": "Maria MDRRMO, RHU & PNP: MDRRMO 0916-830-6401 · RHU Maria 0906-144-0433 / (5426536) · PNP Maria 0927-249-9547 / (5426052) (local 7-digit lines; Siquijor area code 035).",
+          "ceb": "Maria MDRRMO, RHU ug PNP: MDRRMO 0916-830-6401 · RHU Maria 0906-144-0433 / (5426536) · PNP Maria 0927-249-9547 / (5426052) (lokal nga 7-digit landline; area code 035)."
+        },
+        {
+          "en": "Maria Fire & Coast Guard: BFP Maria 0917-102-0884 · PCG Maria 0956-329-1206 (earlier undated PDRRMO directory numbers remain preserved alongside with source labels).",
+          "ceb": "Bombero ug Coast Guard sa Maria: BFP Maria 0917-102-0884 · PCG Maria 0956-329-1206 (gitipigan gihapon ang daang numero gikan sa PDRRMO directory uban sa label sa tinubdan)."
+        }
+      ],
+      "to": "/hotlines?municipality=Maria",
+      "ctaEn": "Open tap-to-call hotlines",
+      "ctaCeb": "Ablihi ang mga hotline",
+      "secondaryTo": "/services/public-safety/emergency-response",
+      "secondaryEn": "Emergency response guide",
+      "secondaryCeb": "Giya sa emerhensiya",
+      "sourceName": "Province of Siquijor PDRRMO & Municipality of Maria",
+      "sourceUrl": "https://www.facebook.com/pdrrmo.siquijor/"
+    },
+    {
+      "id": "st-francis-assisi-parish-mass-schedule-2026-12",
+      "publishedAt": "2026-12-25",
+      "effectiveDate": null,
+      "category": "Civic & Public Services",
+      "urgency": "new-guide",
+      "towns": ["Siquijor"],
+      "covers": [
+        "events:st-francis-assisi-mass-schedule",
+        "guide:content/services/tourism/st-francis-of-assisi-parish-mass-schedule.md",
+        "guide:content/services/tourism/official-destination-guide.md"
+      ],
+      "title": "St. Francis of Assisi Parish (Siquijor) daily, anticipated & Sunday Mass schedule",
+      "cebTitle": "Iskedyul sa Misa sa St. Francis of Assisi Parish (Siquijor) — adlaw-adlaw, Sabado ug Domingo",
+      "summary": "Published the regular Schedule of Daily Masses for St. Francis of Assisi Parish (Diocese of Dumaguete) in Poblacion, Siquijor and its barangay chapels in Candanay Norte, San Antonio, and Cang-alwang.",
+      "cebSummary": "Gipublikar ang regular nga iskedyul sa mga Misa sa St. Francis of Assisi Parish (Diocese of Dumaguete) sa Poblacion, Siquijor ug sa mga kapilya niini sa Candanay Norte, San Antonio, ug Cang-alwang.",
+      "highlights": [
+        {
+          "en": "Daily Mass (Monday–Saturday): 6:00 AM at St. Francis of Assisi Parish (Poblacion, Siquijor).",
+          "ceb": "Adlaw-adlaw nga Misa (Lunes–Sabado): 6:00 AM sa St. Francis of Assisi Parish (Poblacion, Siquijor)."
+        },
+        {
+          "en": "Anticipated Mass (Saturday): 5:00 PM at St. Joseph Chapel, Brgy. Candanay Norte.",
+          "ceb": "Anticipated Mass (Sabado): 5:00 PM sa St. Joseph Chapel, Brgy. Candanay Norte."
+        },
+        {
+          "en": "Sunday Masses: 6:00 AM, 8:00 AM & 6:00 PM at St. Francis of Assisi Parish (with LIVE indicator), 10:00 AM at San Antonio de Padua Chapel (San Antonio), and 4:00 PM at Sto. Niño Chapel (Cang-alwang).",
+          "ceb": "Misa sa Domingo: 6:00 AM, 8:00 AM ug 6:00 PM sa St. Francis of Assisi Parish (may LIVE nga timaan), 10:00 AM sa San Antonio de Padua Chapel (San Antonio), ug 4:00 PM sa Sto. Niño Chapel (Cang-alwang)."
+        }
+      ],
+      "to": "/services/tourism/st-francis-of-assisi-parish-mass-schedule",
+      "ctaEn": "View full Mass schedule",
+      "ctaCeb": "Tan-awa ang iskedyul sa misa",
+      "secondaryTo": "/services/tourism/events?town=Siquijor",
+      "secondaryEn": "Local Events Calendar",
+      "secondaryCeb": "Kalendaryo sa mga kalihokan",
+      "sourceName": "St. Francis of Assisi Parish, Siquijor (Diocese of Dumaguete)",
+      "sourceUrl": "https://www.facebook.com/stfrancisofassisiparishsiquijor"
+    },
+    {
       "id": "isla-dilaab-power-plant-2026-12",
       "publishedAt": "2026-12-25",
       "effectiveDate": "2026-12-14",

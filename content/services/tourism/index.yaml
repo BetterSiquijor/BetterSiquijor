@@ -22,3 +22,6 @@ pages:
   - name: Local Events Calendar
     slug: events
     description: Browse festivals, commemorations and past events by month.
+  - name: St. Francis of Assisi Parish (Siquijor) — Mass schedule
+    slug: st-francis-of-assisi-parish-mass-schedule
+    description: Daily (Mon–Sat 6:00 AM), Saturday anticipated (Candanay Norte), and Sunday parish and chapel Mass times in Siquijor.

@@ -19,7 +19,8 @@ import { useLanguage } from '../../hooks/useLanguage';
 const fmt = (n: number) => n.toLocaleString('en-PH');
 
 function cleanTel(phone: string) {
-  return phone.replace(/[^+\d]/g, '');
+  const digits = phone.replace(/[^+\d]/g, '');
+  return /^\d{7}$/.test(digits) ? `035${digits}` : digits;
 }
 
 export default function MyAreaCard() {

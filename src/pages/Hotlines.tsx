@@ -73,8 +73,16 @@ function classifyOffice(officeName: string): ServiceCategory {
 }
 
 function cleanTel(phone: string) {
-  return phone.replace(/[^+\d]/g, '');
+  const digits = phone.replace(/[^+\d]/g, '');
+  return /^\d{7}$/.test(digits) ? `035${digits}` : digits;
 }
+
+const pdrrmoCarriers =
+  (
+    hotlinesData.pdrrmoDirectoryHeader as {
+      carriersByDigits?: Record<string, string>;
+    }
+  ).carriersByDigits || {};
 
 function PhoneActionButton({ number }: { number: string }) {
   const { copy } = useLanguage();
@@ -412,6 +420,10 @@ export default function Hotlines() {
                         />
                         <span>{group.note}</span>
                       </div>
+                    ) : (group as { updateNote?: string | null }).updateNote ? (
+                      <div className="mb-4 rounded-md border border-primary-200 bg-primary-50/70 p-3 text-xs text-primary-900">
+                        {(group as { updateNote?: string | null }).updateNote}
+                      </div>
                     ) : null}
                     <dl className="space-y-4">
                       {group.entries.map(entry => {
@@ -423,6 +435,12 @@ export default function Hotlines() {
                                 c => c.kind === 'phone'
                               )
                             : [];
+                        const entryLabels =
+                          (
+                            entry as {
+                              numberLabels?: Record<string, string>;
+                            }
+                          ).numberLabels || {};
                         return (
                           <div
                             key={entry.office}
@@ -446,22 +464,29 @@ export default function Hotlines() {
                                   </span>
                                 </div>
                               ))}
-                              {entry.contactNumbers.map(num => (
-                                <div
-                                  key={num}
-                                  className="flex flex-col gap-0.5"
-                                >
-                                  <PhoneActionButton number={num} />
-                                  {stationPhones.length > 0 ? (
-                                    <span className="text-[11px] text-gray-600 pl-1">
-                                      {copy(
-                                        'Supplied PDRRMO list',
-                                        'Lista gikan sa PDRRMO'
-                                      )}
-                                    </span>
-                                  ) : null}
-                                </div>
-                              ))}
+                              {entry.contactNumbers.map(num => {
+                                const customLabel = entryLabels[num];
+                                return (
+                                  <div
+                                    key={num}
+                                    className="flex flex-col gap-0.5"
+                                  >
+                                    <PhoneActionButton number={num} />
+                                    {customLabel ? (
+                                      <span className="text-[11px] text-gray-600 pl-1">
+                                        {customLabel}
+                                      </span>
+                                    ) : stationPhones.length > 0 ? (
+                                      <span className="text-[11px] text-gray-600 pl-1">
+                                        {copy(
+                                          'Supplied PDRRMO list',
+                                          'Lista gikan sa PDRRMO'
+                                        )}
+                                      </span>
+                                    ) : null}
+                                  </div>
+                                );
+                              })}
                             </dd>
                           </div>
                         );
@@ -522,31 +547,46 @@ export default function Hotlines() {
           </p>
           {provincialCombined.length > 0 ? (
             <div className="grid gap-4 md:grid-cols-2">
-              {provincialCombined.map(item => (
-                <article
-                  key={item.id}
-                  className="print-card rounded-lg border border-gray-300 bg-white p-4"
-                >
-                  <h3 className="font-semibold text-gray-900 mb-1">
-                    {item.office}
-                  </h3>
-                  <ReportIssueLink
-                    recordType="Provincial hotline"
-                    recordId={item.id}
-                    recordName={item.office}
-                    pagePath="/hotlines"
-                    className="no-print mb-3"
-                  />
-                  <p className="text-xs text-gray-600 mb-3">
-                    {item.sourceLabel}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {item.contactNumbers.map(num => (
-                      <PhoneActionButton key={num} number={num} />
-                    ))}
-                  </div>
-                </article>
-              ))}
+              {provincialCombined.map(item => {
+                const isPdrrmo = item.office.toLowerCase().includes('pdrrmo');
+                return (
+                  <article
+                    key={item.id}
+                    className="print-card rounded-lg border border-gray-300 bg-white p-4"
+                  >
+                    <h3 className="font-semibold text-gray-900 mb-1">
+                      {item.office}
+                    </h3>
+                    <ReportIssueLink
+                      recordType="Provincial hotline"
+                      recordId={item.id}
+                      recordName={item.office}
+                      pagePath="/hotlines"
+                      className="no-print mb-3"
+                    />
+                    <p className="text-xs text-gray-600 mb-3">
+                      {item.sourceLabel}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {item.contactNumbers.map(num => {
+                        const carrier = isPdrrmo
+                          ? pdrrmoCarriers[num.replace(/\D/g, '')]
+                          : undefined;
+                        return (
+                          <div key={num} className="flex flex-col gap-0.5">
+                            <PhoneActionButton number={num} />
+                            {carrier ? (
+                              <span className="text-[11px] font-medium text-primary-800 pl-1">
+                                {carrier}
+                              </span>
+                            ) : null}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <p className="bg-gray-50 rounded-lg p-6 text-sm text-gray-700">

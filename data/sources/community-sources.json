@@ -654,6 +654,17 @@
       "reviewedAt": "2026-12-12",
       "coverage": "Form heading and examination cycle only",
       "localPage": "/services/education/scholarships"
+    },
+    {
+      "id": "sq-st-francis-mass-2026",
+      "publisher": "St. Francis of Assisi Parish, Siquijor (Diocese of Dumaguete)",
+      "title": "Schedule of Daily, Anticipated & Sunday Masses (St. Francis of Assisi Parish & Barangay Chapels)",
+      "url": "https://www.facebook.com/stfrancisofassisiparishsiquijor",
+      "sourceDate": null,
+      "reviewedAt": "2026-12-25",
+      "coverage": "User-supplied Diocese of Dumaguete / St. Francis of Assisi Parish schedule graphic listing Daily Mass (Mon–Sat 6:00 AM), Saturday Anticipated Mass (5:00 PM, St. Joseph Chapel, Candanay Norte), and Sunday Masses (6:00 AM, 8:00 AM, 6:00 PM at St. Francis of Assisi Parish with LIVE badge; 10:00 AM San Antonio de Padua Chapel, San Antonio; 4:00 PM Sto. Niño Chapel, Cang-alwang).",
+      "localPage": "/services/tourism/events",
+      "sourceType": "institution-published-social"
     }
   ]
 }

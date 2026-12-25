@@ -572,16 +572,25 @@ export default function Barangays() {
                             {e.office}
                           </dt>
                           <dd className="flex flex-wrap gap-2 mt-1">
-                            {e.contactNumbers.map(num => (
-                              <a
-                                key={num}
-                                href={`tel:${num.replace(/[^+\d]/g, '')}`}
-                                className="inline-flex items-center gap-1 text-xs font-medium text-primary-700 underline"
-                              >
-                                <Phone className="w-3 h-3" aria-hidden="true" />
-                                {num}
-                              </a>
-                            ))}
+                            {e.contactNumbers.map(num => {
+                              const digits = num.replace(/[^+\d]/g, '');
+                              const tel = /^\d{7}$/.test(digits)
+                                ? `035${digits}`
+                                : digits;
+                              return (
+                                <a
+                                  key={num}
+                                  href={`tel:${tel}`}
+                                  className="inline-flex items-center gap-1 text-xs font-medium text-primary-700 underline"
+                                >
+                                  <Phone
+                                    className="w-3 h-3"
+                                    aria-hidden="true"
+                                  />
+                                  {num}
+                                </a>
+                              );
+                            })}
                           </dd>
                         </div>
                       ))}

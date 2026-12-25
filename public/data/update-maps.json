@@ -340,6 +340,66 @@
   },
   "updateLocations": [
     {
+      "updateId": "st-francis-assisi-parish-mass-schedule-2026-12",
+      "guideSlug": "st-francis-of-assisi-parish-mass-schedule",
+      "name": "St. Francis of Assisi Parish Church (Poblacion, Siquijor)",
+      "cebName": "Simbahan sa St. Francis of Assisi Parish (Poblacion, Siquijor)",
+      "municipality": "Siquijor",
+      "barangay": "Poblacion",
+      "lat": 9.21502,
+      "lon": 123.51396,
+      "color": "#0284c7",
+      "coordinateSource": "OpenStreetMap way/547595467 & Wikidata Q50413518 (9°12′54.07″N, 123°30′50.26″E, Poblacion, Siquijor)",
+      "cebCoordinateSource": "OpenStreetMap way/547595467 ug Wikidata Q50413518 (9°12′54.07″N, 123°30′50.26″E, Poblacion, Siquijor)",
+      "osmUrl": "https://www.openstreetmap.org/way/547595467",
+      "enPinSummary": "Diocese of Dumaguete parish church in Poblacion, Siquijor. Daily Mass Mon–Sat 6:00 AM; Sunday Masses 6:00 AM, 8:00 AM, and 6:00 PM (with LIVE badge), plus barangay chapel Masses in Candanay Norte (Sat 5:00 PM), San Antonio (Sun 10:00 AM), and Cang-alwang (Sun 4:00 PM).",
+      "cebPinSummary": "Simbahan sa parokya sa Diocese of Dumaguete sa Poblacion, Siquijor. Adlaw-adlaw nga Misa Lun–Sab 6:00 AM; Misa sa Domingo 6:00 AM, 8:00 AM, ug 6:00 PM (may LIVE nga timaan), uban sa mga kapilya sa Candanay Norte (Sab 5:00 PM), San Antonio (Dom 10:00 AM), ug Cang-alwang (Dom 4:00 PM).",
+      "nearbyReferences": [
+        {
+          "id": "port-siquijor",
+          "name": "Port of Siquijor",
+          "cebName": "Pantalan sa Siquijor",
+          "subtitle": "~350 m northwest in Poblacion (OSM relation/13880435)",
+          "lat": 9.21768,
+          "lon": 123.51223
+        },
+        {
+          "id": "fire-siquijor",
+          "name": "Siquijor Fire Station",
+          "cebName": "Estasyon sa Bombero sa Siquijor",
+          "subtitle": "~75 m south in Poblacion (OSM way/547595458)",
+          "lat": 9.21434,
+          "lon": 123.51407
+        }
+      ]
+    },
+    {
+      "updateId": "maria-rescue-pdrrmo-hotlines-2026-12",
+      "guideSlug": null,
+      "name": "Maria Emergency Response Hub (Poblacion Sur, Maria)",
+      "cebName": "Sentro sa Emergency Response sa Maria (Poblacion Sur, Maria)",
+      "municipality": "Maria",
+      "barangay": "Poblacion Sur",
+      "lat": 9.19638,
+      "lon": 123.65465,
+      "color": "#dc2626",
+      "coordinateSource": "OpenStreetMap way/1089885169 (Maria Municipal Police Station, Poblacion Sur, Maria — ~65 m northwest of OSM way/630845775 Maria Rural Health Unit)",
+      "cebCoordinateSource": "OpenStreetMap way/1089885169 (Maria Municipal Police Station, Poblacion Sur, Maria — ~65 m amihanang-kasadpan sa OSM way/630845775 Maria Rural Health Unit)",
+      "osmUrl": "https://www.openstreetmap.org/way/1089885169",
+      "enPinSummary": "Maria Emergency Rescue Team updated contacts: MDRRMO 0916-830-6401 · RHU Maria 0906-144-0433 / (5426536) · PNP Maria 0927-249-9547 / (5426052) · BFP Maria 0917-102-0884 · PCG Maria 0956-329-1206. Province-wide PDRRMO: 0953 209 9165 (Globe/TM) · 0961 617 5474 (Smart/TNT/Sun).",
+      "cebPinSummary": "Bag-ong mga hotline sa Maria Emergency Rescue Team: MDRRMO 0916-830-6401 · RHU Maria 0906-144-0433 / (5426536) · PNP Maria 0927-249-9547 / (5426052) · BFP Maria 0917-102-0884 · PCG Maria 0956-329-1206. PDRRMO sa Probinsya: 0953 209 9165 (Globe/TM) · 0961 617 5474 (Smart/TNT/Sun).",
+      "nearbyReferences": [
+        {
+          "id": "rhu-maria",
+          "name": "Maria Rural Health Unit (RHU)",
+          "cebName": "Maria Rural Health Unit (RHU)",
+          "subtitle": "~65 m southeast in Poblacion Sur, Maria (OSM way/630845775)",
+          "lat": 9.19587,
+          "lon": 123.65498
+        }
+      ]
+    },
+    {
       "updateId": "isla-dilaab-power-plant-2026-12",
       "guideSlug": "isla-dilaab-power-plant",
       "name": "Barangay Bogo, Maria (Isla Dilaab 20.51-MW Power Plant Reference Area)",

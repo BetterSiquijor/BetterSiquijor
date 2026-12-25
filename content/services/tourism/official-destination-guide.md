@@ -8,7 +8,7 @@ Siquijor is part of the **Negros Island Region (NIR)** and is promoted by the De
 
 ### Siquijor (Capital Town)
 
-- **St. Francis of Assisi Church & Bell Tower** (Poblacion) — Built in 1774, the oldest church on the island, with a separate bell tower that historically served as a watchtower. [2, 6]
+- **St. Francis of Assisi Church & Bell Tower** (Poblacion) — Built in 1774, the oldest church on the island, with a separate bell tower that historically served as a watchtower. See the [St. Francis of Assisi Parish daily, Saturday anticipated, and Sunday Mass schedule](/services/tourism/st-francis-of-assisi-parish-mass-schedule). [2, 6, 13]
 - **Mt. Bandilaan Nature Park / Siquijor Forest Reserve** (Cang-agong; extends into Lazi) — Established under **Proclamation No. 523, s. 1940** (212 hectares). Siquijor’s highest peak at **557 m**, featuring a 5-storey viewing tower, Way of the Cross trail, watershed forest, habitat of the endemic streak-breasted bulbul, and the venue for the Holy Week Healing Festival. [3, 8]
 - **Cantabon Cave** (Cantabon) — 800-meter cave on the northeastern side of Mt. Bandilaan featuring crystal terraces and limestone formations. [1, 3]
 - **Caticugan Marine Protected Area** (Caticugan) — Community-managed marine sanctuary for snorkeling, kayaking, paddle boating, and diving (corals, giant clams, sea turtles). [4]
@@ -93,5 +93,6 @@ Entrance fees and current opening hours are not published on official DOT or Pro
 10. [DENR Region VII — 52nd Adlaw sa Probinsya sa Siquijor](https://r7.denr.gov.ph/news-events/denr7-penro-siquijor-52nd-adlaw-sa-probinsya-sa-siquijor/), September 2023, checked 21 November 2026.
 11. [Philippine Information Agency — New Lazi ferry route, 29 October 2026](https://pia.gov.ph/news/new-ferry-route-links-siquijor-bohol-misamis-occidental/), checked 17 November 2026.
 12. [Municipal Government of San Juan — Public Advisory on Capilay Spring Park & Municipal Ordinance No. 2016-15 (Facebook post)](https://www.facebook.com/share/p/18dR987a6i/), ordinance approved 5 August 2016, advisory reviewed 22 December 2026.
+13. [St. Francis of Assisi Parish, Siquijor (Diocese of Dumaguete) — Official Facebook page & supplied _Schedule of Daily Masses_ graphic](https://www.facebook.com/stfrancisofassisiparishsiquijor), undated graphic, reviewed 25 December 2026.
 
-Source review: **22 December 2026**.
+Source review: **25 December 2026**.

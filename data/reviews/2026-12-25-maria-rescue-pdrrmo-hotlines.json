@@ -1,0 +1,19 @@
+{
+  "reviewDate": "2026-12-25",
+  "scope": "Municipality of Maria Emergency Rescue Team contact card and Province of Siquijor / Bagong Pilipinas PDRRMO Hotline Numbers card, transcribed into BetterSiquijor emergency hotlines, facility views, emergency response guide, Maria municipality page, interactive updates map, and updates feed.",
+  "checks": [
+    {
+      "sources": [
+        "supplied-maria-and-pdrrmo-hotlines",
+        "pdrrmo-facebook",
+        "local-contacts"
+      ],
+      "result": "Transcribed the Province of Siquijor / Bagong Pilipinas PDRRMO Hotline Numbers graphic confirming 0953 209 9165 (Globe/TM) and 0961 617 5474 (Smart/TNT/Sun). Transcribed the Municipality of Maria Emergency Rescue Team graphic ('KEEP SAFE. BE VIGILANT. SA MARIA PALANGGA KA!'): MDRRMO 09168306401 (confirmed), RHU Maria 09061440433 / (5426536), PNP Maria 09272499547 / (5426052), BFP Maria 09171020884, and PCG Maria 09563291206. Preserved both earlier 18 November 2026 verbatim hotline JSON snapshots untouched under data/hotlines/, added data/hotlines/siquijor_maria_and_pdrrmo_hotlines.json as a third tracked input in scripts/lib/hotlines.mjs, updated content/services/public-safety/emergency-response.md, content/government/municipalities/maria.md, data/records/facilities.json (maria-police note), src/pages/Hotlines.tsx, src/pages/Facilities.tsx, data/records/update-maps.json, and data/records/updates.json."
+    }
+  ],
+  "limitations": [
+    "Neither supplied graphic prints a publication date or direct post permalink; sourceAsOf remains null and source citations link the verified official PDRRMO Siquijor Facebook page (https://www.facebook.com/pdrrmo.siquijor/) without archiving uploaded image files into the repository.",
+    "Local 7-digit landlines for RHU Maria '(5426536)' and PNP Maria '(5426052)' are printed on the Maria Emergency Rescue Team card without an area code; they are displayed as 542-6536 / 542-6052 (matching Maria Municipal Mayor's office 5426539 in offices.json) with explicit disclosure that Siquijor's area code is 035 (prepended on tap-to-call tel: links for mobile callers).",
+    "Maria BFP (0917-102-0884 vs. 0905-864-2929) and Maria PCG (0956-329-1206 vs. 0926-170-2436 / 0908-323-6950) differ from the earlier undated PDRRMO directory; all numbers from both sources are retained with source labels and none have been call-tested."
+  ]
+}

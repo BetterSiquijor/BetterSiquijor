@@ -1,0 +1,21 @@
+{
+  "reviewDate": "2026-12-25",
+  "scope": "Diocese of Dumaguete — St. Francis of Assisi Parish (Siquijor, Siquijor) Schedule of Daily Masses graphic, covering regular daily, Saturday anticipated, and Sunday parish and barangay chapel Mass times.",
+  "checks": [
+    {
+      "sources": [
+        "st-francis-parish-mass-2026",
+        "sq-st-francis-mass-2026",
+        "osm-st-francis-church",
+        "pto-coastal-tour",
+        "ncca-lazi-church"
+      ],
+      "result": "Transcribed all Mass slots from the user-supplied St. Francis of Assisi Parish (Diocese of Dumaguete, Siquijor, Siquijor) graphic: Daily Mass 6:00 AM Monday to Saturday at St. Francis of Assisi Parish (Poblacion, PSGC 1806106031); Anticipated Mass 5:00 PM Saturday at St. Joseph Chapel, Candanay Norte (PSGC 1806106008); Sunday Masses 6:00 AM, 8:00 AM, and 6:00 PM at St. Francis of Assisi Parish (with red LIVE badge displayed on the parish Sunday block), 10:00 AM at San Antonio de Padua Chapel, San Antonio (PSGC 1806106035), and 4:00 PM at Sto. Niño Chapel, Cang-alwang (PSGC 1806106012). Cross-checked all four barangay names against PSA census data and verified parish coordinates via OpenStreetMap way/547595467 and Wikidata Q50413518 (9.21502, 123.51396). Published content/services/tourism/st-francis-of-assisi-parish-mass-schedule.md, registered in tourism/index.yaml and guide-exports.json, cross-linked in official-destination-guide.md and siquijor.md, added an all-months entry to listings.events in community.json, added a verified location pin to update-maps.json, and added a curated bilingual card to updates.json."
+    }
+  ],
+  "limitations": [
+    "No individual post permalink or effective date was supplied with the graphic; source records link the parish's verified Facebook page (https://www.facebook.com/stfrancisofassisiparishsiquijor) without archiving the uploaded image file.",
+    "The graphic displays a red LIVE badge beside the St. Francis of Assisi Parish Sunday Mass block (aligned near 8:00 AM / parish church header) without printing in text which specific Sunday slot(s) are livestreamed; the guide preserves that exact visual note and directs readers to confirm livestream times on the parish Facebook page.",
+    "Confession hours, parish office hours, and special Christmas, Holy Week, or 4 October fiesta Mass schedules were not printed on the graphic and were not invented from unverified third-party directories."
+  ]
+}

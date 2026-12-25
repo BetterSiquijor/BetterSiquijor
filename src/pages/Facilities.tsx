@@ -72,6 +72,13 @@ function buildHotlineFacilities(
     const entry = group.entries.find(e =>
       e.office.toLowerCase().includes(matchTerm)
     );
+    const numberLabels =
+      (entry as { numberLabels?: Record<string, string> } | undefined)
+        ?.numberLabels || {};
+    const groupMeta = group as {
+      updateNote?: string | null;
+      sourceLabel?: string | null;
+    };
     return {
       id: `${prefix}-${slug}`,
       name: `${group.municipality} ${nameSuffix}`,
@@ -79,12 +86,15 @@ function buildHotlineFacilities(
       municipality: group.municipality,
       address: `${group.municipality}, Siquijor`,
       phones: (entry?.contactNumbers || []).map((num, idx) => ({
-        label: idx === 0 ? 'Supplied PDRRMO hotline' : 'Additional hotline',
+        label:
+          numberLabels[num] ||
+          (idx === 0 ? 'Supplied PDRRMO hotline' : 'Additional hotline'),
         value: num,
       })),
       details: [],
-      note: group.note,
+      note: group.note || groupMeta.updateNote || null,
       sourceLabel:
+        groupMeta.sourceLabel ||
         'User-supplied PDRRMO Emergency Hotline Directory (undated, integrated 18 November 2026)',
     };
   });
@@ -713,28 +723,40 @@ export default function Facilities({ kind }: { kind: FacilityView }) {
                     )}
 
                     {facility.note ? (
-                      <p className="text-xs text-warning-900 bg-warning-50 border border-warning-300 rounded p-2.5 mb-4">
+                      <p
+                        className={`text-xs rounded p-2.5 mb-4 border ${
+                          facility.note.includes('duplicate')
+                            ? 'text-warning-900 bg-warning-50 border-warning-300'
+                            : 'text-primary-900 bg-primary-50/70 border-primary-200'
+                        }`}
+                      >
                         {facility.note}
                       </p>
                     ) : null}
 
                     <dl className="space-y-3">
-                      {facility.phones.map(p => (
-                        <div key={p.value}>
-                          <dt className="text-xs font-medium text-gray-700">
-                            {p.label}
-                          </dt>
-                          <dd>
-                            <a
-                              href={'tel:' + p.value.replace(/[^+\d]/g, '')}
-                              className="inline-flex items-center gap-2 text-primary-600 underline text-sm font-medium"
-                            >
-                              <Phone className="w-4 h-4" aria-hidden="true" />
-                              {p.value}
-                            </a>
-                          </dd>
-                        </div>
-                      ))}
+                      {facility.phones.map(p => {
+                        const digits = p.value.replace(/[^+\d]/g, '');
+                        const tel = /^\d{7}$/.test(digits)
+                          ? `035${digits}`
+                          : digits;
+                        return (
+                          <div key={p.value}>
+                            <dt className="text-xs font-medium text-gray-700">
+                              {p.label}
+                            </dt>
+                            <dd>
+                              <a
+                                href={`tel:${tel}`}
+                                className="inline-flex items-center gap-2 text-primary-600 underline text-sm font-medium"
+                              >
+                                <Phone className="w-4 h-4" aria-hidden="true" />
+                                {p.value}
+                              </a>
+                            </dd>
+                          </div>
+                        );
+                      })}
                       {facility.details.map(d => (
                         <div key={d.label}>
                           <dt className="text-xs font-medium text-gray-900">

@@ -85,7 +85,7 @@
           "path": "content/services/tourism/official-destination-guide.md",
           "title": "Siquijor destination guide",
           "scope": "Verified destinations across all six municipalities, heritage sites, marine sanctuaries, and festivals",
-          "reviewed": "2026-12-22",
+          "reviewed": "2026-12-25",
           "sources": [
             "dot",
             "pto-coastal-tour",
@@ -94,7 +94,20 @@
             "unesco-lazi-tentative",
             "denr-siquijor-forest-reserve",
             "pia-ferry",
-            "san-juan-ordinance-2016-15"
+            "san-juan-ordinance-2016-15",
+            "st-francis-parish-mass-2026"
+          ]
+        },
+        {
+          "path": "content/services/tourism/st-francis-of-assisi-parish-mass-schedule.md",
+          "title": "St. Francis of Assisi Parish (Siquijor) — Mass schedule",
+          "scope": "Daily (Mon–Sat 6:00 AM), Saturday anticipated (Candanay Norte), and Sunday parish and chapel Mass schedule for St. Francis of Assisi Parish, Siquijor (Diocese of Dumaguete)",
+          "reviewed": "2026-12-25",
+          "sources": [
+            "st-francis-parish-mass-2026",
+            "pto-coastal-tour",
+            "ncca-lazi-church",
+            "osm-st-francis-church"
           ]
         },
         {
@@ -114,8 +127,8 @@
         {
           "path": "content/services/public-safety/emergency-response.md",
           "title": "Emergency and disaster assistance",
-          "scope": "Provincial and municipal emergency, disaster, fire, police, coast guard, health, DPWH, and utility contacts in Siquijor",
-          "reviewed": "2026-11-18",
+          "scope": "Provincial and municipal emergency, disaster, fire, police, coast guard, health, DPWH, and utility contacts in Siquijor, including PDRRMO Globe/Smart and Maria Emergency Rescue Team numbers",
+          "reviewed": "2026-12-25",
           "sources": [
             "pna-safe-nir-911",
             "pia-911",

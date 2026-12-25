@@ -888,6 +888,18 @@
     ],
     "events": [
       {
+        "id": "st-francis-assisi-mass-schedule",
+        "title": "St. Francis of Assisi Parish (Siquijor) · Schedule of Daily & Sunday Masses",
+        "tag": "Parish schedule",
+        "town": "Siquijor",
+        "asOf": "2026-12-25",
+        "localPage": "/services/tourism/st-francis-of-assisi-parish-mass-schedule",
+        "en": "Diocese of Dumaguete — St. Francis of Assisi Parish (Poblacion, Siquijor): Daily Mass Mon–Sat 6:00 AM; Saturday Anticipated Mass 5:00 PM at St. Joseph Chapel (Candanay Norte); Sunday Masses 6:00 AM, 8:00 AM & 6:00 PM at St. Francis of Assisi Parish (with LIVE indicator), 10:00 AM at San Antonio de Padua Chapel (San Antonio), and 4:00 PM at Sto. Niño Chapel (Cang-alwang).",
+        "ceb": "Diocese of Dumaguete — St. Francis of Assisi Parish (Poblacion, Siquijor): Adlaw-adlaw nga Misa Lun–Sab 6:00 AM; Anticipated Mass Sabado 5:00 PM sa St. Joseph Chapel (Candanay Norte); Misa sa Domingo 6:00 AM, 8:00 AM ug 6:00 PM sa St. Francis of Assisi Parish (may LIVE nga timaan), 10:00 AM sa San Antonio de Padua Chapel (San Antonio), ug 4:00 PM sa Sto. Niño Chapel (Cang-alwang).",
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "sourceIds": ["sq-st-francis-mass-2026"]
+      },
+      {
         "id": "christmas-eve-2026",
         "title": "Christmas Eve · Additional Special (Non-Working) Day (Proclamation No. 1006)",
         "tag": "Public holiday",

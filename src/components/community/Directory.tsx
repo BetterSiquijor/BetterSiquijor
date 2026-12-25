@@ -185,10 +185,15 @@ function EntryCard({
                         'Tan-awa ang iskedyul ug gikinahanglan'
                       )
                   : slug === 'events'
-                    ? copy(
-                        'View full 2026 holidays & pay rules',
-                        'Tan-awa ang mga holiday ug lagda sa sweldo'
-                      )
+                    ? item.id === 'st-francis-assisi-mass-schedule'
+                      ? copy(
+                          'View full Mass schedule & chapels',
+                          'Tan-awa ang kompletong iskedyul sa misa'
+                        )
+                      : copy(
+                          'View full 2026 holidays & pay rules',
+                          'Tan-awa ang mga holiday ug lagda sa sweldo'
+                        )
                     : copy(
                         'Read full ordinance & advisory',
                         'Basaha ang tibuok ordinansa ug pahibalo'

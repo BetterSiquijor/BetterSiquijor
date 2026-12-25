@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "title": "Municipality of Maria Emergency Rescue Team & Province of Siquijor PDRRMO Hotline Cards",
+    "reviewedAt": "2026-12-25",
+    "sourceAsOf": null,
+    "phoneAvailabilityTested": false,
+    "notes": "Transcribed verbatim from two undated user-supplied official graphics: (1) Municipality of Maria — Maria Emergency Rescue Team Contact Number card, and (2) Province of Siquijor / Bagong Pilipinas — PDRRMO Hotline Numbers card. Local 7-digit landlines (5426536) and (5426052) are printed without an area code (Siquijor area code is 035)."
+  },
+  "pdrrmoHotlines": {
+    "publisher": "Province of Siquijor",
+    "title": "PDRRMO HOTLINE NUMBERS",
+    "branding": ["Province of Siquijor", "Bagong Pilipinas"],
+    "lines": [
+      {
+        "network": "Globe/TM",
+        "contact_number": "0953 209 9165"
+      },
+      {
+        "network": "Smart/TNT/Sun",
+        "contact_number": "0961 617 5474"
+      }
+    ]
+  },
+  "mariaEmergencyRescueTeam": {
+    "publisher": "Municipality of Maria, Province of Siquijor",
+    "title": "MARIA EMERGENCY RESCUE TEAM — CONTACT NUMBER",
+    "tagline": "KEEP SAFE. BE VIGILANT. SA MARIA PALANGGA KA!",
+    "entries": [
+      {
+        "agency_office": "MDRRMO",
+        "maps_to": "MDRRMO Maria",
+        "printed": "09168306401",
+        "contact_numbers": ["0916-830-6401"]
+      },
+      {
+        "agency_office": "RHU MARIA",
+        "maps_to": "Rural Health Unit",
+        "printed": "09061440433/ (5426536)",
+        "contact_numbers": ["0906-144-0433", "542-6536"]
+      },
+      {
+        "agency_office": "PNP MARIA",
+        "maps_to": "Police Station",
+        "printed": "09272499547/(5426052)",
+        "contact_numbers": ["0927-249-9547", "542-6052"]
+      },
+      {
+        "agency_office": "BFP MARIA",
+        "maps_to": "Fire Station",
+        "printed": "09171020884",
+        "contact_numbers": ["0917-102-0884"]
+      },
+      {
+        "agency_office": "PCG MARIA",
+        "maps_to": "Coast Guard (Sub-station)",
+        "printed": "09563291206",
+        "contact_numbers": ["0956-329-1206"]
+      }
+    ]
+  }
+}
