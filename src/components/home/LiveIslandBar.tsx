@@ -240,19 +240,11 @@ export default function LiveIslandBar() {
           {/* Left: Live Siquijor weather + 6-municipality toggle */}
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase text-primary-50">
-                <span
-                  aria-hidden="true"
-                  className={`size-2 rounded-full ${
-                    weatherError
-                      ? 'bg-amber-300'
-                      : 'bg-emerald-400 motion-safe:animate-pulse'
-                  }`}
-                />
-                {weatherError && activeWeather
-                  ? copy('Cached', 'Na-save')
-                  : copy('Live Weather', 'Panahon Karon')}
-              </span>
+              {weatherError && activeWeather && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase text-amber-200">
+                  {copy('Cached', 'Na-save')}
+                </span>
+              )}
 
               {activeWeather && activeCondition ? (
                 <>
