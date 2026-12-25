@@ -1,0 +1,24 @@
+{
+  "reviewDate": "2026-12-25",
+  "scope": "Start of construction and groundbreaking of Isla Dilaab Energy Corporation's 20.51-MW diesel power plant in Barangay Bogo, Maria, Siquijor under a 15-year baseload power supply agreement with PROSIELCO, verified from the user-supplied official Province of Siquijor Facebook announcement and cross-checked with Vivant Corporation's 2 January 2026 PSA release and Energy Regulatory Commission (ERC) Case Nos. 2026-027 RC and 2026-053 MC.",
+  "checks": [
+    {
+      "sources": [
+        "siquijor-isla-dilaab-2026",
+        "vivant-siquijor-psa-2026",
+        "erc-case-2026-027-rc",
+        "erc-case-2026-053-mc",
+        "sq-isla-dilaab-2026",
+        "sq-vivant-psa-2026",
+        "sq-erc-2026-053-mc",
+        "sq-isla-dilaab-power-2026"
+      ],
+      "result": "Transcribed the official Province of Siquijor Facebook announcement (https://www.facebook.com/61556840953515/posts/122344219598228031/?app=fbl, published 14 December 2026) reporting the groundbreaking ceremony and construction start of the 20.51-MW diesel power plant by Isla Dilaab Energy Corporation in Barangay Bogo, Maria under a 15-year baseload agreement with PROSIELCO serving all six Siquijor municipalities, attended by Gov. Jake Vincent S. Villa, Maria Mayor Roselyn Asok, PROSIELCO Board President Noel Cordova, Vivant Corporation Chairman Francis Damasus A. Garcia, Vivant CEO Arlo Sarmiento, and Isla Dilaab Energy Corporation President Erickson Omamalin. Cross-checked against Vivant Corporation's official press release (2 January 2026, confirming the 15-year PSA signed 30 December 2025 after PROSIELCO's CSP with 11 MW contracted capacity in Brgy. Bogo, Maria) and ERC filings (ERC Case No. 2026-027 RC for PSA approval, filed 24 February 2026; ERC Case No. 2026-053 MC for dedicated point-to-point facilities connecting the 20.510 MW Siquijor Power Plant in Brgy. Bogo, Maria to PROSIELCO's distribution system, filed 4 November 2026, NVH posted 10 December 2026). Published content/services/citizen-services/isla-dilaab-power-plant.md, updated utilities.md and maria.md, added records to Infrastructure Project Tracker and Brownout Tracker, added a Barangay Bogo reference location pin to update-maps.json, and added a curated bilingual card to Homepage Featured Updates and /updates."
+    }
+  ],
+  "limitations": [
+    "No construction completion date, target commercial operation date (COD), or project capital cost was published in the Province of Siquijor announcement or cited Vivant release; none were invented and no abc or reportedCost field was attached to the infrastructure listing.",
+    "The approved generation charge or consumer tariff impact under the 15-year PSA is subject to Energy Regulatory Commission proceedings (ERC Case No. 2026-027 RC and ERC Case No. 2026-053 MC) and is not stated in the groundbreaking announcement.",
+    "Exact parcel or lot coordinates for the plant site inside Barangay Bogo, Maria were not published in the announcement; the interactive map pin in data/records/update-maps.json marks the Barangay Bogo reference area (PhilAtlas 9.2311, 123.6648) near OpenStreetMap Bogo Integrated School (way/721769326) and explicitly discloses that it is a barangay reference area rather than an exact lot boundary."
+  ]
+}

@@ -207,6 +207,64 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'currency',
   ],
   palengke: ['market', 'public market', 'paleng-qr', 'qr', 'kadiwa'],
+  planta: [
+    'power plant',
+    'diesel',
+    'isla dilaab',
+    'vivant',
+    'prosielco',
+    'bogo',
+  ],
+  diesel: [
+    'power plant',
+    'isla dilaab',
+    'vivant',
+    'prosielco',
+    'bogo',
+    'maria',
+  ],
+  vivant: [
+    'isla dilaab',
+    'power plant',
+    'diesel',
+    'prosielco',
+    'bogo',
+    'maria',
+  ],
+  dilaab: [
+    'isla dilaab',
+    'vivant',
+    'power plant',
+    'diesel',
+    'prosielco',
+    'bogo',
+  ],
+  baseload: [
+    'isla dilaab',
+    'power plant',
+    'diesel',
+    'vivant',
+    'prosielco',
+    'bogo',
+  ],
+  bogo: [
+    'maria',
+    'isla dilaab',
+    'power plant',
+    'vivant',
+    'prosielco',
+    'diesel',
+  ],
+  megawatt: ['20.51', 'power plant', 'isla dilaab', 'vivant', 'prosielco'],
+  energya: [
+    'energy',
+    'power plant',
+    'prosielco',
+    'electricity',
+    'isla dilaab',
+    'vivant',
+  ],
+  generator: ['power plant', 'diesel', 'isla dilaab', 'vivant', 'prosielco'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -278,7 +336,7 @@ const hubEntries: SearchEntry[] = [
       'Pinakabag-ong gisusi nga mga pahibalo sa Siquijor bahin sa dalan ug tulay, brownout, biyahe sa bus ug barko, ug ordinansa.',
     type: 'pages',
     content:
-      'updates news balita pahibalo advisory recent newly added dumanhog bridge detour ceres bus prosielco brownout capilay spring park ordinance',
+      'updates news balita pahibalo advisory recent newly added dumanhog bridge detour ceres bus prosielco brownout capilay spring park ordinance isla dilaab vivant diesel power plant bogo maria',
   },
   {
     id: 'hub:/map',

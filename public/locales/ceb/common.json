@@ -106,6 +106,7 @@
     "Bid awarded": "Nahuman ang pagpili sa midaog",
     "Bid cancelled": "Gikansela ang subasta",
     "Road closure": "Sirado ang dalan / tulay",
+    "Under construction": "Gitukod karon",
     "Barangay Captain": "Kapitan sa barangay",
     "Punong Barangay": "Kapitan sa barangay",
     "Residential": "Panimalay",
@@ -202,6 +203,7 @@
     "Public holidays in 2026 (Proclamation No. 1006)": "Mga opisyal nga holiday sa 2026 (Proclamation No. 1006)",
     "Digital payments & currency": "Digital nga bayad ug salapi",
     "Paleng-QR Ph Plus & BSP Piso Caravan in Siquijor": "Paleng-QR Ph Plus ug BSP Piso Caravan sa Siquijor",
+    "Isla Dilaab 20.51-MW diesel power plant (Brgy. Bogo, Maria)": "20.51-MW diesel power plant sa Isla Dilaab (Brgy. Bogo, Maria)",
     "Ferries": "Mga barko",
     "Brownouts": "Mga brownout",
     "Explore": "Susiha",
@@ -212,6 +214,7 @@
     "Ports & Airport": "Pantalan ug tugpahanan"
   },
   "guides": {
+    "isla-dilaab-power-plant": "Nagsugod na ang pagtukod sa 20.51-MW diesel power plant sa Isla Dilaab Energy Corporation (Vivant Energy) sa Barangay Bogo, Maria human sa groundbreaking ceremony niadtong Disyembre 14, 2026. Ubos sa 15 ka tuig nga Power Supply Agreement uban sa PROSIELCO (11 MW contracted capacity), gikatakdang mohatag kini og kasaligan nga baseload power alang sa tanang unom ka lungsod sa Siquijor.",
     "salaries": "Itandi ang mga iskedyul sa batakang sweldo sa probinsya ug unom ka lungsod. Lahi kini sa aktuwal nga bayad nga gireport sa COA alang sa Siquijor State College ug Metro Siquijor Water District.",
     "paleng-qr-and-piso-caravan": "Gipatuman na sa Probinsya sa Siquijor (uban sa Enrique Villanueva, Lazi, ug San Juan) ang Paleng-QR Ph Plus aron mapalapad ang QR Ph nga bayad sa mga merkado, pampublikong sakyanan, ug negosyo. Nahimo usab nga BSP Piso Caravan Currency Exchange Partners ang Provincial Government of Siquijor, Lazi, ug San Juan aron mapailisan sa publiko ang unfit ug mutilated nga kwarta og limpyo ug bag-ong banknote.",
     "public-holidays-2026": "Gideklarar ang Huwebes, 24 Disyembre 2026 (Christmas Eve) isip Additional Special (Non-Working) Day sa tibuok nasod ubos sa Proclamation No. 1006, s. 2025, sa dili pa ang Adlaw sa Pasko (Dis. 25, Regular Holiday), Rizal Day (Dis. 30, Regular Holiday), ug Kataposang Adlaw sa Tuig (Dis. 31, Special Non-Working Day). Tan-awa ang kompletong kalendaryo sa 2026 ug ang mga lagda sa sweldo ubos sa DOLE Labor Advisory No. 25, s. 2026.",

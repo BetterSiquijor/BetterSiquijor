@@ -165,10 +165,15 @@ function EntryCard({
           {item.localPage && (
             <Link className={linkStyle} to={item.localPage}>
               {slug === 'infrastructure'
-                ? copy(
-                    'View detour routes & travel advisory',
-                    'Tan-awa ang alternatibong agianan ug pahibalo'
-                  )
+                ? item.id === 'bridge-reib'
+                  ? copy(
+                      'View detour routes & travel advisory',
+                      'Tan-awa ang alternatibong agianan ug pahibalo'
+                    )
+                  : copy(
+                      'Read project brief & details',
+                      'Basaha ang detalye sa proyekto'
+                    )
                 : slug === 'public-markets'
                   ? item.id === 'paleng-qr-siquijor'
                     ? copy(

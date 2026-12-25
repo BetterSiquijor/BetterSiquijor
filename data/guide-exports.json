@@ -172,14 +172,27 @@
         {
           "path": "content/services/citizen-services/utilities.md",
           "title": "Electricity and water utilities",
-          "scope": "Provincial electric cooperative (PROSIELCO) and Metro Siquijor Water District contacts",
-          "reviewed": "2026-12-22",
+          "scope": "Provincial electric cooperative (PROSIELCO) and Metro Siquijor Water District contacts, plus link to the 20.51-MW Isla Dilaab baseload power plant project in Maria",
+          "reviewed": "2026-12-25",
           "sources": [
             "prosielco-contact",
             "prosielco-profile",
             "prosielco-advisories-2026-12",
+            "siquijor-isla-dilaab-2026",
             "lwua-portal",
             "mswd-facebook"
+          ]
+        },
+        {
+          "path": "content/services/citizen-services/isla-dilaab-power-plant.md",
+          "title": "Isla Dilaab 20.51-MW diesel power plant (Brgy. Bogo, Maria)",
+          "scope": "December 14, 2026 groundbreaking and construction start, 15-year PROSIELCO baseload Power Supply Agreement (11 MW contracted capacity), and ERC dockets 2026-027 RC and 2026-053 MC",
+          "reviewed": "2026-12-25",
+          "sources": [
+            "siquijor-isla-dilaab-2026",
+            "vivant-siquijor-psa-2026",
+            "erc-case-2026-027-rc",
+            "erc-case-2026-053-mc"
           ]
         },
         {

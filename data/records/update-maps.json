@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-22",
+  "reviewedAt": "2026-12-25",
   "coordinateNotes": {
     "en": "Dumanhog Bridge detour corridors are georeferenced from the official DPWH Siquijor DEO alternate-route advisory map (Project ID 26RJ0018 RE-IB) anchored to OpenStreetMap facilities and Google Plus Codes. Lines are approximate guidance — always follow on-site DPWH/LGU traffic personnel, signs, and barricades.",
     "ceb": "Ang mga ruta sa detour sa Dumanhog Bridge gibase sa opisyal nga mapa sa DPWH Siquijor DEO (Project ID 26RJ0018 RE-IB) ug gipahimutang gamit ang OpenStreetMap ug Google Plus Codes. Giya lamang kini — sunda kanunay ang mga traffic enforcer, karatula, ug barikada sa dalan."
@@ -339,6 +339,32 @@
     ]
   },
   "updateLocations": [
+    {
+      "updateId": "isla-dilaab-power-plant-2026-12",
+      "guideSlug": "isla-dilaab-power-plant",
+      "name": "Barangay Bogo, Maria (Isla Dilaab 20.51-MW Power Plant Reference Area)",
+      "cebName": "Barangay Bogo, Maria (Reperensya sa 20.51-MW Power Plant sa Isla Dilaab)",
+      "municipality": "Maria",
+      "barangay": "Bogo",
+      "lat": 9.2311,
+      "lon": 123.6648,
+      "color": "#ea580c",
+      "coordinateSource": "Barangay Bogo, Maria reference area (PhilAtlas 9.2311, 123.6648; cross-checked ~390 m northwest of OpenStreetMap way/721769326 Bogo Integrated School — exact plant parcel boundary not published)",
+      "cebCoordinateSource": "Reperensya sa Barangay Bogo, Maria (PhilAtlas 9.2311, 123.6648; gitandi ~390 m amihanang-kasadpan sa OpenStreetMap way/721769326 Bogo Integrated School — walay gipublikar nga eksaktong lote)",
+      "osmUrl": "https://www.openstreetmap.org/?mlat=9.23110&mlon=123.66480#map=15/9.23110/123.66480",
+      "enPinSummary": "Barangay Bogo, Maria reference area for Isla Dilaab Energy Corporation's 20.51-MW diesel power plant (groundbreaking 14 December 2026; 15-year PROSIELCO baseload PSA; no target completion date published).",
+      "cebPinSummary": "Reperensya sa Barangay Bogo, Maria alang sa 20.51-MW diesel power plant sa Isla Dilaab Energy Corporation (groundbreaking Disyembre 14, 2026; 15 ka tuig nga PROSIELCO baseload PSA; walay gipublikar nga petsa sa pagkahuman).",
+      "nearbyReferences": [
+        {
+          "id": "bogo-integrated-school",
+          "name": "Bogo Integrated School",
+          "cebName": "Bogo Integrated School",
+          "subtitle": "~390 m southeast in Brgy. Bogo, Maria (OSM way/721769326)",
+          "lat": 9.22832,
+          "lon": 123.66719
+        }
+      ]
+    },
     {
       "updateId": "20-peso-rice-program-2026-12",
       "guideSlug": "20-peso-rice-program",

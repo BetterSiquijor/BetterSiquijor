@@ -15,6 +15,7 @@ The **Province of Siquijor Electric Cooperative, Inc. (PROSIELCO)** covers all s
 | Email                        | `prosielco23@yahoo.com.ph` [1]                                                                                   |
 | Official website             | [prosielco.com](https://prosielco.com/) [1]                                                                      |
 | Outages & monthly rates      | [Brownout Tracker & PROSIELCO bill estimator](/services/citizen-services/brownouts) [6]                          |
+| Baseload power expansion     | [Isla Dilaab 20.51-MW diesel power plant (Brgy. Bogo, Maria)](/services/citizen-services/isla-dilaab-power-plant) — under construction under a 15-year baseload agreement with PROSIELCO [7] |
 
 ## Water — Metro Siquijor Water District (MSWD)
 
@@ -39,5 +40,6 @@ Telephone lines have not been call-tested. Rates, disconnection schedules, and l
 4. [Metro Siquijor Water District — Official Facebook page](https://www.facebook.com/metrosiquijorwaterdistrict/), linked from LWUA’s directory, checked 18 November 2026.
 5. User-supplied PDRRMO hotline files in `data/hotlines/` ([Emergency and disaster assistance](/services/public-safety/emergency-response)), undated snapshots integrated 18 November 2026.
 6. [PROSIELCO](https://prosielco.com/) December 2026 power interruption and office advisories (1–23 December 2026), reviewed 22 December 2026.
+7. [Provincial Government of Siquijor — 20.51-MW Diesel Power Plant Groundbreaking (Isla Dilaab Energy Corporation, Brgy. Bogo, Maria)](https://www.facebook.com/61556840953515/posts/122344219598228031/?app=fbl), published 14 December 2026, reviewed 25 December 2026.
 
-Source review: **22 December 2026**.
+Source review: **25 December 2026**.

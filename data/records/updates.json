@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-24",
+  "reviewedAt": "2026-12-25",
   "autoSince": "2026-12-22",
   "autoBaselines": {
     "powerNoticeDate": "2026-12-23",
@@ -28,6 +28,53 @@
     }
   ],
   "updates": [
+    {
+      "id": "isla-dilaab-power-plant-2026-12",
+      "publishedAt": "2026-12-25",
+      "effectiveDate": "2026-12-14",
+      "category": "Power & Utilities",
+      "urgency": "update",
+      "towns": [
+        "Enrique Villanueva",
+        "Larena",
+        "Lazi",
+        "Maria",
+        "San Juan",
+        "Siquijor"
+      ],
+      "covers": [
+        "infrastructure:isla-dilaab-power-plant",
+        "power-source:sq-isla-dilaab-power-2026",
+        "guide:content/services/citizen-services/isla-dilaab-power-plant.md",
+        "guide:content/services/citizen-services/utilities.md"
+      ],
+      "title": "Construction begins on 20.51-MW diesel power plant in Brgy. Bogo, Maria (15-year PROSIELCO baseload deal)",
+      "cebTitle": "Nagsugod na ang pagtukod sa 20.51-MW diesel power plant sa Brgy. Bogo, Maria (15 ka tuig nga kasabutan sa PROSIELCO)",
+      "summary": "Isla Dilaab Energy Corporation (Vivant Energy) broke ground and started construction on a 20.51-MW diesel power plant in Barangay Bogo, Maria under a 15-year Power Supply Agreement with PROSIELCO (11 MW contracted capacity) to provide dependable baseload power across all six Siquijor municipalities.",
+      "cebSummary": "Nagsugod na ang pagtukod sa 20.51-MW diesel power plant sa Isla Dilaab Energy Corporation (Vivant Energy) sa Barangay Bogo, Maria ubos sa 15 ka tuig nga Power Supply Agreement uban sa PROSIELCO (11 MW contracted capacity) aron makahatag og kasaligan nga baseload power sa tanang unom ka lungsod sa Siquijor.",
+      "highlights": [
+        {
+          "en": "Project & capacity: 20.51-MW diesel power plant in Barangay Bogo, Maria developed by Isla Dilaab Energy Corporation (Vivant Energy subsidiary) under a 15-year PSA signed 30 Dec 2025 with PROSIELCO (11 MW contracted capacity).",
+          "ceb": "Proyekto ug kapasidad: 20.51-MW diesel power plant sa Barangay Bogo, Maria nga gitukod sa Isla Dilaab Energy Corporation (subsidiary sa Vivant Energy) ubos sa 15 ka tuig nga PSA nga gipirmahan niadtong Dis. 30, 2025 uban sa PROSIELCO (11 MW contracted capacity)."
+        },
+        {
+          "en": "Groundbreaking (14 Dec 2026): attended by Gov. Jake Vincent S. Villa, Maria Mayor Roselyn Asok, PROSIELCO Board President Noel Cordova, Vivant Corp. Chairman Francis Damasus A. Garcia & CEO Arlo Sarmiento, and Isla Dilaab President Erickson Omamalin.",
+          "ceb": "Groundbreaking (Dis. 14, 2026): gitambongan ni Gov. Jake Vincent S. Villa, Mayor Roselyn Asok sa Maria, PROSIELCO Board President Noel Cordova, Vivant Corp. Chairman Francis Damasus A. Garcia ug CEO Arlo Sarmiento, ug Isla Dilaab President Erickson Omamalin."
+        },
+        {
+          "en": "ERC filings & timeline note: PSA review (ERC Case No. 2026-027 RC) and dedicated point-to-point interconnection (ERC Case No. 2026-053 MC) are on ERC docket; no target completion or commercial operation date was announced.",
+          "ceb": "Mga aplikasyon sa ERC ug pahinumdom: naa sa ERC docket ang PSA (ERC Case No. 2026-027 RC) ug point-to-point interconnection (ERC Case No. 2026-053 MC); walay petsa sa pagkahuman o commercial operation nga gipahibalo."
+        }
+      ],
+      "to": "/services/citizen-services/isla-dilaab-power-plant",
+      "ctaEn": "Read power plant project brief",
+      "ctaCeb": "Basaha ang detalye sa power plant",
+      "secondaryTo": "/government/transparency/infrastructure?town=Maria",
+      "secondaryEn": "Infrastructure tracker",
+      "secondaryCeb": "Mga proyekto",
+      "sourceName": "Province of Siquijor",
+      "sourceUrl": "https://www.facebook.com/61556840953515/posts/122344219598228031/?app=fbl"
+    },
     {
       "id": "paleng-qr-ph-plus-piso-caravan-2026-12",
       "publishedAt": "2026-12-24",

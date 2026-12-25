@@ -313,6 +313,17 @@
         "sourceIds": ["sq-power-advisories-2026-12"]
       },
       {
+        "id": "dec14-isla-dilaab-power-plant",
+        "date": "2026-12-14",
+        "towns": [],
+        "barangays": [],
+        "start": null,
+        "end": null,
+        "en": "Power supply milestone: construction began on a 20.51-MW diesel power plant by Isla Dilaab Energy Corporation (Vivant Energy) in Barangay Bogo, Maria under a 15-year baseload agreement with PROSIELCO to serve all six Siquijor municipalities. No completion or commercial operation date was stated in the provincial announcement.",
+        "ceb": "Mahinungdanong proyekto sa suplay sa kuryente: nagsugod na ang pagtukod sa 20.51-MW diesel power plant sa Isla Dilaab Energy Corporation (Vivant Energy) sa Barangay Bogo, Maria ubos sa 15 ka tuig nga baseload nga kasabutan uban sa PROSIELCO aron mosuplay sa tanang unom ka lungsod sa Siquijor. Walay petsa sa pagkahuman o commercial operation nga gipahibalo sa probinsya.",
+        "sourceIds": ["sq-isla-dilaab-power-2026"]
+      },
+      {
         "id": "dec11-larena-clearing",
         "kind": "scheduled",
         "date": "2026-12-11",
@@ -1244,6 +1255,21 @@
       }
     ],
     "infrastructure": [
+      {
+        "id": "isla-dilaab-power-plant",
+        "title": "Isla Dilaab 20.51-MW Diesel Power Plant (Brgy. Bogo, Maria)",
+        "tag": "Under construction",
+        "town": "Maria",
+        "en": "Construction began following the 14 December 2026 groundbreaking ceremony for Isla Dilaab Energy Corporation's (Vivant Energy) 20.51-MW diesel power plant in Barangay Bogo, Maria. Under a 15-year Power Supply Agreement signed with PROSIELCO on 30 December 2025 (11 MW contracted capacity; ERC Case Nos. 2026-027 RC and 2026-053 MC), the plant is set to supply dependable baseload power across all six Siquijor municipalities. No completion or commercial operation date was announced.",
+        "ceb": "Nagsugod na ang pagtukod human sa groundbreaking ceremony niadtong Disyembre 14, 2026 alang sa 20.51-MW diesel power plant sa Isla Dilaab Energy Corporation (Vivant Energy) sa Barangay Bogo, Maria. Ubos sa 15 ka tuig nga Power Supply Agreement uban sa PROSIELCO nga gipirmahan niadtong Disyembre 30, 2025 (11 MW contracted capacity; ERC Case Nos. 2026-027 RC ug 2026-053 MC), gikatakdang mohatag kini og kasaligan nga baseload power sa tanang unom ka lungsod sa Siquijor. Walay petsa sa pagkahuman o commercial operation nga gipahibalo.",
+        "asOf": "2026-12-14",
+        "localPage": "/services/citizen-services/isla-dilaab-power-plant",
+        "sourceIds": [
+          "sq-isla-dilaab-2026",
+          "sq-vivant-psa-2026",
+          "sq-erc-2026-053-mc"
+        ]
+      },
       {
         "id": "bridge-reib",
         "title": "26RJ0018 (RE-IB) · Dumanhog Bridge (B00012SJ)",

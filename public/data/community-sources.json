@@ -483,6 +483,47 @@
       "localPage": "/government/transparency/infrastructure"
     },
     {
+      "id": "sq-isla-dilaab-2026",
+      "publisher": "Province of Siquijor",
+      "title": "20.51-MW Diesel Power Plant Groundbreaking (Isla Dilaab Energy Corporation, Brgy. Bogo, Maria)",
+      "url": "https://www.facebook.com/61556840953515/posts/122344219598228031/?app=fbl",
+      "sourceDate": "2026-12-14",
+      "reviewedAt": "2026-12-25",
+      "coverage": "Official Province of Siquijor Facebook announcement of the groundbreaking ceremony and start of construction for Isla Dilaab Energy Corporation's 20.51-MW diesel power plant in Barangay Bogo, Maria under a 15-year baseload power agreement with PROSIELCO.",
+      "localPage": "/government/transparency/infrastructure"
+    },
+    {
+      "id": "sq-vivant-psa-2026",
+      "publisher": "Vivant Corporation",
+      "title": "Vivant Secures 15-Year PSA To Meet Siquijor's Growing Power Demand",
+      "url": "https://vivant.com.ph/vivant-secures-15-year-psa-to-meet-siquijors-growing-power-demand/",
+      "sourceDate": "2026-01-02",
+      "reviewedAt": "2026-12-25",
+      "coverage": "Vivant Corporation release detailing the 15-year Power Supply Agreement signed 30 December 2025 with PROSIELCO (11 MW contracted capacity in Brgy. Bogo, Maria serving all six Siquijor municipalities).",
+      "localPage": "/government/transparency/infrastructure",
+      "sourceType": "operator"
+    },
+    {
+      "id": "sq-erc-2026-053-mc",
+      "publisher": "Energy Regulatory Commission",
+      "title": "ERC Case No. 2026-053 MC · Dedicated Point-to-Point Facilities (20.510 MW Siquijor Power Plant)",
+      "url": "https://www.erc.gov.ph/Notices-Singular/85444",
+      "sourceDate": "2026-12-10",
+      "reviewedAt": "2026-12-25",
+      "coverage": "ERC Notice of Virtual Hearing for Isla Dilaab Energy Corporation's application to develop, install, own, and operate dedicated point-to-point facilities connecting the 20.510 MW Siquijor Power Plant in Brgy. Bogo, Maria to PROSIELCO's distribution system.",
+      "localPage": "/government/transparency/infrastructure"
+    },
+    {
+      "id": "sq-isla-dilaab-power-2026",
+      "publisher": "Province of Siquijor",
+      "title": "20.51-MW Diesel Power Plant Groundbreaking (Isla Dilaab Energy Corporation / PROSIELCO 15-Year Baseload Agreement)",
+      "url": "https://www.facebook.com/61556840953515/posts/122344219598228031/?app=fbl",
+      "sourceDate": "2026-12-14",
+      "reviewedAt": "2026-12-25",
+      "coverage": "Official Province of Siquijor Facebook announcement of the 14 December 2026 groundbreaking and construction start of Isla Dilaab Energy Corporation's 20.51-MW diesel power plant in Barangay Bogo, Maria under a 15-year baseload agreement with PROSIELCO.",
+      "localPage": "/services/citizen-services/brownouts"
+    },
+    {
       "id": "sq-circum",
       "publisher": "DPWH Siquijor DEO via PhilGEPS",
       "title": "25HM0018 · Siquijor Circumferential Road",

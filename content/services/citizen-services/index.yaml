@@ -10,6 +10,9 @@ pages:
   - name: Electricity and water utilities
     slug: utilities
     description: Contact PROSIELCO and Metro Siquijor Water District for outages, billing, and service enquiries.
+  - name: Isla Dilaab 20.51-MW diesel power plant (Brgy. Bogo, Maria)
+    slug: isla-dilaab-power-plant
+    description: Construction update, 15-year PROSIELCO baseload Power Supply Agreement details, and ERC filings for the new power plant in Maria.
   - name: LTO driver’s license and vehicle registration
     slug: lto-drivers-license-and-vehicles
     description: LTO Siquijor District Office contacts, LTMS Online Portal, and official Citizen’s Charter references.

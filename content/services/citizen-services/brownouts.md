@@ -48,6 +48,8 @@ PROSIELCO · (035) 377-2065 · (035) 543-0196 · 09266018671 · PHP/kWh · Resid
 
 2026-12-16 · 2026-12-16 · 8:30 AM · 2026-12-16 · 5:30 PM · Larena · South Poblacion · Scheduled interruption for line clearing activities (Contractor: Zacarias Vega Jr.) affecting portion of South Poblacion, including the 3-phase line going to DPWH. · Gitakdang pagkawala sa kuryente tungod sa line clearing (Kontraktor: Zacarias Vega Jr.) sa bahin sa South Poblacion, apil ang 3-phase line padulong sa DPWH. (sq-power-advisories-2026-12)
 
+2026-12-14 · Power supply milestone: construction began on a 20.51-MW diesel power plant by Isla Dilaab Energy Corporation (Vivant Energy) in Barangay Bogo, Maria under a 15-year baseload agreement with PROSIELCO to serve all six Siquijor municipalities. No completion or commercial operation date was stated in the provincial announcement. · Mahinungdanong proyekto sa suplay sa kuryente: nagsugod na ang pagtukod sa 20.51-MW diesel power plant sa Isla Dilaab Energy Corporation (Vivant Energy) sa Barangay Bogo, Maria ubos sa 15 ka tuig nga baseload nga kasabutan uban sa PROSIELCO aron mosuplay sa tanang unom ka lungsod sa Siquijor. Walay petsa sa pagkahuman o commercial operation nga gipahibalo sa probinsya. (sq-isla-dilaab-power-2026)
+
 2026-12-11 · 2026-12-11 · 8:30 AM · 2026-12-11 · 5:30 PM · Larena · South Poblacion · Bontod · Calunasan · Cang-allas · Basac · Catamboan · Scheduled interruption for line clearing activities along South Poblacion–Basac, Larena (Contractor: Zacarias Vega Jr.). Affects portion of South Poblacion, Bontod, Calunasan, Cang-allas, Basac, and portion of Catamboan. · Gitakdang pagkawala sa kuryente tungod sa line clearing sa South Poblacion–Basac, Larena (Kontraktor: Zacarias Vega Jr.). Apektado ang bahin sa South Poblacion, Bontod, Calunasan, Cang-allas, Basac, ug bahin sa Catamboan. (sq-power-advisories-2026-12)
 
 2026-12-10 · 2026-12-10 · 6:00 AM · 2026-12-10 · 12:00 PM · San Juan · Canasagan · Scheduled interruption affecting portion of Canasagan (Can-asagan, Sitio Hilig Area): conversion of existing open secondary distribution line to a single-phase line to address low voltage in Sitio Hilig. Inquiries: (035) 543-0196. · Gitakdang pagkawala sa kuryente sa bahin sa Canasagan (Sitio Hilig Area): pag-convert sa open secondary line ngadto sa single-phase line aron masulbad ang low voltage sa Sitio Hilig. Pangutana: (035) 543-0196. (sq-power-advisories-2026-12)
@@ -79,6 +81,8 @@ sq-rates · [2026 Power Rate](https://prosielco.com/2025-power-rate/) · PROSIEL
 sq-power-contact · [Contact us](https://prosielco.com/contact-us/) · PROSIELCO · Undated · Reviewed 2026-12-12
 
 sq-power-advisories-2026-12 · [December 2026 Power Interruption & Office Advisories](https://prosielco.com/) · PROSIELCO · 2026-12-01 to 2026-12-23 · Reviewed 2026-12-22
+
+sq-isla-dilaab-power-2026 · [20.51-MW Diesel Power Plant Groundbreaking (Isla Dilaab Energy Corporation / PROSIELCO 15-Year Baseload Agreement)](https://www.facebook.com/61556840953515/posts/122344219598228031/?app=fbl) · Province of Siquijor · 2026-12-14 · Reviewed 2026-12-25
 
 sq-rotation · [Siquijor power plant inspection](https://pia.gov.ph/press-release/pbbm-inspects-siquijor-power-facility-as-energy-crisis-disrupts-lives-tourism/) · Philippine Information Agency · 2025-06-11 · Reviewed 2026-12-12
 

@@ -52,7 +52,9 @@ The barangay population figures sum to the municipality total. Classifications a
 
 ## Local government and services
 
-[Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
+[Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Infrastructure projects (Maria)](/government/transparency/infrastructure?town=Maria) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
+
+- **Isla Dilaab 20.51-MW diesel power plant (Barangay Bogo):** Construction began following the **14 December 2026** groundbreaking ceremony for Isla Dilaab Energy Corporation’s (Vivant Energy) 20.51-MW diesel power plant in [Barangay Bogo](/barangays?barangay=1806104001), Maria under a 15-year baseload Power Supply Agreement with PROSIELCO serving all six Siquijor municipalities — see [Isla Dilaab 20.51-MW diesel power plant (Brgy. Bogo, Maria)](/services/citizen-services/isla-dilaab-power-plant) or the [Infrastructure Project Tracker](/government/transparency/infrastructure?town=Maria).
 
 ## Source and dates
 
