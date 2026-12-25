@@ -418,4 +418,5 @@ await import('./check-colleges.mjs');
 await import('./check-hotlines.mjs');
 await import('./check-education-osm.mjs');
 await import('./check-waterways-osm.mjs');
+await import('./check-noah-hazards.mjs');
 await import('./check-community.mjs');

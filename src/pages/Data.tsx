@@ -349,6 +349,15 @@ export default function Data() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/hazards">
+                    {copy(
+                      'Project NOAH natural hazard maps (landslide & storm surge SSA 1–4)',
+                      'Mapa sa peligro gikan sa Project NOAH (landslide ug storm surge SSA 1–4)'
+                    )}{' '}
+                    →
+                  </Link>
+                </li>
+                <li>
                   <Link to="/waterways">
                     {copy(
                       'Siquijor waterways & water bodies map (1,058 OSM features)',

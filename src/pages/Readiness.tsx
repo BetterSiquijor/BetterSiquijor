@@ -5,11 +5,13 @@ import {
   CloudRain,
   Droplets,
   ExternalLink,
+  Mountain,
   Phone,
   Printer,
   RotateCcw,
   Ship,
   Square,
+  Waves,
   Zap,
 } from 'lucide-react';
 import hotlinesData from '../../data/derived/hotlines.json';
@@ -210,6 +212,39 @@ export default function Readiness() {
           </a>
         </div>
 
+        {/* Project NOAH Hazard Maps Callout */}
+        <div className="no-print rounded-lg border border-indigo-200 bg-indigo-50/70 p-5 mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="font-bold text-base text-indigo-950 flex items-center gap-2">
+              <Waves
+                className="w-5 h-5 text-indigo-700 shrink-0"
+                aria-hidden="true"
+              />
+              {copy(
+                'Check Project NOAH storm surge & rain-induced landslide zones',
+                'Susiha ang storm surge ug landslide zones sa Project NOAH'
+              )}
+            </p>
+            <p className="text-sm text-indigo-950/90 mt-1">
+              {copy(
+                'Inspect Storm Surge Advisories (SSA 1–4) along coastal barangays and ports alongside upland landslide susceptibility, or click your house on the map for a point hazard report.',
+                'Tan-awa ang Storm Surge Advisories (SSA 1–4) sa kabaybayonan ug pantalan uban sa peligro sa landslide, o pindota ang imong dapit sa mapa.'
+              )}
+            </p>
+          </div>
+          <Link
+            to={`/hazards?municipality=${encodeURIComponent(selectedTown)}`}
+            className="inline-flex items-center gap-2 rounded-md bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800 shrink-0"
+          >
+            <Mountain className="w-4 h-4" aria-hidden="true" />
+            {copy(
+              `Open ${selectedTown} NOAH Hazard Map`,
+              `Ablihi ang NOAH Map sa ${selectedTown}`
+            )}{' '}
+            →
+          </Link>
+        </div>
+
         {/* Official Live Advisories */}
         <section className="mb-10">
           <Heading level={2} className="mb-3 flex items-center gap-2">
@@ -337,6 +372,13 @@ export default function Readiness() {
             >
               <Zap className="w-4 h-4" aria-hidden="true" />
               {copy('PROSIELCO brownout tracker', 'Tracker sa brownout')} →
+            </Link>
+            <Link
+              to={`/hazards?municipality=${encodeURIComponent(townGroup.municipality)}`}
+              className="inline-flex items-center gap-1 text-primary-700 underline"
+            >
+              <Mountain className="w-4 h-4" aria-hidden="true" />
+              {copy('Project NOAH hazard map', 'Mapa sa peligro (NOAH)')} →
             </Link>
             <Link
               to="/waterways"

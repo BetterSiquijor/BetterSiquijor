@@ -334,7 +334,16 @@ export default function Waterways() {
           </strong>{' '}
           mapped rivers, streams, canals, drains, ponds, lagoons, and waterfalls
           across Siquijor’s six municipalities from the HOTOSM / OpenStreetMap
-          Philippines dataset (15 November 2026 snapshot).
+          Philippines dataset (15 November 2026 snapshot). Looking for modeled
+          rain-induced landslide susceptibility and coastal storm surge
+          inundation zones? Open the{' '}
+          <Link
+            to="/hazards"
+            className="text-primary-700 underline font-medium"
+          >
+            Project NOAH Natural Hazard Maps
+          </Link>
+          .
         </p>
 
         {/* Controls */}

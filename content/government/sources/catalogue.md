@@ -9,6 +9,7 @@ Find the government and institutional publications behind Siquijor’s service g
 - [24 office contacts (JSON)](/data/offices.json).
 - [Colleges (JSON)](/data/colleges.json) and [CSV](/data/colleges.csv).
 - [Education facilities map data (OpenStreetMap GeoJSON)](/data/education-facilities-osm.geojson) and [named facilities CSV](/data/education-facilities-osm.csv).
+- [Project NOAH Siquijor hazard vector tiles (PMTiles)](/data/siquijor-noah-hazards.pmtiles), [hazard area summary (JSON)](/data/noah-hazards-summary.json), and [facility & school screening table (CSV)](/data/noah-facility-exposure.csv).
 - [Emergency and disaster hotlines (JSON)](/data/emergency-hotlines.json) and [CSV](/data/emergency-hotlines.csv).
 - [Provincial financial records (JSON)](/data/financial-records.json).
 - [Salaries and allowances](/data?dataset=salaries) ([province and municipalities](/data/local-government-pay.json), [individual CSV](/data/salaries.csv), [itemized JSON](/data/salaries.json), [sources](/data/salary-sources.json)).
@@ -160,6 +161,8 @@ Find the government and institutional publications behind Siquijor’s service g
 | Energy Regulatory Commission | [ERC Case No. 2026-053 MC — Notice of Virtual Hearing (Dedicated Point-to-Point Facilities for 20.510 MW Siquijor Power Plant in Brgy. Bogo, Maria)](https://www.erc.gov.ph/Notices-Singular/85444) | [View information](/services/citizen-services/isla-dilaab-power-plant) |
 | St. Francis of Assisi Parish, Siquijor (Diocese of Dumaguete) | [St. Francis of Assisi Parish, Siquijor (Diocese of Dumaguete) — Official Facebook Page & Schedule of Daily Masses Graphic](https://www.facebook.com/stfrancisofassisiparishsiquijor) | [View information](/services/tourism/st-francis-of-assisi-parish-mass-schedule) |
 | OpenStreetMap Contributors | [OpenStreetMap — St. Francis of Assisi Parish Church (way/547595467, Poblacion, Siquijor)](https://www.openstreetmap.org/way/547595467) | [View information](/services/tourism/st-francis-of-assisi-parish-mass-schedule) |
+| BetterGov.ph (from UP Resilience Institute / Project NOAH / DOST / PAGASA / UP NIGS) | [BetterGov.ph Dataset 22 — Project NOAH Hazard Maps (Cloud-Optimized PMTiles, Siquijor Province PH07061 Extract)](https://data.bettergov.ph/datasets/22) | [View information](/hazards) |
+| University of the Philippines Resilience Institute — UP NOAH Center | [UP NOAH Center — Nationwide Operational Assessment of Hazards (UP Resilience Institute)](https://noah.up.edu.ph/) | [View information](/hazards) |
 | Department of Trade and Industry | [BNRS Frequently Asked Questions](https://bnrs.dti.gov.ph/faq) | [View information](/services/business) |
 | Department of Trade and Industry | [BNRS Registration Guide](https://bnrs.dti.gov.ph/resources/registration-guide) | [View information](/services/business) |
 | Board of Investments / Department of Trade and Industry | [2026 Cost of Doing Business, 11 March 2026](https://boi.gov.ph/wp-content/uploads/2026/03/2026-Cost-of-Doing-Business_11March2026.pdf) | [View information](/services/business) |
@@ -228,4 +231,4 @@ Find the government and institutional publications behind Siquijor’s service g
 
 ## Dates and attribution
 
-Catalogue review: **December 25, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.
+Catalogue review: **December 26, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.

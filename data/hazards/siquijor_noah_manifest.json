@@ -1,0 +1,55 @@
+{
+  "datasetId": "project-noah-hazard-maps-siquijor",
+  "title": "Project NOAH Hazard Maps — Siquijor Province (PH07061) Extract",
+  "publisher": "BetterGov.ph",
+  "originalPublisher": "Project NOAH / University of the Philippines Resilience Institute (UP NOAH Center) / DOST / PAGASA / UP NIGS",
+  "datasetUrl": "https://data.bettergov.ph/datasets/22",
+  "datasetCardUrl": "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps",
+  "license": "Open Data Commons Open Database License (ODC-ODbL 1.0)",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1.0/",
+  "extractedAt": "2026-12-26",
+  "sourceArchive": {
+    "fileName": "noah_hazard_maps.pmtiles",
+    "bytes": 5171019251,
+    "sha256": "3a2eb43cf286eacb91afb352c33bd8742db5983fad3dcd6383525409c62498f3"
+  },
+  "extractedArchive": {
+    "path": "data/hazards/siquijor_noah_hazards.pmtiles",
+    "bytes": 3311956,
+    "sha256": "f514850e6dce904cc55b72925da7f25e6bcb0132f3ec397f87158013a3f3ad1f",
+    "minZoom": 0,
+    "maxZoom": 14,
+    "addressedTiles": 140,
+    "uniqueTileContents": 140,
+    "bbox": {
+      "minLon": 123.44,
+      "minLat": 9.08,
+      "maxLon": 123.75,
+      "maxLat": 9.32
+    },
+    "zoomTileCounts": {
+      "0": 0,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 1,
+      "9": 2,
+      "10": 2,
+      "11": 5,
+      "12": 11,
+      "13": 26,
+      "14": 83
+    },
+    "z14FeatureCounts": {
+      "storm_surge_ssa4": 158,
+      "storm_surge_ssa3": 155,
+      "storm_surge_ssa2": 149,
+      "storm_surge_ssa1": 140,
+      "landslide": 219
+    }
+  }
+}

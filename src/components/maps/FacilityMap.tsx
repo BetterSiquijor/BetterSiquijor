@@ -15,6 +15,10 @@ import {
   googleDirectionsUrl,
   haversineKm,
 } from '../../lib/geo';
+import {
+  NoahCanvasGridLayer,
+  type NoahCanvasRenderConfig,
+} from '../../lib/noahPmTiles';
 
 export type FacilityMapPin = {
   id: string;
@@ -38,6 +42,7 @@ type FacilityMapProps = {
   pins: FacilityMapPin[];
   totalFilteredCount: number;
   onJumpToItem?: (targetId: string) => void;
+  noahOverlayConfig?: NoahCanvasRenderConfig | null;
 };
 
 const SIQUIJOR_BOUNDS: L.LatLngBoundsExpression = [
@@ -56,6 +61,7 @@ export default function FacilityMap({
   pins,
   totalFilteredCount,
   onJumpToItem,
+  noahOverlayConfig = null,
 }: FacilityMapProps) {
   const { copy } = useLanguage();
   const [showMap, setShowMap] = useState(true);
@@ -70,6 +76,7 @@ export default function FacilityMap({
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
+  const noahLayerRef = useRef<NoahCanvasGridLayer | null>(null);
   const lastFitKeyRef = useRef<string>('');
 
   const pinsWithDistance = useMemo(() => {
@@ -148,8 +155,30 @@ export default function FacilityMap({
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;
+      noahLayerRef.current = null;
     };
   }, [showMap]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !showMap) return;
+
+    if (!noahOverlayConfig || noahOverlayConfig.layers.length === 0) {
+      if (noahLayerRef.current) {
+        map.removeLayer(noahLayerRef.current);
+        noahLayerRef.current = null;
+      }
+      return;
+    }
+
+    if (!noahLayerRef.current) {
+      const grid = new NoahCanvasGridLayer(noahOverlayConfig);
+      grid.addTo(map);
+      noahLayerRef.current = grid;
+    } else {
+      noahLayerRef.current.setRenderConfig(noahOverlayConfig);
+    }
+  }, [noahOverlayConfig, showMap]);
 
   useEffect(() => {
     const map = mapRef.current;

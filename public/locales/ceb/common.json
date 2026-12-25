@@ -23,6 +23,7 @@
     "barangays": "Mga barangay",
     "data": "Mga rekord",
     "islandmap": "Mapa sa isla",
+    "hazards": "Mapa sa peligro",
     "checklists": "Mga checklist",
     "readiness": "Pagpangandam"
   },
@@ -77,6 +78,8 @@
     "Barangay Lookup Hub": "Pangita og barangay",
     "Ports & Airport Map": "Mapa sa pantalan ug tugpahanan",
     "Waterways & Waterfalls": "Mga agianan sa tubig ug busay",
+    "NOAH Hazard Maps": "Mapa sa Peligro (NOAH)",
+    "Project NOAH Hazard Maps": "Mapa sa Peligro (Project NOAH)",
     "Schools": "Mga eskwelahan",
     "Barangays": "Mga barangay",
     "Hotlines": "Mga hotline",

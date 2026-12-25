@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { Layers, MapPin, Route } from 'lucide-react';
+import { Layers, MapPin, Mountain, Route, ShieldAlert } from 'lucide-react';
 import facilitiesData from '../../data/records/facilities.json';
 import facilityOsm from '../../data/records/facility-osm.json';
 import schoolData from '../../data/derived/schools.json';
@@ -17,6 +17,20 @@ import { Heading } from '../components/ui/Heading';
 import FacilityMap, {
   type FacilityMapPin,
 } from '../components/maps/FacilityMap';
+import {
+  NOAH_PALETTES,
+  type NoahCanvasRenderConfig,
+  type NoahLayerId,
+} from '../lib/noahPmTiles';
+
+type NoahOverlayPreset =
+  | 'off'
+  | 'combined'
+  | 'landslide'
+  | 'storm_surge_ssa1'
+  | 'storm_surge_ssa2'
+  | 'storm_surge_ssa3'
+  | 'storm_surge_ssa4';
 
 type LayerId =
   'advisories' | 'health' | 'safety' | 'gateways' | 'schools' | 'waterways';
@@ -231,6 +245,20 @@ export default function IslandMap() {
     schools: false,
     waterways: false,
   });
+  const [noahPreset, setNoahPreset] = useState<NoahOverlayPreset>('off');
+
+  const noahOverlayConfig = useMemo<NoahCanvasRenderConfig | null>(() => {
+    if (noahPreset === 'off') return null;
+    const layers: { layerId: NoahLayerId }[] =
+      noahPreset === 'combined'
+        ? [{ layerId: 'landslide' }, { layerId: 'storm_surge_ssa4' }]
+        : [{ layerId: noahPreset }];
+    return {
+      layers,
+      enabledSeverities: { 1: true, 2: true, 3: true },
+      opacity: 0.68,
+    };
+  }, [noahPreset]);
 
   function toggleLayer(id: LayerId) {
     setActiveLayers(prev => ({ ...prev, [id]: !prev[id] }));
@@ -359,6 +387,118 @@ export default function IslandMap() {
                 );
               })}
             </div>
+
+            {/* Project NOAH Hazard Vector Overlay Selector */}
+            <div className="pt-3 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <label
+                  htmlFor="island-map-noah"
+                  className="text-xs font-semibold text-gray-900 inline-flex items-center gap-1.5"
+                >
+                  <Mountain
+                    className="w-3.5 h-3.5 text-amber-700"
+                    aria-hidden="true"
+                  />
+                  {copy(
+                    'Project NOAH Hazard Overlay:',
+                    'Project NOAH Hazard Overlay:'
+                  )}
+                </label>
+                <select
+                  id="island-map-noah"
+                  value={noahPreset}
+                  onChange={e =>
+                    setNoahPreset(e.target.value as NoahOverlayPreset)
+                  }
+                  className="rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium"
+                >
+                  <option value="off">
+                    {copy(
+                      'Off (hide hazard polygons)',
+                      'Patay (walay overlay)'
+                    )}
+                  </option>
+                  <option value="combined">
+                    {copy(
+                      'Combined: Landslide + Storm Surge (SSA 4)',
+                      'Hiniusa: Landslide + Storm Surge (SSA 4)'
+                    )}
+                  </option>
+                  <option value="landslide">
+                    {copy(
+                      'Rain-Induced Landslide (126.89 km²)',
+                      'Landslide tungod sa ulan (126.89 km²)'
+                    )}
+                  </option>
+                  <option value="storm_surge_ssa1">
+                    {copy(
+                      'Storm Surge Advisory 1 (2.01–3 m)',
+                      'Storm Surge Advisory 1 (2.01–3 m)'
+                    )}
+                  </option>
+                  <option value="storm_surge_ssa2">
+                    {copy(
+                      'Storm Surge Advisory 2 (3.01–4 m)',
+                      'Storm Surge Advisory 2 (3.01–4 m)'
+                    )}
+                  </option>
+                  <option value="storm_surge_ssa3">
+                    {copy(
+                      'Storm Surge Advisory 3 (4.01–5 m)',
+                      'Storm Surge Advisory 3 (4.01–5 m)'
+                    )}
+                  </option>
+                  <option value="storm_surge_ssa4">
+                    {copy(
+                      'Storm Surge Advisory 4 (> 5 m)',
+                      'Storm Surge Advisory 4 (> 5 m)'
+                    )}
+                  </option>
+                </select>
+                {noahPreset !== 'off' && (
+                  <span className="inline-flex flex-wrap items-center gap-2 text-[11px] text-gray-700 ml-1">
+                    {(noahPreset === 'combined' ||
+                      noahPreset === 'landslide') && (
+                      <span className="inline-flex items-center gap-1">
+                        <span
+                          className="w-2.5 h-2.5 rounded-xs"
+                          style={{
+                            backgroundColor: NOAH_PALETTES.landslide[3],
+                          }}
+                        />
+                        {copy('Landslide (L/M/H)', 'Landslide')}
+                      </span>
+                    )}
+                    {noahPreset !== 'landslide' && (
+                      <span className="inline-flex items-center gap-1">
+                        <span
+                          className="w-2.5 h-2.5 rounded-xs"
+                          style={{
+                            backgroundColor: NOAH_PALETTES.storm_surge[3],
+                          }}
+                        />
+                        {copy('Storm Surge (L/M/H)', 'Storm Surge')}
+                      </span>
+                    )}
+                  </span>
+                )}
+              </div>
+              <Link
+                to={
+                  municipality
+                    ? `/hazards?municipality=${encodeURIComponent(municipality)}`
+                    : '/hazards'
+                }
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary-700 underline"
+              >
+                <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
+                {copy(
+                  'Open interactive NOAH Hazard Inspector',
+                  'Ablihi ang NOAH Hazard Inspector'
+                )}{' '}
+                →
+              </Link>
+            </div>
           </div>
 
           {/* Active Dumanhog Bridge detour map callout */}
@@ -397,6 +537,7 @@ export default function IslandMap() {
             itemLabel={copy('places', 'ka lugar')}
             pins={visiblePins}
             totalFilteredCount={visiblePins.length}
+            noahOverlayConfig={noahOverlayConfig}
           />
 
           {/* Links to detailed directories */}
@@ -422,6 +563,13 @@ export default function IslandMap() {
                   {copy(layer.en, layer.ceb)} →
                 </Link>
               ))}
+              <Link to="/hazards" className="text-primary-700 underline">
+                {copy(
+                  'Project NOAH Hazard Maps',
+                  'Mapa sa Peligro (Project NOAH)'
+                )}{' '}
+                →
+              </Link>
               <Link to="/hotlines" className="text-primary-700 underline">
                 {copy('Emergency Hotlines', 'Mga hotline sa emerhensiya')} →
               </Link>

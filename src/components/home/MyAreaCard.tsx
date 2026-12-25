@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import {
   MapPin,
+  Mountain,
   Phone,
   Zap,
   GraduationCap,
@@ -277,6 +278,13 @@ export default function MyAreaCard() {
             >
               <Newspaper className="w-4 h-4" aria-hidden="true" />
               {copy('Town updates & advisories', 'Mga balita ug pahibalo')} →
+            </Link>
+            <Link
+              to={`/hazards?municipality=${encodeURIComponent(homeArea.municipality)}`}
+              className="inline-flex items-center gap-1.5 text-primary-700 hover:underline"
+            >
+              <Mountain className="w-4 h-4" aria-hidden="true" />
+              {copy('Town NOAH hazard map', 'Mapa sa peligro (NOAH)')} →
             </Link>
             <Link
               to={`/services/education/find-school?municipality=${encodeURIComponent(homeArea.municipality)}`}

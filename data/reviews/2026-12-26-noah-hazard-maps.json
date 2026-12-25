@@ -1,0 +1,28 @@
+{
+  "reviewedAt": "2026-12-26",
+  "scope": "Project NOAH Hazard Maps integration for Siquijor Province (PH07061) from user-supplied nationwide PMTiles archive (/home/frenz/Downloads/noah_hazard_maps.pmtiles)",
+  "sourceArchive": {
+    "fileName": "noah_hazard_maps.pmtiles",
+    "bytes": 5171019251,
+    "sha256": "3a2eb43cf286eacb91afb352c33bd8742db5983fad3dcd6383525409c62498f3",
+    "bettergovDatasetUrl": "https://data.bettergov.ph/datasets/22",
+    "upstreamRepository": "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps",
+    "originalAgency": "Department of Science and Technology (DOST) / University of the Philippines Resilience Institute (UP NOAH Center) / PAGASA / UP NIGS",
+    "license": "Open Data Commons Open Database License (ODC-ODbL 1.0)"
+  },
+  "siquijorExtract": {
+    "canonicalPath": "data/hazards/siquijor_noah_hazards.pmtiles",
+    "publicDownload": "/data/siquijor-noah-hazards.pmtiles",
+    "bytes": 3311956,
+    "sha256": "f514850e6dce904cc55b72925da7f25e6bcb0132f3ec397f87158013a3f3ad1f",
+    "bbox": [123.44, 9.08, 123.75, 9.32],
+    "zoomRange": "0–14",
+    "addressedTiles": 140
+  },
+  "findings": [
+    "Verified all 9 vector layers in the nationwide PMTiles archive (flood_5yr, flood_25yr, flood_100yr, landslide, debris_flow, storm_surge_ssa1, storm_surge_ssa2, storm_surge_ssa3, storm_surge_ssa4) and cross-checked against upstream BetterGov.ph / Project NOAH shapefile directories.",
+    "Siquijor Province has published Project NOAH vector data for rain-induced landslide susceptibility (126.89 sq km total: 22.88 sq km Low HAZ=1, 50.02 sq km Medium HAZ=2, 53.99 sq km High HAZ=3, which merges Flow-R debris-flow runout extents) and all four Storm Surge Advisory levels (SSA 1: 3.35 sq km; SSA 2: 5.47 sq km; SSA 3: 7.80 sq km; SSA 4: 10.21 sq km).",
+    "Confirmed directly from both the nationwide PMTiles tiles and the upstream Flood/5yr (67 files), Flood/25yr (72 files), and Flood/100yr (80 of 81 provinces) directories that Project NOAH published no flood shapefile (Siquijor.zip) for Siquijor Province. The UI reports this coverage gap explicitly rather than implying zero flood risk, and allows overlaying the 1,058 OpenStreetMap waterways and drainage features for watershed context.",
+    "Screened all 22 OpenStreetMap-mapped public facilities and 86 mapped schools against zoom-14 hazard polygons using exact pin coordinates without inference or buffer estimation."
+  ]
+}

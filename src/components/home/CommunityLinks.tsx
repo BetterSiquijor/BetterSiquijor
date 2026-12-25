@@ -44,6 +44,7 @@ export default function CommunityLinks() {
           '/services/tourism/airport-and-regional-transit',
         ],
         [label('Typhoon & Sea Readiness'), '/readiness'],
+        [label('NOAH Hazard Maps'), '/hazards'],
       ],
     ],
     [

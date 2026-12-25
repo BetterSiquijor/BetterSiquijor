@@ -18,7 +18,8 @@
     "index-content": "node scripts/index-content.mjs",
     "check:data": "node scripts/check-data.mjs",
     "data:build": "node scripts/build-data.mjs",
-    "data:import:salaries": "node scripts/import-salaries.mjs"
+    "data:import:salaries": "node scripts/import-salaries.mjs",
+    "data:import:hazards": "node scripts/import-noah-hazards.mjs"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [

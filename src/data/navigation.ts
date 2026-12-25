@@ -43,6 +43,7 @@ export const footerNavigation = [
       { label: 'Updates & Advisories', href: paths.updates },
       { label: 'Barangays', href: paths.barangays },
       { label: 'Island Map', href: paths.map },
+      { label: 'NOAH Hazard Maps', href: paths.hazards },
       { label: 'Waterways & Waterfalls', href: paths.waterways },
       { label: 'Ports & airport', href: paths.gateways },
       { label: 'Search', href: paths.search },

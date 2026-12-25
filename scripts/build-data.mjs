@@ -7,6 +7,7 @@ import { writeSchoolDirectory } from './lib/schools.mjs';
 import { writeHotlineDirectory } from './lib/hotlines.mjs';
 import { writeEducationOsm } from './lib/education-osm.mjs';
 import { writeWaterwaysOsm } from './lib/waterways-osm.mjs';
+import { writeNoahHazards } from './lib/noah-hazards.mjs';
 import { writeUpdates } from './lib/updates.mjs';
 import { salaryCsv } from './lib/salaries.mjs';
 
@@ -20,6 +21,7 @@ writeColleges();
 await writeHotlineDirectory();
 writeEducationOsm();
 writeWaterwaysOsm();
+await writeNoahHazards();
 writeCommunity();
 await writeUpdates();
 

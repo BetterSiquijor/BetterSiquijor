@@ -59,6 +59,6 @@ Run `npm run lint` and `npm run build` before submitting a change. Test the affe
 ## License and attribution
 
 - Built on [Better Local Gov](https://github.com/iyanski/betterlocalgov) under [CC0 1.0 Universal](LICENSE).
-- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). Education and waterway extracts come from HOTOSM via HDX. Satellite imagery tiles © Esri, Maxar, Earthstar Geographics.
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). Education and waterway extracts come from HOTOSM via HDX. Natural hazard vector layers come from [Project NOAH / UP Resilience Institute](https://noah.up.edu.ph/), DOST, PAGASA and UP NIGS via [BetterGov.ph Dataset 22](https://data.bettergov.ph/datasets/22) under ODbL 1.0. Satellite imagery tiles © Esri, Maxar, Earthstar Geographics.
 - The [BetterSiquijor logo](public/better-siquijor.svg) uses a public-domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) island outline. See the [branding notes](data/branding/README.md).
 - Cited government and institutional publications retain their original terms.

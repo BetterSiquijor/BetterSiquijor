@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-25",
-  "sourceCount": 206,
+  "reviewed": "2026-12-26",
+  "sourceCount": 208,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1753,6 +1753,30 @@
       "localPages": [
         "/services/tourism/st-francis-of-assisi-parish-mass-schedule"
       ],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-project-noah-pmtiles",
+      "name": "BetterGov.ph Dataset 22 — Project NOAH Hazard Maps (Cloud-Optimized PMTiles, Siquijor Province PH07061 Extract)",
+      "publisher": "BetterGov.ph (from UP Resilience Institute / Project NOAH / DOST / PAGASA / UP NIGS)",
+      "url": "https://data.bettergov.ph/datasets/22",
+      "sourceDate": "2015–2016",
+      "reviewed": "2026-12-26",
+      "coverage": "Siquijor Province (PH07061) vector-tile subset (140 tiles, zooms 0–14, 3.16 MB, SHA-256 f514850e6dce904cc55b72925da7f25e6bcb0132f3ec397f87158013a3f3ad1f) extracted from the nationwide noah_hazard_maps.pmtiles archive (5,171,019,251 bytes, SHA-256 3a2eb43cf286eacb91afb352c33bd8742db5983fad3dcd6383525409c62498f3) downloaded from BetterGov.ph Dataset 22 under ODC-ODbL 1.0. Covers Siquijor rain-induced landslide susceptibility (126.89 sq km) and Storm Surge Advisories 1–4 (3.35 to 10.21 sq km); documents that no flood return-period shapefile (Siquijor.zip) was published for Siquijor in the Project NOAH archive.",
+      "sourceType": "open-geodata",
+      "localPages": ["/hazards"],
+      "localDocument": null
+    },
+    {
+      "id": "up-noah-center-portal",
+      "name": "UP NOAH Center — Nationwide Operational Assessment of Hazards (UP Resilience Institute)",
+      "publisher": "University of the Philippines Resilience Institute — UP NOAH Center",
+      "url": "https://noah.up.edu.ph/",
+      "sourceDate": null,
+      "reviewed": "2026-12-26",
+      "coverage": "Official University of the Philippines Resilience Institute / UP NOAH Center hazard assessment portal and methodology definitions for rain-induced landslides (UP NIGS SINMAP, Matterocking/Conefall, Flow-R) and storm surge advisories SSA 1–4 (PAGASA/NIGS JMA & FLO-2D simulations across 721 historical tropical cyclones, 1951–2013).",
+      "sourceType": "primary-government-institution",
+      "localPages": ["/hazards"],
       "localDocument": null
     },
     {
