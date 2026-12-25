@@ -20,7 +20,6 @@ import {
 } from 'lucide-react';
 import { useHomeArea } from '../../hooks/useHomeArea';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
 import {
   FX_TTL_MS,
   SIQUIJOR_WEATHER_TOWNS,
@@ -88,7 +87,6 @@ const QUICK_PHP_AMOUNTS = [500, 1000, 5000, 10000];
 export default function LiveIslandBar() {
   const { bisaya, copy } = useLanguage();
   const { homeArea } = useHomeArea();
-  const { isChristmas } = useSeasonalTheme();
 
   const [manualTown, setManualTown] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
@@ -233,9 +231,7 @@ export default function LiveIslandBar() {
       )}
       className="no-print border-b border-white/15 bg-primary-900 text-white"
     >
-      <div
-        className={`container mx-auto px-4 ${isChristmas ? 'pt-4 pb-2.5' : 'py-2.5'}`}
-      >
+      <div className="container mx-auto px-4 py-2.5">
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between lg:gap-5">
           {/* Left: Live Siquijor weather + 6-municipality toggle */}
           <div className="flex min-w-0 flex-1 flex-col gap-2">

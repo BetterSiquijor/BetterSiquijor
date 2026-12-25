@@ -1,4 +1,4 @@
-// Decorative coastal illustration. Colors follow the portal's seasonal palette.
+// Decorative coastal illustration. Colors follow the portal's primary palette.
 export default function IslandScenery() {
   return (
     <svg

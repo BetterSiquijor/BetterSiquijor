@@ -1,39 +1,19 @@
 import { useNavigate } from 'react-router';
 import { Search } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
-import ParolLantern from '../seasonal/ParolLantern';
 import IslandScenery from './IslandScenery';
 
 export default function Hero() {
   const { copy, label } = useLanguage();
-  const { isChristmas } = useSeasonalTheme();
   const navigate = useNavigate();
 
   return (
     <div className="relative overflow-hidden bg-linear-to-r from-primary-800 via-primary-700 to-primary-500 text-white">
       <IslandScenery />
-      {isChristmas && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-1 right-3 flex items-start sm:right-8 lg:right-[32%]"
-        >
-          <ParolLantern
-            cordHeight={18}
-            className="w-14 sm:w-20 lg:w-16 pasko-parol-sway"
-          />
-          <ParolLantern
-            cordHeight={52}
-            className="hidden sm:block w-14 pasko-parol-sway-delayed"
-          />
-        </div>
-      )}
       <div className="container relative mx-auto px-4 py-9 sm:py-12 lg:py-14">
         <div className="max-w-2xl lg:max-w-[52%]">
           <p className="text-xs font-bold tracking-[0.16em] uppercase text-amber-200">
-            {isChristmas
-              ? 'Maayong Pasko'
-              : copy('Siquijor Province', 'Probinsya sa Siquijor')}
+            {copy('Siquijor Province', 'Probinsya sa Siquijor')}
           </p>
           <h1 className="mt-3 text-[1.65rem] font-bold tracking-tight min-[390px]:text-3xl sm:text-4xl xl:text-5xl">
             {copy('Your guide to Siquijor', 'Imong giya sa Siquijor')}

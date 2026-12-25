@@ -2,11 +2,9 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { footerNavigation } from '../../data/navigation';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
 
 export default function Footer() {
   const { label, copy } = useLanguage();
-  const { isChristmas } = useSeasonalTheme();
   const { t } = useTranslation();
 
   return (
@@ -18,16 +16,7 @@ export default function Footer() {
               to="/"
               className="inline-flex items-center gap-2 text-lg font-bold text-white"
             >
-              <img
-                src={
-                  isChristmas
-                    ? '/better-siquijor-christmas.svg'
-                    : '/better-siquijor.svg'
-                }
-                alt=""
-                width={36}
-                height={36}
-              />
+              <img src="/better-siquijor.svg" alt="" width={36} height={36} />
               {t('site_name')}
             </Link>
             <p className="mt-3 max-w-lg leading-relaxed">

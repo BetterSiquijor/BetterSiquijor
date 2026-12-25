@@ -1,31 +1,17 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import {
-  ChevronDown,
-  Globe,
-  Menu,
-  Phone,
-  Search,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { ChevronDown, Globe, Menu, Phone, Search, X } from 'lucide-react';
 import { Link, NavLink } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { mainNavigation } from '../../data/navigation';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
 import { LANGUAGES } from '../../i18n/languages';
 import ErrorBoundary from '../ErrorBoundary';
-import ChristmasLightsTrim, {
-  HangingStringLights,
-} from '../seasonal/ChristmasLightsTrim';
 
 const QuickSearchModal = lazy(() => import('../QuickSearchModal'));
 
 export default function Navbar() {
   const { label, copy } = useLanguage();
   const { i18n } = useTranslation();
-  const { showThemeToggle, isChristmas, toggleChristmasTheme } =
-    useSeasonalTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [submenu, setSubmenu] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -102,16 +88,6 @@ export default function Navbar() {
             )}
           </p>
           <div className="flex items-center gap-5 shrink-0">
-            {showThemeToggle && (
-              <button
-                type="button"
-                aria-pressed={isChristmas}
-                onClick={toggleChristmasTheme}
-                className="flex items-center gap-1"
-              >
-                <Sparkles className="size-4" aria-hidden="true" /> Pasko
-              </button>
-            )}
             <Link className="hidden md:inline hover:underline" to="/about">
               {label('About')}
             </Link>
@@ -151,11 +127,7 @@ export default function Navbar() {
             className="flex items-center gap-1.5 sm:gap-2.5"
           >
             <img
-              src={
-                isChristmas
-                  ? '/better-siquijor-christmas.svg'
-                  : '/better-siquijor.svg'
-              }
+              src="/better-siquijor.svg"
               alt=""
               width={42}
               height={42}
@@ -305,12 +277,6 @@ export default function Navbar() {
             </div>
           </div>
         </div>
-        {isChristmas && (
-          <>
-            <ChristmasLightsTrim />
-            <HangingStringLights />
-          </>
-        )}
       </nav>
       {searchOpen && (
         <ErrorBoundary fallback={null}>
