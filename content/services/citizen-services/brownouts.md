@@ -4,27 +4,95 @@ Check power interruptions and compare monthly PROSIELCO rates.
 
 Mga brownout ug presyo sa kuryente · Tan-awa ang mga pahibalo sa brownout ug itandi ang binulan nga presyo sa PROSIELCO.
 
-PROSIELCO · (035) 377-2065 · (035) 543-0196 · 09266018671 · PHP/kWh · Residential · Commercial · Large Commercial · Street Light · Industrial · Public (sq-rates, sq-power-contact, sq-power-advisories-2026-12)
+PROSIELCO · (035) 377-2065 · (035) 543-0196 · 09266018671 · PHP/kWh · Residential · Commercial · Large Commercial · Street Light · Industrial · Public (sq-rates, sq-rates-2024, sq-power-contact, sq-power-advisories-2026-12)
+
+2024-01 · 10.9202 · 9.4953 · 9.3691 · 9.5075 · 9.4000 · 9.4517
+
+2024-01 generation charges · Bilateral Contracts w/ IPPs · 3611200 kWh · PHP 28013884.00 · 1. SIPCOR (100%): 3611200 kWh · PHP 7.7575/kWh
+
+2024-02 · 10.9207 · 9.4958 · 9.3696 · 9.5080 · 9.4005 · 9.4522
+
+2024-02 generation charges · Bilateral Contracts w/ IPPs · 3611900 kWh · PHP 28880396.75 · 1. SIPCOR (100%): 3722900 kWh · PHP 7.7575/kWh
+
+2024-03 · 10.8830 · 9.4581 · 9.3319 · 9.4703 · 9.3628 · 9.4145
+
+2024-03 generation charges · Bilateral Contracts w/ IPPs · 3564500 kWh · PHP 27651608.75 · 1. SIPCOR (100%): 3564500 kWh · PHP 7.7575/kWh
+
+2024-04 · 11.4192 · 9.9943 · 9.8681 · 10.0065 · 9.8990 · 9.9507
+
+2024-04 generation charges · Bilateral Contracts w/ IPPs · 3610200 kWh · PHP 29813753.64 · 1. SIPCOR (100%): 3610200 kWh · PHP 8.2582/kWh
+
+2024-05 · 11.4286 · 10.0037 · 9.8775 · 10.0159 · 9.9084 · 9.9601
+
+2024-05 generation charges · Bilateral Contracts w/ IPPs · 4316200 kWh · PHP 35544042.84 · 1. SIPCOR (100%): 4316200 kWh · PHP 8.2582/kWh
+
+2024-06 · 11.4333 · 10.0084 · 9.8822 · 10.0206 · 9.9131 · 9.9648
+
+2024-06 generation charges · Bilateral Contracts w/ IPPs · 4556700 kWh · PHP 37630139.94 · 1. SIPCOR (100%): 4556700 kWh · PHP 8.2582/kWh
+
+2024-07 · 11.4528 · 10.0279 · 9.9017 · 10.0401 · 9.9326 · 9.9843
+
+2024-07 generation charges · Bilateral Contracts w/ IPPs · 4391400 kWh · PHP 36265059.48 · 1. SIPCOR (100%): 4391400 kWh · PHP 8.2582/kWh
+
+2024-08 · 12.7529 · 11.1570 · 11.0157 · 11.1707 · 11.0503 · 11.1082
+
+2024-08 generation charges · Bilateral Contracts w/ IPPs · 3381300 kWh · PHP 31490994.06 · 1. SIPCOR (100%): 3381300 kWh · PHP 8.2582/kWh
+
+2024-09 · 12.7520 · 11.1561 · 11.0148 · 11.1698 · 11.0494 · 11.1073
+
+2024-09 generation charges · Bilateral Contracts w/ IPPs · 4129000 kWh · PHP 34098107.80 · 1. SIPCOR (100%): 4129000 kWh · PHP 8.2582/kWh
+
+2024-10 · 12.7699 · 11.1740 · 11.0327 · 11.1877 · 11.0673 · 11.1252
+
+2024-10 generation charges · Bilateral Contracts w/ IPPs · 3690811 kWh · PHP 30479456.16 · 1. SIPCOR (100%): 3690811 kWh · PHP 8.2582/kWh
+
+2024-11 · 12.7492 · 11.1533 · 11.0120 · 11.1670 · 11.0466 · 11.1045
+
+2024-11 generation charges · Bilateral Contracts w/ IPPs · 3857043 kWh · PHP 31852231.84 · 1. SIPCOR (100%): 3857043 kWh · PHP 8.2582/kWh
+
+2024-12 · 12.7329 · 11.1371 · 10.9957 · 11.1507 · 11.0303 · 11.0882
+
+2024-12 generation charges · Bilateral Contracts w/ IPPs · 4074720 kWh · PHP 33649855.88 · 1. SIPCOR (100%): 4074720 kWh · PHP 8.2582/kWh
 
 2026-01 · 12.8242 · 12.0346 · 11.8933 · 11.2420 · 11.9279 · 11.1795
 
+2026-01 generation charges · Bilateral Contracts w/ IPPs · 4393256 kWh · PHP 37286500.73 · 1. TPI (100%): 2995688 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 1397568 kWh · PHP 8.9781/kWh
+
 2026-02 · 12.939 · 12.1443 · 12.0029 · 11.9861 · 12.0376 · 11.2892
+
+2026-02 generation charges · Bilateral Contracts w/ IPPs · 4520820 kWh · PHP 38445630.83 · 1. TPI (100%): 2976446 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 1544374 kWh · PHP 8.9781/kWh
 
 2026-03 · 12.8977 · 12.1081 · 11.9668 · 11.3155 · 12.0014 · 11.2530
 
+2026-03 generation charges · Bilateral Contracts w/ IPPs · 4079872 kWh · PHP 34777007.02 · 1. TPI (100%): 2573270 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 1506602 kWh · PHP 8.9781/kWh
+
 2026-04 · 12.9316 · 12.1420 · 12.0007 · 11.3494 · 12.0353 · 11.2869
+
+2026-04 generation charges · Bilateral Contracts w/ IPPs · 4034120 kWh · PHP 34398569.62 · 1. TPI (100%): 2528363 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 1505757 kWh · PHP 8.9781/kWh
 
 2026-05 · 12.8913 · 12.1197 · 11.9583 · 11.3070 · 11.9929 · 11.2445
 
+2026-05 generation charges · Bilateral Contracts w/ IPPs · 4789112 kWh · PHP 40557000.38 · 1. TPI (100%): 3389544 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 1399568 kWh · PHP 8.9781/kWh
+
 2026-06 · 12.8631 · 11.8725 · 11.9311 · 11.2798 · 11.9657 · 11.2173
+
+2026-06 generation charges · Bilateral Contracts w/ IPPs · 5404335 kWh · PHP 45915020.39 · 1. TPI (100%): 3619452 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 1784883 kWh · PHP 8.9781/kWh
 
 2026-07 · 12.9023 · 12.1127 · 11.9714 · 11.2576 · 12.0060 · 11.2173
 
+2026-07 generation charges · Bilateral Contracts w/ IPPs · 5245228 kWh · PHP 44650601.13 · 1. TPI (100%): 3391555 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 1853673 kWh · PHP 8.9781/kWh
+
 2026-08 · 12.8857 · 12.1161 · 11.9547 · 11.3035 · 11.9894 · 11.2310
+
+2026-08 generation charges · Bilateral Contracts w/ IPPs · 4749410 kWh · PHP 40594140.51 · 1. TPI (100%): 2842811 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 1906598 kWh · PHP 8.9781/kWh
 
 2026-09 · 12.8715 · 12.0819 · 11.9406 · 11.2893 · 11.9752 · 11.2268
 
+2026-09 generation charges · Bilateral Contracts w/ IPPs · 5263648 kWh · PHP 44740723.76 · 1. TPI (100%): 3496099 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 1767549 kWh · PHP 8.9781/kWh
+
 2026-10 · 12.877 · 12.0874 · 11.9461 · 11.2948 · 11.9807 · 11.2323
+
+2026-10 generation charges · Bilateral Contracts w/ IPPs · 5306894 kWh · PHP 45396705.57 · 1. TPI (100%): 3124215 kWh · PHP 8.2582/kWh · 2. TPI (Commercial / Industrial): 2182678 kWh · PHP 8.9781/kWh
 
 2026-11 · 12.8797 · 12.8964 · 12.7551 · 11.2975 · 12.7897 · 11.2350
 
@@ -76,7 +144,9 @@ PROSIELCO · (035) 377-2065 · (035) 543-0196 · 09266018671 · PHP/kWh · Resid
 
 ## Sources
 
-sq-rates · [2026 Power Rate](https://prosielco.com/2025-power-rate/) · PROSIELCO · 2026-01 to 2026-11 · Reviewed 2026-12-22
+sq-rates · [2026 Power Rate](https://prosielco.com/2025-power-rate/) · PROSIELCO · 2026-01 to 2026-11 · Reviewed 2026-12-26
+
+sq-rates-2024 · [2024 Power Rate](https://prosielco.com/prosielco-unbundled-rate/2024-power-rate/) · PROSIELCO · 2024-01 to 2024-12 · Reviewed 2026-12-26
 
 sq-power-contact · [Contact us](https://prosielco.com/contact-us/) · PROSIELCO · Undated · Reviewed 2026-12-12
 

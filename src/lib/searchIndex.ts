@@ -467,6 +467,20 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'coastal',
   ],
   dagat: ['marine', 'sanctuary', 'tulapos', 'ferry', 'beach', 'coastal'],
+  prosielco: [
+    'brownout',
+    'electricity',
+    'power',
+    'kwh',
+    'rates',
+    'sipcor',
+    'tpi',
+    'utilities',
+  ],
+  sipcor: ['prosielco', 'generation', '2024', 'kwh', 'power', 'brownout'],
+  tpi: ['prosielco', 'generation', '2026', 'kwh', 'power', 'brownout'],
+  kwh: ['prosielco', 'power', 'rates', 'electricity', 'bill', 'sipcor', 'tpi'],
+  presyo: ['rates', 'price', 'prosielco', 'kwh', 'fare', 'rice'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {

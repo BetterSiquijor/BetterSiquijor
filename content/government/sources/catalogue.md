@@ -185,6 +185,7 @@ Find the government and institutional publications behind Siquijor’s service g
 | Department of Foreign Affairs | [2024 Citizen’s Charter, first edition — passport workflow](https://dfa.gov.ph/images/2024/transparency/DFA_Citizens_Charter_2024_1st_Edition.pdf) | [View information](/services/citizen-services) |
 | Department of Foreign Affairs | [Passport Appointment System](https://passport.gov.ph/appointment/) | [View information](/services/citizen-services) |
 | PROSIELCO | [2026 Power Rate](https://prosielco.com/2025-power-rate/) | [View information](/services/citizen-services/brownouts) |
+| PROSIELCO | [2024 Power Rate](https://prosielco.com/prosielco-unbundled-rate/2024-power-rate/) | [View information](/services/citizen-services/brownouts) |
 | Philippine Information Agency | [Siquijor power plant inspection](https://pia.gov.ph/press-release/pbbm-inspects-siquijor-power-facility-as-energy-crisis-disrupts-lives-tourism/) | [View information](/services/citizen-services/brownouts) |
 | Philippine Information Agency | [NEA restoration report](https://pia.gov.ph/news/pbbm-nea-successfully-resolve-siquijor-power-crisis-securing-supply-for-families-and-businesses/) | [View information](/services/citizen-services/brownouts) |
 | PPA PMO Negros Oriental / Siquijor | [Port of Dumaguete departures](https://ppapmo-nos.com/schedules/port-of-dumaguete/) | [View information](/services/tourism/ferries) |

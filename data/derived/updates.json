@@ -25,6 +25,47 @@
   ],
   "updates": [
     {
+      "id": "prosielco-2024-2026-power-rates-generation-2026-12",
+      "publishedAt": "2026-12-26",
+      "effectiveDate": "2024-01 to 2026-11",
+      "category": "Power & Utilities",
+      "urgency": "update",
+      "towns": [
+        "Enrique Villanueva",
+        "Larena",
+        "Lazi",
+        "Maria",
+        "San Juan",
+        "Siquijor"
+      ],
+      "title": "PROSIELCO 2024 & 2026 monthly power rates and generation charge breakdowns added (23 months)",
+      "cebTitle": "Gidugang ang tanang 2024 ug 2026 binulan nga presyo sa kuryente ug generation breakdown sa PROSIELCO (23 ka bulan)",
+      "summary": "Added all 12 monthly 2024 PROSIELCO Power Rate Update posters and SIPCOR generation breakdowns (Jan–Dec 2024) alongside all 11 verified 2026 monthly rate posters and complete TPI generation breakdowns (Jan–Nov 2026), with year filtering and interactive per-month generation cost inspection.",
+      "cebSummary": "Gidugang ang tanang 12 ka binulan nga poster sa presyo sa PROSIELCO ug SIPCOR generation breakdown sa 2024 (Enero–Disyembre 2024) uban sa tanang 11 ka poster sa presyo ug kompletong TPI generation breakdown sa 2026 (Enero–Nobiyembre 2026), lakip ang pagsala matag tuig ug pagtan-aw sa gasto matag bulan.",
+      "highlights": [
+        {
+          "en": "2024 archive (Jan–Dec 2024, 100% SIPCOR supply): Residential rates rose from ₱10.8830/kWh (Mar 2024 low) to ₱12.7699/kWh (Oct 2024 high), while SIPCOR average generation rates moved from ₱7.7575/kWh (Jan–Mar) to ₱8.2582/kWh (Apr–Dec).",
+          "ceb": "Rekord sa 2024 (Ene–Dis 2024, 100% SIPCOR): Misaka ang presyo sa panimalay gikan ₱10.8830/kWh (Marso 2024) ngadto sa ₱12.7699/kWh (Oktubre 2024), samtang ang average generation rate sa SIPCOR gikan ₱7.7575/kWh (Ene–Mar) nahimong ₱8.2582/kWh (Abr–Dis)."
+        },
+        {
+          "en": "2026 series (Jan–Nov 2026, TPI bilateral IPP): Verified all 11 monthly rate posters across 6 consumer classes (Residential ₱12.8242–₱12.939/kWh; Nov 2026 ₱12.8797/kWh) and transcribed all 11 monthly TPI generation sheets (₱8.2582/kWh general · ₱8.9781/kWh Commercial/Industrial; 4.03M–5.40M kWh/month).",
+          "ceb": "Rekord sa 2026 (Ene–Nob 2026, TPI bilateral IPP): Napamatud-an ang tanang 11 ka poster sa presyo (panimalay ₱12.8242–₱12.939/kWh; Nob 2026 ₱12.8797/kWh) ug ang tanang 11 ka talaan sa henerasyon sa TPI (₱8.2582/kWh general · ₱8.9781/kWh Commercial/Industrial; 4.03M–5.40M kWh/bulan)."
+        },
+        {
+          "en": "Filter by year (All / 2026 / 2024) and customer class, estimate bills by kWh, and inspect any month’s generation breakdown on the Brownout Tracker.",
+          "ceb": "Sal-a sumala sa tuig (Tanan / 2026 / 2024) ug klase sa konsumidor, banabanaa ang bayranan sa kWh, ug susiha ang gasto sa henerasyon sa bisan unsang bulan sa Brownout Tracker."
+        }
+      ],
+      "to": "/services/citizen-services/brownouts",
+      "ctaEn": "Compare 2024 & 2026 rates",
+      "ctaCeb": "Itandi ang presyo sa 2024 ug 2026",
+      "secondaryTo": "/services/citizen-services/utilities",
+      "secondaryEn": "Utility contacts",
+      "secondaryCeb": "Kontak sa kuryente ug tubig",
+      "sourceName": "PROSIELCO",
+      "sourceUrl": "https://prosielco.com/2025-power-rate/"
+    },
+    {
       "id": "tulapos-marine-sanctuary-tumpaas-2026-12",
       "publishedAt": "2026-12-26",
       "effectiveDate": "2026-11-03",
@@ -393,8 +434,8 @@
           "ceb": "Linya sa pangutana sa PROSIELCO gikan sa mga pahibalo sa Disyembre: (035) 543-0196."
         },
         {
-          "en": "November 2026 Residential rate: ₱15.4976/kWh · Generation purchased: 4,991,481 kWh (₱42,643,297.65 from TPI).",
-          "ceb": "Presyo sa panimalay sa Nobiyembre 2026: ₱15.4976/kWh · Generation purchased: 4,991,481 kWh (₱42,643,297.65 gikan sa TPI)."
+          "en": "November 2026 Residential rate: ₱12.8797/kWh · Generation purchased: 4,991,481 kWh (₱42,643,297.65 from TPI).",
+          "ceb": "Presyo sa panimalay sa Nobiyembre 2026: ₱12.8797/kWh · Generation purchased: 4,991,481 kWh (₱42,643,297.65 gikan sa TPI)."
         }
       ],
       "to": "/services/citizen-services/brownouts",

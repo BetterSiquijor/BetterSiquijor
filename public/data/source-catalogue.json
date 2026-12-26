@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-26",
-  "sourceCount": 209,
+  "sourceCount": 210,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -2037,8 +2037,20 @@
       "publisher": "PROSIELCO",
       "url": "https://prosielco.com/2025-power-rate/",
       "sourceDate": "2026-01 to 2026-11",
-      "reviewed": "2026-12-22",
-      "coverage": "Monthly Power Rate Update posters, six classes per kWh, and accompanying generation cost sheets (including the November 2026 TPI bilateral IPP breakdown: 4,991,481 kWh / ₱42,643,297.65).",
+      "reviewed": "2026-12-26",
+      "coverage": "All eleven January–November 2026 Monthly Power Rate Update posters across six consumer classes (₱/kWh) and all eleven accompanying TPI Bilateral Contracts w/ IPPs Breakdown of Generation Charges sheets (₱8.2582/kWh general and ₱8.9781/kWh Commercial/Industrial).",
+      "sourceType": "cooperative",
+      "localPages": ["/services/citizen-services/brownouts"],
+      "localDocument": null
+    },
+    {
+      "id": "sq-rates-2024",
+      "name": "2024 Power Rate",
+      "publisher": "PROSIELCO",
+      "url": "https://prosielco.com/prosielco-unbundled-rate/2024-power-rate/",
+      "sourceDate": "2024-01 to 2024-12",
+      "reviewed": "2026-12-26",
+      "coverage": "All twelve January–December 2024 Monthly Power Rate Update posters across six consumer classes (₱/kWh) and all twelve accompanying SIPCOR Bilateral Contracts w/ IPPs Breakdown of Generation Charges sheets (₱7.7575/kWh in Jan–Mar 2024 and ₱8.2582/kWh in Apr–Dec 2024).",
       "sourceType": "cooperative",
       "localPages": ["/services/citizen-services/brownouts"],
       "localDocument": null

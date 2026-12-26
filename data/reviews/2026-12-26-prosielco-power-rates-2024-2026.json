@@ -1,0 +1,25 @@
+{
+  "reviewDate": "2026-12-26",
+  "scope": "Complete 2024 (January–December, 24 files) and 2026 (January–November, 22 files) PROSIELCO Monthly Power Rate Update posters and Breakdown of Generation Charges sheets from the user's Google Drive folder prosoelco_power_rate (prosielco_power_rate_2024 and prosielco_power_rate_2026), cross-checked directly against PROSIELCO's official web archives at https://prosielco.com/prosielco-unbundled-rate/2024-power-rate/ and https://prosielco.com/2025-power-rate/.",
+  "checks": [
+    {
+      "sources": ["sq-rates-2024"],
+      "topic": "2024 Monthly Power Rate Update posters & SIPCOR Breakdown of Generation Charges (12 months)",
+      "result": "Downloaded and zoomed/cropped all 24 images from Google Drive folder prosielco_power_rate_2024 (1aSW07wYINoH6kgdlLx-WCTKbdF1qQMhn) and verified HTTP 200 image links on https://prosielco.com/prosielco-unbundled-rate/2024-power-rate/. Transcribed all 12 monthly rate posters across all 6 consumer classes (Residential, Commercial, Large Commercial, Street Light, Industrial, Public) and cross-checked uniform month-over-month class step deltas to 0.0001 ₱/kWh precision (Residential low ₱10.8830/kWh in 2024-03; high ₱12.7699/kWh in 2024-10). Transcribed all 12 monthly Breakdown of Generation Charges sheets under Bilateral Contracts w/ IPPs — 1. SIPCOR (100%): ₱7.7575/kWh in Jan–Mar 2024 and ₱8.2582/kWh in Apr–Dec 2024, with NPC-TSC, WESM, Self-Generation, Sale for Resale, and Others all reported NONE and zero other cost adjustments."
+    },
+    {
+      "sources": ["sq-rates"],
+      "topic": "2026 Monthly Power Rate Update posters & TPI Breakdown of Generation Charges (11 months, Jan–Nov 2026)",
+      "result": "Downloaded and zoomed/cropped all 22 images from Google Drive folder prosielco_power_rate_2026 (1qcXyNPDFyha09Zjs_kLc6uS7DyyA-ISY) and cross-checked against https://prosielco.com/2025-power-rate/. Confirmed all 66 existing 2026-01 through 2026-11 consumer class rate values in data/records/community.json match the official posters digit-for-digit (including 3-decimal published values 12.939 in 2026-02 and 12.877 in 2026-10, and 12.8797 in 2026-11; also corrected a stale ₱15.4976/kWh highlight string in data/records/updates.json for prosielco-december-2026-advisories to ₱12.8797/kWh). Added the 10 previously missing Breakdown of Generation Charges records for 2026-01 through 2026-10 alongside 2026-11 under Bilateral Contracts w/ IPPs: 1. TPI (100%, ₱8.2582/kWh) and 2. TPI (Commercial / Industrial, ₱8.9781/kWh). Verified all row kWh sums and peso sums (noting 1 kWh sub-meter rounding differences in 2026-08 and 2026-10 and a ₱0.11 sub-centavo rounding difference in 2026-05)."
+    },
+    {
+      "topic": "Verbatim retention & disclosure of 2024 PROSIELCO generation sheet graphic discrepancies",
+      "result": "Arithmetic audit (kWh × average rate = total cost) identified four graphic/typographical quirks printed on PROSIELCO's published 2024 generation sheets, which are preserved verbatim with bilingual notes in generationBreakdown.note: (1) 2024-02 (0224-scaled.jpg): 1. SIPCOR (100%) prints 3,722,900 kWh (reconciling 3,722,900 × ₱7.7575 = ₱28,880,396.75), while the printed TOTAL cell retains 3,611,900 kWh; (2) 2024-04 (APRIL244.jpg): 1. SIPCOR prints 3,610,200 kWh (3,610,200 × ₱8.2582 = ₱29,813,753.64), while the TOTAL kWh cell superimposes 3,610,200 over March's 3,564,500; (3) 2024-05 (0524-1-scaled.jpg): prints 4,316,200 kWh, ₱35,544,042.84, and ₱8.2582/kWh (4,316,200 × ₱8.2582 = ₱35,644,042.84, ₱100,000 digit difference on graphic); (4) 2024-08 (august2024-scaled.jpg): prints 3,381,300 kWh, ₱31,490,994.06, and ₱8.2582/kWh (₱31,490,994.06 ÷ ₱8.2582 = 3,813,300 kWh, transposed digits on graphic)."
+    }
+  ],
+  "limitations": [
+    "PROSIELCO has not published a December 2026 monthly rate poster or generation sheet as of 26 December 2026 (neither in prosielco_power_rate_2026 nor on https://prosielco.com/2025-power-rate/), so 2026 coverage spans 2026-01 through 2026-11.",
+    "PROSIELCO does not publish a 2025 monthly power rate archive page on prosielco.com (its /2025-power-rate/ URL hosts the 2026 Power Rate posters) and no 2025 folder was included in prosoelco_power_rate; the Brownout Tracker chart explicitly marks the unpublished 2025 gap between 2024-12 (SIPCOR) and 2026-01 (TPI) with a dashed connector and divider.",
+    "Per repository provenance rules, none of the 46 downloaded Drive poster images were committed to the repository; every record links directly to PROSIELCO's live WordPress CDN URLs (https://i0.wp.com/prosielco.com/wp-content/uploads/...)."
+  ]
+}

@@ -32,6 +32,37 @@ type Notice = {
   sourceIds: string[];
 };
 
+type GenerationRow = {
+  source: string;
+  shareLabel: string;
+  kwhPurchased: number;
+  basicCostPhp: string;
+  totalCostPhp: string;
+  averageCostPerKwh: string;
+};
+
+type GenerationBreakdown = {
+  category: string;
+  totalKwh: number;
+  totalCostPhp: string;
+  totalAverageCostPerKwh?: string | null;
+  otherAdjustmentsPhp: string | null;
+  rows: GenerationRow[];
+  noneSources: string[];
+  note?: {
+    en: string;
+    ceb: string;
+  };
+};
+
+type PowerMonth = {
+  month: string;
+  rates: string[];
+  poster: string;
+  generationSheet: string;
+  generationBreakdown?: GenerationBreakdown;
+};
+
 const KWH_PRESETS = [
   { kwh: 50, en: '50 kWh (light)', ceb: '50 kWh (gamay)' },
   { kwh: 150, en: '150 kWh (typical home)', ceb: '150 kWh (kasagarang balay)' },
@@ -75,12 +106,22 @@ export default function Power() {
 
   const rateClass = Math.max(0, power.classes.indexOf(get('class')));
   const rateClassName = power.classes[rateClass];
-  const rows = [...power.months].sort((a, b) => b.month.localeCompare(a.month));
+  const allRows = [...(power.months as PowerMonth[])].sort((a, b) =>
+    b.month.localeCompare(a.month)
+  );
+  const availableYears = [
+    ...new Set(allRows.map(m => m.month.slice(0, 4))),
+  ].sort((a, b) => b.localeCompare(a));
+  const yearFilter = availableYears.includes(get('year')) ? get('year') : '';
+  const rows = yearFilter
+    ? allRows.filter(m => m.month.startsWith(yearFilter + '-'))
+    : allRows;
   const chronological = [...rows].reverse();
 
   // Trend chart math
   const points = chronological.map(m => ({
     month: m.month,
+    year: m.month.slice(0, 4),
     rate: Number(m.rates[rateClass]),
     raw: m.rates[rateClass],
   }));
@@ -93,6 +134,8 @@ export default function Power() {
   const prevRateNum = prev ? Number(prev.rates[rateClass]) : null;
   const activePoint =
     points.find(p => p.month === selectedChartMonth) || points.at(-1)!;
+  const activeMonthRow =
+    rows.find(m => m.month === activePoint?.month) || latest;
 
   // Bill estimator math
   const parsedKwh = Number(kwhInput);
@@ -106,29 +149,35 @@ export default function Power() {
   const billDelta =
     prevEstimatedBill !== null ? estimatedBill - prevEstimatedBill : null;
 
-  // SVG coordinates
+  // SVG coordinates (grouped by year so unpublished 2025 gap is shown with a dashed connector)
   const svgW = 640;
-  const svgH = 190;
+  const svgH = 212;
   const padX = 36;
-  const padY = 24;
+  const padTop = 22;
+  const padBottom = 40;
   const plotW = svgW - padX * 2;
-  const plotH = svgH - padY * 2;
+  const plotH = svgH - padTop - padBottom;
   const span = Math.max(maxRate - minRate, 0.05);
   const coords = points.map((p, idx) => {
     const x =
       points.length > 1
         ? padX + (idx / (points.length - 1)) * plotW
         : padX + plotW / 2;
-    const y = padY + plotH - ((p.rate - minRate) / span) * plotH;
+    const y = padTop + plotH - ((p.rate - minRate) / span) * plotH;
     return { ...p, x, y };
   });
-  const polylinePoints = coords.map(c => `${c.x},${c.y}`).join(' ');
-  const areaPath =
-    coords.length > 0
-      ? `M ${coords[0].x} ${padY + plotH} ` +
-        coords.map(c => `L ${c.x} ${c.y}`).join(' ') +
-        ` L ${coords[coords.length - 1].x} ${padY + plotH} Z`
-      : '';
+  const yearGroups = [...new Set(coords.map(c => c.year))].map(yr => {
+    const seg = coords.filter(c => c.year === yr);
+    const poly = seg.map(c => `${c.x},${c.y}`).join(' ');
+    const area =
+      seg.length > 0
+        ? `M ${seg[0].x} ${padTop + plotH} ` +
+          seg.map(c => `L ${c.x} ${c.y}`).join(' ') +
+          ` L ${seg[seg.length - 1].x} ${padTop + plotH} Z`
+        : '';
+    const midX = seg.length > 0 ? (seg[0].x + seg[seg.length - 1].x) / 2 : padX;
+    return { year: yr, seg, poly, area, midX };
+  });
 
   function notice(n: Notice) {
     const isEmergency = n.kind === 'emergency';
@@ -265,16 +314,36 @@ export default function Power() {
       </details>
 
       {/* Power rates + Bill Estimator + Trend Chart */}
-      <div className="border-t border-gray-200 pt-6 mt-6 flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-xl font-bold">
-          {copy('Power rates per kWh', 'Presyo sa kuryente matag kWh')}
-        </h2>
-        <Select
-          label={copy('Customer class', 'Klase sa konsumidor')}
-          value={rateClassName}
-          options={power.classes}
-          onChange={v => set('class', v)}
-        />
+      <div className="border-t border-gray-200 pt-6 mt-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-bold">
+            {copy('Power rates per kWh', 'Presyo sa kuryente matag kWh')}
+          </h2>
+          <p className="text-xs text-gray-600 mt-1">
+            {copy(
+              'Compare all 23 published PROSIELCO monthly rate posters and generation breakdowns across 2024 (SIPCOR) and 2026 (TPI).',
+              'Itandi ang tanang 23 ka binulan nga poster sa presyo ug gasto sa henerasyon sa PROSIELCO sa 2024 (SIPCOR) ug 2026 (TPI).'
+            )}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-end gap-3">
+          <Select
+            label={copy('Year', 'Tuig')}
+            all={copy('All (2024 & 2026)', 'Tanan (2024 ug 2026)')}
+            value={yearFilter}
+            options={availableYears}
+            onChange={v => {
+              set('year', v);
+              setSelectedChartMonth(null);
+            }}
+          />
+          <Select
+            label={copy('Customer class', 'Klase sa konsumidor')}
+            value={rateClassName}
+            options={power.classes}
+            onChange={v => set('class', v)}
+          />
+        </div>
       </div>
 
       {/* Interactive Bill Estimator */}
@@ -396,8 +465,8 @@ export default function Power() {
             </h3>
             <p className="text-xs text-gray-600 mt-0.5">
               {copy(
-                'Select any month to inspect the exact published ₱/kWh rate.',
-                'Pilia ang bisan unsang bulan aron makita ang eksaktong presyo matag kWh.'
+                'Select any month to inspect its published ₱/kWh rate and generation breakdown below.',
+                'Pilia ang bisan unsang bulan aron makita ang presyo matag kWh ug detalye sa henerasyon sa ubos.'
               )}
             </p>
           </div>
@@ -418,7 +487,7 @@ export default function Power() {
         <div className="overflow-x-auto">
           <svg
             viewBox={`0 0 ${svgW} ${svgH}`}
-            className="w-full min-w-[460px] h-44"
+            className="w-full min-w-[520px] h-48"
             role="img"
             aria-label={copy(
               `PROSIELCO monthly rate trend for ${rateClassName} from ${points[0]?.month} to ${latest?.month}`,
@@ -427,40 +496,87 @@ export default function Power() {
           >
             <line
               x1={padX}
-              y1={padY}
+              y1={padTop}
               x2={svgW - padX}
-              y2={padY}
+              y2={padTop}
               stroke="#e9ecef"
               strokeDasharray="3 3"
             />
             <line
               x1={padX}
-              y1={padY + plotH / 2}
+              y1={padTop + plotH / 2}
               x2={svgW - padX}
-              y2={padY + plotH / 2}
+              y2={padTop + plotH / 2}
               stroke="#e9ecef"
               strokeDasharray="3 3"
             />
             <line
               x1={padX}
-              y1={padY + plotH}
+              y1={padTop + plotH}
               x2={svgW - padX}
-              y2={padY + plotH}
+              y2={padTop + plotH}
               stroke="#dee2e6"
             />
-            {areaPath && (
-              <path d={areaPath} fill="#0066eb" fillOpacity="0.08" />
-            )}
-            {polylinePoints && (
-              <polyline
-                fill="none"
-                stroke="#0066eb"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                points={polylinePoints}
-              />
-            )}
+            {yearGroups.map((g, gi) => {
+              const nextGroup = yearGroups[gi + 1];
+              const lastPt = g.seg.at(-1);
+              const nextPt = nextGroup?.seg[0];
+              const midGapX =
+                lastPt && nextPt ? (lastPt.x + nextPt.x) / 2 : null;
+              return (
+                <g key={g.year}>
+                  {g.area && (
+                    <path d={g.area} fill="#0066eb" fillOpacity="0.08" />
+                  )}
+                  {g.poly && (
+                    <polyline
+                      fill="none"
+                      stroke="#0066eb"
+                      strokeWidth="2.5"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                      points={g.poly}
+                    />
+                  )}
+                  {lastPt && nextPt && midGapX !== null && (
+                    <>
+                      <line
+                        x1={lastPt.x}
+                        y1={lastPt.y}
+                        x2={nextPt.x}
+                        y2={nextPt.y}
+                        stroke="#94a3b8"
+                        strokeWidth="1.5"
+                        strokeDasharray="4 4"
+                      />
+                      <line
+                        x1={midGapX}
+                        y1={padTop - 4}
+                        x2={midGapX}
+                        y2={svgH - 6}
+                        stroke="#cbd5e1"
+                        strokeWidth="1"
+                        strokeDasharray="3 3"
+                      />
+                    </>
+                  )}
+                  <text
+                    x={g.midX}
+                    y={svgH - 5}
+                    textAnchor="middle"
+                    fontSize="10"
+                    fontWeight="700"
+                    fill="#334155"
+                  >
+                    {g.year === '2024'
+                      ? '2024 (SIPCOR)'
+                      : g.year === '2026'
+                        ? '2026 (TPI)'
+                        : g.year}
+                  </text>
+                </g>
+              );
+            })}
             {coords.map(c => {
               const active = c.month === activePoint.month;
               return (
@@ -468,7 +584,7 @@ export default function Power() {
                   <circle
                     cx={c.x}
                     cy={c.y}
-                    r={active ? 6 : 4}
+                    r={active ? 6 : 3.8}
                     fill={active ? '#003d8d' : '#0066eb'}
                     stroke="#ffffff"
                     strokeWidth="2"
@@ -479,9 +595,9 @@ export default function Power() {
                   </circle>
                   <text
                     x={c.x}
-                    y={svgH - 4}
+                    y={padTop + plotH + 15}
                     textAnchor="middle"
-                    fontSize="10"
+                    fontSize="9.5"
                     fill={active ? '#00295e' : '#495057'}
                     fontWeight={active ? '700' : '400'}
                   >
@@ -493,127 +609,175 @@ export default function Power() {
           </svg>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 mt-2">
-          {points.map(p => (
-            <button
-              key={p.month}
-              type="button"
-              onClick={() => setSelectedChartMonth(p.month)}
-              aria-pressed={activePoint.month === p.month}
-              className={`rounded px-2 py-1 text-xs tabular-nums border ${
-                activePoint.month === p.month
-                  ? 'bg-primary-700 text-white border-primary-700'
-                  : 'bg-gray-50 text-gray-800 border-gray-200 hover:bg-primary-50'
-              }`}
+        <div className="space-y-2 mt-3">
+          {yearGroups.map(g => (
+            <div
+              key={g.year}
+              className="flex flex-wrap items-center gap-1.5 text-xs"
             >
-              {p.month.slice(5)}: ₱{p.raw}
-            </button>
+              <span className="font-semibold text-gray-700 mr-1 tabular-nums">
+                {g.year}:
+              </span>
+              {g.seg.map(p => (
+                <button
+                  key={p.month}
+                  type="button"
+                  onClick={() => setSelectedChartMonth(p.month)}
+                  aria-pressed={activePoint.month === p.month}
+                  className={`rounded px-2 py-1 text-xs tabular-nums border ${
+                    activePoint.month === p.month
+                      ? 'bg-primary-700 text-white border-primary-700'
+                      : 'bg-gray-50 text-gray-800 border-gray-200 hover:bg-primary-50'
+                  }`}
+                >
+                  {p.month.slice(5)}: ₱{p.raw}
+                </button>
+              ))}
+            </div>
           ))}
         </div>
       </section>
 
-      {latest &&
-        'generationBreakdown' in latest &&
-        latest.generationBreakdown && (
-          <section
-            aria-labelledby="generation-breakdown-heading"
-            className="mt-5 rounded-lg border border-gray-200 bg-white p-5"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-              <div>
-                <h3
-                  id="generation-breakdown-heading"
-                  className="text-base font-bold text-gray-900"
+      {activeMonthRow && activeMonthRow.generationBreakdown && (
+        <section
+          id="generation-breakdown"
+          aria-labelledby="generation-breakdown-heading"
+          className="mt-5 rounded-lg border border-gray-200 bg-white p-5"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-3">
+            <div>
+              <h3
+                id="generation-breakdown-heading"
+                className="text-base font-bold text-gray-900"
+              >
+                {copy(
+                  `Breakdown of generation charges — ${activeMonthRow.month}`,
+                  `Detalye sa gasto sa henerasyon — ${activeMonthRow.month}`
+                )}
+              </h3>
+              <p className="text-xs text-gray-600 mt-0.5">
+                {activeMonthRow.generationBreakdown.rows.length > 1
+                  ? copy(
+                      `${activeMonthRow.generationBreakdown.category} (PROSIELCO official generation sheet). Commercial / Industrial power carries a separate TPI average generation rate.`,
+                      `${activeMonthRow.generationBreakdown.category} (opisyal nga talaan sa PROSIELCO). Lahi ang average generation rate sa TPI para sa Commercial / Industrial.`
+                    )
+                  : copy(
+                      `${activeMonthRow.generationBreakdown.category} (PROSIELCO official generation sheet — 100% ${activeMonthRow.generationBreakdown.rows[0]?.source.replace(/^\d+\.\s*/, '') || 'IPP'} supply).`,
+                      `${activeMonthRow.generationBreakdown.category} (opisyal nga talaan sa PROSIELCO — 100% gikan sa ${activeMonthRow.generationBreakdown.rows[0]?.source.replace(/^\d+\.\s*/, '') || 'IPP'}).`
+                    )}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="text-xs font-medium text-gray-700 flex items-center gap-1.5">
+                <span>{copy('Month:', 'Bulan:')}</span>
+                <select
+                  aria-label={copy(
+                    'Select month for generation breakdown',
+                    'Pilia ang bulan para sa gasto sa henerasyon'
+                  )}
+                  value={activeMonthRow.month}
+                  onChange={e => setSelectedChartMonth(e.target.value)}
+                  className="rounded border border-gray-300 bg-white px-2 py-1 text-xs font-semibold text-gray-900 tabular-nums"
                 >
-                  {copy(
-                    `Breakdown of generation charges — ${latest.month}`,
-                    `Detalye sa gasto sa henerasyon — ${latest.month}`
-                  )}
-                </h3>
-                <p className="text-xs text-gray-600 mt-0.5">
-                  {copy(
-                    `${latest.generationBreakdown.category} (PROSIELCO official generation sheet). Commercial / Industrial power carries a separate TPI average generation rate.`,
-                    `${latest.generationBreakdown.category} (opisyal nga talaan sa PROSIELCO). Lahi ang average generation rate sa TPI para sa Commercial / Industrial.`
-                  )}
-                </p>
-              </div>
+                  {rows.map(r => (
+                    <option key={r.month} value={r.month}>
+                      {r.month}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <a
                 className={`text-xs ${linkStyle}`}
-                href={latest.generationSheet}
+                href={activeMonthRow.generationSheet}
               >
                 {copy('View original sheet', 'Tan-awa ang orihinal nga talaan')}{' '}
                 ↗
               </a>
             </div>
-            <div className="overflow-x-auto border border-gray-200 rounded-md">
-              <table className="w-full text-sm text-left tabular-nums">
-                <thead className="bg-primary-50 text-gray-900">
-                  <tr>
-                    <th className="p-3" scope="col">
-                      {copy('Source', 'Tinubdan')}
-                    </th>
-                    <th className="p-3" scope="col">
-                      {copy('Share / scope', 'Bahin / sakop')}
-                    </th>
-                    <th className="p-3 text-right" scope="col">
-                      {copy('kWh purchased', 'kWh nga gipalit')}
-                    </th>
-                    <th className="p-3 text-right" scope="col">
-                      {copy('Total generation cost', 'Kinatibuk-ang gasto')}
-                    </th>
-                    <th className="p-3 text-right" scope="col">
-                      {copy('Average (₱/kWh)', 'Average (₱/kWh)')}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {latest.generationBreakdown.rows.map(row => (
-                    <tr
-                      key={row.source + row.shareLabel}
-                      className="border-t border-gray-200"
-                    >
-                      <td className="p-3 font-medium">{row.source}</td>
-                      <td className="p-3">{row.shareLabel}</td>
-                      <td className="p-3 text-right">
-                        {row.kwhPurchased.toLocaleString('en-PH')}
-                      </td>
-                      <td className="p-3 text-right">
-                        {fmtPeso(Number(row.totalCostPhp))}
-                      </td>
-                      <td className="p-3 text-right font-semibold text-primary-800">
-                        ₱{row.averageCostPerKwh}
-                      </td>
-                    </tr>
-                  ))}
-                  <tr className="border-t-2 border-gray-300 bg-gray-50 font-semibold">
-                    <td className="p-3">{copy('Total', 'Tanan')}</td>
-                    <td className="p-3">100%</td>
+          </div>
+          <div className="overflow-x-auto border border-gray-200 rounded-md">
+            <table className="w-full text-sm text-left tabular-nums">
+              <thead className="bg-primary-50 text-gray-900">
+                <tr>
+                  <th className="p-3" scope="col">
+                    {copy('Source', 'Tinubdan')}
+                  </th>
+                  <th className="p-3" scope="col">
+                    {copy('Share / scope', 'Bahin / sakop')}
+                  </th>
+                  <th className="p-3 text-right" scope="col">
+                    {copy('kWh purchased', 'kWh nga gipalit')}
+                  </th>
+                  <th className="p-3 text-right" scope="col">
+                    {copy('Total generation cost', 'Kinatibuk-ang gasto')}
+                  </th>
+                  <th className="p-3 text-right" scope="col">
+                    {copy('Average (₱/kWh)', 'Average (₱/kWh)')}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {activeMonthRow.generationBreakdown.rows.map(row => (
+                  <tr
+                    key={row.source + row.shareLabel}
+                    className="border-t border-gray-200"
+                  >
+                    <td className="p-3 font-medium">{row.source}</td>
+                    <td className="p-3">{row.shareLabel}</td>
                     <td className="p-3 text-right">
-                      {latest.generationBreakdown.totalKwh.toLocaleString(
-                        'en-PH'
-                      )}
+                      {row.kwhPurchased.toLocaleString('en-PH')}
                     </td>
                     <td className="p-3 text-right">
-                      {fmtPeso(Number(latest.generationBreakdown.totalCostPhp))}
+                      {fmtPeso(Number(row.totalCostPhp))}
                     </td>
-                    <td className="p-3 text-right">—</td>
+                    <td className="p-3 text-right font-semibold text-primary-800">
+                      ₱{row.averageCostPerKwh}
+                    </td>
                   </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs text-gray-600 mt-2.5">
+                ))}
+                <tr className="border-t-2 border-gray-300 bg-gray-50 font-semibold">
+                  <td className="p-3">{copy('Total', 'Tanan')}</td>
+                  <td className="p-3">100%</td>
+                  <td className="p-3 text-right">
+                    {activeMonthRow.generationBreakdown.totalKwh.toLocaleString(
+                      'en-PH'
+                    )}
+                  </td>
+                  <td className="p-3 text-right">
+                    {fmtPeso(
+                      Number(activeMonthRow.generationBreakdown.totalCostPhp)
+                    )}
+                  </td>
+                  <td className="p-3 text-right">
+                    {activeMonthRow.generationBreakdown.totalAverageCostPerKwh
+                      ? `₱${activeMonthRow.generationBreakdown.totalAverageCostPerKwh}`
+                      : '—'}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-gray-600 mt-2.5">
+            {copy(
+              `Reported as NONE: ${activeMonthRow.generationBreakdown.noneSources.join(', ')}. Other cost adjustments (DAA, NSS, and other billing adjustments): none.`,
+              `Gireport nga WALA (NONE): ${activeMonthRow.generationBreakdown.noneSources.join(', ')}. Ubang kausaban sa gasto (DAA, NSS, ug uban pang billing adjustments): wala.`
+            )}
+          </p>
+          {activeMonthRow.generationBreakdown.note && (
+            <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded px-3 py-1.5 mt-2">
               {copy(
-                `Reported as NONE: ${latest.generationBreakdown.noneSources.join(', ')}. Other cost adjustments (DAA, NSS, and other billing adjustments): none.`,
-                `Gireport nga WALA (NONE): ${latest.generationBreakdown.noneSources.join(', ')}. Ubang kausaban sa gasto (DAA, NSS, ug uban pang billing adjustments): wala.`
+                activeMonthRow.generationBreakdown.note.en,
+                activeMonthRow.generationBreakdown.note.ceb
               )}
             </p>
-          </section>
-        )}
+          )}
+        </section>
+      )}
 
       <p className="my-4 text-sm text-gray-700">
         {copy(
-          'The PROSIELCO posters say 2026 despite the 2025 page address. The separate generation sheets show purchasing costs.',
-          '2026 ang naa sa mga poster sa PROSIELCO bisan 2025 ang naa sa link. Ang laing talaan nagpakita sa gasto sa pagpalit og kuryente.'
+          'PROSIELCO publishes its 2024 monthly posters under 2024 Power Rate (SIPCOR bilateral IPP) and its 2026 monthly posters at the /2025-power-rate/ URL (TPI bilateral IPP); no separate 2025 monthly rate page is published on prosielco.com.',
+          'Gipublikar sa PROSIELCO ang mga poster sa 2024 ubos sa 2024 Power Rate (SIPCOR) ug ang mga poster sa 2026 sa /2025-power-rate/ nga link (TPI); walay bulag nga panid alang sa 2025 sa prosielco.com.'
         )}
       </p>
       <div className="border border-gray-200 rounded-lg">
@@ -623,12 +787,27 @@ export default function Power() {
             ? Math.round(Number(m.rates[rateClass]) * 10000) -
               Math.round(Number(next.rates[rateClass]) * 10000)
             : null;
+          const isSelected = activeMonthRow?.month === m.month;
           return (
             <div
               key={m.month}
-              className="p-4 border-b last:border-0 border-gray-200 grid sm:grid-cols-[1fr_1fr_2fr] gap-2 items-start tabular-nums"
+              className={`p-4 border-b last:border-0 border-gray-200 grid sm:grid-cols-[1fr_1fr_2.2fr] gap-2 items-start tabular-nums ${
+                isSelected ? 'bg-primary-50/40' : ''
+              }`}
             >
-              <strong>{m.month}</strong>
+              <div>
+                <strong>{m.month}</strong>
+                {m.generationBreakdown && (
+                  <p className="text-xs text-gray-600 mt-0.5">
+                    {m.generationBreakdown.rows[0]?.source.replace(
+                      /^\d+\.\s*/,
+                      ''
+                    )}{' '}
+                    · {m.generationBreakdown.totalKwh.toLocaleString('en-PH')}{' '}
+                    kWh
+                  </p>
+                )}
+              </div>
               <div>
                 <b className="text-primary-800">₱{m.rates[rateClass]}</b>
                 {diff !== null && (
@@ -645,8 +824,27 @@ export default function Power() {
                 </a>{' '}
                 ·{' '}
                 <a className={linkStyle} href={m.generationSheet}>
-                  {copy('Generation costs', 'Gasto sa pagpalit')}
+                  {copy('Generation sheet', 'Talaan sa henerasyon')}
                 </a>
+                {m.generationBreakdown && (
+                  <>
+                    {' '}
+                    ·{' '}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedChartMonth(m.month)}
+                      className={`text-xs font-medium underline ${
+                        isSelected
+                          ? 'text-primary-900 font-semibold'
+                          : 'text-primary-700 hover:text-primary-900'
+                      }`}
+                    >
+                      {isSelected
+                        ? copy('Showing breakdown', 'Gipakita sa taas')
+                        : copy('Inspect breakdown', 'Tan-awa ang detalye')}
+                    </button>
+                  </>
+                )}
                 <Report
                   record={
                     'PROSIELCO ' + m.month + ' · ' + power.classes[rateClass]
