@@ -83,3 +83,5 @@
 - [Privacy](/privacy)
 - [Accessibility](/accessibility)
 - [Source code and corrections](https://github.com/BetterSiquijor/BetterSiquijor)
+- [Facebook page](https://facebook.com/bettersiquijor)
+- [Discord server](https://discord.gg/bYBgkgdCVB)

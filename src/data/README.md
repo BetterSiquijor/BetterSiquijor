@@ -1,6 +1,6 @@
 # Navigation and guides
 
-[Navigation](navigation.ts) defines the main links, record shortcuts and footer groups. [Routes](routes.ts) lists standalone pages and facility tabs. [Community tools](community.json) supplies titles, descriptions and paths in English and Bisaya.
+[Navigation](navigation.ts) defines the main links, record shortcuts, social links and footer groups. [Routes](routes.ts) lists standalone pages and facility tabs. [Community tools](community.json) supplies titles, descriptions and paths in English and Bisaya.
 
 ## Add a guide
 

@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { footerNavigation } from '../../data/navigation';
+import { footerNavigation, socialLinks } from '../../data/navigation';
 import { useLanguage } from '../../hooks/useLanguage';
 
 export default function Footer() {
@@ -29,20 +29,21 @@ export default function Footer() {
               {t('site_description')}
             </p>
             <div className="mt-4 flex flex-wrap gap-4 font-medium text-white">
-              <a
-                href="https://facebook.com/bettersiquijor"
-                className="hover:underline"
-              >
-                Facebook
-              </a>
-              <a
-                href="https://github.com/BetterSiquijor/BetterSiquijor"
-                className="hover:underline"
-              >
-                GitHub
-              </a>
+              {socialLinks.map(link => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  {link.label}
+                </a>
+              ))}
               <a
                 href="https://bettergov.ph/join-us"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:underline"
               >
                 {copy('Join us', 'Apil kanamo')}

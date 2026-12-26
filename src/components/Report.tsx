@@ -148,6 +148,14 @@ export default function Report({
           >
             {copy('Send via Facebook', 'Ipadala sa Facebook')} ↗
           </a>
+          <a
+            className="text-xs text-primary-700 underline"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://discord.gg/bYBgkgdCVB"
+          >
+            {copy('Send via Discord', 'Ipadala sa Discord')} ↗
+          </a>
         </div>
       </div>
 

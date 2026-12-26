@@ -12,7 +12,7 @@
 
 **Siquijodnons can contribute without writing code.** We especially need current fare tables, market hours, ferry and power notices, scholarship announcements, municipal ordinances and dated lists of barangay officials.
 
-[Open a GitHub issue](https://github.com/BetterSiquijor/BetterSiquijor/issues/new) or [send BetterSiquijor a Facebook DM](https://facebook.com/bettersiquijor). Please include the following details.
+[Open a GitHub issue](https://github.com/BetterSiquijor/BetterSiquijor/issues/new), [join the official Discord server](https://discord.gg/bYBgkgdCVB) or [send BetterSiquijor a Facebook DM](https://facebook.com/bettersiquijor). Please include the following details.
 
 1. The page link and the municipality or barangay, if relevant.
 2. What is missing or outdated and what should change.

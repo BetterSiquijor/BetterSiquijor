@@ -36,6 +36,15 @@ export const mainNavigation: NavLink[] = [
   { label: 'Island Map', href: paths.map },
 ];
 
+export const socialLinks = [
+  { label: 'Facebook', href: 'https://facebook.com/bettersiquijor' },
+  { label: 'Discord', href: 'https://discord.gg/bYBgkgdCVB' },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/BetterSiquijor/BetterSiquijor',
+  },
+] as const;
+
 export const footerNavigation = [
   {
     title: 'Explore',
