@@ -1,0 +1,720 @@
+{
+  "metadata": {
+    "sourceId": "sq-prosielco-fb-history-2023-2026",
+    "publisher": "PROSIELCO (Province of Siquijor Electric Cooperative, Inc.)",
+    "sourceUrl": "https://www.facebook.com/prosielco.official",
+    "reviewedAt": "2026-12-26",
+    "scrapedTotalPosts": 999,
+    "includedRecords": 855,
+    "excludedEmptyOrLinks": 46,
+    "excludedNonOperational": 86,
+    "deduplicatedSameDayReposts": 12,
+    "dateRange": {
+      "start": "2023-12-06",
+      "end": "2026-12-22"
+    },
+    "timezone": "+08:00"
+  },
+  "totals": {
+    "total": 855,
+    "outages": 763,
+    "scheduled": 256,
+    "supply": 223,
+    "unscheduled": 218,
+    "emergency": 66,
+    "billing": 43,
+    "office": 16,
+    "milestone": 33,
+    "imageOnly": 69
+  },
+  "byYear": [
+    {
+      "year": "2026",
+      "total": 233,
+      "outages": 188,
+      "scheduled": 122,
+      "supply": 10,
+      "unscheduled": 29,
+      "emergency": 27,
+      "billing": 24,
+      "office": 8,
+      "milestone": 13
+    },
+    {
+      "year": "2025",
+      "total": 372,
+      "outages": 347,
+      "scheduled": 63,
+      "supply": 160,
+      "unscheduled": 96,
+      "emergency": 28,
+      "billing": 10,
+      "office": 4,
+      "milestone": 11
+    },
+    {
+      "year": "2024",
+      "total": 243,
+      "outages": 221,
+      "scheduled": 67,
+      "supply": 52,
+      "unscheduled": 91,
+      "emergency": 11,
+      "billing": 9,
+      "office": 4,
+      "milestone": 9
+    },
+    {
+      "year": "2023",
+      "total": 7,
+      "outages": 7,
+      "scheduled": 4,
+      "supply": 1,
+      "unscheduled": 2,
+      "emergency": 0,
+      "billing": 0,
+      "office": 0,
+      "milestone": 0
+    }
+  ],
+  "byMonth": [
+    {
+      "month": "2023-12",
+      "total": 7,
+      "outages": 7,
+      "scheduled": 4,
+      "supply": 1,
+      "unscheduled": 2,
+      "emergency": 0,
+      "billing": 0,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2024-01",
+      "total": 24,
+      "outages": 20,
+      "scheduled": 9,
+      "supply": 0,
+      "unscheduled": 6,
+      "emergency": 5,
+      "billing": 1,
+      "office": 0,
+      "milestone": 3
+    },
+    {
+      "month": "2024-02",
+      "total": 10,
+      "outages": 8,
+      "scheduled": 5,
+      "supply": 0,
+      "unscheduled": 2,
+      "emergency": 1,
+      "billing": 1,
+      "office": 1,
+      "milestone": 0
+    },
+    {
+      "month": "2024-03",
+      "total": 14,
+      "outages": 11,
+      "scheduled": 6,
+      "supply": 0,
+      "unscheduled": 4,
+      "emergency": 1,
+      "billing": 2,
+      "office": 1,
+      "milestone": 0
+    },
+    {
+      "month": "2024-04",
+      "total": 31,
+      "outages": 30,
+      "scheduled": 6,
+      "supply": 11,
+      "unscheduled": 12,
+      "emergency": 1,
+      "billing": 0,
+      "office": 0,
+      "milestone": 1
+    },
+    {
+      "month": "2024-05",
+      "total": 26,
+      "outages": 23,
+      "scheduled": 3,
+      "supply": 9,
+      "unscheduled": 10,
+      "emergency": 1,
+      "billing": 2,
+      "office": 0,
+      "milestone": 1
+    },
+    {
+      "month": "2024-06",
+      "total": 22,
+      "outages": 21,
+      "scheduled": 4,
+      "supply": 2,
+      "unscheduled": 14,
+      "emergency": 1,
+      "billing": 1,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2024-07",
+      "total": 17,
+      "outages": 14,
+      "scheduled": 5,
+      "supply": 4,
+      "unscheduled": 4,
+      "emergency": 1,
+      "billing": 0,
+      "office": 0,
+      "milestone": 3
+    },
+    {
+      "month": "2024-08",
+      "total": 21,
+      "outages": 20,
+      "scheduled": 4,
+      "supply": 7,
+      "unscheduled": 9,
+      "emergency": 0,
+      "billing": 0,
+      "office": 0,
+      "milestone": 1
+    },
+    {
+      "month": "2024-09",
+      "total": 24,
+      "outages": 23,
+      "scheduled": 5,
+      "supply": 8,
+      "unscheduled": 10,
+      "emergency": 0,
+      "billing": 0,
+      "office": 1,
+      "milestone": 0
+    },
+    {
+      "month": "2024-10",
+      "total": 17,
+      "outages": 16,
+      "scheduled": 4,
+      "supply": 5,
+      "unscheduled": 7,
+      "emergency": 0,
+      "billing": 1,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2024-11",
+      "total": 22,
+      "outages": 21,
+      "scheduled": 10,
+      "supply": 2,
+      "unscheduled": 9,
+      "emergency": 0,
+      "billing": 1,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2024-12",
+      "total": 15,
+      "outages": 14,
+      "scheduled": 6,
+      "supply": 4,
+      "unscheduled": 4,
+      "emergency": 0,
+      "billing": 0,
+      "office": 1,
+      "milestone": 0
+    },
+    {
+      "month": "2025-01",
+      "total": 17,
+      "outages": 14,
+      "scheduled": 7,
+      "supply": 5,
+      "unscheduled": 1,
+      "emergency": 1,
+      "billing": 1,
+      "office": 1,
+      "milestone": 1
+    },
+    {
+      "month": "2025-02",
+      "total": 24,
+      "outages": 23,
+      "scheduled": 10,
+      "supply": 8,
+      "unscheduled": 3,
+      "emergency": 2,
+      "billing": 1,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2025-03",
+      "total": 18,
+      "outages": 18,
+      "scheduled": 5,
+      "supply": 5,
+      "unscheduled": 6,
+      "emergency": 2,
+      "billing": 0,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2025-04",
+      "total": 36,
+      "outages": 35,
+      "scheduled": 3,
+      "supply": 26,
+      "unscheduled": 4,
+      "emergency": 2,
+      "billing": 0,
+      "office": 1,
+      "milestone": 0
+    },
+    {
+      "month": "2025-05",
+      "total": 42,
+      "outages": 40,
+      "scheduled": 3,
+      "supply": 30,
+      "unscheduled": 6,
+      "emergency": 1,
+      "billing": 1,
+      "office": 1,
+      "milestone": 0
+    },
+    {
+      "month": "2025-06",
+      "total": 45,
+      "outages": 44,
+      "scheduled": 1,
+      "supply": 32,
+      "unscheduled": 9,
+      "emergency": 2,
+      "billing": 0,
+      "office": 0,
+      "milestone": 1
+    },
+    {
+      "month": "2025-07",
+      "total": 61,
+      "outages": 55,
+      "scheduled": 6,
+      "supply": 30,
+      "unscheduled": 13,
+      "emergency": 6,
+      "billing": 0,
+      "office": 0,
+      "milestone": 6
+    },
+    {
+      "month": "2025-08",
+      "total": 38,
+      "outages": 37,
+      "scheduled": 1,
+      "supply": 15,
+      "unscheduled": 16,
+      "emergency": 5,
+      "billing": 1,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2025-09",
+      "total": 19,
+      "outages": 18,
+      "scheduled": 8,
+      "supply": 0,
+      "unscheduled": 10,
+      "emergency": 0,
+      "billing": 0,
+      "office": 0,
+      "milestone": 1
+    },
+    {
+      "month": "2025-10",
+      "total": 32,
+      "outages": 25,
+      "scheduled": 9,
+      "supply": 1,
+      "unscheduled": 13,
+      "emergency": 2,
+      "billing": 4,
+      "office": 1,
+      "milestone": 2
+    },
+    {
+      "month": "2025-11",
+      "total": 22,
+      "outages": 21,
+      "scheduled": 2,
+      "supply": 7,
+      "unscheduled": 7,
+      "emergency": 5,
+      "billing": 1,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2025-12",
+      "total": 18,
+      "outages": 17,
+      "scheduled": 8,
+      "supply": 1,
+      "unscheduled": 8,
+      "emergency": 0,
+      "billing": 1,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2026-01",
+      "total": 19,
+      "outages": 19,
+      "scheduled": 16,
+      "supply": 0,
+      "unscheduled": 2,
+      "emergency": 1,
+      "billing": 0,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2026-02",
+      "total": 23,
+      "outages": 21,
+      "scheduled": 9,
+      "supply": 9,
+      "unscheduled": 3,
+      "emergency": 0,
+      "billing": 1,
+      "office": 1,
+      "milestone": 0
+    },
+    {
+      "month": "2026-03",
+      "total": 24,
+      "outages": 18,
+      "scheduled": 9,
+      "supply": 1,
+      "unscheduled": 4,
+      "emergency": 4,
+      "billing": 3,
+      "office": 1,
+      "milestone": 2
+    },
+    {
+      "month": "2026-04",
+      "total": 23,
+      "outages": 18,
+      "scheduled": 10,
+      "supply": 0,
+      "unscheduled": 4,
+      "emergency": 4,
+      "billing": 2,
+      "office": 2,
+      "milestone": 1
+    },
+    {
+      "month": "2026-05",
+      "total": 16,
+      "outages": 14,
+      "scheduled": 7,
+      "supply": 0,
+      "unscheduled": 4,
+      "emergency": 3,
+      "billing": 1,
+      "office": 0,
+      "milestone": 1
+    },
+    {
+      "month": "2026-06",
+      "total": 14,
+      "outages": 12,
+      "scheduled": 8,
+      "supply": 0,
+      "unscheduled": 1,
+      "emergency": 3,
+      "billing": 1,
+      "office": 0,
+      "milestone": 1
+    },
+    {
+      "month": "2026-07",
+      "total": 26,
+      "outages": 23,
+      "scheduled": 16,
+      "supply": 0,
+      "unscheduled": 5,
+      "emergency": 2,
+      "billing": 1,
+      "office": 0,
+      "milestone": 2
+    },
+    {
+      "month": "2026-08",
+      "total": 22,
+      "outages": 14,
+      "scheduled": 7,
+      "supply": 0,
+      "unscheduled": 4,
+      "emergency": 3,
+      "billing": 5,
+      "office": 1,
+      "milestone": 2
+    },
+    {
+      "month": "2026-09",
+      "total": 16,
+      "outages": 11,
+      "scheduled": 10,
+      "supply": 0,
+      "unscheduled": 1,
+      "emergency": 0,
+      "billing": 2,
+      "office": 1,
+      "milestone": 2
+    },
+    {
+      "month": "2026-10",
+      "total": 22,
+      "outages": 18,
+      "scheduled": 14,
+      "supply": 0,
+      "unscheduled": 1,
+      "emergency": 3,
+      "billing": 3,
+      "office": 1,
+      "milestone": 0
+    },
+    {
+      "month": "2026-11",
+      "total": 16,
+      "outages": 12,
+      "scheduled": 9,
+      "supply": 0,
+      "unscheduled": 0,
+      "emergency": 3,
+      "billing": 4,
+      "office": 0,
+      "milestone": 0
+    },
+    {
+      "month": "2026-12",
+      "total": 12,
+      "outages": 8,
+      "scheduled": 7,
+      "supply": 0,
+      "unscheduled": 0,
+      "emergency": 1,
+      "billing": 1,
+      "office": 1,
+      "milestone": 2
+    }
+  ],
+  "byTown": [
+    {
+      "town": "Siquijor",
+      "total": 433,
+      "outages": 413,
+      "scheduled": 76,
+      "supply": 159,
+      "unscheduled": 145,
+      "emergency": 33,
+      "billing": 3,
+      "office": 3,
+      "milestone": 14
+    },
+    {
+      "town": "San Juan",
+      "total": 366,
+      "outages": 353,
+      "scheduled": 61,
+      "supply": 143,
+      "unscheduled": 127,
+      "emergency": 22,
+      "billing": 3,
+      "office": 2,
+      "milestone": 8
+    },
+    {
+      "town": "Maria",
+      "total": 323,
+      "outages": 311,
+      "scheduled": 53,
+      "supply": 114,
+      "unscheduled": 125,
+      "emergency": 19,
+      "billing": 3,
+      "office": 2,
+      "milestone": 7
+    },
+    {
+      "town": "Larena",
+      "total": 300,
+      "outages": 280,
+      "scheduled": 39,
+      "supply": 108,
+      "unscheduled": 114,
+      "emergency": 19,
+      "billing": 9,
+      "office": 3,
+      "milestone": 8
+    },
+    {
+      "town": "Enrique Villanueva",
+      "total": 247,
+      "outages": 239,
+      "scheduled": 27,
+      "supply": 102,
+      "unscheduled": 95,
+      "emergency": 15,
+      "billing": 3,
+      "office": 1,
+      "milestone": 4
+    },
+    {
+      "town": "Lazi",
+      "total": 247,
+      "outages": 235,
+      "scheduled": 56,
+      "supply": 92,
+      "unscheduled": 66,
+      "emergency": 21,
+      "billing": 3,
+      "office": 1,
+      "milestone": 8
+    }
+  ],
+  "byFeeder": [
+    {
+      "feeder": "Feeder 2",
+      "count": 253
+    },
+    {
+      "feeder": "Feeder 4",
+      "count": 177
+    },
+    {
+      "feeder": "Feeder 1",
+      "count": 169
+    },
+    {
+      "feeder": "Feeder 3",
+      "count": 157
+    },
+    {
+      "feeder": "Feeder 6",
+      "count": 1
+    }
+  ],
+  "bySubstation": [
+    {
+      "substation": "Candanay Substation",
+      "count": 343
+    },
+    {
+      "substation": "Tignao / Lazi Substation",
+      "count": 198
+    }
+  ],
+  "byProvider": [
+    {
+      "provider": "SIPCOR",
+      "count": 240
+    },
+    {
+      "provider": "Total Power, Inc. (TPI)",
+      "count": 109
+    },
+    {
+      "provider": "NEA / PALECO",
+      "count": 9
+    },
+    {
+      "provider": "Isla Dilaab / Vivant Energy",
+      "count": 5
+    }
+  ],
+  "milestones": [
+    {
+      "month": "2024-04",
+      "date": "2024-04-25",
+      "en": "SIPCOR Phinma Unit #5 maintenance caused peak-hour overcapacity load shedding.",
+      "ceb": "Nagpahinabo og peak-hour load shedding ang maintenance sa SIPCOR Unit #5."
+    },
+    {
+      "month": "2025-06",
+      "date": "2025-06-15",
+      "en": "NEA/PALECO 2-MW generator & SIPCOR 1-MW unit arrived; NEA cleared the 11-MW CSP.",
+      "ceb": "Niabot ang 2-MW generator sa NEA/PALECO ug 1-MW sa SIPCOR; giaprobahan sa NEA ang 11-MW CSP."
+    },
+    {
+      "month": "2025-07",
+      "date": "2025-07-31",
+      "en": "Peak of the 2025 Siquijor power crisis (55 outage & supply advisories in one month).",
+      "ceb": "Kinapungkayan sa krisis sa kuryente sa 2025 (55 ka pahibalo sa brownout sa usa ka bulan)."
+    },
+    {
+      "month": "2025-09",
+      "date": "2025-09-05",
+      "en": "Switch-on of Total Power, Inc.’s 17.8-MW diesel plant; supply shortages dropped sharply.",
+      "ceb": "Gi-switch on ang 17.8-MW nga planta sa Total Power, Inc. (TPI); mikunhod dayon ang load shedding."
+    },
+    {
+      "month": "2026-02",
+      "date": "2026-02-04",
+      "en": "4-day coastal fuel shipping disruption caused temporary TPI load shedding until 9 tankers arrived Feb 7.",
+      "ceb": "4 ka adlaw nga kakulang sa fuel tungod sa kanseladong barko; miabot ang 9 ka tanker niadtong Peb 7."
+    },
+    {
+      "month": "2026-12",
+      "date": "2026-12-14",
+      "en": "Groundbreaking of Isla Dilaab / Vivant Energy 20.51-MW baseload plant (Brgy. Bogo, Maria) & 13 NEA-EC awards.",
+      "ceb": "Groundbreaking sa 20.51-MW nga planta sa Isla Dilaab / Vivant (Brgy. Bogo, Maria) ug 13 ka pasidungog sa NEA."
+    }
+  ],
+  "gcashWindows": [
+    {
+      "municipality": "Siquijor",
+      "windowEn": "1st – 11th",
+      "windowCeb": "1 – 11"
+    },
+    {
+      "municipality": "San Juan",
+      "windowEn": "4th – 13th",
+      "windowCeb": "4 – 13"
+    },
+    {
+      "municipality": "Lazi",
+      "windowEn": "5th – 15th",
+      "windowCeb": "5 – 15"
+    },
+    {
+      "municipality": "Maria",
+      "windowEn": "6th – 17th",
+      "windowCeb": "6 – 17"
+    },
+    {
+      "municipality": "Enrique Villanueva",
+      "windowEn": "7th – 18th",
+      "windowCeb": "7 – 18"
+    },
+    {
+      "municipality": "Larena",
+      "windowEn": "8th – 20th",
+      "windowCeb": "8 – 20"
+    }
+  ]
+}

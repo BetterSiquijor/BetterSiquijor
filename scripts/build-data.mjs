@@ -9,6 +9,7 @@ import { writeEducationOsm } from './lib/education-osm.mjs';
 import { writeWaterwaysOsm } from './lib/waterways-osm.mjs';
 import { writeNoahHazards } from './lib/noah-hazards.mjs';
 import { writeUpdates } from './lib/updates.mjs';
+import { writeProsielcoHistory } from './lib/prosielco-history.mjs';
 import { salaryCsv } from './lib/salaries.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -22,6 +23,7 @@ await writeHotlineDirectory();
 writeEducationOsm();
 writeWaterwaysOsm();
 await writeNoahHazards();
+await writeProsielcoHistory();
 writeCommunity();
 await writeUpdates();
 

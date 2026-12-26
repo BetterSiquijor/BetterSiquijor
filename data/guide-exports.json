@@ -197,12 +197,13 @@
         {
           "path": "content/services/citizen-services/utilities.md",
           "title": "Electricity and water utilities",
-          "scope": "Provincial electric cooperative (PROSIELCO) and Metro Siquijor Water District contacts, plus link to the 20.51-MW Isla Dilaab baseload power plant project in Maria",
-          "reviewed": "2026-12-25",
+          "scope": "PROSIELCO verified hotlines, GCash municipal payment windows, Lifeline and Senior Citizen discounts, SAGR/TCGR subsidy rules, Isla Dilaab power plant link, and Metro Siquijor Water District contacts",
+          "reviewed": "2026-12-26",
           "sources": [
             "prosielco-contact",
             "prosielco-profile",
             "prosielco-advisories-2026-12",
+            "prosielco-facebook-history-2023-2026",
             "siquijor-isla-dilaab-2026",
             "lwua-portal",
             "mswd-facebook"

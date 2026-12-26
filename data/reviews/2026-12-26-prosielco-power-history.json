@@ -1,0 +1,28 @@
+{
+  "reviewDate": "2026-12-26",
+  "scope": "Structured 3-year power interruption, load-shedding, restoration, billing/subsidy/payment, office closure, and grid milestone history derived from 999 scraped official PROSIELCO Facebook posts (dataset_prosielco_power_history_scrapped.json from user Google Drive, spanning 6 December 2023 to 26 December 2026).",
+  "checks": [
+    {
+      "sources": ["sq-prosielco-fb-history-2023-2026"],
+      "topic": "Complete 999-post reconciliation and strict operational taxonomy",
+      "result": "Accounted for all 999 scraped posts from https://www.facebook.com/prosielco.official (UTC timestamps converted to Philippine Standard Time +08:00): 855 operational power records retained in data/records/prosielco-history.json (2023: 7, 2024: 243, 2025: 372, 2026: 233), 46 blank or bare share-link posts excluded, 86 non-operational community greetings/prayers/Bible verses/safety promos excluded, and 12 identical same-day reposts deduplicated (855 + 46 + 86 + 12 = 999)."
+    },
+    {
+      "topic": "Category distribution & 2025 crisis vs. 2026 stabilization trend",
+      "result": "Classified the 855 operational records into 7 categories: scheduled (256), supply / load shedding (223), unscheduled / trips & restoration (218), emergency (66), billing / rates / ERC-NPC policy (43), grid & governance milestones (33), and office / holiday collection advisories (16). Supply/load-shedding advisories peaked during the 2025 SIPCOR power crisis (160 posts in 2025, led by 43 in July and 37 in June) and fell 93.8% in 2026 (10 posts, 9 during the Feb 4–7, 2026 coastal fuel delivery disruption) following the 5 September 2025 switch-on of Total Power, Inc.'s 17.8-MW diesel power plant, while scheduled maintenance rose from 63 (2025) to 122 (2026)."
+    },
+    {
+      "topic": "PSA census normalization & Siquijor municipality disambiguation",
+      "result": "Stripped cooperative boilerplate ('Province of Siquijor', 'PROSIELCO', 'Siquijor Island', '<other town>, Siquijor', hashtags) before extracting municipalities so province-wide notices do not falsely tag Municipality of Siquijor. Normalized local PROSIELCO poster spellings to exact PSA census barangay names (Binoongan -> Bino-ongan, Cang Allas -> Cang-allas, Poo -> Po-o, Cangtugbas -> Cantugbas, Lalao -> Lala-o, Can-asagan -> Canasagan, Canghunonog -> Canghunoghunog, Cang-adwang -> Cang-alwang, Pasilhagon -> Pasihagon, Pulangyuta -> Polangyuta) while avoiding ambiguous bare 'Poblacion' town inference."
+    },
+    {
+      "topic": "Verified PROSIELCO hotlines, GCash payment windows, discounts & ERC/NPC subsidy orders",
+      "result": "Verified mobile hotlines 0917-506-8857 (12 official posts across May 2024–Oct 2026) and 0954-465-9055 (6 official posts across Apr–Sep 2025) alongside (035) 543-0196 (6 posts Oct–Dec 2026). Transcribed official GCash municipal payment windows (25 Mar / 26 May 2026), Expanded Lifeline Rate 0–50 kWh 100% discount rules (RA 11552 / ERC Res. 02, s. 2026; 26 Mar & 20 Aug 2026), Senior Citizen 5% discount <=100 kWh (RA 9994; 22 Oct 2025), NPC Advisory 2026-09 Commercial/Industrial Year 2 SAGR ₱9.6980/kWh vs Residential ₱8.2582/kWh and June 2026 TCGR ₱42.22/kWh (9 Nov 2026), ERC Case No. 2013-191 RC UC-ME ₱0.3397/kWh (9 Oct 2026), and ERC Nov–Dec 2026 disconnection suspension deadlines (12 Nov & 24 Nov 2026)."
+    }
+  ],
+  "limitations": [
+    "69 of the 855 archived posts are poster-only announcements whose caption only states a header (such as 'NOTICE OF POWER INTERRUPTION' or 'Attention MCOs of ...') while the detailed timetable appeared on the attached Facebook graphic. Those records are explicitly flagged isImageOnly: true with direct links to the original Facebook post; no unstated times or barangays were inferred.",
+    "Post counts reflect PROSIELCO's published Facebook advisories per month rather than metered SAIDI/SAIFI outage-hour telemetry; a single crisis day occasionally generated multiple status or restoration updates, while brief localized trips may not have a dedicated post.",
+    "Per repository provenance rules, the raw 4.5 MB Facebook scrape JSON and expiring fbcdn.net image URLs were not committed to the repository; every archived record preserves its stable https://www.facebook.com/prosielco.official/posts/... permalink."
+  ]
+}

@@ -29,6 +29,51 @@
   ],
   "updates": [
     {
+      "id": "prosielco-power-history-2023-2026",
+      "publishedAt": "2026-12-26",
+      "effectiveDate": "2023-12-06 to 2026-12-22",
+      "category": "Power & Utilities",
+      "urgency": "update",
+      "towns": [
+        "Enrique Villanueva",
+        "Larena",
+        "Lazi",
+        "Maria",
+        "San Juan",
+        "Siquijor"
+      ],
+      "covers": [
+        "power-source:sq-prosielco-fb-history-2023-2026",
+        "guide:content/services/citizen-services/utilities.md"
+      ],
+      "title": "PROSIELCO 3-year power outage archive (2023–2026), GCash payment windows & consumer billing guide added",
+      "cebTitle": "Gidugang ang 3-ka-tuig nga rekord sa brownout sa PROSIELCO (2023–2026), iskedyul sa GCash ug giya sa diskwento",
+      "summary": "Structured 855 operational PROSIELCO power advisories from 999 official Facebook posts (Dec 2023–Dec 2026) with an interactive monthly outage frequency chart, municipality and feeder filters, open JSON/CSV downloads, verified hotlines (0917-506-8857, 0954-465-9055), municipal GCash payment windows, Lifeline 0–50 kWh zero-billing rules, and SAGR/TCGR subsidy details.",
+      "cebSummary": "Gi-organisar ang 855 ka opisyal nga pahibalo sa PROSIELCO gikan sa 999 ka Facebook post (Dis 2023–Dis 2026) uban ang binulan nga tsart sa brownout, pagsala matag lungsod ug feeder, ma-download nga JSON/CSV, opisyal nga hotline (0917-506-8857, 0954-465-9055), iskedyul sa GCash matag lungsod, Lifeline 0–50 kWh nga libre nga kuryente, ug detalye sa SAGR/TCGR subsidy.",
+      "highlights": [
+        {
+          "en": "3-year grid reliability trend: Supply/load-shedding advisories peaked during the 2025 SIPCOR crisis (160 posts in 2025; 43 in July alone) and dropped 93.8% in 2026 (10 posts, 9 during the Feb 2026 coastal fuel shipping disruption) after the Sept 5, 2025 switch-on of Total Power, Inc.’s 17.8-MW plant, while planned line-clearing and grid maintenance doubled to 122 advisories in 2026.",
+          "ceb": "3-ka-tuig nga dagan sa suplay: Misaka ang load-shedding sa krisis sa SIPCOR sa 2025 (160 ka pahibalo; 43 sa Hulyo) ug miubos og 93.8% sa 2026 (10 ka pahibalo, 9 sa Pebrero 2026 tungod sa fuel shipping) human gi-switch on ang 17.8-MW nga planta sa TPI niadtong Sept. 5, 2025, samtang nidoble ang gitakdang maintenance ngadto sa 122 sa 2026."
+        },
+        {
+          "en": "GCash windows & discounts: GCash payments open 5 days after meter reading (Siquijor 1st–11th · San Juan 4th–13th · Lazi 5th–15th · Maria 6th–17th · Enrique Villanueva 7th–18th · Larena 8th–20th; bank transfer anytime). Qualified 4Ps/marginalized homes (0–50 kWh) receive 100% Lifeline zero billing (RA 11552); qualified seniors (≤100 kWh) get 5% off (RA 9994).",
+          "ceb": "Iskedyul sa GCash ug diskwento: Modawat ang GCash 5 ka adlaw human sa reading (Siquijor 1–11 · San Juan 4–13 · Lazi 5–15 · Maria 6–17 · Enrique Villanueva 7–18 · Larena 8–20; bank transfer bisan unsang adlawa). Libre (100% Lifeline discount) ang kwalipikadong 4Ps/kabus (0–50 kWh); 5% diskwento para sa senior citizens (≤100 kWh)."
+        },
+        {
+          "en": "Why Nov 2026 business rates rose: Under NPC Advisory 2026-09 (ERC Case No. 2023-133 RC), Commercial/Industrial Year 2 SAGR moved to ₱9.6980/kWh starting Nov 2026 billing while Residential base SAGR stayed at ₱8.2582/kWh (vs. June 2026 True Cost Generation Rate of ₱42.22/kWh). UC-ME is ₱0.3397/kWh effective Oct 2026 (remitted to PSALM).",
+          "ceb": "Nganong misaka ang rate sa negosyo sa Nob 2026: Ubos sa NPC Advisory 2026-09, nahimong ₱9.6980/kWh ang Year 2 SAGR sa Commercial/Industrial samtang nagpabilin sa ₱8.2582/kWh ang Residential (itandi sa ₱42.22/kWh nga True Cost Generation Rate sa Hunyo 2026). Ang UC-ME kay ₱0.3397/kWh sugod Okt 2026 (diretso sa PSALM)."
+        }
+      ],
+      "to": "/services/citizen-services/brownouts#power-history",
+      "ctaEn": "Explore 3-year power history",
+      "ctaCeb": "Tan-awa ang 3-ka-tuig nga rekord",
+      "secondaryTo": "/services/citizen-services/utilities",
+      "secondaryEn": "GCash windows & hotlines",
+      "secondaryCeb": "Iskedyul sa GCash ug hotline",
+      "sourceName": "PROSIELCO Official Facebook",
+      "sourceUrl": "https://www.facebook.com/prosielco.official"
+    },
+    {
       "id": "prosielco-2024-2026-power-rates-generation-2026-12",
       "publishedAt": "2026-12-26",
       "effectiveDate": "2024-01 to 2026-11",

@@ -45,6 +45,17 @@
       "sourceType": "cooperative"
     },
     {
+      "id": "sq-prosielco-fb-history-2023-2026",
+      "publisher": "PROSIELCO",
+      "title": "Official Facebook Power Advisory & Interruption Archive (2023–2026)",
+      "url": "https://www.facebook.com/prosielco.official",
+      "sourceDate": "2023-12-06 to 2026-12-22",
+      "reviewedAt": "2026-12-26",
+      "coverage": "855 operational power interruption, load-shedding, restoration, billing/SAGR/UC-ME/Lifeline/GCash, holiday closure, and grid milestone advisories structured from 999 official PROSIELCO Facebook posts (Dec 2023–Dec 2026), confirming mobile hotlines 0917-506-8857 and 0954-465-9055 alongside direct per-post Facebook URLs.",
+      "localPage": "/services/citizen-services/brownouts",
+      "sourceType": "cooperative"
+    },
+    {
       "id": "sq-rotation",
       "publisher": "Philippine Information Agency",
       "title": "Siquijor power plant inspection",

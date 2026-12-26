@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-26",
-  "sourceCount": 210,
+  "sourceCount": 211,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1789,6 +1789,21 @@
       "coverage": "PIA NIR-Siquijor feature by Rizalie Calibo (with reports from Cynthia Guillepa) documenting the community-managed Tulapos Marine Sanctuary in Enrique Villanueva (established 1986; turned over to the municipal government in 1990), managed by the 47-member Tulapos Marine Protected Area Association (TUMPAAS) with local tour guides and the barangay council: ~₱500,000 net income in 2026, 25% monthly revenue share each to Enrique Villanueva LGU and Barangay Tulapos, ₱200,000 retained association reserve, >₱10,000 annual member payouts released in July and December, ₱14,000 tour guide shares plus daily trip earnings, Best Managed Association awards at the 54th (₱5,000) and 55th (₱8,000) Adlaw sa Probinsya sa Siquijor, DOLE and Wildlife Conservation Society support, Philippine Fisheries Code of 1998 (15% sanctuary provision), PSA 2025 ocean economy valuation (₱1.08 trillion; 2.46 million workers), and DEPDev / PDP 2023–2028 Blue Economy Act context.",
       "sourceType": "primary-government",
       "localPages": ["/services/tourism/tulapos-marine-sanctuary"],
+      "localDocument": null
+    },
+    {
+      "id": "prosielco-facebook-history-2023-2026",
+      "name": "PROSIELCO — Official Facebook Page Archive (2023–2026 Power Advisories, Hotlines, GCash Windows, Lifeline & SAGR/UC-ME Orders)",
+      "publisher": "Province of Siquijor Electric Cooperative, Inc.",
+      "url": "https://www.facebook.com/prosielco.official",
+      "sourceDate": "2023-12-06 to 2026-12-22",
+      "reviewed": "2026-12-26",
+      "coverage": "855 operational advisories structured from 999 official PROSIELCO Facebook posts (Dec 2023–Dec 2026), confirming mobile hotlines 0917 506 8857 and 0954 465 9055, municipal GCash payment windows (25 Mar / 26 May 2026), Expanded Lifeline Rate 0–50 kWh 100% discount (RA 11552 / ERC Res. 02, s. 2026), Senior Citizen 5% discount <=100 kWh (RA 9994), NPC Advisory 2026-09 SAGR (₱8.2582 residential; ₱9.6980 commercial/industrial vs June 2026 TCGR ₱42.22/kWh), and ERC Case No. 2013-191 RC UC-ME ₱0.3397/kWh.",
+      "sourceType": "cooperative",
+      "localPages": [
+        "/services/citizen-services/utilities",
+        "/services/citizen-services/brownouts"
+      ],
       "localDocument": null
     },
     {

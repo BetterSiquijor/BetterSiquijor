@@ -17,6 +17,7 @@ import {
   inputStyle,
 } from './Controls';
 import Report from '../Report';
+import PowerHistorySection from './PowerHistorySection';
 
 type Notice = {
   id: string;
@@ -182,10 +183,13 @@ export default function Power() {
   function notice(n: Notice) {
     const isEmergency = n.kind === 'emergency';
     const isAdvisory = n.kind === 'advisory';
+    const isBilling = n.kind === 'billing';
+    const isMilestone = n.kind === 'milestone';
+    const isSupply = n.kind === 'supply';
     return (
       <article
         className={`rounded-md border bg-white p-4 ${
-          isEmergency
+          isEmergency || isSupply
             ? 'border-red-300 border-l-4 border-l-red-600'
             : 'border-gray-200'
         }`}
@@ -198,9 +202,24 @@ export default function Power() {
                 {copy('Emergency interruption', 'Emerhensiya nga brownout')}
               </span>
             )}
+            {isSupply && (
+              <span className="rounded bg-red-100 text-red-900 px-2 py-0.5">
+                {copy('Supply / load shedding', 'Suplay / load shedding')}
+              </span>
+            )}
             {n.kind === 'scheduled' && (
               <span className="rounded bg-amber-100 text-amber-900 px-2 py-0.5">
                 {copy('Scheduled interruption', 'Gitakdang brownout')}
+              </span>
+            )}
+            {isBilling && (
+              <span className="rounded bg-emerald-100 text-emerald-900 px-2 py-0.5">
+                {copy('Billing, rates & ERC', 'Bayranan, presyo ug ERC')}
+              </span>
+            )}
+            {isMilestone && (
+              <span className="rounded bg-purple-100 text-purple-900 px-2 py-0.5">
+                {copy('Grid & coop milestone', 'Kalamboan sa grid')}
               </span>
             )}
             {isAdvisory && (
@@ -303,6 +322,15 @@ export default function Power() {
         <Link className={linkStyle} to="/services/citizen-services/utilities">
           {copy('Utility contacts', 'Mga kontak sa tubig ug kuryente')}
         </Link>
+        <a className={linkStyle} href="#billing-guide">
+          {copy('GCash & Lifeline guide ↓', 'Iskedyul sa GCash ug Lifeline ↓')}
+        </a>
+        <a className={linkStyle} href="#power-history">
+          {copy(
+            '3-year outage history ↓',
+            '3-ka-tuig nga rekord sa brownout ↓'
+          )}
+        </a>
       </div>
       <details className="my-5">
         <summary className="cursor-pointer font-medium text-primary-700">
@@ -856,6 +884,7 @@ export default function Power() {
           );
         })}
       </div>
+      <PowerHistorySection selectedTown={town?.name || ''} />
       <Evidence ids={power.sourceIds} />
     </>
   );
