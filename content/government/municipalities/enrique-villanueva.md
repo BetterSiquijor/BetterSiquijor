@@ -47,6 +47,7 @@ The barangay population figures sum to the municipality total. Classifications a
 [Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
 
 - **Paleng-QR Ph Plus:** Enrique Villanueva joined the Province of Siquijor, Lazi, and San Juan in adopting QR Ph digital payments for market vendors, local transport, and businesses — see [Paleng-QR Ph Plus & BSP Piso Caravan in Siquijor](/services/business/paleng-qr-and-piso-caravan).
+- **Marine sanctuaries & community livelihood:** Off Barangay Tulapos, the 47-member Tulapos Marine Protected Area Association (TUMPAAS) co-manages the [Tulapos Marine Sanctuary](/services/tourism/tulapos-marine-sanctuary) with local tour guides and the barangay council, sharing 25% of monthly income with the municipal government and 25% with Barangay Tulapos alongside July and December member payouts; see also the Bitaug Marine Protected Area under [Municipal Ordinance No. 385, s. 2025](/government/transparency/ordinances?town=Enrique%20Villanueva).
 
 ## Source and dates
 

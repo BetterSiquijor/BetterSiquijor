@@ -1,0 +1,19 @@
+{
+  "reviewDate": "2026-12-26",
+  "scope": "Tulapos Marine Sanctuary and Tulapos Marine Protected Area Association (TUMPAAS) community stewardship and twice-yearly revenue-sharing update in Barangay Tulapos, Enrique Villanueva, Siquijor, verified from the user-supplied PIA Siquijor Bisaya post and full PIA NIR-Siquijor article published 3 November 2026, cross-checked with the Siquijor Provincial Tourism Office Marine Tour profile and local OpenStreetMap / DepEd references.",
+  "checks": [
+    {
+      "sources": [
+        "pia-tulapos-marine-sanctuary-2026",
+        "pto-coastal-tour",
+        "pto-about-siquijor"
+      ],
+      "result": "Fetched and verified the full PIA NIR-Siquijor article 'Protected sea area brings twice-yearly income to Siquijor province residents' by Rizalie Calibo (with reports from Cynthia Guillepa, published 3 November 2026 at https://pia.gov.ph/news/visayas/nir/protected-sea-area-brings-twice-yearly-income-to-siquijor-province-residents/) alongside the user-supplied PIA Siquijor Bisaya post. Confirmed all reported governance and financial figures: established in 1986 and turned over to the Municipal Government of Enrique Villanueva in 1990; managed by the 47-member Tulapos Marine Protected Area Association (TUMPAAS) with local tour guides and the barangay council; ~₱500,000 net income in 2026; 25% of monthly income shared with the Municipal Government of Enrique Villanueva and 25% with Barangay Tulapos; ₱200,000 retained in TUMPAAS's account with the excess released every July and December to active members who maintain and clean the reception hut area (more than ₱10,000 per member per year per cashier Shirly U. Anding; resident member Doris Navacilla, 37); ₱14,000 per tour guide on top of daily trip earnings; Best Managed Association awards at the 54th (₱5,000) and 55th (₱8,000) Adlaw sa Probinsya sa Siquijor (both added to savings); support from DOLE and the Wildlife Conservation Society; Philippine Fisheries Code of 1998 (15% coastal sanctuary provision); PSA 2025 ocean economy valuation (₱1.08 trillion; 2.46 million workers); and DEPDev / PDP 2023-2028 Blue Economy Act context. Published content/services/tourism/tulapos-marine-sanctuary.md, updated official-destination-guide.md and enrique-villanueva.md, registered the source and guide export, added a curated bilingual card to Homepage Featured Updates and /updates, added a geo-located pin in update-maps.json, and added Cebuano labels and bilingual search aliases."
+    }
+  ],
+  "limitations": [
+    "Current visitor entrance or environmental fees, snorkeling/freediving equipment rental rates, guide fees per trip, and daily operating hours are not published in the 3 November 2026 PIA report or on the Provincial Tourism Office website (siquijorprovince.com); none were invented and visitors are advised to confirm directly at the Tulapos reception cottage or with the Provincial Tourism Office.",
+    "The PIA article does not cite a specific municipal ordinance number for the 1986 establishment or 1990 turnover of Tulapos Marine Sanctuary, so no unverified ordinance record was invented in data/records/community.json listings.ordinances (Enrique Villanueva's numbered Bitaug MPA Ordinance No. 385, s. 2025 remains cross-linked separately).",
+    "No official offshore sanctuary boundary polygon or hectare coordinates were published in the PIA report; the interactive map pin in data/records/update-maps.json marks the coastal access/staging area along Siquijor Circumferential Road in Brgy. Tulapos via Google Plus Code 6QX57JMR+QFF (9.28444, 123.64117), cross-checked ~490 m NNE of OSM way/718767987 (Enrique Villanueva Central Elementary School, DepEd ID 120658 in Brgy. Tulapos), ~575 m east of OSM node/8064692245 (Tulapos Day Care Center), and ~565 m north of OSM way/717460045 (Enrique Villanueva National High School)."
+  ]
+}

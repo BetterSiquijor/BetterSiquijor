@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-25",
+  "reviewedAt": "2026-12-26",
   "coordinateNotes": {
     "en": "Dumanhog Bridge detour corridors are georeferenced from the official DPWH Siquijor DEO alternate-route advisory map (Project ID 26RJ0018 RE-IB) anchored to OpenStreetMap facilities and Google Plus Codes. Lines are approximate guidance — always follow on-site DPWH/LGU traffic personnel, signs, and barricades.",
     "ceb": "Ang mga ruta sa detour sa Dumanhog Bridge gibase sa opisyal nga mapa sa DPWH Siquijor DEO (Project ID 26RJ0018 RE-IB) ug gipahimutang gamit ang OpenStreetMap ug Google Plus Codes. Giya lamang kini — sunda kanunay ang mga traffic enforcer, karatula, ug barikada sa dalan."
@@ -339,6 +339,48 @@
     ]
   },
   "updateLocations": [
+    {
+      "updateId": "tulapos-marine-sanctuary-tumpaas-2026-12",
+      "guideSlug": "tulapos-marine-sanctuary",
+      "name": "Tulapos Marine Sanctuary (Brgy. Tulapos, Enrique Villanueva)",
+      "cebName": "Tulapos Marine Sanctuary (Brgy. Tulapos, Enrique Villanueva)",
+      "municipality": "Enrique Villanueva",
+      "barangay": "Tulapos",
+      "lat": 9.28444,
+      "lon": 123.64117,
+      "color": "#0f766e",
+      "coordinateSource": "Google Plus Code 6QX57JMR+QFF (Siquijor Circumferential Road, Brgy. Tulapos, Enrique Villanueva; cross-checked ~490 m NNE of OpenStreetMap way/718767987 Enrique Villanueva Central Elementary School and ~575 m east of OSM node/8064692245 Tulapos Day Care Center — marks coastal access/staging area rather than official offshore sanctuary polygon)",
+      "cebCoordinateSource": "Google Plus Code 6QX57JMR+QFF (Siquijor Circumferential Road, Brgy. Tulapos, Enrique Villanueva; gitandi ~490 m amihanan-sidlakan sa OpenStreetMap way/718767987 Enrique Villanueva Central Elementary School ug ~575 m sidlakan sa OSM node/8064692245 Tulapos Day Care Center — marka sa daplin sa baybayon ug dili opisyal nga utlanan sa dagat)",
+      "osmUrl": "https://www.openstreetmap.org/?mlat=9.28444&mlon=123.64117#map=16/9.28444/123.64117",
+      "enPinSummary": "Community-managed marine sanctuary off Brgy. Tulapos run by the 47-member Tulapos Marine Protected Area Association (TUMPAAS) with local tour guides and the barangay council. Reported ~₱500,000 net income in 2026, 25% monthly shares each to Enrique Villanueva LGU and Brgy. Tulapos, and July & December member payouts exceeding ₱10,000/year.",
+      "cebPinSummary": "Santuwaryo sa dagat sa Brgy. Tulapos nga gidumala sa 47 ka miyembro sa Tulapos Marine Protected Area Association (TUMPAAS) kauban ang mga tour guide ug konseho sa barangay. Gibana-banang ₱500,000 net income sa 2026, 25% matag bulan sa munisipyo ug 25% sa barangay, ug kapin ₱10,000/tuig sa matag miyembro matag Hulyo ug Disyembre.",
+      "nearbyReferences": [
+        {
+          "id": "ev-central-es",
+          "name": "Enrique Villanueva Central Elementary School",
+          "cebName": "Enrique Villanueva Central Elementary School",
+          "subtitle": "~490 m south-southwest in Brgy. Tulapos (OSM way/718767987)",
+          "lat": 9.28023,
+          "lon": 123.63984
+        },
+        {
+          "id": "tulapos-day-care",
+          "name": "Tulapos Day Care Center",
+          "cebName": "Tulapos Day Care Center",
+          "subtitle": "~575 m west along coastal road (OSM node/8064692245)",
+          "lat": 9.28526,
+          "lon": 123.636
+        },
+        {
+          "id": "ev-nhs",
+          "name": "Enrique Villanueva National High School",
+          "cebName": "Enrique Villanueva National High School",
+          "subtitle": "~565 m south along Siquijor Circumferential Road (OSM way/717460045)",
+          "lat": 9.27936,
+          "lon": 123.64072
+        }
+      ]
+    },
     {
       "updateId": "st-francis-assisi-parish-mass-schedule-2026-12",
       "guideSlug": "st-francis-of-assisi-parish-mass-schedule",

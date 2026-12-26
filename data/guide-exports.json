@@ -85,7 +85,7 @@
           "path": "content/services/tourism/official-destination-guide.md",
           "title": "Siquijor destination guide",
           "scope": "Verified destinations across all six municipalities, heritage sites, marine sanctuaries, and festivals",
-          "reviewed": "2026-12-25",
+          "reviewed": "2026-12-26",
           "sources": [
             "dot",
             "pto-coastal-tour",
@@ -95,7 +95,8 @@
             "denr-siquijor-forest-reserve",
             "pia-ferry",
             "san-juan-ordinance-2016-15",
-            "st-francis-parish-mass-2026"
+            "st-francis-parish-mass-2026",
+            "pia-tulapos-marine-sanctuary-2026"
           ]
         },
         {
@@ -108,6 +109,17 @@
             "pto-coastal-tour",
             "ncca-lazi-church",
             "osm-st-francis-church"
+          ]
+        },
+        {
+          "path": "content/services/tourism/tulapos-marine-sanctuary.md",
+          "title": "Tulapos Marine Sanctuary & TUMPAAS (Enrique Villanueva)",
+          "scope": "Community-managed marine protected area in Brgy. Tulapos, Enrique Villanueva (47-member TUMPAAS), 2026 revenue-sharing model (July & December member shares, 25% municipal and 25% barangay shares, tour guide payouts), marine biodiversity, and Philippine Fisheries Code context",
+          "reviewed": "2026-12-26",
+          "sources": [
+            "pia-tulapos-marine-sanctuary-2026",
+            "pto-coastal-tour",
+            "pto-about-siquijor"
           ]
         },
         {

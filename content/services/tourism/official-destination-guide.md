@@ -46,7 +46,7 @@ Siquijor is part of the **Negros Island Region (NIR)** and is promoted by the De
 
 ### Enrique Villanueva
 
-- **Tulapos Marine Sanctuary and Freediving Site** (Tulapos) — Snorkeling and freediving sanctuary known for giant trevallies, barracudas, blacktip reef sharks, giant clams, and sea turtles. [4]
+- **[Tulapos Marine Sanctuary and Freediving Site](/services/tourism/tulapos-marine-sanctuary)** (Tulapos) — Community-managed snorkeling and freediving sanctuary (established 1986; turned over to Enrique Villanueva LGU in 1990) run by the 47-member Tulapos Marine Protected Area Association (TUMPAAS) with local tour guides and the barangay council, known for giant trevallies, barracudas, blacktip reef sharks, giant clams, and sea turtles. [4, 14]
 - **Holy Mountain of God Trek** (Cangmanki) — Hilltop pilgrimage trek with a 30-foot cross. [5]
 - **Our Lady of Mount Carmel Parish** (Enrique Villanueva) — Town parish, alongside local bakery stops (_Lilibeth’s Pan Bisaya_ and _Elena’s Bakery_). [2]
 
@@ -94,5 +94,6 @@ Entrance fees and current opening hours are not published on official DOT or Pro
 11. [Philippine Information Agency — New Lazi ferry route, 29 October 2026](https://pia.gov.ph/news/new-ferry-route-links-siquijor-bohol-misamis-occidental/), checked 17 November 2026.
 12. [Municipal Government of San Juan — Public Advisory on Capilay Spring Park & Municipal Ordinance No. 2016-15 (Facebook post)](https://www.facebook.com/share/p/18dR987a6i/), ordinance approved 5 August 2016, advisory reviewed 22 December 2026.
 13. [St. Francis of Assisi Parish, Siquijor (Diocese of Dumaguete) — Official Facebook page & supplied _Schedule of Daily Masses_ graphic](https://www.facebook.com/stfrancisofassisiparishsiquijor), undated graphic, reviewed 25 December 2026.
+14. [Philippine Information Agency (PIA NIR-Siquijor) — _Protected sea area brings twice-yearly income to Siquijor province residents_](https://pia.gov.ph/news/visayas/nir/protected-sea-area-brings-twice-yearly-income-to-siquijor-province-residents/), published 3 November 2026, reviewed 26 December 2026.
 
-Source review: **25 December 2026**.
+Source review: **26 December 2026**.
