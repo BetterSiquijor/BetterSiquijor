@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-26",
+  "reviewedAt": "2026-12-27",
   "autoSince": "2026-12-22",
   "autoBaselines": {
     "powerNoticeDate": "2026-12-23",
@@ -28,6 +28,45 @@
     }
   ],
   "updates": [
+    {
+      "id": "lite-ferry-ten-larena-rates-2026-12",
+      "publishedAt": "2026-12-27",
+      "effectiveDate": "2026-11-20",
+      "category": "Transport & Ferries",
+      "urgency": "update",
+      "towns": ["Larena"],
+      "covers": [
+        "ferry-source:sq-lite-larena-2026",
+        "guide:content/services/tourism/ports-and-ferries.md",
+        "guide:content/services/tourism/airport-and-regional-transit.md"
+      ],
+      "title": "Lite Shipping (M/V Lite Ferry Ten) Port of Larena schedule, Christmas Promo fares & rolling cargo rates",
+      "cebTitle": "Iskedyul sa Lite Shipping (M/V Lite Ferry Ten) sa Port of Larena, Christmas Promo plete ug taripa sa rolling cargo",
+      "summary": "Added Port of Larena counter notices for Lite Shipping Corp.’s M/V Lite Ferry Ten (contact 0997-170-2950): Tuesday/Thursday/Sunday sailings to Plaridel, Tagbilaran, and Cebu via Tagbilaran; reduced Christmas Promo passage rates effective 20 November 2026 (Tagbilaran↔Larena ₱470/₱580, Larena↔Plaridel ₱600/₱820, Tagbilaran↔Plaridel ₱1,030/₱1,290); and the 16-category rolling cargo tariff (minimum ₱790, Doc. Stamp included).",
+      "cebSummary": "Gidugang ang mga pahibalo gikan sa counter sa Port of Larena alang sa M/V Lite Ferry Ten sa Lite Shipping Corp. (kontak 0997-170-2950): biyahe matag Martes, Huwebes ug Domingo paingon sa Plaridel, Tagbilaran, ug Cebu via Tagbilaran; gipakunhorang Christmas Promo nga plete sugod Nobiyembre 20, 2026 (Tagbilaran↔Larena ₱470/₱580, Larena↔Plaridel ₱600/₱820, Tagbilaran↔Plaridel ₱1,030/₱1,290); ug ang 16-ka-kategorya nga taripa sa rolling cargo (minimum ₱790, apil ang Doc. Stamp).",
+      "highlights": [
+        {
+          "en": "Larena sailings (Tue, Thu & Sun): Larena → Plaridel ETD 2:00 AM / ETA 7:00 AM · Larena → Tagbilaran ETD 7:00 PM / ETA 11:00 PM · Larena → Cebu via Tagbilaran ETD 7:00 PM / ETA 5:00 AM next day.",
+          "ceb": "Biyahe gikan Larena (Mar, Huw ug Dom): Larena → Plaridel ETD 2:00 AM / ETA 7:00 AM · Larena → Tagbilaran ETD 7:00 PM / ETA 11:00 PM · Larena → Cebu via Tagbilaran ETD 7:00 PM / ETA 5:00 AM sunod adlaw."
+        },
+        {
+          "en": "Christmas Promo passage rates (eff. 20 Nov 2026, vice versa): Tagbilaran ↔ Larena ₱470 Standard / ₱580 Tourist · Larena ↔ Plaridel ₱600 / ₱820 · Tagbilaran ↔ Plaridel ₱1,030 / ₱1,290 (fuel oil price decrease; Cebu passage fares not on promo poster).",
+          "ceb": "Christmas Promo plete (sugod Nob. 20, 2026, ug pabalik): Tagbilaran ↔ Larena ₱470 Standard / ₱580 Tourist · Larena ↔ Plaridel ₱600 / ₱820 · Tagbilaran ↔ Plaridel ₱1,030 / ₱1,290 (tungod sa pag-ubos sa fuel oil; walay plete sa Cebu sa maong poster)."
+        },
+        {
+          "en": "Rolling cargo highlights (as of 20 Nov 2026; min ₱790, w/ Doc. Stamp): Motorcycle ≤399cc ₱1,748–₱2,000 · Multicab/Sedan ₱3,740–₱7,412 · SUV/Pick-up ₱4,184–₱12,008 · 6-Wheeler ₱9,824–₱21,140. Larena contact: 0997-170-2950.",
+          "ceb": "Taripa sa rolling cargo (sukad Nob. 20, 2026; min ₱790, apil Doc. Stamp): Motorsiklo ≤399cc ₱1,748–₱2,000 · Multicab/Sedan ₱3,740–₱7,412 · SUV/Pick-up ₱4,184–₱12,008 · 6-Wheeler ₱9,824–₱21,140. Kontak sa Larena: 0997-170-2950."
+        }
+      ],
+      "to": "/services/tourism/ferries#lite-ferry-ten-rates",
+      "ctaEn": "Check fares & rolling cargo",
+      "ctaCeb": "Tan-awa ang plete ug rolling cargo",
+      "secondaryTo": "/services/tourism/ports-and-ferries",
+      "secondaryEn": "Ports & Sea Travel guide",
+      "secondaryCeb": "Giya sa mga pantalan",
+      "sourceName": "Lite Shipping Corp. (Lite Ferries)",
+      "sourceUrl": "https://liteferries.com.ph/"
+    },
     {
       "id": "prosielco-power-history-2023-2026",
       "publishedAt": "2026-12-26",

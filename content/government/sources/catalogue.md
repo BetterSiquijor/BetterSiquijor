@@ -166,6 +166,7 @@ Find the government and institutional publications behind Siquijor’s service g
 | University of the Philippines Resilience Institute — UP NOAH Center | [UP NOAH Center — Nationwide Operational Assessment of Hazards (UP Resilience Institute)](https://noah.up.edu.ph/) | [View information](/hazards) |
 | Philippine Information Agency | [PIA NIR-Siquijor — Protected sea area brings twice-yearly income to Siquijor province residents (Tulapos Marine Sanctuary / TUMPAAS)](https://pia.gov.ph/news/visayas/nir/protected-sea-area-brings-twice-yearly-income-to-siquijor-province-residents/) | [View information](/services/tourism/tulapos-marine-sanctuary) |
 | Province of Siquijor Electric Cooperative, Inc. | [PROSIELCO — Official Facebook Page Archive (2023–2026 Power Advisories, Hotlines, GCash Windows, Lifeline & SAGR/UC-ME Orders)](https://www.facebook.com/prosielco.official) | [View information](/services/citizen-services/utilities) |
+| Lite Shipping Corp. (Lite Ferries) | [Lite Shipping Corp. (Lite Ferries) — M/V Lite Ferry Ten Port of Larena Schedule, Christmas Promo Passage Rates & Rolling Cargo Tariff](https://liteferries.com.ph/) | [View information](/services/tourism/ports-and-ferries) |
 | Department of Trade and Industry | [BNRS Frequently Asked Questions](https://bnrs.dti.gov.ph/faq) | [View information](/services/business) |
 | Department of Trade and Industry | [BNRS Registration Guide](https://bnrs.dti.gov.ph/resources/registration-guide) | [View information](/services/business) |
 | Board of Investments / Department of Trade and Industry | [2026 Cost of Doing Business, 11 March 2026](https://boi.gov.ph/wp-content/uploads/2026/03/2026-Cost-of-Doing-Business_11March2026.pdf) | [View information](/services/business) |
@@ -235,4 +236,4 @@ Find the government and institutional publications behind Siquijor’s service g
 
 ## Dates and attribution
 
-Catalogue review: **December 26, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.
+Catalogue review: **December 27, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.

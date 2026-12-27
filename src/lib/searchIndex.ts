@@ -572,6 +572,60 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'bill',
   ],
   koryente: ['kuryente', 'prosielco', 'electricity', 'brownout', 'utilities'],
+  lite: [
+    'lite shipping',
+    'lite ferries',
+    'lite ferry ten',
+    'larena',
+    'plaridel',
+    'tagbilaran',
+    'cebu',
+    'rolling cargo',
+    'ferry',
+  ],
+  plaridel: ['larena', 'lite', 'ferry', 'mindanao', 'port', 'rolling cargo'],
+  tagbilaran: ['bohol', 'larena', 'lite', 'ferry', 'port', 'rolling cargo'],
+  cargo: [
+    'rolling cargo',
+    'vehicle',
+    'roro',
+    'lite ferry',
+    'larena',
+    'truck',
+    'motorcycle',
+    'trailer',
+    'ferry',
+  ],
+  kargamento: [
+    'rolling cargo',
+    'cargo',
+    'roro',
+    'lite ferry',
+    'larena',
+    'vehicle',
+    'ferry',
+  ],
+  roro: [
+    'rolling cargo',
+    'ferry',
+    'barko',
+    'lite ferry',
+    'ceres',
+    'larena',
+    'port',
+  ],
+  sakyanan: [
+    'rolling cargo',
+    'vehicle',
+    'multicab',
+    'sedan',
+    'motorcycle',
+    'lto',
+    'ferry',
+    'roro',
+  ],
+  motorsiklo: ['motorcycle', 'bigbike', 'rolling cargo', 'ferry', 'lto'],
+  promo: ['christmas promo', 'passage', 'fare', 'lite ferry', 'larena'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -770,15 +824,62 @@ const communityRecordEntries: SearchEntry[] = (
   }));
 });
 
-const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => ({
-  id: `ferry:${i}:${f.from}-${f.to}-${f.operator}`,
-  url: `/services/tourism/ferries?from=${encodeURIComponent(f.from)}&to=${encodeURIComponent(f.to)}`,
-  title: `${f.from} → ${f.to} · ${f.operator}`,
-  cebTitle: `${f.from} → ${f.to} · ${f.operator}`,
-  description: `Ferry schedule (${f.times.length} listed departure${f.times.length === 1 ? '' : 's'}): ${f.times.join(', ')}`,
-  cebDescription: `Iskedyul sa barko (${f.times.length} ka biyahe): ${f.times.join(', ')}`,
+const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => {
+  const vessel = 'vessel' in f ? f.vessel : undefined;
+  const via = 'via' in f ? f.via : undefined;
+  const altPhone = 'altPhone' in f ? f.altPhone : undefined;
+  return {
+    id: `ferry:${i}:${f.from}-${f.to}-${f.operator}`,
+    url: `/services/tourism/ferries?from=${encodeURIComponent(f.from)}&to=${encodeURIComponent(f.to)}`,
+    title: `${f.from} → ${f.to}${via ? ` (via ${via})` : ''} · ${f.operator}${vessel ? ` (${vessel})` : ''}`,
+    cebTitle: `${f.from} → ${f.to}${via ? ` (agi sa ${via})` : ''} · ${f.operator}${vessel ? ` (${vessel})` : ''}`,
+    description: `Ferry schedule (${f.times.length} listed departure${f.times.length === 1 ? '' : 's'}): ${f.times.join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
+    cebDescription: `Iskedyul sa barko (${f.times.length} ka biyahe): ${f.times.join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
+    type: 'tools' as const,
+    municipality:
+      f.from === 'Larena' || f.to === 'Larena' ? 'Larena' : undefined,
+    content: [
+      'ferry barko port shipping',
+      f.from,
+      f.to,
+      via,
+      f.operator,
+      vessel,
+      f.phone,
+      f.phone?.replace(/\D/g, ''),
+      altPhone,
+      altPhone?.replace(/\D/g, ''),
+      ...f.times,
+    ]
+      .filter(Boolean)
+      .join(' '),
+  };
+});
+
+const rollingCargoEntries: SearchEntry[] = (
+  communityData.rollingCargo || []
+).map(tariff => ({
+  id: `rolling-cargo:${tariff.id}`,
+  url: '/services/tourism/ferries#lite-ferry-ten-rates',
+  title: `${tariff.vessel} — Passage Promo & Rolling Cargo Rates (Port of Larena)`,
+  cebTitle: `${tariff.vessel} — Christmas Promo Plete ug Taripa sa Rolling Cargo (Port of Larena)`,
+  description: `As of ${tariff.asOf} · ${tariff.operator} (${tariff.phone}) · 16 vehicle classes for Larena↔Plaridel, Larena↔Tagbilaran & Larena↔Cebu, plus Tagbilaran–Larena–Plaridel reduced passage fares.`,
+  cebDescription: `Sukad ${tariff.asOf} · ${tariff.operator} (${tariff.phone}) · 16 ka klase sa sakyanan alang sa Larena↔Plaridel, Larena↔Tagbilaran ug Larena↔Cebu, ug gipakunhorang Christmas Promo nga plete.`,
   type: 'tools' as const,
-  content: `ferry barko port shipping ${f.from} ${f.to} ${f.operator} ${f.times.join(' ')}`,
+  municipality: 'Larena',
+  content: [
+    'rolling cargo roro vehicle tariff passage promo christmas promo doc stamp',
+    tariff.operator,
+    tariff.vessel,
+    tariff.phone,
+    tariff.phone.replace(/\D/g, ''),
+    tariff.ppaPhone,
+    tariff.ppaPhone?.replace(/\D/g, ''),
+    'larena plaridel tagbilaran cebu standard class tourist class',
+    ...tariff.rows.flatMap(r => [r.vehicle, r.category]),
+  ]
+    .filter(Boolean)
+    .join(' '),
 }));
 
 const facilityEntries: SearchEntry[] = facilitiesData.facilities.map(f => {
@@ -909,6 +1010,7 @@ export const ALL_SEARCH_ENTRIES: SearchEntry[] = [
   ...hotlineEntries,
   ...facilityEntries,
   ...collegeEntries,
+  ...rollingCargoEntries,
   ...ferryRecordEntries,
   ...communityRecordEntries,
   ...officeEntries,

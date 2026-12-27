@@ -1,0 +1,17 @@
+{
+  "reviewDate": "2026-12-27",
+  "scope": "Lite Shipping Corp. (Lite Ferries) M/V Lite Ferry Ten Port of Larena ticketing counter notices: departure/arrival schedule, Christmas Promo reduced passage rates (effective 20 November 2026), rolling cargo rates (as of 20 November 2026), and Larena contact number 0997-170-2950.",
+  "checks": [
+    {
+      "sources": ["sq-lite-larena-2026", "lite-ferry-ten-larena-2026"],
+      "result": "Transcribed all three user-supplied Port of Larena ticketing counter notices alongside the user-supplied Larena contact number 0997-170-2950 (retained alongside the PPA Port of Larena schedule listing number 0955-978-7238 with source labels). Notice 1 (Christmas Promo passage rate reduction due to fuel oil price decrease, effective 20 November 2026, Tagbilaran–Larena–Plaridel & vice versa): Standard Class ₱470 / Tourist Class ₱580 (Tagbilaran↔Larena), ₱1,030 / ₱1,290 (Tagbilaran↔Plaridel), ₱600 / ₱820 (Larena↔Plaridel). Notice 2 (M/V Lite Ferry Ten schedule from Larena, every Tuesday, Thursday & Sunday): Larena–Plaridel ETD 2:00 AM / ETA 7:00 AM; Larena–Tagbilaran ETD 7:00 PM / ETA 11:00 PM; Larena–Cebu via Tagbilaran ETD 7:00 PM / ETA 5:00 AM (next day). Notice 3 (M/V Lite Ferry Ten Rate for Rolling Cargoes, as of 20 November 2026, Minimum ₱790, All rates with Doc. Stamp): verified all 16 vehicle/cargo rows across LAR/PLAR, LAR/TAGB, and LAR/CEBU by cropping and inspecting the printed tariff table. Cross-checked vessel name (Lite Ferry Ten) and corridor against Lite Ferries' official website (https://liteferries.com.ph/)."
+    }
+  ],
+  "limitations": [
+    "On the printed Rolling Cargo rate sheet, Row 3 ('FB, G. Van, Hi Ace, Urvan, L300 / K2700, Bongo (4w)') splits the LAR/TAGB column into two sub-rows showing ₱6,884 (top) and ₱5,516 (bottom), while LAR/PLAR (₱9,188) and LAR/CEBU (₱12,608) each show a single merged value. Both LAR/TAGB figures are preserved verbatim with an explicit counter-confirmation note rather than dropping either value.",
+    "The Christmas Promo passage rate poster covers only Tagbilaran–Larena, Tagbilaran–Plaridel, and Larena–Plaridel (& vice versa). It does not list Larena–Cebu passenger passage fares, student/senior/PWD/child discounted peso totals, or a promo end date; none of those fields were invented.",
+    "The posted Larena counter schedule lists outbound departures from Port of Larena only (not return departure times from Plaridel, Tagbilaran, or Cebu City); return trips remain documented only from Lite Ferries' dated online schedule (sq-lite) without inventing recurring return timetables.",
+    "Larena contact number 0997-170-2950 (user-supplied) and PPA-listed number 0955-978-7238 have not been call-tested. An internal Google Docs URL printed in the browser footer of the counter printout was intentionally excluded; official operator link https://liteferries.com.ph/ is cited instead.",
+    "Uploaded source photos were transcribed and not archived in the repository."
+  ]
+}

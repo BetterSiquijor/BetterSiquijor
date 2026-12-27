@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-26",
+  "reviewedAt": "2026-12-27",
   "coordinateNotes": {
     "en": "Dumanhog Bridge detour corridors are georeferenced from the official DPWH Siquijor DEO alternate-route advisory map (Project ID 26RJ0018 RE-IB) anchored to OpenStreetMap facilities and Google Plus Codes. Lines are approximate guidance — always follow on-site DPWH/LGU traffic personnel, signs, and barricades.",
     "ceb": "Ang mga ruta sa detour sa Dumanhog Bridge gibase sa opisyal nga mapa sa DPWH Siquijor DEO (Project ID 26RJ0018 RE-IB) ug gipahimutang gamit ang OpenStreetMap ug Google Plus Codes. Giya lamang kini — sunda kanunay ang mga traffic enforcer, karatula, ug barikada sa dalan."
@@ -339,6 +339,32 @@
     ]
   },
   "updateLocations": [
+    {
+      "updateId": "lite-ferry-ten-larena-rates-2026-12",
+      "guideSlug": "ports-and-ferries",
+      "name": "Port of Larena (M/V Lite Ferry Ten Counter)",
+      "cebName": "Pantalan sa Larena (Counter sa M/V Lite Ferry Ten)",
+      "municipality": "Larena",
+      "barangay": "North Poblacion",
+      "lat": 9.25115,
+      "lon": 123.59099,
+      "color": "#0284c7",
+      "coordinateSource": "OpenStreetMap relation/13880288 (Port of Larena, North Poblacion, Larena, Siquijor)",
+      "cebCoordinateSource": "OpenStreetMap relation/13880288 (Pantalan sa Larena, North Poblacion, Larena, Siquijor)",
+      "osmUrl": "https://www.openstreetmap.org/relation/13880288",
+      "enPinSummary": "Lite Shipping Corp. (M/V Lite Ferry Ten) Larena ticketing counter (0997-170-2950): Tue/Thu/Sun departures to Plaridel (2:00 AM), Tagbilaran (7:00 PM), and Cebu via Tagbilaran (7:00 PM), with reduced Tagbilaran–Larena–Plaridel passage promo rates and 16-category rolling cargo tariff effective 20 November 2026.",
+      "cebPinSummary": "Counter sa Lite Shipping Corp. (M/V Lite Ferry Ten) sa Port of Larena (0997-170-2950): biyahe matag Mar/Huw/Dom paingon sa Plaridel (2:00 AM), Tagbilaran (7:00 PM), ug Cebu via Tagbilaran (7:00 PM), uban sa gipakunhorang Christmas Promo nga plete ug 16-ka-kategorya nga taripa sa rolling cargo sugod 20 Nobiyembre 2026.",
+      "nearbyReferences": [
+        {
+          "id": "nfa-nonoc-larena",
+          "name": "NFA Nonoc, Larena",
+          "cebName": "NFA Nonoc, Larena",
+          "subtitle": "~2.0 km southwest along National Road in Brgy. Nonoc",
+          "lat": 9.23984,
+          "lon": 123.57645
+        }
+      ]
+    },
     {
       "updateId": "tulapos-marine-sanctuary-tumpaas-2026-12",
       "guideSlug": "tulapos-marine-sanctuary",

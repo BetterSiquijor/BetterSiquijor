@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { ArrowLeftRight, Calculator, Clock } from 'lucide-react';
+import { ArrowLeftRight, Calculator, Clock, Truck } from 'lucide-react';
 import { useClock } from '../../hooks/useClock';
 import { formatTime } from '../../lib/formatTime';
 import { useFilters } from '../../hooks/useFilters';
 import { Link } from 'react-router';
-import { ferries } from '../../../data/records/community.json';
+import { ferries, rollingCargo } from '../../../data/records/community.json';
 import { useLanguage } from '../../hooks/useLanguage';
 import {
   Select,
@@ -347,6 +347,13 @@ export default function Ferries() {
           )}
         </p>
         <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm">
+          <a className={linkStyle} href="#lite-ferry-ten-rates">
+            {copy(
+              'M/V Lite Ferry Ten rolling cargo & promo fares (Larena)',
+              'Taripa sa rolling cargo ug promo plete sa M/V Lite Ferry Ten (Larena)'
+            )}{' '}
+            ↓
+          </a>
           <Link className={linkStyle} to="/gateways">
             {copy('View ports on the map', 'Mga pantalan sa mapa')} →
           </Link>
@@ -376,6 +383,12 @@ export default function Ferries() {
         {rows.map(f => {
           const dated = f.dates.length > 0;
           const route = f.from + ' → ' + f.to;
+          const via = 'via' in f ? f.via : undefined;
+          const vessel = 'vessel' in f ? f.vessel : undefined;
+          const altPhone = 'altPhone' in f ? f.altPhone : undefined;
+          const eta = 'eta' in f ? f.eta : undefined;
+          const etaNextDay = 'etaNextDay' in f && Boolean(f.etaNextDay);
+          const fareNote = 'fareNote' in f ? f.fareNote : undefined;
           const frequency = dated
             ? date
             : f.days.length
@@ -386,7 +399,7 @@ export default function Ferries() {
             : null;
           return (
             <article
-              key={[route, f.operator, frequency].join('/')}
+              key={[route, via || '', f.operator, frequency].join('/')}
               className="p-5 border border-gray-200 border-t-4 border-t-primary-500 rounded-lg"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
@@ -396,12 +409,17 @@ export default function Ferries() {
                         'Ceres Bus + RoRo · Recurring schedule',
                         'Ceres Bus + RoRo · Regular nga iskedyul'
                       )
-                    : dated
-                      ? copy('Operator listing', 'Iskedyul sa kompanya')
-                      : copy(
-                          'PPA · Recurring reference',
-                          'PPA · Regular nga iskedyul'
-                        )}{' '}
+                    : 'mode' in f && f.mode === 'operator-counter'
+                      ? copy(
+                          'Operator counter · Recurring schedule',
+                          'Ticketing counter · Regular nga iskedyul'
+                        )
+                      : dated
+                        ? copy('Operator listing', 'Iskedyul sa kompanya')
+                        : copy(
+                            'PPA · Recurring reference',
+                            'PPA · Regular nga iskedyul'
+                          )}{' '}
                   · {frequency}
                 </span>
                 {nextTime && (
@@ -415,11 +433,39 @@ export default function Ferries() {
                   </span>
                 )}
               </div>
-              <h2 className="text-xl font-bold">{route}</h2>
-              <p className="mt-1">
-                {f.operator} {f.phone && <Phone phone={f.phone} />}
+              <h2 className="text-xl font-bold">
+                {route}
+                {via && (
+                  <span className="ml-2 text-sm font-medium text-gray-600">
+                    ({copy('via', 'agi sa')} {via})
+                  </span>
+                )}
+              </h2>
+              <p className="mt-1 text-sm text-gray-800 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="font-medium">
+                  {f.operator}
+                  {vessel ? ` · ${vessel}` : ''}
+                </span>
+                {f.phone && (
+                  <span>
+                    {altPhone && (
+                      <span className="text-xs text-gray-600">
+                        {copy('Larena:', 'Larena:')}{' '}
+                      </span>
+                    )}
+                    <Phone phone={f.phone} />
+                  </span>
+                )}
+                {altPhone && (
+                  <span>
+                    <span className="text-xs text-gray-600">
+                      · {copy('PPA listing:', 'Lista sa PPA:')}{' '}
+                    </span>
+                    <Phone phone={altPhone} />
+                  </span>
+                )}
               </p>
-              <ul className="flex flex-wrap gap-2 mt-4">
+              <ul className="flex flex-wrap items-center gap-2 mt-4">
                 {f.times.map(time => {
                   const passed = isToday && timeToMinutes(time) <= minutesNow;
                   const isNext = nextTime === time;
@@ -444,6 +490,12 @@ export default function Ferries() {
                     </li>
                   );
                 })}
+                {eta && (
+                  <li className="text-xs font-medium px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 tabular-nums">
+                    ETA {formatTime(eta)}
+                    {etaNextDay ? copy(' (next day)', ' (sunod adlaw)') : ''}
+                  </li>
+                )}
               </ul>
               {f.operatorTimes && (
                 <p className="text-sm mt-3">
@@ -463,11 +515,16 @@ export default function Ferries() {
                       'Plete sa kompanya · kumpirmaha sa dili pa mobiyahe'
                     )}
                   </h3>
+                  {fareNote && (
+                    <p className="text-xs text-gray-600 mt-0.5">{fareNote}</p>
+                  )}
                   <dl className="mt-2 grid grid-cols-2 gap-2">
                     {Object.entries(f.fares).map(([type, price]) => (
                       <div key={type} className="flex flex-wrap gap-x-2">
                         <dt>{label(type)}</dt>
-                        <dd className="font-medium">₱{price}</dd>
+                        <dd className="font-medium">
+                          ₱{price.toLocaleString('en-PH')}
+                        </dd>
                       </div>
                     ))}
                   </dl>
@@ -482,6 +539,264 @@ export default function Ferries() {
           );
         })}
       </div>
+
+      <RollingCargoSection />
     </>
+  );
+}
+
+function RollingCargoSection() {
+  const { copy, label, bisaya } = useLanguage();
+  const [vehicleQuery, setVehicleQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
+
+  if (!rollingCargo?.length) return null;
+
+  const q = vehicleQuery.trim().toLowerCase();
+
+  return (
+    <section
+      id="lite-ferry-ten-rates"
+      className="mt-10 pt-8 border-t border-gray-200 space-y-6"
+    >
+      {rollingCargo.map(tariff => {
+        const categories = [...new Set(tariff.rows.map(r => r.category))];
+        const filteredRows = tariff.rows.filter(row => {
+          if (selectedCategory && row.category !== selectedCategory) {
+            return false;
+          }
+          if (!q) return true;
+          return `${row.vehicle} ${row.category}`.toLowerCase().includes(q);
+        });
+        const splitRow = tariff.rows.find(
+          r => 'larTagbAlt' in r && r.larTagbAlt
+        );
+
+        return (
+          <div
+            key={tariff.id}
+            className="rounded-xl border border-gray-200 bg-white p-5 sm:p-6 shadow-xs space-y-5"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-primary-700 inline-flex items-center gap-1.5">
+                  <Truck className="w-4 h-4" aria-hidden="true" />
+                  {copy(
+                    'Port of Larena counter tariff · As of 20 November 2026',
+                    'Taripa sa counter sa Port of Larena · Sukad 20 Nobiyembre 2026'
+                  )}
+                </p>
+                <h2 className="text-2xl font-bold text-gray-900 mt-1">
+                  {tariff.vessel} —{' '}
+                  {copy(
+                    'Passage Promo & Rolling Cargo Rates',
+                    'Promo nga Plete ug Taripa sa Rolling Cargo'
+                  )}
+                </h2>
+                <p className="text-sm text-gray-700 mt-1">
+                  {tariff.operator} ·{' '}
+                  {copy('Larena contact:', 'Kontak sa Larena:')}{' '}
+                  <Phone phone={tariff.phone} />
+                  {tariff.ppaPhone && (
+                    <>
+                      {' '}
+                      · {copy('PPA listing:', 'Lista sa PPA:')}{' '}
+                      <Phone phone={tariff.ppaPhone} />
+                    </>
+                  )}
+                </p>
+              </div>
+              <Link
+                className={`${linkStyle} text-sm font-medium`}
+                to="/services/tourism/ports-and-ferries"
+              >
+                {copy(
+                  'Full Ports & Sea Travel guide',
+                  'Kompletong giya sa mga pantalan'
+                )}{' '}
+                →
+              </Link>
+            </div>
+
+            {tariff.passagePromo && (
+              <div className="rounded-lg border border-primary-100 bg-primary-50/60 p-4 space-y-3">
+                <div>
+                  <h3 className="text-base font-bold text-gray-900">
+                    {bisaya
+                      ? tariff.passagePromo.cebTitle
+                      : tariff.passagePromo.title}
+                  </h3>
+                  <p className="text-xs text-gray-700 mt-0.5">
+                    {copy(
+                      'Reduced passenger passage rates on Tagbilaran–Larena–Plaridel & vice versa effective 20 November 2026 due to fuel oil price decrease. Larena–Cebu passenger fares are not listed on this poster; confirm directly with the Larena counter.',
+                      'Gipakunhorang plete sa pasahero sa rutang Tagbilaran–Larena–Plaridel ug pabalik sugod 20 Nobiyembre 2026 tungod sa pag-ubos sa presyo sa fuel oil. Wala malista niini nga poster ang plete sa pasahero paingon sa Cebu; kumpirmaha sa counter sa Larena.'
+                    )}
+                  </p>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-primary-200 text-xs uppercase tracking-wide text-gray-700">
+                        <th className="py-2 pr-4 font-semibold">
+                          {copy('Route (vice versa)', 'Ruta (ug pabalik)')}
+                        </th>
+                        <th className="py-2 px-3 font-semibold text-right">
+                          {label('Standard Class')}
+                        </th>
+                        <th className="py-2 pl-3 font-semibold text-right">
+                          {label('Tourist Class')}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-primary-100 tabular-nums">
+                      {tariff.passagePromo.routes.map(pr => (
+                        <tr key={pr.route}>
+                          <td className="py-2 pr-4 font-medium text-gray-900">
+                            {pr.route}
+                          </td>
+                          <td className="py-2 px-3 text-right font-semibold text-primary-900">
+                            ₱{pr.standard.toLocaleString('en-PH')}
+                          </td>
+                          <td className="py-2 pl-3 text-right font-semibold text-primary-900">
+                            ₱{pr.tourist.toLocaleString('en-PH')}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    {copy(
+                      'Rolling Cargo Rates (Vehicles & Heavy Equipment)',
+                      'Taripa sa Rolling Cargo (Mga Sakyanan ug Ekipo)'
+                    )}
+                  </h3>
+                  <p className="text-xs text-gray-600 mt-0.5">
+                    {copy(
+                      `As of 20 November 2026 · Minimum: ₱${tariff.minimum.toLocaleString('en-PH')} · All rates include Documentary Stamp. Confirm current vehicle measurements and booking slots at the Larena counter.`,
+                      `Sukad 20 Nobiyembre 2026 · Minimum: ₱${tariff.minimum.toLocaleString('en-PH')} · Apil na ang Doc. Stamp sa tanang presyo. Kumpirmaha ang sukod sa sakyanan ug booking sa counter sa Larena.`
+                    )}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="text-xs font-medium text-gray-800 block">
+                  {copy(
+                    'Filter by vehicle type',
+                    'Pangita og klase sa sakyanan'
+                  )}
+                  <input
+                    type="search"
+                    value={vehicleQuery}
+                    onChange={e => setVehicleQuery(e.target.value)}
+                    placeholder={copy(
+                      'e.g. motorcycle, sedan, pickup, bongo, 6 wheeler, trailer…',
+                      'pananglitan: motorcycle, sedan, pickup, bongo, 6 wheeler, trailer…'
+                    )}
+                    className={inputStyle}
+                  />
+                </label>
+                <label className="text-xs font-medium text-gray-800 block">
+                  {copy('Vehicle group', 'Grupo sa sakyanan')}
+                  <select
+                    value={selectedCategory}
+                    onChange={e => setSelectedCategory(e.target.value)}
+                    className={inputStyle}
+                  >
+                    <option value="">
+                      {copy('All vehicle groups', 'Tanang klase sa sakyanan')}
+                    </option>
+                    {categories.map(cat => (
+                      <option key={cat} value={cat}>
+                        {label(cat)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <div className="overflow-x-auto rounded-lg border border-gray-200">
+                <table className="w-full text-sm text-left border-collapse">
+                  <thead className="bg-gray-50 border-b border-gray-200 text-xs uppercase tracking-wide text-gray-700">
+                    <tr>
+                      <th className="py-2.5 px-3 font-semibold">
+                        {copy('Vehicle / Cargo Class', 'Sakyanan / Kargamento')}
+                      </th>
+                      <th className="py-2.5 px-3 font-semibold text-right whitespace-nowrap">
+                        Larena ↔ Plaridel
+                      </th>
+                      <th className="py-2.5 px-3 font-semibold text-right whitespace-nowrap">
+                        Larena ↔ Tagbilaran
+                      </th>
+                      <th className="py-2.5 px-3 font-semibold text-right whitespace-nowrap">
+                        Larena ↔ Cebu
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200 tabular-nums">
+                    {filteredRows.length === 0 ? (
+                      <tr>
+                        <td
+                          colSpan={4}
+                          className="py-4 px-3 text-center text-gray-600"
+                        >
+                          {copy(
+                            'No matching vehicle category. Clear the search filter to view all 16 classes.',
+                            'Walay nitugma nga klase sa sakyanan. Limpyohi ang pagsala aron makita ang tanang 16 ka klase.'
+                          )}
+                        </td>
+                      </tr>
+                    ) : (
+                      filteredRows.map(row => {
+                        const hasAlt = 'larTagbAlt' in row && row.larTagbAlt;
+                        return (
+                          <tr key={row.vehicle} className="hover:bg-gray-50">
+                            <td className="py-2.5 px-3 font-medium text-gray-900">
+                              <div>{row.vehicle}</div>
+                              <div className="text-xs text-gray-500 font-normal">
+                                {label(row.category)}
+                              </div>
+                            </td>
+                            <td className="py-2.5 px-3 text-right font-semibold text-gray-900 whitespace-nowrap">
+                              ₱{row.larPlar.toLocaleString('en-PH')}
+                            </td>
+                            <td className="py-2.5 px-3 text-right font-semibold text-gray-900 whitespace-nowrap">
+                              {hasAlt
+                                ? `₱${row.larTagbAlt.toLocaleString('en-PH')} / ₱${row.larTagb.toLocaleString('en-PH')}*`
+                                : `₱${row.larTagb.toLocaleString('en-PH')}`}
+                            </td>
+                            <td className="py-2.5 px-3 text-right font-semibold text-gray-900 whitespace-nowrap">
+                              ₱{row.larCebu.toLocaleString('en-PH')}
+                            </td>
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
+              {splitRow && 'noteEn' in splitRow && (
+                <p className="text-xs text-gray-600">
+                  * {bisaya ? splitRow.noteCeb : splitRow.noteEn}
+                </p>
+              )}
+            </div>
+
+            <Evidence
+              ids={tariff.sourceIds}
+              record={`${tariff.vessel} · Rolling Cargo & Passage Promo (as of ${tariff.asOf})`}
+            />
+          </div>
+        );
+      })}
+    </section>
   );
 }

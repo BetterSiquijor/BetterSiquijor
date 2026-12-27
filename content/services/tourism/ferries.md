@@ -30,21 +30,23 @@ Larena → Samboan · Maayo · 0965-216-3960 · 4:00 PM · Sun (sq-ppa-lar)
 
 Larena → Tagbilaran · Momovillage · 0906-939-6658 · 1:00 PM · Daily (sq-ppa-lar)
 
-Larena → Plaridel · Lite Shipping · 0955-978-7238 · 2:00 AM · Sun, Tue, Thu (sq-ppa-lar)
+Larena → Plaridel · Lite Shipping (M/V Lite Ferry Ten) · 0997-170-2950 / 0955-978-7238 · 2:00 AM · ETA 7:00 AM · Standard Class ₱600, Tourist Class ₱820 · Sun, Tue, Thu (sq-ppa-lar, sq-lite-larena-2026)
 
-Larena → Tagbilaran · Lite Shipping · 0955-978-7238 · 7:00 PM · Sun, Tue, Thu (sq-ppa-lar)
+Larena → Tagbilaran · Lite Shipping (M/V Lite Ferry Ten) · 0997-170-2950 / 0955-978-7238 · 7:00 PM · ETA 11:00 PM · Standard Class ₱470, Tourist Class ₱580 · Sun, Tue, Thu (sq-ppa-lar, sq-lite-larena-2026)
 
-Cebu City → Larena · Lite Ferries · 1:00 PM · 2026-12-14, 2026-12-16, 2026-12-19, 2026-12-21, 2026-12-23, 2026-12-26 (sq-lite)
+Larena → Cebu City (via Tagbilaran) · Lite Shipping (M/V Lite Ferry Ten) · 0997-170-2950 / 0955-978-7238 · 7:00 PM · ETA 5:00 AM (next day) · Sun, Tue, Thu (sq-lite-larena-2026)
 
-Larena → Cebu City · Lite Ferries · 7:00 PM · 2026-12-13, 2026-12-15, 2026-12-17, 2026-12-20, 2026-12-22, 2026-12-24, 2026-12-27 (sq-lite)
+Cebu City → Larena · Lite Ferries · 0997-170-2950 · 1:00 PM · 2026-12-14, 2026-12-16, 2026-12-19, 2026-12-21, 2026-12-23, 2026-12-26 (sq-lite, sq-lite-larena-2026)
 
-Larena → Plaridel · Lite Ferries · 2:00 AM · 2026-12-13, 2026-12-15, 2026-12-17, 2026-12-20, 2026-12-22, 2026-12-24, 2026-12-27 (sq-lite)
+Larena → Cebu City · Lite Ferries · 0997-170-2950 · 7:00 PM · 2026-12-13, 2026-12-15, 2026-12-17, 2026-12-20, 2026-12-22, 2026-12-24, 2026-12-27 (sq-lite, sq-lite-larena-2026)
 
-Larena → Tagbilaran · Lite Ferries · 7:00 PM · 2026-12-13, 2026-12-15, 2026-12-17, 2026-12-20, 2026-12-22, 2026-12-24, 2026-12-27 (sq-lite)
+Larena → Plaridel · Lite Ferries · 0997-170-2950 · 2:00 AM · Standard Class ₱600, Tourist Class ₱820 · 2026-12-13, 2026-12-15, 2026-12-17, 2026-12-20, 2026-12-22, 2026-12-24, 2026-12-27 (sq-lite, sq-lite-larena-2026)
 
-Plaridel → Larena · Lite Ferries · 11:59 AM · 2026-12-13, 2026-12-15, 2026-12-17, 2026-12-20, 2026-12-22, 2026-12-24, 2026-12-27 (sq-lite)
+Larena → Tagbilaran · Lite Ferries · 0997-170-2950 · 7:00 PM · Standard Class ₱470, Tourist Class ₱580 · 2026-12-13, 2026-12-15, 2026-12-17, 2026-12-20, 2026-12-22, 2026-12-24, 2026-12-27 (sq-lite, sq-lite-larena-2026)
 
-Tagbilaran → Larena · Lite Ferries · 8:00 PM · 2026-12-12, 2026-12-14, 2026-12-16, 2026-12-19, 2026-12-21, 2026-12-23, 2026-12-26 (sq-lite)
+Plaridel → Larena · Lite Ferries · 0997-170-2950 · 11:59 AM · Standard Class ₱600, Tourist Class ₱820 · 2026-12-13, 2026-12-15, 2026-12-17, 2026-12-20, 2026-12-22, 2026-12-24, 2026-12-27 (sq-lite, sq-lite-larena-2026)
+
+Tagbilaran → Larena · Lite Ferries · 0997-170-2950 · 8:00 PM · Standard Class ₱470, Tourist Class ₱580 · 2026-12-12, 2026-12-14, 2026-12-16, 2026-12-19, 2026-12-21, 2026-12-23, 2026-12-26 (sq-lite, sq-lite-larena-2026)
 
 Cebu South Bus Terminal → Siquijor · Ceres Liner (via Super Shuttle) · 7:30 AM · Daily (sq-ceres-cebu)
 
@@ -53,6 +55,46 @@ Cebu South Bus Terminal → Siquijor · Ceres Liner (via Maayo Shipping) · 8:00
 Siquijor → Cebu South Bus Terminal · Ceres Liner (via Super Shuttle) · 8:00 AM · Daily (sq-ceres-cebu)
 
 Siquijor → Cebu South Bus Terminal · Ceres Liner (via Maayo Shipping) · 1:00 PM · Sun, Wed, Fri (sq-ceres-cebu)
+
+M/V Lite Ferry Ten Rolling Cargo & Passage Promo · Lite Shipping Corp. (Lite Ferries) · 0997-170-2950 / 0955-978-7238 · As of 2026-11-20 · Minimum ₱790 · All rates with Doc. Stamp (sq-lite-larena-2026)
+
+Passage promo (eff. 2026-11-20) · Tagbilaran ↔ Larena · Standard Class ₱470 · Tourist Class ₱580
+
+Passage promo (eff. 2026-11-20) · Tagbilaran ↔ Plaridel · Standard Class ₱1030 · Tourist Class ₱1290
+
+Passage promo (eff. 2026-11-20) · Larena ↔ Plaridel · Standard Class ₱600 · Tourist Class ₱820
+
+Rolling cargo · Multicab, Sedan · LAR/PLAR ₱6224 · LAR/TAGB ₱3740 · LAR/CEBU ₱7412
+
+Rolling cargo · SUV, AUV, Wagon, Pick-up · LAR/PLAR ₱6956 · LAR/TAGB ₱4184 · LAR/CEBU ₱12008
+
+Rolling cargo · FB, G. Van, Hi Ace, Urvan, L300 / K2700, Bongo (4w) · LAR/PLAR ₱9188 · LAR/TAGB ₱6884 / ₱5516 · LAR/CEBU ₱12608
+
+Rolling cargo · 4W Com'l Van, Bongo (6W) · LAR/PLAR ₱11468 · LAR/TAGB ₱6884 · LAR/CEBU ₱14768
+
+Rolling cargo · 6 Wheeler · LAR/PLAR ₱16364 · LAR/TAGB ₱9824 · LAR/CEBU ₱21140
+
+Rolling cargo · 8/10 Wheeler · LAR/PLAR ₱20432 · LAR/TAGB ₱12272 · LAR/CEBU ₱27572
+
+Rolling cargo · Heavy Equipment — Small · LAR/PLAR ₱36740 · LAR/TAGB ₱22052 · LAR/CEBU ₱45188
+
+Rolling cargo · Heavy Equipment — Big · LAR/PLAR ₱40808 · LAR/TAGB ₱24488 · LAR/CEBU ₱66152
+
+Rolling cargo · 20 ft Trailer — w/ head · LAR/PLAR ₱20432 · LAR/TAGB ₱12272 · LAR/CEBU ₱30404
+
+Rolling cargo · 20 ft Trailer — w/o head · LAR/PLAR ₱18476 · LAR/TAGB ₱11096 · LAR/CEBU ₱27572
+
+Rolling cargo · 40 ft Trailer — w/ head · LAR/PLAR ₱27572 · LAR/TAGB ₱16544 · LAR/CEBU ₱48500
+
+Rolling cargo · 40 ft Trailer — w/o head · LAR/PLAR ₱24680 · LAR/TAGB ₱14816 · LAR/CEBU ₱44108
+
+Rolling cargo · Motorcycle / Bigbike — 399cc & below · LAR/PLAR ₱1748 · LAR/TAGB ₱1796 · LAR/CEBU ₱2000
+
+Rolling cargo · Motorcycle / Bigbike — 400cc & above · LAR/PLAR ₱4280 · LAR/TAGB ₱2924 · LAR/CEBU ₱4136
+
+Rolling cargo · Motorcycle / Bigbike — w/ sidecar · LAR/PLAR ₱2256 · LAR/TAGB ₱2324 · LAR/CEBU ₱3140
+
+Rolling cargo · Motorcycle / Bigbike — Tribike · LAR/PLAR ₱4448 · LAR/TAGB ₱3044 · LAR/CEBU ₱5168
 
 ## Sources
 
@@ -67,6 +109,8 @@ sq-mon-dgt · [Dumaguete City to Siquijor](https://montenegrolines.com.ph/search
 sq-ocean · [Daily schedule](https://www.oceanjet.net/news-and-updates/oceanjet-daily-schedule) · OceanJet · Undated · Reviewed 2026-12-12
 
 sq-ppa-lar · [Port of Larena departures](https://ppapmo-nos.com/schedules/port-of-larena/) · PPA PMO Negros Oriental / Siquijor · Undated · Reviewed 2026-12-12
+
+sq-lite-larena-2026 · [M/V Lite Ferry Ten Larena schedule, Christmas Promo passage rates & rolling cargo tariff](https://liteferries.com.ph/) · Lite Shipping Corp. (Lite Ferries) · 2026-11-20 · Reviewed 2026-12-27
 
 sq-lite · [Published sailings via Larena](https://liteferries.com.ph/schedule/schedule.php/index) · Lite Ferries · 2026-12-12 to 2026-12-27 · Reviewed 2026-12-12
 

@@ -154,12 +154,13 @@ const portFacilities: SimpleFacility[] = [
     phones: [
       { label: 'PPA PMO-NOS (Dumaguete)', value: '(035) 527-2079' },
       { label: 'PPA PMO-NOS mobile', value: '+63 915 052 1161' },
+      { label: 'Lite Shipping (Larena counter)', value: '0997-170-2950' },
     ],
     details: [
       {
-        label: 'Routes listed by PPA',
+        label: 'Routes listed by PPA & Larena counter',
         value:
-          'RoRo and fastcraft gateway; PPA schedule page lists Plaridel, Tagbilaran, and Samboan.',
+          'RoRo and fastcraft gateway; PPA lists Plaridel, Tagbilaran, and Samboan, and Lite Shipping (M/V Lite Ferry Ten) posts Tue/Thu/Sun sailings to Plaridel, Tagbilaran, and Cebu via Tagbilaran.',
       },
       {
         label: 'Shipping lines listed by PPA',
@@ -167,7 +168,7 @@ const portFacilities: SimpleFacility[] = [
       },
     ],
     sourceLabel:
-      'Philippine Ports Authority — PMO Negros Oriental / Siquijor (checked 18 November 2026)',
+      'PPA PMO-NOS & Lite Shipping Corp. Larena counter (reviewed 27 December 2026)',
     sourceUrl: 'https://ppapmo-nos.com/schedules/port-of-larena/',
   },
   {

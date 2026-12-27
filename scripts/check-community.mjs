@@ -13,7 +13,7 @@ assert.equal(
   '2026-12-13 · 7:00 PM'
 );
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
-const { power, ferries, listings, comparison } = read(
+const { power, ferries, listings, comparison, rollingCargo } = read(
   'data/records/community.json'
 );
 const { municipalities } = read('data/records/census.json');
@@ -130,6 +130,7 @@ for (const trip of ferries) {
       /^([01]\d|2[0-3]):[0-5]\d$/.test(time)
     )
   );
+  if (trip.eta) assert(/^([01]\d|2[0-3]):[0-5]\d$/.test(trip.eta));
   assert(trip.days.every(day => Number.isInteger(day) && day >= 0 && day <= 6));
   assert(trip.dates.every(validDate));
   assert(!trip.dates.length || !trip.days.length);
@@ -137,8 +138,35 @@ for (const trip of ferries) {
   unique(trip.dates);
   unique(trip.times);
   if (trip.fares) {
-    assert(trip.sourceIds.some(id => id.startsWith('sq-mon-')));
+    assert(
+      trip.sourceIds.some(
+        id => id.startsWith('sq-mon-') || id === 'sq-lite-larena-2026'
+      )
+    );
     assert(Object.values(trip.fares).every(n => n > 0));
+  }
+}
+for (const tariff of rollingCargo || []) {
+  assert(
+    tariff.id &&
+      tariff.operator &&
+      tariff.vessel &&
+      validDate(tariff.asOf) &&
+      tariff.minimum > 0 &&
+      tariff.sourceIds.length &&
+      tariff.rows.length
+  );
+  if (tariff.passagePromo) {
+    assert(validDate(tariff.passagePromo.effectiveDate));
+    for (const pr of tariff.passagePromo.routes) {
+      assert(pr.route && pr.standard > 0 && pr.tourist > 0);
+    }
+  }
+  for (const row of tariff.rows) {
+    assert(
+      row.vehicle && row.larPlar > 0 && row.larTagb > 0 && row.larCebu > 0
+    );
+    if (row.larTagbAlt !== undefined) assert(row.larTagbAlt > 0);
   }
 }
 console.log(

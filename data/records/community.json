@@ -1540,31 +1540,63 @@
       "dates": []
     },
     {
-      "sourceIds": ["sq-ppa-lar"],
+      "sourceIds": ["sq-ppa-lar", "sq-lite-larena-2026"],
       "from": "Larena",
       "to": "Plaridel",
       "operator": "Lite Shipping",
-      "phone": "0955-978-7238",
+      "vessel": "M/V Lite Ferry Ten",
+      "phone": "0997-170-2950",
+      "altPhone": "0955-978-7238",
       "times": ["02:00"],
+      "eta": "07:00",
       "days": [0, 2, 4],
-      "dates": []
+      "dates": [],
+      "fares": {
+        "Standard Class": 600,
+        "Tourist Class": 820
+      },
+      "fareNote": "Christmas Promo reduced passage rate (fuel oil price decrease), effective 20 November 2026 (vice versa)."
     },
     {
-      "sourceIds": ["sq-ppa-lar"],
+      "sourceIds": ["sq-ppa-lar", "sq-lite-larena-2026"],
       "from": "Larena",
       "to": "Tagbilaran",
       "operator": "Lite Shipping",
-      "phone": "0955-978-7238",
+      "vessel": "M/V Lite Ferry Ten",
+      "phone": "0997-170-2950",
+      "altPhone": "0955-978-7238",
       "times": ["19:00"],
+      "eta": "23:00",
+      "days": [0, 2, 4],
+      "dates": [],
+      "fares": {
+        "Standard Class": 470,
+        "Tourist Class": 580
+      },
+      "fareNote": "Christmas Promo reduced passage rate (fuel oil price decrease), effective 20 November 2026 (vice versa)."
+    },
+    {
+      "sourceIds": ["sq-lite-larena-2026"],
+      "from": "Larena",
+      "to": "Cebu City",
+      "via": "Tagbilaran",
+      "operator": "Lite Shipping",
+      "vessel": "M/V Lite Ferry Ten",
+      "mode": "operator-counter",
+      "phone": "0997-170-2950",
+      "altPhone": "0955-978-7238",
+      "times": ["19:00"],
+      "eta": "05:00",
+      "etaNextDay": true,
       "days": [0, 2, 4],
       "dates": []
     },
     {
-      "sourceIds": ["sq-lite"],
+      "sourceIds": ["sq-lite", "sq-lite-larena-2026"],
       "from": "Cebu City",
       "to": "Larena",
       "operator": "Lite Ferries",
-      "phone": null,
+      "phone": "0997-170-2950",
       "times": ["13:00"],
       "days": [],
       "dates": [
@@ -1577,11 +1609,11 @@
       ]
     },
     {
-      "sourceIds": ["sq-lite"],
+      "sourceIds": ["sq-lite", "sq-lite-larena-2026"],
       "from": "Larena",
       "to": "Cebu City",
       "operator": "Lite Ferries",
-      "phone": null,
+      "phone": "0997-170-2950",
       "times": ["19:00"],
       "days": [],
       "dates": [
@@ -1595,11 +1627,11 @@
       ]
     },
     {
-      "sourceIds": ["sq-lite"],
+      "sourceIds": ["sq-lite", "sq-lite-larena-2026"],
       "from": "Larena",
       "to": "Plaridel",
       "operator": "Lite Ferries",
-      "phone": null,
+      "phone": "0997-170-2950",
       "times": ["02:00"],
       "days": [],
       "dates": [
@@ -1610,14 +1642,19 @@
         "2026-12-22",
         "2026-12-24",
         "2026-12-27"
-      ]
+      ],
+      "fares": {
+        "Standard Class": 600,
+        "Tourist Class": 820
+      },
+      "fareNote": "Christmas Promo reduced passage rate (fuel oil price decrease), effective 20 November 2026 (vice versa)."
     },
     {
-      "sourceIds": ["sq-lite"],
+      "sourceIds": ["sq-lite", "sq-lite-larena-2026"],
       "from": "Larena",
       "to": "Tagbilaran",
       "operator": "Lite Ferries",
-      "phone": null,
+      "phone": "0997-170-2950",
       "times": ["19:00"],
       "days": [],
       "dates": [
@@ -1628,14 +1665,19 @@
         "2026-12-22",
         "2026-12-24",
         "2026-12-27"
-      ]
+      ],
+      "fares": {
+        "Standard Class": 470,
+        "Tourist Class": 580
+      },
+      "fareNote": "Christmas Promo reduced passage rate (fuel oil price decrease), effective 20 November 2026 (vice versa)."
     },
     {
-      "sourceIds": ["sq-lite"],
+      "sourceIds": ["sq-lite", "sq-lite-larena-2026"],
       "from": "Plaridel",
       "to": "Larena",
       "operator": "Lite Ferries",
-      "phone": null,
+      "phone": "0997-170-2950",
       "times": ["11:59"],
       "days": [],
       "dates": [
@@ -1646,14 +1688,19 @@
         "2026-12-22",
         "2026-12-24",
         "2026-12-27"
-      ]
+      ],
+      "fares": {
+        "Standard Class": 600,
+        "Tourist Class": 820
+      },
+      "fareNote": "Christmas Promo reduced passage rate (fuel oil price decrease), effective 20 November 2026 (vice versa)."
     },
     {
-      "sourceIds": ["sq-lite"],
+      "sourceIds": ["sq-lite", "sq-lite-larena-2026"],
       "from": "Tagbilaran",
       "to": "Larena",
       "operator": "Lite Ferries",
-      "phone": null,
+      "phone": "0997-170-2950",
       "times": ["20:00"],
       "days": [],
       "dates": [
@@ -1664,7 +1711,12 @@
         "2026-12-21",
         "2026-12-23",
         "2026-12-26"
-      ]
+      ],
+      "fares": {
+        "Standard Class": 470,
+        "Tourist Class": 580
+      },
+      "fareNote": "Christmas Promo reduced passage rate (fuel oil price decrease), effective 20 November 2026 (vice versa)."
     },
     {
       "sourceIds": ["sq-ceres-cebu"],
@@ -2565,5 +2617,174 @@
         "disbursement": "85.98%"
       }
     ]
-  }
+  },
+  "rollingCargo": [
+    {
+      "id": "lite-ferry-ten-larena",
+      "operator": "Lite Shipping Corp. (Lite Ferries)",
+      "vessel": "M/V Lite Ferry Ten",
+      "asOf": "2026-11-20",
+      "phone": "0997-170-2950",
+      "ppaPhone": "0955-978-7238",
+      "minimum": 790,
+      "docStampIncluded": true,
+      "sourceIds": ["sq-lite-larena-2026"],
+      "passagePromo": {
+        "effectiveDate": "2026-11-20",
+        "title": "Christmas Promo — Reduced Passage Rates (Fuel Oil Price Decrease)",
+        "cebTitle": "Christmas Promo — Gipakunhorang Plete sa Pasahero (Pag-ubos sa Presyo sa Fuel Oil)",
+        "routes": [
+          {
+            "route": "Tagbilaran ↔ Larena",
+            "standard": 470,
+            "tourist": 580
+          },
+          {
+            "route": "Tagbilaran ↔ Plaridel",
+            "standard": 1030,
+            "tourist": 1290
+          },
+          {
+            "route": "Larena ↔ Plaridel",
+            "standard": 600,
+            "tourist": 820
+          }
+        ]
+      },
+      "corridors": [
+        {
+          "key": "larPlar",
+          "label": "Larena ↔ Plaridel",
+          "code": "LAR/PLAR"
+        },
+        {
+          "key": "larTagb",
+          "label": "Larena ↔ Tagbilaran",
+          "code": "LAR/TAGB"
+        },
+        {
+          "key": "larCebu",
+          "label": "Larena ↔ Cebu",
+          "code": "LAR/CEBU"
+        }
+      ],
+      "rows": [
+        {
+          "vehicle": "Multicab, Sedan",
+          "category": "Light vehicle",
+          "larPlar": 6224,
+          "larTagb": 3740,
+          "larCebu": 7412
+        },
+        {
+          "vehicle": "SUV, AUV, Wagon, Pick-up",
+          "category": "Light vehicle",
+          "larPlar": 6956,
+          "larTagb": 4184,
+          "larCebu": 12008
+        },
+        {
+          "vehicle": "FB, G. Van, Hi Ace, Urvan, L300 / K2700, Bongo (4w)",
+          "category": "Van / Utility",
+          "larPlar": 9188,
+          "larTagb": 5516,
+          "larTagbAlt": 6884,
+          "larCebu": 12608,
+          "noteEn": "Printed Larena rate sheet splits the LAR/TAGB cell into two sub-rows: ₱6,884 (top) and ₱5,516 (bottom). Confirm exact vehicle tier at the ticketing counter.",
+          "noteCeb": "Duha ka numero ang nakasulat sa LAR/TAGB nga selda sa giimprintang talaan: ₱6,884 (ibabaw) ug ₱5,516 (ubos). Kumpirmaha ang eksaktong kategorya sa sakyanan sa ticketing counter."
+        },
+        {
+          "vehicle": "4W Com'l Van, Bongo (6W)",
+          "category": "Commercial truck",
+          "larPlar": 11468,
+          "larTagb": 6884,
+          "larCebu": 14768
+        },
+        {
+          "vehicle": "6 Wheeler",
+          "category": "Commercial truck",
+          "larPlar": 16364,
+          "larTagb": 9824,
+          "larCebu": 21140
+        },
+        {
+          "vehicle": "8/10 Wheeler",
+          "category": "Commercial truck",
+          "larPlar": 20432,
+          "larTagb": 12272,
+          "larCebu": 27572
+        },
+        {
+          "vehicle": "Heavy Equipment — Small",
+          "category": "Heavy equipment",
+          "larPlar": 36740,
+          "larTagb": 22052,
+          "larCebu": 45188
+        },
+        {
+          "vehicle": "Heavy Equipment — Big",
+          "category": "Heavy equipment",
+          "larPlar": 40808,
+          "larTagb": 24488,
+          "larCebu": 66152
+        },
+        {
+          "vehicle": "20 ft Trailer — w/ head",
+          "category": "Trailer",
+          "larPlar": 20432,
+          "larTagb": 12272,
+          "larCebu": 30404
+        },
+        {
+          "vehicle": "20 ft Trailer — w/o head",
+          "category": "Trailer",
+          "larPlar": 18476,
+          "larTagb": 11096,
+          "larCebu": 27572
+        },
+        {
+          "vehicle": "40 ft Trailer — w/ head",
+          "category": "Trailer",
+          "larPlar": 27572,
+          "larTagb": 16544,
+          "larCebu": 48500
+        },
+        {
+          "vehicle": "40 ft Trailer — w/o head",
+          "category": "Trailer",
+          "larPlar": 24680,
+          "larTagb": 14816,
+          "larCebu": 44108
+        },
+        {
+          "vehicle": "Motorcycle / Bigbike — 399cc & below",
+          "category": "Motorcycle / Bigbike",
+          "larPlar": 1748,
+          "larTagb": 1796,
+          "larCebu": 2000
+        },
+        {
+          "vehicle": "Motorcycle / Bigbike — 400cc & above",
+          "category": "Motorcycle / Bigbike",
+          "larPlar": 4280,
+          "larTagb": 2924,
+          "larCebu": 4136
+        },
+        {
+          "vehicle": "Motorcycle / Bigbike — w/ sidecar",
+          "category": "Motorcycle / Bigbike",
+          "larPlar": 2256,
+          "larTagb": 2324,
+          "larCebu": 3140
+        },
+        {
+          "vehicle": "Motorcycle / Bigbike — Tribike",
+          "category": "Motorcycle / Bigbike",
+          "larPlar": 4448,
+          "larTagb": 3044,
+          "larCebu": 5168
+        }
+      ]
+    }
+  ]
 }

@@ -55,6 +55,8 @@ The barangay population figures sum to the municipality total. Classifications a
 
 [Officials and municipal leadership](/government/departments/provincial-officials) · [Office directory](/government/departments/office-directory) · [Service guides](/services). Provincial and municipal transactions have different responsible offices; a provincial contact is not a municipal permit desk.
 
+- **Port of Larena (`M/V Lite Ferry Ten`):** Lite Shipping Corp. posts Tuesday, Thursday & Sunday departures from Port of Larena ([North Poblacion](/barangays?barangay=1806102018)) to Plaridel (2:00 AM), Tagbilaran (7:00 PM), and Cebu via Tagbilaran (7:00 PM), with reduced Tagbilaran–Larena–Plaridel passage promo rates and rolling cargo tariffs effective **20 November 2026** (Larena counter `0997-170-2950`) — see [Ports and sea travel](/services/tourism/ports-and-ferries) or the [Ferry Finder](/services/tourism/ferries?from=Larena).
+
 ## Source and dates
 
 - Philippine Statistics Authority: [Larena barangay listing](https://psa.gov.ph/classification/psgc/barangays/1806102000).

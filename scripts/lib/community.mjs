@@ -4,7 +4,7 @@ const read = path => JSON.parse(readFileSync(path, 'utf8'));
 
 export function communityMirrors() {
   const pages = read('src/data/community.json');
-  const { power, ferries, listings, comparison } = read(
+  const { power, ferries, listings, comparison, rollingCargo } = read(
     'data/records/community.json'
   );
   const { sources } = read('data/sources/community-sources.json');
@@ -62,10 +62,14 @@ export function communityMirrors() {
       );
       for (const row of ferries)
         add(row, [
-          row.from + ' → ' + row.to,
-          row.operator,
-          row.phone,
+          row.from + ' → ' + row.to + (row.via ? ' (via ' + row.via + ')' : ''),
+          row.vessel ? row.operator + ' (' + row.vessel + ')' : row.operator,
+          [row.phone, row.altPhone].filter(Boolean).join(' / '),
           row.times.map(formatTime).join(', '),
+          row.eta &&
+            'ETA ' +
+              formatTime(row.eta) +
+              (row.etaNextDay ? ' (next day)' : ''),
           row.fares &&
             Object.entries(row.fares)
               .map(([name, price]) => name + ' ₱' + price)
@@ -80,6 +84,44 @@ export function communityMirrors() {
               .join(', ') ||
             'Daily',
         ]);
+      for (const tariff of rollingCargo || []) {
+        add(tariff, [
+          tariff.vessel + ' Rolling Cargo & Passage Promo',
+          tariff.operator,
+          [tariff.phone, tariff.ppaPhone].filter(Boolean).join(' / '),
+          'As of ' + tariff.asOf,
+          'Minimum ₱' + tariff.minimum,
+          tariff.docStampIncluded && 'All rates with Doc. Stamp',
+        ]);
+        if (tariff.passagePromo) {
+          for (const pr of tariff.passagePromo.routes) {
+            lines.push(
+              [
+                'Passage promo (eff. ' +
+                  tariff.passagePromo.effectiveDate +
+                  ')',
+                pr.route,
+                'Standard Class ₱' + pr.standard,
+                'Tourist Class ₱' + pr.tourist,
+              ].join(' · ')
+            );
+          }
+        }
+        for (const r of tariff.rows) {
+          const larTagbLabel = r.larTagbAlt
+            ? '₱' + r.larTagbAlt + ' / ₱' + r.larTagb
+            : '₱' + r.larTagb;
+          lines.push(
+            [
+              'Rolling cargo',
+              r.vehicle,
+              'LAR/PLAR ₱' + r.larPlar,
+              'LAR/TAGB ' + larTagbLabel,
+              'LAR/CEBU ₱' + r.larCebu,
+            ].join(' · ')
+          );
+        }
+      }
     } else if (slug === 'compare') {
       for (const m of municipalities)
         add(comparison, [

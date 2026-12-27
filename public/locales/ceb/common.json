@@ -217,7 +217,15 @@
     "Ports & Airport": "Pantalan ug tugpahanan",
     "Parish schedule": "Iskedyul sa parokya",
     "St. Francis of Assisi Parish (Siquijor) — Mass schedule": "Iskedyul sa Misa — St. Francis of Assisi Parish (Siquijor)",
-    "Tulapos Marine Sanctuary & TUMPAAS (Enrique Villanueva)": "Tulapos Marine Sanctuary ug TUMPAAS (Enrique Villanueva)"
+    "Tulapos Marine Sanctuary & TUMPAAS (Enrique Villanueva)": "Tulapos Marine Sanctuary ug TUMPAAS (Enrique Villanueva)",
+    "Standard Class": "Standard Class",
+    "Tourist Class": "Tourist Class",
+    "Light vehicle": "Gaan nga sakyanan",
+    "Van / Utility": "Van / Utility",
+    "Commercial truck": "Trak / kargamento",
+    "Heavy equipment": "Bug-at nga ekipo",
+    "Trailer": "Trailer",
+    "Motorcycle / Bigbike": "Motorsiklo / Bigbike"
   },
   "guides": {
     "tulapos-marine-sanctuary": "Matag Hulyo ug Disyembre, makadawat og kapin sa ₱10,000 kada tuig ang matag usa sa 47 ka miyembro sa Tulapos Marine Protected Area Association (TUMPAAS) nga nagdumala sa Tulapos Marine Sanctuary sa Enrique Villanueva kauban ang mga tour guide ug konseho sa barangay. Mikita ang asosasyon og gibana-banang ₱500,000 sa 2026, diin 25% sa binulan nga kita moadto sa munisipyo, 25% sa Barangay Tulapos, ₱200,000 ang gitipigan sa account sa asosasyon, ug ₱14,000 dugang adlaw-adlaw nga kita ang madawat sa matag tour guide.",
@@ -232,7 +240,7 @@
     "utilities": "Kontaka ang PROSIELCO ((035) 377-2065, (035) 543-0196, 0917 506 8857) alang sa brownout ug bayranan sa kuryente, lakip ang binulan nga iskedyul sa GCash matag lungsod, Lifeline 0–50 kWh nga libre nga kuryente, 5% diskwento sa senior citizen, ug SAGR subsidy. Para sa tubig, kontaka ang Metro Siquijor Water District o ang inyong munisipyo.",
     "birth-certificates": "Pilia ang sertipiko sa pagkatawo, kasal o kamatayon. Andama ang kompletong ngalan, petsa ug lugar sa panghitabo. Kumpirmaha sa PSA ang mga kinahanglanong ID ug pagtugot sa pagkuha. Lahi ang pagkuha og kopya ug ang pagtul-id sa rekord.",
     "school-directory": "Para sa rekord sa estudyante, ihatag ang gikinahanglang dokumento sa registrar o tig-atiman sa rekord sa eskwelahan. Hulata ang pahibalo sa eskwelahan, dayon kuhaa ang dokumento ug pirmahi ang talaan.",
-    "ports-and-ferries": "Pilia ang pantalan sa Siquijor, Larena o Lazi. Sa dili pa mobiyahe, kontaka ang kompanya sa barko aron makumpirma ang oras, plete ug mga pahibalo bahin sa panahon.",
+    "ports-and-ferries": "Pilia ang pantalan sa Siquijor, Larena o Lazi. Apil dinhi ang iskedyul sa M/V Lite Ferry Ten gikan Larena (Mar/Huw/Dom paingon sa Plaridel, Tagbilaran, ug Cebu via Tagbilaran), Christmas Promo plete ug 16-ka-kategorya nga taripa sa rolling cargo sugod 20 Nobiyembre 2026 (kontak sa Larena: 0997-170-2950). Kumpirmaha kanunay ang oras ug plete sa kompanya sa dili pa mobiyahe.",
     "corrections": "Publiko ang mga taho sa GitHub. Iapil ang link sa panid, ang detalyeng angay tul-iron, ug ang tinubdan uban sa petsa. Ayaw iapil ang personal nga dokumento o pribadong numero."
   }
 }

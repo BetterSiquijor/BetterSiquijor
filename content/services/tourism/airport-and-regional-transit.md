@@ -52,7 +52,7 @@ Dumaguete is the closest mainland city to Siquijor and offers the most frequent 
 Travellers landing at **Mactan–Cebu International Airport** (`10.31034, 123.97931` · Lapu-Lapu Airport Road, Lapu-Lapu City, Cebu) have three main onward options: [1–3, 5, 12]
 
 1. **Direct turboprop flight (`CEB` → `IQR`):** Fly from MCIA Terminal 1 directly to Siquijor Airport on scheduled Sunlight Air operating days. [1–2]
-2. **Cebu City seaports:** Transfer from Mactan Island to Cebu City’s port area (administered by the **Cebu Port Authority**) for direct RoRo sailings to **Port of Larena** (such as Lite Ferry) or fastcraft connections via Tagbilaran or Dumaguete. [2–3, 13]
+2. **Cebu City seaports:** Transfer from Mactan Island to Cebu City’s port area (administered by the **Cebu Port Authority**) for RoRo sailings connecting with **Port of Larena** — including **Lite Shipping (`M/V Lite Ferry Ten`)**, which departs Larena for Cebu via Tagbilaran on Tue, Thu & Sun at 7:00 PM (ETA 5:00 AM next day; Larena counter [`0997-170-2950`](tel:09971702950); see [rolling cargo rates on Ports and sea travel](/services/tourism/ports-and-ferries)) — or fastcraft connections via Tagbilaran or Dumaguete. [2–3, 13, 21]
 3. **Direct Ceres Bus + RoRo from Cebu South Bus Terminal (or South Cebu bus + short ferry):** **Vallacar Transit Inc. (Ceres Liner)** operates scheduled direct bus-and-RoRo trips between **Cebu South Bus Terminal** and **Siquijor** paired with **Super Shuttle** and **Maayo Shipping** vessels (table below), alongside southbound Cebu buses to **Liloan Port (Santander)** or **Samboan** connecting to Larena or Sibulan/Dumaguete. [3, 5, 19]
 
 #### Direct Ceres Bus + RoRo schedule (Cebu South Bus Terminal ↔ Siquijor)
@@ -70,7 +70,7 @@ Published by **Vallacar Transit Inc. (Ceres Liner)**; confirm current departures
 
 1. **Arrive at Bohol–Panglao International Airport:** Located in Barangay Tawala, Panglao, Bohol (`9.57767, 123.77334` · [OpenStreetMap](https://www.openstreetmap.org/relation/13149256)), operated by CAAP. [8]
 2. **Transfer to Tagbilaran City Port:** Travel from Panglao Island across to **Port of Tagbilaran**.
-3. **Cross by ferry to Siquijor:** PPA schedule pages and PIA list ferry links connecting Tagbilaran with **Port of Siquijor**, **Port of Larena**, and **Port of Lazi** (including the Lazi–Tagbilaran–Plaridel route launched on 23 October 2026), as well as connections via Dumaguete. [3–6]
+3. **Cross by ferry to Siquijor:** PPA schedule pages, PIA, and Port of Larena counter notices list ferry links connecting Tagbilaran with **Port of Siquijor**, **Port of Larena** (including **Lite Shipping `M/V Lite Ferry Ten`** on Tue, Thu & Sun with reduced passage rates effective 20 November 2026: ₱470 Standard / ₱580 Tourist for Tagbilaran ↔ Larena, plus Plaridel onward links — see [Ports and sea travel](/services/tourism/ports-and-ferries) and the [Ferry Finder](/services/tourism/ferries?from=Larena)), and **Port of Lazi** (Lazi–Tagbilaran–Plaridel route launched 23 October 2026), as well as connections via Dumaguete. [3–6, 21]
 
 ---
 
@@ -160,5 +160,6 @@ Flight frequencies, ferry departures, and fares change seasonally and during wea
 18. [Land Transportation Office — Official Directory (Siquijor District Office `0744`)](https://lto.gov.ph/directory/), updated 24 July 2026, checked 21 November 2026.
 19. [Vallacar Transit Inc. (Ceres Liner) — Cebu South – Siquijor Bus + RoRo Schedule](https://www.ygbcbooking.com/fare-schedule), undated operator schedule graphic reviewed 22 December 2026.
 20. [DPWH Siquijor District Engineering Office — `26RJ0018 (Re-IB)` Dumanhog Bridge (`B00012SJ`) Contract Agreement](https://www.dpwh.gov.ph/DPWH/sites/default/files/webform/civil_works/contract_of_agreement/26rj0018_re-ib_contract.pdf) and supplied English/Bisaya temporary bridge closure & detour route posters (effective 1 December 2026), reviewed 22 December 2026.
+21. [Lite Shipping Corp. (Lite Ferries) — Official Website](https://liteferries.com.ph/) and user-supplied Port of Larena ticketing counter notices (`M/V Lite Ferry Ten` Tue/Thu/Sun departure schedule, Christmas Promo reduced passage rates effective 20 November 2026, rolling cargo rates as of 20 November 2026, and Larena contact `0997-170-2950`), reviewed 27 December 2026.
 
-Source review: **22 December 2026**.
+Source review: **27 December 2026**.
