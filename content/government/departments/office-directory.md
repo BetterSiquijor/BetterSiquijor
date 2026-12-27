@@ -4,13 +4,14 @@ Find phone numbers, email addresses, and locations for government offices in Siq
 
 For hospital and station details, see [hospitals](/services/health/hospitals) and [police stations](/services/public-safety/police-stations).
 
-## Health insurance office
+## Health offices
 
-| Office | Address | Telephone | Email |
+| Office | Address | Telephone | Email / Facebook |
 | --- | --- | --- | --- |
+| Provincial Health Office - Siquijor | Caipilan, Siquijor, Siquijor | — | siquijorpho2024@gmail.com · [Facebook page](https://www.facebook.com/share/1Jy3Styzq4/) |
 | PhilHealth Siquijor | Ground Floor, Multi-Purpose Center, Poblacion, Siquijor 6225 | (035) 480-9844; 0975 241 6827 | satelliteofficesiquijor.pro7@philhealth.gov.ph |
 
-[Registration and member services](/services/health/philhealth) are explained on this site. Source: [PhilHealth office directory](https://www.philhealth.gov.ph/about_us/directory/), reviewed 17 November 2026.
+See [Health office contacts](/services/health/provincial-health-contacts) and [PhilHealth registration and member services](/services/health/philhealth). Sources: Provincial Health Office - Siquijor direct office listing submission and [official Facebook page](https://www.facebook.com/share/1Jy3Styzq4/), reviewed 27 December 2026; [PhilHealth office directory](https://www.philhealth.gov.ph/about_us/directory/), reviewed 17 November 2026.
 
 ## Provincial offices
 
@@ -92,5 +93,6 @@ The sources above do not provide a complete appointed-department roster, current
 2. DBM, **2026 Philippine Government Directory**, printed pages **147, 167, 191, 233** / PDF pages **151, 171, 195, 237**. [Original publisher PDF](https://www.dbm.gov.ph/wp-content/uploads/AboutDBM/2026-Government-Directory.pdf).
 3. Schools Division of Siquijor, [Division Office](https://www.deped-siquijor.com/districts/), undated.
 4. Provincial Tourism Office, [Contact Information](https://siquijorprovince.com/contact-information/), undated.
+5. Provincial Health Office - Siquijor, [official Facebook page](https://www.facebook.com/share/1Jy3Styzq4/) and direct office listing submission to BetterSiquijor.
 
-Retrieved and transcribed **17 November 2026**. The directory reproduces public office-contact information; telephone availability and present tenure have not been independently tested.
+Reviewed **27 December 2026** (DILG, DBM, DepEd, PhilHealth, and Tourism Office entries retrieved and transcribed 17 November 2026; Provincial Health Office - Siquijor added 27 December 2026). The directory reproduces public office-contact information; telephone and email availability and present tenure have not been independently tested.

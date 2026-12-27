@@ -6,7 +6,7 @@ Find the government and institutional publications behind Siquijor’s service g
 
 - [All 134 barangay records (CSV)](/data/barangays.csv) and [full census JSON](/data/census.json).
 - [71 officials (JSON)](/data/officials.json).
-- [24 office contacts (JSON)](/data/offices.json).
+- [25 office contacts (JSON)](/data/offices.json).
 - [Colleges (JSON)](/data/colleges.json) and [CSV](/data/colleges.csv).
 - [Education facilities map data (OpenStreetMap GeoJSON)](/data/education-facilities-osm.geojson) and [named facilities CSV](/data/education-facilities-osm.csv).
 - [Project NOAH Siquijor hazard vector tiles (PMTiles)](/data/siquijor-noah-hazards.pmtiles), [hazard area summary (JSON)](/data/noah-hazards-summary.json), and [facility & school screening table (CSV)](/data/noah-facility-exposure.csv).
@@ -167,6 +167,7 @@ Find the government and institutional publications behind Siquijor’s service g
 | Philippine Information Agency | [PIA NIR-Siquijor — Protected sea area brings twice-yearly income to Siquijor province residents (Tulapos Marine Sanctuary / TUMPAAS)](https://pia.gov.ph/news/visayas/nir/protected-sea-area-brings-twice-yearly-income-to-siquijor-province-residents/) | [View information](/services/tourism/tulapos-marine-sanctuary) |
 | Province of Siquijor Electric Cooperative, Inc. | [PROSIELCO — Official Facebook Page Archive (2023–2026 Power Advisories, Hotlines, GCash Windows, Lifeline & SAGR/UC-ME Orders)](https://www.facebook.com/prosielco.official) | [View information](/services/citizen-services/utilities) |
 | Lite Shipping Corp. (Lite Ferries) | [Lite Shipping Corp. (Lite Ferries) — M/V Lite Ferry Ten Port of Larena Schedule, Christmas Promo Passage Rates & Rolling Cargo Tariff](https://liteferries.com.ph/) | [View information](/services/tourism/ports-and-ferries) |
+| Provincial Health Office - Siquijor | [Provincial Health Office - Siquijor — Official Facebook Page & Office Listing Request](https://www.facebook.com/share/1Jy3Styzq4/) | [View information](/services/health/provincial-health-contacts) |
 | Department of Trade and Industry | [BNRS Frequently Asked Questions](https://bnrs.dti.gov.ph/faq) | [View information](/services/business) |
 | Department of Trade and Industry | [BNRS Registration Guide](https://bnrs.dti.gov.ph/resources/registration-guide) | [View information](/services/business) |
 | Board of Investments / Department of Trade and Industry | [2026 Cost of Doing Business, 11 March 2026](https://boi.gov.ph/wp-content/uploads/2026/03/2026-Cost-of-Doing-Business_11March2026.pdf) | [View information](/services/business) |

@@ -48,6 +48,7 @@
 
 - [Hospitals in Siquijor](/services/health/hospitals)
 - [Rural Health Units](/services/health/rural-health-units)
+- [Health office contacts](/services/health/provincial-health-contacts)
 - [Police stations](/services/public-safety/police-stations)
 - [Fire stations (BFP)](/services/public-safety/fire-stations)
 - [Coast Guard sub-stations](/services/public-safety/coast-guard)

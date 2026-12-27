@@ -43,9 +43,15 @@
         {
           "path": "content/services/health/provincial-health-contacts.md",
           "title": "Health offices and published contacts",
-          "scope": "Provincial information or national service available to Siquijor residents",
-          "reviewed": "2026-11-17",
-          "sources": ["ph-dir", "dbm", "local-contacts", "pia-911"]
+          "scope": "Provincial Health Office - Siquijor, PhilHealth Siquijor, provincial administrative contacts, and emergency reporting guidance",
+          "reviewed": "2026-12-27",
+          "sources": [
+            "provincial-health-office-siquijor",
+            "ph-dir",
+            "dbm",
+            "local-contacts",
+            "pia-911"
+          ]
         },
         {
           "path": "content/services/education/schools-division.md",

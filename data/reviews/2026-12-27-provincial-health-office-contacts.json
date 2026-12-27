@@ -1,0 +1,16 @@
+{
+  "reviewDate": "2026-12-27",
+  "scope": "Provincial Health Office - Siquijor office listing request submitted directly to the BetterSiquijor page, added to Health office contacts, the Office directory, canonical offices.json, service-sources.json, search aliases, and the updates feed.",
+  "checks": [
+    {
+      "sources": ["provincial-health-office-siquijor"],
+      "result": "Recorded the official details submitted on behalf of the Provincial Health Office - Siquijor: office name 'Provincial Health Office - Siquijor', address 'Caipilan, Siquijor, Siquijor', email 'siquijorpho2024@gmail.com', and official Facebook page 'Provincial Health Office - Siquijor' (https://www.facebook.com/share/1Jy3Styzq4/). Added the office under Health office contacts (/services/health/provincial-health-contacts), Office directory (/government/departments/office-directory), and data/records/offices.json (record ID provincial-health-office, updating published office count from 24 to 25), and updated LocalRecordTables.tsx so optional office Facebook links render cleanly in /data?dataset=offices."
+    }
+  ],
+  "limitations": [
+    "No direct office telephone number, mobile hotline, or walk-in operating hours were included in the listing request; none were invented or copied from Siquijor Provincial Hospital.",
+    "Siquijor Provincial Hospital (also located in Barangay Caipilan, Siquijor) separately lists siquijorpho2@gmail.com in the 30 September 2026 PhilHealth hospital directory and siquijor.hospital@gmail.com on its hospital Facebook page; those hospital records remain untouched and distinct from the Provincial Health Office - Siquijor listing (siquijorpho2024@gmail.com).",
+    "The mobile client tracking parameter (?mibextid=wwXIfr) was stripped from the supplied Facebook share URL to retain the canonical share link https://www.facebook.com/share/1Jy3Styzq4/ consistently with other Facebook share citations in the repository.",
+    "Email delivery and Facebook inbox responsiveness have not been independently tested, and no unverified building coordinates were estimated for map placement."
+  ]
+}

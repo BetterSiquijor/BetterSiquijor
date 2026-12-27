@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-27",
-  "sourceCount": 212,
+  "sourceCount": 213,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1818,6 +1818,21 @@
       "localPages": [
         "/services/tourism/ports-and-ferries",
         "/services/tourism/ferries"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "provincial-health-office-siquijor",
+      "name": "Provincial Health Office - Siquijor — Official Facebook Page & Office Listing Request",
+      "publisher": "Provincial Health Office - Siquijor",
+      "url": "https://www.facebook.com/share/1Jy3Styzq4/",
+      "sourceDate": null,
+      "reviewed": "2026-12-27",
+      "coverage": "Official contact details submitted directly on behalf of the Provincial Health Office - Siquijor: address in Caipilan, Siquijor, Siquijor, email siquijorpho2024@gmail.com, and official Facebook page (Provincial Health Office - Siquijor).",
+      "sourceType": "office-published-social",
+      "localPages": [
+        "/services/health/provincial-health-contacts",
+        "/government/departments/office-directory"
       ],
       "localDocument": null
     },

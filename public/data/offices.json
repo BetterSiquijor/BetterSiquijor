@@ -1,8 +1,8 @@
 {
   "title": "Published Siquijor office contacts",
-  "reviewedAt": "2026-11-17",
+  "reviewedAt": "2026-12-27",
   "coverage": {
-    "records": 24,
+    "records": 25,
     "phoneAvailabilityTested": false
   },
   "sources": [
@@ -72,6 +72,16 @@
       "title": "Regional Offices Directory — Siquijor",
       "url": "https://www.philhealth.gov.ph/about_us/directory/",
       "retrievedAt": "2026-11-17"
+    },
+    {
+      "id": "provincial-health-office-siquijor",
+      "publisher": "Provincial Health Office - Siquijor",
+      "title": "Provincial Health Office - Siquijor — Official Facebook Page & Office Listing Request",
+      "url": "https://www.facebook.com/share/1Jy3Styzq4/",
+      "publicationDate": null,
+      "retrievedAt": "2026-12-27",
+      "sourceType": "office-published-social",
+      "coverage": "Office name, Caipilan, Siquijor, Siquijor address, email (siquijorpho2024@gmail.com), and official Facebook page submitted directly on behalf of the Provincial Health Office - Siquijor."
     }
   ],
   "offices": [
@@ -410,6 +420,20 @@
       "sourceAsOf": null,
       "reviewedAt": "2026-11-17",
       "notes": "Published in the PhilHealth office directory."
+    },
+    {
+      "id": "provincial-health-office",
+      "office": "Provincial Health Office - Siquijor",
+      "scope": "Province of Siquijor — Health",
+      "address": "Caipilan, Siquijor, Siquijor",
+      "phones": [],
+      "email": "siquijorpho2024@gmail.com",
+      "facebook": "https://www.facebook.com/share/1Jy3Styzq4/",
+      "official": null,
+      "sourceId": "provincial-health-office-siquijor",
+      "sourceAsOf": null,
+      "reviewedAt": "2026-12-27",
+      "notes": "Submitted directly on behalf of the Provincial Health Office - Siquijor (27 December 2026). Official Facebook page: https://www.facebook.com/share/1Jy3Styzq4/. No direct telephone number or office hours were supplied."
     }
   ]
 }

@@ -19,7 +19,7 @@ This site uses the [Better Local Gov starter by iyanski](https://github.com/iyan
 ## Information available on this site
 
 - All **134 barangays** and **six municipalities**, including PSA geographic codes and 2024 census figures.
-- **71 elected-office records** and **24 published office contacts**, with their directory dates.
+- **71 elected-office records** and **25 published office contacts**, with their directory dates.
 - The **FY 2024 provincial financial statement** with 50 figures, plus 24 cash and receipt figures from the separately dated **2025** table.
 - **Five provincial procurement notices**, their dates, reference numbers, and published budgets.
 - Practical service guides with procedures, requirements, published fees, and local contact information.

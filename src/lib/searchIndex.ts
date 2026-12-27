@@ -626,6 +626,30 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   ],
   motorsiklo: ['motorcycle', 'bigbike', 'rolling cargo', 'ferry', 'lto'],
   promo: ['christmas promo', 'passage', 'fare', 'lite ferry', 'larena'],
+  pho: [
+    'provincial health office',
+    'health',
+    'caipilan',
+    'siquijorpho2024',
+    'hospital',
+    'rhu',
+  ],
+  ipho: ['provincial health office', 'pho', 'health', 'caipilan', 'hospital'],
+  panglawas: [
+    'health',
+    'provincial health office',
+    'philhealth',
+    'hospital',
+    'rhu',
+  ],
+  caipilan: [
+    'provincial health office',
+    'hospital',
+    'police',
+    'lto',
+    'tesda',
+    'siquijor',
+  ],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -930,21 +954,39 @@ const collegeEntries: SearchEntry[] = collegesData.colleges.map(c => ({
     .join(' '),
 }));
 
-const officeEntries: SearchEntry[] = officesData.offices.map(o => ({
-  id: `office:${o.id}`,
-  url: `/data?dataset=offices&q=${encodeURIComponent(o.office)}`,
-  title: o.office,
-  description: [o.scope, o.address, ...o.phones, o.email]
-    .filter(Boolean)
-    .join(' · '),
-  type: 'offices' as const,
-  municipality: MUNICIPALITIES.find(m =>
-    `${o.scope} ${o.office}`.toLowerCase().includes(m.toLowerCase())
-  ),
-  content: [o.office, o.scope, o.address, o.official, ...o.phones, o.email]
-    .filter(Boolean)
-    .join(' '),
-}));
+const officeEntries: SearchEntry[] = officesData.offices.map(o => {
+  const facebook =
+    'facebook' in o && typeof o.facebook === 'string' ? o.facebook : null;
+  return {
+    id: `office:${o.id}`,
+    url: `/data?dataset=offices&q=${encodeURIComponent(o.office)}`,
+    title: o.office,
+    description: [
+      o.scope,
+      o.address,
+      ...o.phones,
+      o.email,
+      facebook ? 'Facebook page' : null,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    type: 'offices' as const,
+    municipality: MUNICIPALITIES.find(m =>
+      `${o.scope} ${o.office}`.toLowerCase().includes(m.toLowerCase())
+    ),
+    content: [
+      o.office,
+      o.scope,
+      o.address,
+      o.official,
+      ...o.phones,
+      o.email,
+      facebook ? `facebook ${facebook}` : null,
+    ]
+      .filter(Boolean)
+      .join(' '),
+  };
+});
 
 const typedSchoolEntries: SearchEntry[] = schoolEntries.map((s, idx) => ({
   id: `school:${idx}:${s.url}`,

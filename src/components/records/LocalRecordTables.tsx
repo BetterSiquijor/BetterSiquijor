@@ -236,7 +236,14 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
   if (dataset === 'offices') {
     const rows = offices.offices.filter(o =>
       matches(
-        [o.office, o.scope, o.address, o.email, ...o.phones]
+        [
+          o.office,
+          o.scope,
+          o.address,
+          o.email,
+          'facebook' in o ? o.facebook : null,
+          ...o.phones,
+        ]
           .filter(Boolean)
           .join(' ')
       )
@@ -253,7 +260,7 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
             <caption className="sr-only">Siquijor office contacts</caption>
             <thead className="bg-primary-50">
               <tr>
-                {['Office', 'Address', 'Telephone', 'Email'].map(h => (
+                {['Office', 'Address', 'Telephone', 'Email / Online'].map(h => (
                   <th key={h} className={td} scope="col">
                     {h}
                   </th>
@@ -261,30 +268,54 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
               </tr>
             </thead>
             <tbody>
-              {rows.map(o => (
-                <tr key={o.id} className="border-t border-gray-200">
-                  <th scope="row" className={td + ' font-medium min-w-48'}>
-                    {o.office}
-                    <Report record={o.office + ' · ' + o.id} />
-                  </th>
-                  <td className={td}>{o.address || '—'}</td>
-                  <td className={td + ' whitespace-nowrap'}>
-                    {o.phones.length ? o.phones.join('; ') : '—'}
-                  </td>
-                  <td className={td + ' break-all'}>
-                    {o.email ? (
-                      <a
-                        className="text-primary-600 underline"
-                        href={'mailto:' + o.email}
-                      >
-                        {o.email}
-                      </a>
-                    ) : (
-                      '—'
-                    )}
-                  </td>
-                </tr>
-              ))}
+              {rows.map(o => {
+                const facebook =
+                  'facebook' in o && typeof o.facebook === 'string'
+                    ? o.facebook
+                    : null;
+                return (
+                  <tr key={o.id} className="border-t border-gray-200">
+                    <th scope="row" className={td + ' font-medium min-w-48'}>
+                      {o.office}
+                      <Report record={o.office + ' · ' + o.id} />
+                    </th>
+                    <td className={td}>{o.address || '—'}</td>
+                    <td className={td + ' whitespace-nowrap'}>
+                      {o.phones.length ? o.phones.join('; ') : '—'}
+                    </td>
+                    <td className={td + ' break-all'}>
+                      {o.email || facebook ? (
+                        <div className="space-y-1">
+                          {o.email ? (
+                            <div>
+                              <a
+                                className="text-primary-600 underline"
+                                href={'mailto:' + o.email}
+                              >
+                                {o.email}
+                              </a>
+                            </div>
+                          ) : null}
+                          {facebook ? (
+                            <div>
+                              <a
+                                className="text-primary-600 underline break-normal"
+                                href={facebook}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                Facebook page ↗
+                              </a>
+                            </div>
+                          ) : null}
+                        </div>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
