@@ -8,10 +8,11 @@ Find contacts for the Provincial Health Office - Siquijor, PhilHealth Siquijor, 
 
 **Address:** Caipilan, Siquijor, Siquijor. [1]
 
+**Office hours:** Monday to Friday, 8:00 AM – 5:00 PM (except holidays).  
 **Email:** [siquijorpho2024@gmail.com](mailto:siquijorpho2024@gmail.com).  
 **Facebook:** [Provincial Health Office - Siquijor](https://www.facebook.com/share/1Jy3Styzq4/).
 
-No direct telephone number or office hours were included in the office’s listing submission; contact the office by email or Facebook, or call the provincial administrative office below to ask to be routed. For hospital inpatient or emergency enquiries in Caipilan, see [Siquijor Provincial Hospital](/services/health/hospitals).
+As of **27 December 2026**, the office confirmed it does not yet have an office or mobile hotline; contact the office by email or Facebook, or call the provincial administrative office below to ask to be routed. For hospital inpatient or emergency enquiries in Caipilan, see [Siquijor Provincial Hospital](/services/health/hospitals).
 
 ## PhilHealth Siquijor
 

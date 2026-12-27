@@ -8,10 +8,10 @@ For hospital and station details, see [hospitals](/services/health/hospitals) an
 
 | Office | Address | Telephone | Email / Facebook |
 | --- | --- | --- | --- |
-| Provincial Health Office - Siquijor | Caipilan, Siquijor, Siquijor | — | siquijorpho2024@gmail.com · [Facebook page](https://www.facebook.com/share/1Jy3Styzq4/) |
+| Provincial Health Office - Siquijor | Caipilan, Siquijor, Siquijor | — (no hotline as of 27 Dec 2026) | siquijorpho2024@gmail.com · [Facebook page](https://www.facebook.com/share/1Jy3Styzq4/) |
 | PhilHealth Siquijor | Ground Floor, Multi-Purpose Center, Poblacion, Siquijor 6225 | (035) 480-9844; 0975 241 6827 | satelliteofficesiquijor.pro7@philhealth.gov.ph |
 
-See [Health office contacts](/services/health/provincial-health-contacts) and [PhilHealth registration and member services](/services/health/philhealth). Sources: Provincial Health Office - Siquijor direct office listing submission and [official Facebook page](https://www.facebook.com/share/1Jy3Styzq4/), reviewed 27 December 2026; [PhilHealth office directory](https://www.philhealth.gov.ph/about_us/directory/), reviewed 17 November 2026.
+Provincial Health Office - Siquijor office hours: **Monday to Friday, 8:00 AM – 5:00 PM (except holidays)**. See [Health office contacts](/services/health/provincial-health-contacts) and [PhilHealth registration and member services](/services/health/philhealth). Sources: Provincial Health Office - Siquijor direct office listing submission and [official Facebook page](https://www.facebook.com/share/1Jy3Styzq4/), reviewed 27 December 2026; [PhilHealth office directory](https://www.philhealth.gov.ph/about_us/directory/), reviewed 17 November 2026.
 
 ## Provincial offices
 

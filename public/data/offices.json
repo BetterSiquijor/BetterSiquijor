@@ -81,7 +81,7 @@
       "publicationDate": null,
       "retrievedAt": "2026-12-27",
       "sourceType": "office-published-social",
-      "coverage": "Office name, Caipilan, Siquijor, Siquijor address, email (siquijorpho2024@gmail.com), and official Facebook page submitted directly on behalf of the Provincial Health Office - Siquijor."
+      "coverage": "Office name, Caipilan, Siquijor, Siquijor address, office hours (Monday to Friday, 8:00 AM – 5:00 PM, except holidays), email (siquijorpho2024@gmail.com), official Facebook page, and confirmation of no office/mobile hotline as of 27 December 2026 submitted directly on behalf of the Provincial Health Office - Siquijor."
     }
   ],
   "offices": [
@@ -426,6 +426,7 @@
       "office": "Provincial Health Office - Siquijor",
       "scope": "Province of Siquijor — Health",
       "address": "Caipilan, Siquijor, Siquijor",
+      "hours": "Monday to Friday, 8:00 AM – 5:00 PM (except holidays)",
       "phones": [],
       "email": "siquijorpho2024@gmail.com",
       "facebook": "https://www.facebook.com/share/1Jy3Styzq4/",
@@ -433,7 +434,7 @@
       "sourceId": "provincial-health-office-siquijor",
       "sourceAsOf": null,
       "reviewedAt": "2026-12-27",
-      "notes": "Submitted directly on behalf of the Provincial Health Office - Siquijor (27 December 2026). Official Facebook page: https://www.facebook.com/share/1Jy3Styzq4/. No direct telephone number or office hours were supplied."
+      "notes": "Submitted directly on behalf of the Provincial Health Office - Siquijor (27 December 2026). Office hours: Monday to Friday, 8:00 AM – 5:00 PM (except holidays). The office confirmed it has no office or mobile hotline as of 27 December 2026. Official Facebook page: https://www.facebook.com/share/1Jy3Styzq4/."
     }
   ]
 }

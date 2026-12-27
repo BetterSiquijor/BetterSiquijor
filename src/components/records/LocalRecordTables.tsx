@@ -240,6 +240,7 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
           o.office,
           o.scope,
           o.address,
+          'hours' in o ? o.hours : null,
           o.email,
           'facebook' in o ? o.facebook : null,
           ...o.phones,
@@ -273,13 +274,22 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
                   'facebook' in o && typeof o.facebook === 'string'
                     ? o.facebook
                     : null;
+                const hours =
+                  'hours' in o && typeof o.hours === 'string' ? o.hours : null;
                 return (
                   <tr key={o.id} className="border-t border-gray-200">
                     <th scope="row" className={td + ' font-medium min-w-48'}>
                       {o.office}
                       <Report record={o.office + ' · ' + o.id} />
                     </th>
-                    <td className={td}>{o.address || '—'}</td>
+                    <td className={td}>
+                      {o.address || '—'}
+                      {hours ? (
+                        <div className="text-xs text-gray-600 mt-1">
+                          Hours: {hours}
+                        </div>
+                      ) : null}
+                    </td>
                     <td className={td + ' whitespace-nowrap'}>
                       {o.phones.length ? o.phones.join('; ') : '—'}
                     </td>

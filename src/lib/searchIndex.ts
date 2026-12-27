@@ -957,6 +957,7 @@ const collegeEntries: SearchEntry[] = collegesData.colleges.map(c => ({
 const officeEntries: SearchEntry[] = officesData.offices.map(o => {
   const facebook =
     'facebook' in o && typeof o.facebook === 'string' ? o.facebook : null;
+  const hours = 'hours' in o && typeof o.hours === 'string' ? o.hours : null;
   return {
     id: `office:${o.id}`,
     url: `/data?dataset=offices&q=${encodeURIComponent(o.office)}`,
@@ -964,6 +965,7 @@ const officeEntries: SearchEntry[] = officesData.offices.map(o => {
     description: [
       o.scope,
       o.address,
+      hours,
       ...o.phones,
       o.email,
       facebook ? 'Facebook page' : null,
@@ -978,6 +980,7 @@ const officeEntries: SearchEntry[] = officesData.offices.map(o => {
       o.office,
       o.scope,
       o.address,
+      hours,
       o.official,
       ...o.phones,
       o.email,
