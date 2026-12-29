@@ -6,7 +6,8 @@
 @import '@bettergov/kapwa/styles';
 
 @theme {
-  --font-serif: Georgia, 'Times New Roman', serif;
+  --color-surface: #fff;
+  --font-serif: Fraunces, Georgia, 'Times New Roman', serif;
 
   --color-primary-50: #e6f0fd;
   --color-primary-100: #cce0fb;
@@ -137,21 +138,20 @@ a[href^='tel:'] {
   z-index: 10;
   width: var(--first-col-width, 12rem);
   min-width: var(--first-col-width, 12rem);
-  background-color: white;
-  border-right: 2px solid #9ca3af;
+  background-color: var(--color-surface);
+  border-right: 2px solid var(--color-gray-300);
 }
 
 .sticky-table thead th:first-child {
-  background-color: #f9fafb;
+  background-color: var(--color-gray-50);
 }
 
 .sticky-table tbody tr:hover td:first-child {
-  background-color: #f3f4f6;
+  background-color: var(--color-gray-100);
 }
 
-/* Accessibility additions; the Better Local Gov theme above is unchanged. */
 :focus-visible {
-  outline: 3px solid #0066eb;
+  outline: 3px solid var(--color-primary-500);
   outline-offset: 3px;
 }
 
@@ -182,4 +182,200 @@ a[href^='tel:'] {
     border-color: #343a40 !important;
     box-shadow: none !important;
   }
+}
+
+:root {
+  --paper: #f8f9fa;
+  --ink: var(--color-primary-900);
+  --link: var(--color-primary-700);
+  --gutter: clamp(1rem, 5.4vw, 6rem);
+  --bar-height: 4.875rem;
+  color: var(--color-gray-900);
+  background: var(--paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+html {
+  scroll-padding-top: calc(var(--bar-height) + 1rem);
+}
+body,
+button,
+select,
+input,
+textarea {
+  font-family: var(--font-sans);
+}
+button:enabled,
+select:enabled,
+summary {
+  cursor: pointer;
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+a,
+button {
+  transition:
+    color 150ms,
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+a {
+  text-underline-offset: 0.2em;
+}
+#main-content:focus {
+  outline: none;
+}
+.container {
+  width: 100%;
+  max-width: calc(75rem + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+.title,
+.guide-page h1,
+.guide-page .section-heading,
+.home h2 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.guide-page h1 {
+  font-size: clamp(2rem, 3.4vw, 2.875rem);
+  margin-bottom: 0.75rem;
+}
+.guide-page .section-heading,
+.home h2 {
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+}
+.guide-page {
+  padding-block: clamp(1.25rem, 2.5vw, 2.25rem) 3.5rem;
+  overflow-wrap: anywhere;
+}
+.guide-page
+  :is(
+    select,
+    input:not([type='checkbox'], [type='radio'], [type='range']),
+    textarea
+  ) {
+  max-width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.6rem;
+}
+.guide-page :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 1px;
+}
+.guide-page button[aria-pressed] {
+  min-height: 2.375rem;
+  border-radius: 0.55rem;
+  font-weight: 600;
+}
+.guide-page :is(button, a).bg-primary-600 {
+  border-radius: 0.6rem;
+  font-weight: 650;
+}
+.guide-page :where(h2, h3) {
+  letter-spacing: -0.02em;
+}
+.guide-page
+  :where(.rounded-lg, .rounded-xl).border-gray-200:not([class*='bg-']) {
+  background-color: var(--color-surface);
+}
+.guide-page :where(table) {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+.guide-page thead {
+  color: var(--ink);
+}
+.guide-page tbody tr:hover {
+  background-color: var(--color-primary-50);
+}
+.guide-page .leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+.guide-page .leaflet-popup-content {
+  max-width: min(65vw, 23rem);
+  line-height: 1.55;
+}
+.guide-page .leaflet-popup-content a {
+  color: var(--color-primary-700);
+}
+@media (width < 48rem) {
+  :root {
+    --bar-height: 4rem;
+  }
+  .guide-page :is(input, select, textarea) {
+    font-size: 1rem;
+  }
+}
+@media print {
+  :root {
+    --gutter: 0rem;
+    --bar-height: 0rem;
+    background: white;
+  }
+}
+body {
+  background-color: var(--paper);
+  color: var(--color-gray-900);
+}
+.home {
+  background: var(--color-surface);
+}
+.home > .guide-page {
+  padding-block: 2.75rem;
+}
+.guide-outline {
+  border-block: 1px solid var(--color-gray-200);
+  font-size: 0.925rem;
+  padding: 0.75rem 0;
+}
+.guide-outline ul {
+  margin-top: 0.5rem;
+}
+@media (width >= 64rem) {
+  .guide-outline {
+    border-bottom: none;
+    border-top: 3px solid var(--color-primary-600);
+  }
+}
+.markdown-content :is(p, ul, ol) {
+  max-width: 76ch;
+}
+.markdown-content p {
+  line-height: 1.75;
+}
+.markdown-content table {
+  overflow-wrap: anywhere;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.guide-page .text-gray-600,
+.home .text-gray-600 {
+  color: var(--color-gray-700);
+}
+
+@media (width < 360px) {
+  .nav-tools > :is(button, a) {
+    min-width: 2.25rem;
+    width: 2.25rem;
+  }
+  .nav-tools {
+    margin-right: -0.5rem;
+  }
+}
+.guide-page input::placeholder,
+.guide-page textarea::placeholder {
+  color: var(--hint, #5d6873);
+  text-overflow: ellipsis;
 }

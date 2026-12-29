@@ -446,7 +446,7 @@ export default function UpdateLocationMap(props: UpdateLocationMapProps) {
     <section
       id={props.mode === 'feed' ? 'updates-map' : `map-${props.updateId}`}
       aria-label={headingTitle}
-      className="scroll-mt-24 mb-8 rounded-xl border border-gray-300 bg-white shadow-xs overflow-hidden"
+      className="scroll-mt-24 mb-8 rounded-xl border border-gray-300 bg-surface shadow-xs overflow-hidden"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 px-4 py-3 sm:px-5">
         <div>
@@ -488,16 +488,18 @@ export default function UpdateLocationMap(props: UpdateLocationMapProps) {
               </button>
             </>
           )}
-          <button
-            type="button"
-            onClick={() => setShowMap(v => !v)}
-            aria-expanded={showMap}
-            className="text-xs sm:text-sm font-semibold text-primary-700 underline cursor-pointer"
-          >
-            {showMap
-              ? copy('Hide map', 'Tagoa ang mapa')
-              : copy('Show map', 'Ipakita ang mapa')}
-          </button>
+          {props.mode === 'single' && (
+            <button
+              type="button"
+              onClick={() => setShowMap(v => !v)}
+              aria-expanded={showMap}
+              className="text-xs sm:text-sm font-semibold text-primary-700 underline cursor-pointer"
+            >
+              {showMap
+                ? copy('Hide map', 'Tagoa ang mapa')
+                : copy('Show map', 'Ipakita ang mapa')}
+            </button>
+          )}
         </div>
       </div>
 
@@ -595,7 +597,7 @@ export default function UpdateLocationMap(props: UpdateLocationMapProps) {
                   <button
                     type="button"
                     onClick={handleZoomToSelected}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-surface px-2.5 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-50 cursor-pointer"
                   >
                     <LocateFixed className="w-3.5 h-3.5" aria-hidden="true" />
                     {copy('Zoom in', 'I-zoom')}

@@ -30,6 +30,7 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const results = useMemo(
@@ -38,11 +39,20 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
   );
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
     inputRef.current?.focus();
+    return () => dialog?.close();
   }, []);
 
   const clampedIndex =
     results.length > 0 ? Math.min(activeIndex, results.length - 1) : 0;
+
+  useEffect(() => {
+    dialogRef.current
+      ?.querySelector('[aria-current="true"]')
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [clampedIndex]);
 
   function go(url: string) {
     onClose();
@@ -75,18 +85,14 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div
-      className="no-print fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-16 sm:pt-24"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      onCancel={onClose}
+      className="no-print fixed inset-x-0 top-5 mx-auto w-[calc(100%-2rem)] max-w-xl max-h-[90dvh] rounded-2xl bg-surface text-gray-900 shadow-2xl backdrop:bg-primary-900/50 sm:top-24"
       aria-label={copy('Quick search', 'Dali nga pagpangita')}
       onClick={onClose}
     >
-      <div
-        className="w-full max-w-xl rounded-xl bg-white shadow-2xl border border-gray-200 overflow-hidden"
-        onClick={e => e.stopPropagation()}
-        onKeyDown={handleKeyDown}
-      >
+      <div className="overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="flex items-center gap-2 border-b border-gray-200 px-4 py-3">
           <SearchIcon
             className="w-5 h-5 text-gray-500 shrink-0"
@@ -94,15 +100,17 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
           />
           <input
             ref={inputRef}
+            aria-label={label('Search')}
+            onKeyDown={handleKeyDown}
             type="search"
             value={query}
             onChange={e => handleQueryChange(e.target.value)}
             maxLength={120}
             placeholder={copy(
-              'Search hotlines, ferries, brownouts, barangays, TESDA, offices…',
-              'Pangita og hotline, barko, brownout, barangay, TESDA, opisina…'
+              'Search BetterSiquijor',
+              'Pangita sa BetterSiquijor'
             )}
-            className="w-full text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none"
+            className="min-w-0 flex-1 py-2 text-base text-gray-900 placeholder:text-gray-600 focus:outline-none"
           />
           <button
             type="button"
@@ -114,7 +122,7 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto p-3">
+        <div className="max-h-[52dvh] overflow-y-auto p-3">
           {!query.trim() ? (
             <div className="p-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">
@@ -126,7 +134,7 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
                     key={s.q}
                     type="button"
                     onClick={() => handleQueryChange(s.q)}
-                    className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-800 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-800"
+                    className="rounded-lg border border-gray-200 bg-surface px-3 py-2.5 text-sm font-medium text-gray-800 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-800"
                   >
                     {copy(s.en, s.ceb)}
                   </button>
@@ -140,7 +148,7 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
                   <button
                     type="button"
                     onClick={() => go(hit.url)}
-                    onMouseEnter={() => setActiveIndex(idx)}
+                    aria-current={idx === clampedIndex}
                     className={`w-full text-left rounded-lg px-3 py-2.5 transition-colors flex items-start justify-between gap-3 ${
                       idx === clampedIndex
                         ? 'bg-primary-50'
@@ -148,10 +156,10 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
                     }`}
                   >
                     <div className="min-w-0">
-                      <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 mb-1">
+                      <span className="inline-block text-[11px] font-medium text-primary-700 mb-1">
                         {label(BADGE_LABEL[hit.type])}
                       </span>
-                      <p className="text-sm font-semibold text-gray-900 truncate">
+                      <p className="text-sm font-semibold text-gray-900 line-clamp-2">
                         {hit.title}
                       </p>
                       <p className="text-xs text-gray-600 line-clamp-1 mt-0.5">
@@ -176,10 +184,10 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
-        <div className="border-t border-gray-200 bg-gray-50 px-4 py-2.5 flex items-center justify-between text-xs text-gray-600">
-          <span>
+        <div className="border-t border-gray-200 bg-gray-50 px-4 py-3 flex flex-wrap gap-2 items-center justify-between text-xs text-gray-600">
+          <span className="hidden sm:inline">
             {copy(
-              'Tip: Press ↑↓ to navigate, Enter to open, Esc to close',
+              '↑↓ Select · Enter to open · Esc to close',
               'Gamita ang ↑↓ sa pagpili, Enter sa pag-abli, Esc sa pagsira'
             )}
           </span>
@@ -198,6 +206,6 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

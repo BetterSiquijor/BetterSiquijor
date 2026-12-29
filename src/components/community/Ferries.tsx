@@ -121,7 +121,7 @@ function FareEstimator({
                     `Decrease ${type} passengers`,
                     `Minus pasahero (${label(type)})`
                   )}
-                  className="w-7 h-7 rounded border border-gray-300 bg-white font-bold text-gray-700 hover:bg-gray-100"
+                  className="w-7 h-7 rounded border border-gray-300 bg-surface font-bold text-gray-700 hover:bg-gray-100"
                 >
                   −
                 </button>
@@ -135,7 +135,7 @@ function FareEstimator({
                     `Increase ${type} passengers`,
                     `Dugang pasahero (${label(type)})`
                   )}
-                  className="w-7 h-7 rounded border border-gray-300 bg-white font-bold text-gray-700 hover:bg-gray-100"
+                  className="w-7 h-7 rounded border border-gray-300 bg-surface font-bold text-gray-700 hover:bg-gray-100"
                 >
                   +
                 </button>
@@ -246,7 +246,7 @@ export default function Ferries() {
               'Swap origin and destination',
               'Ibaylo ang gikan ug padulong'
             )}
-            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-gray-300 bg-white px-3 py-3 text-xs font-medium text-primary-700 hover:bg-primary-50 disabled:opacity-40 disabled:cursor-not-allowed w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-gray-300 bg-surface px-3 py-3 text-xs font-medium text-primary-700 hover:bg-primary-50 disabled:opacity-40 disabled:cursor-not-allowed w-full sm:w-auto"
           >
             <ArrowLeftRight className="w-4 h-4" aria-hidden="true" />
             <span>{copy('Swap', 'Ibaylo')}</span>
@@ -333,7 +333,7 @@ export default function Ferries() {
         </div>
       )}
 
-      <div className="max-w-4xl space-y-2 text-gray-700">
+      <div className="max-w-4xl space-y-2 text-sm leading-relaxed text-gray-700">
         <p>
           {copy(
             'Use recurring PPA timetables as a guide. Dated operator trips appear only on listed days. Confirm departures, cancellations and fares with the operator before leaving.',
@@ -346,35 +346,43 @@ export default function Ferries() {
             'Oras sa Pilipinas ang gigamit sa paggikan. Posibleng usa ra ka biyahe ang gilista sa lainlaing tinubdan.'
           )}
         </p>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm">
-          <a className={linkStyle} href="#lite-ferry-ten-rates">
+        <details className="py-1">
+          <summary className="font-bold text-primary-700">
             {copy(
-              'M/V Lite Ferry Ten rolling cargo & promo fares (Larena)',
-              'Taripa sa rolling cargo ug promo plete sa M/V Lite Ferry Ten (Larena)'
-            )}{' '}
-            ↓
-          </a>
-          <Link className={linkStyle} to="/gateways">
-            {copy('View ports on the map', 'Mga pantalan sa mapa')} →
-          </Link>
-          <Link className={linkStyle} to="/services/tourism/local-fares">
-            {copy(
-              'Onward tricycle & multicab fares',
-              'Plete sa traysikol ug multicab'
-            )}{' '}
-            →
-          </Link>
-          <Link
-            className={linkStyle}
-            to="/services/tourism/airport-and-regional-transit"
-          >
-            {copy(
-              'Siquijor Airport (IQR) & regional transit',
-              'Tugpahanan (IQR) ug biyahe sa rehiyon'
-            )}{' '}
-            →
-          </Link>
-        </div>
+              'Fares, ports, and onward travel',
+              'Plete, mga pantalan ug sunod nga biyahe'
+            )}
+          </summary>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 py-3 text-sm">
+            <a className={linkStyle} href="#lite-ferry-ten-rates">
+              {copy(
+                'M/V Lite Ferry Ten rolling cargo & promo fares (Larena)',
+                'Taripa sa rolling cargo ug promo plete sa M/V Lite Ferry Ten (Larena)'
+              )}{' '}
+              ↓
+            </a>
+            <Link className={linkStyle} to="/gateways">
+              {copy('View ports on the map', 'Mga pantalan sa mapa')} →
+            </Link>
+            <Link className={linkStyle} to="/services/tourism/local-fares">
+              {copy(
+                'Onward tricycle & multicab fares',
+                'Plete sa traysikol ug multicab'
+              )}{' '}
+              →
+            </Link>
+            <Link
+              className={linkStyle}
+              to="/services/tourism/airport-and-regional-transit"
+            >
+              {copy(
+                'Siquijor Airport (IQR) & regional transit',
+                'Tugpahanan (IQR) ug biyahe sa rehiyon'
+              )}{' '}
+              →
+            </Link>
+          </div>
+        </details>
       </div>
 
       <Results count={rows.length} />
@@ -418,7 +426,7 @@ export default function Ferries() {
           return (
             <article
               key={[route, via || '', f.operator, frequency].join('/')}
-              className="p-5 border border-gray-200 border-t-4 border-t-primary-500 rounded-lg"
+              className="p-5 border border-gray-200 bg-surface rounded-xl"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
                 <span className="text-primary-800 font-semibold">
@@ -645,7 +653,7 @@ function RollingCargoSection() {
         return (
           <div
             key={tariff.id}
-            className="rounded-xl border border-gray-200 bg-white p-5 sm:p-6 shadow-xs space-y-5"
+            className="rounded-xl border border-gray-200 bg-surface p-5 sm:p-6 shadow-xs space-y-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>

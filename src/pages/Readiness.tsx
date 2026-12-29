@@ -160,7 +160,7 @@ export default function Readiness() {
       />
       <Section>
         <div className="no-print">
-          <Breadcrumbs className="mb-8" />
+          <Breadcrumbs className="mb-5" />
         </div>
         <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
           <div>
@@ -180,7 +180,7 @@ export default function Readiness() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="no-print inline-flex items-center gap-2 rounded-md border border-primary-600 bg-white px-4 py-2.5 text-sm font-medium text-primary-700 hover:bg-primary-50"
+            className="no-print inline-flex items-center gap-2 rounded-md border border-primary-600 bg-surface px-4 py-2.5 text-sm font-medium text-primary-700 hover:bg-primary-50"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             {copy('Print readiness sheet', 'I-print ang giya')}
@@ -234,9 +234,9 @@ export default function Readiness() {
           </div>
           <Link
             to={`/hazards?municipality=${encodeURIComponent(selectedTown)}`}
-            className="inline-flex items-center gap-2 rounded-md bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800 shrink-0"
+            className="inline-flex max-w-full items-center gap-2 rounded-md bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800"
           >
-            <Mountain className="w-4 h-4" aria-hidden="true" />
+            <Mountain className="w-4 h-4 shrink-0" aria-hidden="true" />
             {copy(
               `Open ${selectedTown} NOAH Hazard Map`,
               `Ablihi ang NOAH Map sa ${selectedTown}`
@@ -264,7 +264,7 @@ export default function Readiness() {
                 href={b.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-white p-4 hover:bg-primary-50 transition-colors flex flex-col justify-between gap-2"
+                className="rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-surface p-4 hover:bg-primary-50 transition-colors flex flex-col justify-between gap-2"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
@@ -289,7 +289,7 @@ export default function Readiness() {
         </section>
 
         {/* Town Emergency Contacts Snapshot */}
-        <section className="mb-10 rounded-lg border border-gray-300 bg-white p-5">
+        <section className="mb-10 rounded-lg border border-gray-300 bg-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 className="text-lg font-bold text-gray-900">
@@ -314,7 +314,7 @@ export default function Readiness() {
                   className={`rounded-full px-3 py-1 text-xs font-medium border ${
                     selectedTown === m.municipality
                       ? 'bg-primary-600 text-white border-primary-600'
-                      : 'bg-white text-primary-700 border-gray-300 hover:bg-primary-50'
+                      : 'bg-surface text-primary-700 border-gray-300 hover:bg-primary-50'
                   }`}
                 >
                   {m.municipality}
@@ -337,7 +337,7 @@ export default function Readiness() {
                     <a
                       key={num}
                       href={`tel:${cleanTel(num)}`}
-                      className="inline-flex items-center gap-1 rounded bg-white border border-primary-300 px-2.5 py-1 text-xs font-semibold text-primary-800 hover:bg-primary-50"
+                      className="inline-flex items-center gap-1 rounded bg-surface border border-primary-300 px-2.5 py-1 text-xs font-semibold text-primary-800 hover:bg-primary-50"
                     >
                       <Phone className="w-3 h-3" aria-hidden="true" />
                       {num}
@@ -391,7 +391,7 @@ export default function Readiness() {
         </section>
 
         {/* Household Emergency Go-Bag Checklist */}
-        <section className="print-card rounded-lg border border-gray-300 border-t-4 border-t-success-600 bg-white p-5">
+        <section className="print-card rounded-lg border border-gray-300 border-t-4 border-t-success-600 bg-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h2 className="text-lg font-bold text-gray-900">
@@ -432,7 +432,7 @@ export default function Readiness() {
                     className={`w-full text-left flex items-start gap-2.5 rounded-md border p-3 text-sm transition-colors ${
                       isChecked
                         ? 'border-success-300 bg-success-50 text-gray-700 line-through'
-                        : 'border-gray-200 bg-white text-gray-900 hover:bg-gray-50'
+                        : 'border-gray-200 bg-surface text-gray-900 hover:bg-gray-50'
                     }`}
                   >
                     {isChecked ? (

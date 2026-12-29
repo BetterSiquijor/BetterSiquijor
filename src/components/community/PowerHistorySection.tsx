@@ -100,10 +100,13 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
   const [query, setQuery] = useState<string>('');
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
-  useEffect(() => {
+  // Sync the town without resetting the user's other archive filters.
+  const [previousTown, setPreviousTown] = useState(selectedTown);
+  if (previousTown !== selectedTown) {
+    setPreviousTown(selectedTown);
     setTownFilter(selectedTown);
     setVisibleCount(PAGE_SIZE);
-  }, [selectedTown]);
+  }
 
   useEffect(() => {
     let active = true;
@@ -226,7 +229,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
       <section
         id="billing-guide"
         aria-labelledby="billing-guide-heading"
-        className="rounded-lg border border-gray-200 bg-white p-5"
+        className="rounded-lg border border-gray-200 bg-surface p-5"
       >
         <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
           <div>
@@ -391,7 +394,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
 
         {/* KPI Cards */}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-5 tabular-nums">
-          <div className="rounded-lg border border-gray-200 bg-white p-4">
+          <div className="rounded-lg border border-gray-200 bg-surface p-4">
             <p className="text-xs font-semibold text-gray-600 uppercase">
               {copy('Operational advisories', 'Mga pahibalo nga nalista')}
             </p>
@@ -456,7 +459,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
         </div>
 
         {/* Stacked Monthly Frequency Chart */}
-        <div className="rounded-lg border border-gray-200 bg-white p-5 mb-5">
+        <div className="rounded-lg border border-gray-200 bg-surface p-5 mb-5">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <div>
               <h3 className="text-base font-bold text-gray-900">
@@ -557,7 +560,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
                       y={y + 3}
                       textAnchor="end"
                       fontSize="9.5"
-                      fill="#64748b"
+                      fill="var(--color-gray-700)"
                     >
                       {val}
                     </text>
@@ -600,7 +603,9 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
                       y={padT}
                       width={barW + 2}
                       height={plotH}
-                      fill={isSelected ? '#e0f2fe' : 'transparent'}
+                      fill={
+                        isSelected ? 'var(--color-primary-50)' : 'transparent'
+                      }
                       rx="2"
                     />
                     {hSupply > 0 && (
@@ -649,7 +654,9 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
                         textAnchor="middle"
                         fontSize="8.5"
                         fontWeight={isSelected ? '700' : '400'}
-                        fill={isSelected ? '#0f172a' : '#475569'}
+                        fill={
+                          isSelected ? 'var(--ink)' : 'var(--color-gray-700)'
+                        }
                       >
                         {m.month.slice(5)}
                       </text>
@@ -661,7 +668,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
                         textAnchor="middle"
                         fontSize="9.5"
                         fontWeight="700"
-                        fill="#1e293b"
+                        fill="var(--color-gray-800)"
                       >
                         {m.month.slice(0, 4)}
                       </text>
@@ -715,7 +722,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
 
         {/* Municipality & Feeder Breakdown */}
         <div className="grid gap-5 lg:grid-cols-2 mb-5">
-          <div className="rounded-lg border border-gray-200 bg-white p-4">
+          <div className="rounded-lg border border-gray-200 bg-surface p-4">
             <h3 className="text-sm font-bold text-gray-900 mb-1">
               {copy(
                 'Outage advisories mentioning each municipality',
@@ -772,7 +779,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
             </div>
           </div>
 
-          <div className="rounded-lg border border-gray-200 bg-white p-4 space-y-4">
+          <div className="rounded-lg border border-gray-200 bg-surface p-4 space-y-4">
             <div>
               <h3 className="text-sm font-bold text-gray-900 mb-1 flex items-center gap-1.5">
                 <Zap className="w-4 h-4 text-primary-600" aria-hidden="true" />
@@ -851,7 +858,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
         </div>
 
         {/* Searchable & Filterable Archive */}
-        <div className="rounded-lg border border-gray-200 bg-white p-5">
+        <div className="rounded-lg border border-gray-200 bg-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
               <Filter className="w-4 h-4 text-primary-600" aria-hidden="true" />
@@ -895,7 +902,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
                     'e.g. Paliton, fuel, SAGR, Feeder 2',
                     'pananglitan: Paliton, fuel, SAGR, Feeder 2'
                   )}
-                  className="w-full rounded border border-gray-300 bg-white pl-8 pr-2.5 py-1.5 text-sm text-gray-900"
+                  className="w-full rounded border border-gray-300 bg-surface pl-8 pr-2.5 py-1.5 text-sm text-gray-900"
                 />
               </div>
             </label>
@@ -908,7 +915,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
                   setCategoryFilter(e.target.value);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className="mt-1 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-900"
+                className="mt-1 w-full rounded border border-gray-300 bg-surface px-2.5 py-1.5 text-sm text-gray-900"
               >
                 <option value="all">
                   {copy('All categories', 'Tanang kategoriya')}
@@ -929,7 +936,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
                   setTownFilter(e.target.value);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className="mt-1 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-900"
+                className="mt-1 w-full rounded border border-gray-300 bg-surface px-2.5 py-1.5 text-sm text-gray-900"
               >
                 <option value="">{copy('All towns', 'Tanang lungsod')}</option>
                 {historySummary.byTown.map(t => (
@@ -948,7 +955,7 @@ export default function PowerHistorySection({ selectedTown = '' }: Props) {
                   setActiveMonth(e.target.value);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className="mt-1 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-900 tabular-nums"
+                className="mt-1 w-full rounded border border-gray-300 bg-surface px-2.5 py-1.5 text-sm text-gray-900 tabular-nums"
               >
                 <option value="">
                   {copy('All 37 months', 'Tanang 37 ka bulan')}

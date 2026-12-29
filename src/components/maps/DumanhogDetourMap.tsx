@@ -446,7 +446,7 @@ export default function DumanhogDetourMap() {
         'Interactive Dumanhog Bridge detour route map',
         'Interaktibong mapa sa detour sa Dumanhog Bridge'
       )}
-      className="scroll-mt-24 mb-8 rounded-xl border border-amber-300 bg-white shadow-xs overflow-hidden"
+      className="scroll-mt-24 mb-8 rounded-xl border border-amber-300 bg-surface shadow-xs overflow-hidden"
     >
       {/* Header bar */}
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-amber-200 bg-amber-50/80 px-4 py-3.5 sm:px-5">
@@ -488,7 +488,7 @@ export default function DumanhogDetourMap() {
                 type="button"
                 onClick={handleLocateMe}
                 disabled={locating}
-                className="inline-flex items-center gap-1.5 rounded-md border border-primary-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-primary-800 hover:bg-primary-50 disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-primary-300 bg-surface px-2.5 py-1.5 text-xs font-semibold text-primary-800 hover:bg-primary-50 disabled:opacity-60 cursor-pointer"
               >
                 <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
                 {locating
@@ -546,7 +546,7 @@ export default function DumanhogDetourMap() {
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   activeRoute === 'all'
                     ? 'bg-gray-900 text-white border-gray-900'
-                    : 'bg-white text-gray-800 border-gray-300 hover:bg-gray-100'
+                    : 'bg-surface text-gray-800 border-gray-300 hover:bg-gray-100'
                 }`}
               >
                 {copy('All detour routes', 'Tanang ruta sa detour')}
@@ -562,7 +562,7 @@ export default function DumanhogDetourMap() {
                     className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       on
                         ? 'text-white border-transparent shadow-xs'
-                        : 'bg-white text-gray-800 border-gray-300 hover:bg-gray-100'
+                        : 'bg-surface text-gray-800 border-gray-300 hover:bg-gray-100'
                     }`}
                     style={on ? { backgroundColor: route.color } : undefined}
                   >
@@ -581,7 +581,7 @@ export default function DumanhogDetourMap() {
 
             {activeRouteMeta && (
               <div
-                className="rounded-md border px-3 py-2 text-xs leading-relaxed bg-white"
+                className="rounded-md border px-3 py-2 text-xs leading-relaxed bg-surface"
                 style={{ borderColor: activeRouteMeta.color }}
               >
                 <p
@@ -744,7 +744,7 @@ export default function DumanhogDetourMap() {
                   <button
                     type="button"
                     onClick={handleZoomToSelected}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-surface px-2.5 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-50 cursor-pointer"
                   >
                     <LocateFixed className="w-3.5 h-3.5" aria-hidden="true" />
                     {copy('Zoom in', 'I-zoom')}

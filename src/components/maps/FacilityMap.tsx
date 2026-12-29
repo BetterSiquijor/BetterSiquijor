@@ -41,6 +41,7 @@ type FacilityMapProps = {
   itemLabel: string;
   pins: FacilityMapPin[];
   totalFilteredCount: number;
+  initiallyOpen?: boolean;
   onJumpToItem?: (targetId: string) => void;
   noahOverlayConfig?: NoahCanvasRenderConfig | null;
 };
@@ -60,11 +61,12 @@ export default function FacilityMap({
   itemLabel,
   pins,
   totalFilteredCount,
+  initiallyOpen = true,
   onJumpToItem,
   noahOverlayConfig = null,
 }: FacilityMapProps) {
   const { copy } = useLanguage();
-  const [showMap, setShowMap] = useState(true);
+  const [showMap, setShowMap] = useState(initiallyOpen);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [userCoords, setUserCoords] = useState<{
     lat: number;
@@ -344,7 +346,7 @@ export default function FacilityMap({
   return (
     <section
       aria-label={title}
-      className="mb-8 rounded-lg border border-gray-300 bg-white overflow-hidden"
+      className="mb-8 rounded-lg border border-gray-300 bg-surface overflow-hidden"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 px-4 py-3">
         <div>
@@ -456,7 +458,7 @@ export default function FacilityMap({
                   <button
                     type="button"
                     onClick={handleZoomToSelected}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-800 hover:bg-gray-50"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-surface px-3 py-2 text-xs font-medium text-gray-800 hover:bg-gray-50"
                   >
                     <LocateFixed className="w-3.5 h-3.5" aria-hidden="true" />
                     {copy('Zoom in', 'I-zoom')}

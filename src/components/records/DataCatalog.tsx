@@ -125,7 +125,7 @@ function DatasetCard({
       : ds.downloads.filter(d => d.kind !== 'primary');
 
   return (
-    <article className="flex flex-col justify-between rounded-lg border border-gray-300 bg-white p-5 shadow-2xs transition-colors hover:border-primary-300">
+    <article className="flex flex-col justify-between rounded-xl border border-gray-200 bg-surface p-5 transition-colors hover:border-primary-300">
       <div>
         <div className="flex flex-wrap items-center gap-2 mb-2">
           {showCategoryBadge && (
@@ -304,78 +304,28 @@ export default function DataCatalog() {
   const grouped = !hasFilters;
 
   return (
-    <div className="space-y-8">
-      <p className="text-gray-700 max-w-3xl">
-        {copy(
-          'Browse and download every verified Siquijor dataset published on BetterSiquijor—covering census barangays, officials, offices, provincial finances, salaries, PROSIELCO outage archives, ferries, emergency hotlines, Project NOAH hazards, schools, colleges, OpenStreetMap layers, community directories, and primary source registers.',
-          'Tan-awa ug i-download ang tanang gisusi nga dataset sa Siquijor sa BetterSiquijor—lakip ang sensus sa barangay, opisyal, opisina, panalapi sa probinsya, sweldo, arkibo sa brownout sa PROSIELCO, barko, hotline sa emerhensiya, peligro sa Project NOAH, eskwelahan, kolehiyo, mapa sa OpenStreetMap, direktoryo sa komunidad, ug talaan sa tinubdan.'
-        )}
-      </p>
-
-      {/* Live summary KPIs */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-lg border border-primary-200 bg-primary-50/70 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-primary-800">
-            {copy('Published datasets', 'Gipublikar nga dataset')}
-          </p>
-          <p className="mt-1 text-2xl font-bold text-primary-900 tabular-nums">
-            {catalog.metadata.datasetCount}
-          </p>
-          <p className="mt-0.5 text-xs text-primary-900">
-            {copy(
-              `Across ${catalog.categories.length} topic areas`,
-              `Sa ${catalog.categories.length} ka kategorya`
-            )}
-          </p>
-        </div>
-        <div className="rounded-lg border border-gray-300 bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-600">
-            {copy('Downloadable files', 'Ma-download nga file')}
-          </p>
-          <p className="mt-1 text-2xl font-bold text-gray-900 tabular-nums">
-            {catalog.metadata.downloadFileCount}
-          </p>
-          <p className="mt-0.5 text-xs text-gray-600">
-            CSV, JSON, GeoJSON, PMTiles &amp; PDF
-          </p>
-        </div>
-        <div className="rounded-lg border border-gray-300 bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-600">
-            {copy('Cited primary sources', 'Gikutlo nga tinubdan')}
-          </p>
-          <p className="mt-1 text-2xl font-bold text-gray-900 tabular-nums">
-            {catalog.metadata.sourceCount.toLocaleString('en-PH')}
-          </p>
-          <p className="mt-0.5 text-xs text-gray-600">
-            <Link
-              to="/government/sources/catalogue"
-              className="text-primary-700 underline"
-            >
-              {copy('View source register', 'Tan-awa ang talaan')} →
-            </Link>
-          </p>
-        </div>
-        <div className="rounded-lg border border-gray-300 bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-600">
-            {copy('Latest data review', 'Pinakabag-ong pagsusi')}
-          </p>
-          <p className="mt-1 text-2xl font-bold text-gray-900 tabular-nums">
-            {formatIsoDate(catalog.metadata.latestReviewedAt, bisaya)}
-          </p>
-          <p className="mt-0.5 text-xs text-gray-600">
-            <a
-              href="/data/data-catalog.json"
-              download
-              className="text-primary-700 underline"
-            >
-              {copy('Download catalog JSON', 'I-download ang manifest JSON')}
-            </a>
-          </p>
-        </div>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-gray-700">
+        <p>
+          {copy(
+            `${catalog.metadata.datasetCount} datasets across ${catalog.categories.length} topics · ${catalog.metadata.downloadFileCount} files`,
+            `${catalog.metadata.datasetCount} ka dataset sa ${catalog.categories.length} ka kategorya · ${catalog.metadata.downloadFileCount} ka file`
+          )}{' '}
+          · {copy('Reviewed', 'Gisusi')}{' '}
+          {formatIsoDate(catalog.metadata.latestReviewedAt, bisaya)}
+        </p>
+        <a
+          href="/data/data-catalog.json"
+          download
+          className="inline-flex items-center gap-2 font-medium text-primary-700 hover:underline"
+        >
+          <Download className="size-4" aria-hidden="true" />
+          {copy('Download catalog JSON', 'I-download ang catalog JSON')}
+        </a>
       </div>
 
       {/* Search & format filters */}
-      <div className="rounded-lg border border-gray-300 bg-gray-50 p-4 sm:p-5 space-y-4">
+      <div className="rounded-xl border border-primary-100 bg-primary-50 p-4 sm:p-5 space-y-4">
         <div className="grid gap-4 md:grid-cols-[1fr_14rem]">
           <div>
             <label
@@ -402,7 +352,7 @@ export default function DataCatalog() {
                   'e.g. brownouts, NOAH landslide, schools, ferries, salaries, CSV…',
                   'pananglitan: brownout, NOAH, eskwelahan, barko, sweldo, CSV…'
                 )}
-                className="w-full rounded-md border border-gray-300 bg-white pl-9 pr-3 py-2.5 text-sm"
+                className="w-full rounded-md border border-gray-300 bg-surface pl-9 pr-3 py-2.5 text-sm"
               />
             </div>
           </div>
@@ -417,7 +367,7 @@ export default function DataCatalog() {
               id="catalog-format"
               value={format}
               onChange={e => update('format', e.target.value)}
-              className="w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm"
+              className="w-full rounded-md border border-gray-300 bg-surface px-3 py-2.5 text-sm"
             >
               <option value="">{copy('All formats', 'Tanang pormat')}</option>
               {FORMATS.map(f => (
@@ -442,7 +392,7 @@ export default function DataCatalog() {
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               !category
                 ? 'bg-primary-600 text-white'
-                : 'border border-gray-300 bg-white text-gray-800 hover:bg-primary-50'
+                : 'border border-gray-300 bg-surface text-gray-800 hover:bg-primary-50'
             }`}
           >
             {copy('All categories', 'Tanang kategorya')} (
@@ -460,7 +410,7 @@ export default function DataCatalog() {
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   active
                     ? 'bg-primary-600 text-white'
-                    : 'border border-gray-300 bg-white text-gray-800 hover:bg-primary-50'
+                    : 'border border-gray-300 bg-surface text-gray-800 hover:bg-primary-50'
                 }`}
               >
                 {copy(cat.en, cat.ceb)} ({count})
@@ -491,7 +441,7 @@ export default function DataCatalog() {
 
       {/* Dataset listing */}
       {filtered.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white p-8 text-center">
+        <div className="rounded-lg border border-gray-300 bg-surface p-8 text-center">
           <p className="text-gray-700 mb-3">
             {copy(
               'No datasets match these filters. Try another keyword or clear your filters.',

@@ -25,7 +25,7 @@ export function CensusPopulationChart({
   return (
     <section
       aria-labelledby="census-chart-heading"
-      className="rounded-lg border border-gray-300 bg-white p-5 mb-8"
+      className="rounded-lg border border-gray-300 bg-surface p-5 mb-8"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
         <div>
@@ -174,7 +174,7 @@ export function FinancialBreakdownChart() {
   return (
     <section
       aria-labelledby="finance-chart-heading"
-      className="rounded-lg border border-gray-300 bg-white p-5 mb-7 space-y-6"
+      className="rounded-lg border border-gray-300 bg-surface p-5 mb-7 space-y-6"
     >
       <div>
         <h3

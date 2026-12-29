@@ -17,7 +17,7 @@ const centavos = (r: Salary) => Number(r.amountPhp.replace('.', ''));
 const normalize = (s: string) =>
   s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const field =
-  'mt-1.5 block w-full rounded-md border border-gray-400 bg-white p-3 text-sm font-normal';
+  'mt-1.5 block w-full rounded-md border border-gray-400 bg-surface p-3 text-sm font-normal';
 const columns =
   'md:grid md:grid-cols-[4rem_1.4fr_1fr_9rem_1.25rem] gap-4 items-center px-4 py-3';
 

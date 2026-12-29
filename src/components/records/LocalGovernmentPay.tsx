@@ -12,7 +12,7 @@ const steps = Array.from({ length: 8 }, (_, i) => i + 1);
 const pesos = (value: number) => '₱' + value.toLocaleString('en-PH');
 const link = 'text-primary-700 underline';
 const field =
-  'block w-full rounded-md border border-gray-400 bg-white p-3 mt-1 text-sm font-normal';
+  'block w-full rounded-md border border-gray-400 bg-surface p-3 mt-1 text-sm font-normal';
 
 export default function LocalGovernmentPay() {
   const { copy } = useLanguage();

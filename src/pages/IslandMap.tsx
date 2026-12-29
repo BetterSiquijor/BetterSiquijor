@@ -287,10 +287,7 @@ export default function IslandMap() {
   return (
     <>
       <SEO
-        title={copy(
-          'Unified Siquijor Island Map',
-          'Hiniusa nga mapa sa Siquijor'
-        )}
+        title={copy('Siquijor island map', 'Hiniusa nga mapa sa Siquijor')}
         description={copy(
           'Explore hospitals, Rural Health Units, police and fire stations, seaports, Siquijor Airport (IQR), schools, and waterways together on one interactive OpenStreetMap.',
           'Tan-awa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan (IQR), eskwelahan, ug mga suba sa Siquijor.'
@@ -298,16 +295,13 @@ export default function IslandMap() {
       />
       <main>
         <Section>
-          <Breadcrumbs className="mb-8" />
+          <Breadcrumbs className="mb-5" />
           <Heading>
-            {copy(
-              'Unified Siquijor Island Map',
-              'Hiniusa nga mapa sa Siquijor'
-            )}
+            {copy('Siquijor island map', 'Hiniusa nga mapa sa Siquijor')}
           </Heading>
           <p className="text-gray-700 mb-6 max-w-3xl">
             {copy(
-              'Combine emergency health facilities, police and fire stations, seaports, Siquijor Airport (IQR), mapped schools, and named waterways/waterfalls on one island map. Use “Find nearest to me” to measure straight-line distance from your current location.',
+              'Choose a town and the places you want to see. “Find nearest to me” measures straight-line distance from your location.',
               'Ihiusa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan, eskwelahan, ug mga suba/busay. Gamita ang “Pangitaa ang pinakaduol” aron makita ang pinakaduol kanimo.'
             )}
           </p>
@@ -340,7 +334,7 @@ export default function IslandMap() {
                   id="island-map-town"
                   value={municipality}
                   onChange={e => setTown(e.target.value)}
-                  className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium"
+                  className="rounded-md border border-gray-300 bg-surface px-3 py-1.5 text-xs font-medium"
                 >
                   <option value="">
                     {copy('All six municipalities', 'Tanang unom ka lungsod')}
@@ -373,7 +367,7 @@ export default function IslandMap() {
                     className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                       on
                         ? 'bg-gray-900 text-white border-gray-900'
-                        : 'bg-white text-gray-800 border-gray-300 hover:bg-gray-100'
+                        : 'bg-surface text-gray-800 border-gray-300 hover:bg-gray-100'
                     }`}
                   >
                     <span
@@ -390,7 +384,7 @@ export default function IslandMap() {
 
             {/* Project NOAH Hazard Vector Overlay Selector */}
             <div className="pt-3 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
                 <label
                   htmlFor="island-map-noah"
                   className="text-xs font-semibold text-gray-900 inline-flex items-center gap-1.5"
@@ -410,7 +404,7 @@ export default function IslandMap() {
                   onChange={e =>
                     setNoahPreset(e.target.value as NoahOverlayPreset)
                   }
-                  className="rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium"
+                  className="w-full min-w-0 rounded-md border border-gray-300 bg-surface px-2.5 py-1.5 text-sm font-medium sm:w-auto"
                 >
                   <option value="off">
                     {copy(

@@ -229,15 +229,49 @@ export default function LiveIslandBar() {
         'Live Siquijor weather and USD to PHP exchange rate',
         'Buhi nga panahon sa Siquijor ug presyo sa USD ngadto sa PHP'
       )}
-      className="no-print border-b border-white/15 bg-primary-900 text-white"
+      className="no-print min-w-0 rounded-2xl bg-primary-900 p-5 text-white sm:p-6"
     >
-      <div className="container mx-auto px-4 py-2.5">
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between lg:gap-5">
-          {/* Left: Live Siquijor weather + 6-municipality toggle */}
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
+      <div>
+        <div className="space-y-4">
+          <div className="flex flex-col gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <label className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                {copy('Weather', 'Panahon')}
+                <select
+                  aria-label={copy(
+                    'Weather by municipality',
+                    'Panahon sa lungsod'
+                  )}
+                  value={selectedTown}
+                  onChange={e => handleSelectTown(e.target.value)}
+                  className="max-w-full rounded-md bg-primary-800 p-2 text-sm text-white"
+                >
+                  {SIQUIJOR_WEATHER_TOWNS.map(town => (
+                    <option key={town.slug} value={town.name}>
+                      {town.shortName}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                type="button"
+                onClick={() => void loadFeeds(true)}
+                disabled={refreshing}
+                aria-label={copy(
+                  'Refresh weather and exchange rate',
+                  'I-refresh ang panahon ug presyo sa USD'
+                )}
+                className="grid size-9 place-items-center rounded-full hover:bg-white/15"
+              >
+                <RefreshCw
+                  aria-hidden="true"
+                  className={`size-4 ${refreshing ? 'animate-spin' : ''}`}
+                />
+              </button>
+            </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               {weatherError && activeWeather && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase text-amber-200">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-0.5 text-xs font-bold tracking-wider uppercase text-amber-200">
                   {copy('Cached', 'Na-save')}
                 </span>
               )}
@@ -296,7 +330,7 @@ export default function LiveIslandBar() {
                     )}
                     {activeWeather.highC !== null &&
                       activeWeather.lowC !== null && (
-                        <span className="hidden xl:inline">
+                        <span className="inline">
                           {copy('H', 'Taas')} {Math.round(activeWeather.highC)}°
                           {' / '}
                           {copy('L', 'Ubos')} {Math.round(activeWeather.lowC)}°
@@ -312,7 +346,7 @@ export default function LiveIslandBar() {
                 >
                   <span className="h-5 w-12 animate-pulse rounded bg-white/15" />
                   <span className="h-4 w-28 animate-pulse rounded bg-white/15" />
-                  <span className="hidden h-4 w-36 animate-pulse rounded bg-white/10 sm:inline-block" />
+                  <span className="hidden h-4 w-16 animate-pulse rounded bg-white/10 sm:inline-block" />
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center gap-2 text-xs text-primary-100">
@@ -332,39 +366,8 @@ export default function LiveIslandBar() {
               )}
             </div>
 
-            {/* Municipality toggle + subtle source/PAGASA link */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <div
-                role="group"
-                aria-label={copy(
-                  'Toggle Siquijor municipality weather',
-                  'Pilia ang lungsod sa Siquijor para sa panahon'
-                )}
-                className="flex flex-wrap items-center gap-1.5"
-              >
-                {SIQUIJOR_WEATHER_TOWNS.map(town => {
-                  const active = town.name === selectedTown;
-                  return (
-                    <button
-                      key={town.slug}
-                      type="button"
-                      aria-pressed={active}
-                      aria-label={town.name}
-                      title={town.name}
-                      onClick={() => handleSelectTown(town.name)}
-                      className={`cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
-                        active
-                          ? 'bg-white font-semibold text-primary-900 shadow-xs'
-                          : 'bg-white/10 font-medium text-primary-50 hover:bg-white/20'
-                      }`}
-                    >
-                      {town.shortName}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="hidden items-center gap-2 text-[11px] text-primary-200 md:inline-flex">
+            {activeWeather && (
+              <div className="flex flex-wrap items-center gap-2 text-xs text-primary-200">
                 {observedLabel && <span>{observedLabel}</span>}
                 <span>·</span>
                 <a
@@ -383,14 +386,12 @@ export default function LiveIslandBar() {
                   {copy('PAGASA advisories', 'Mga pahibalo sa PAGASA')}
                 </Link>
               </div>
-            </div>
+            )}
           </div>
-
-          {/* Right: Live USD → PHP exchange rate + converter + refresh */}
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-white/15 pt-2 lg:shrink-0 lg:justify-end lg:border-t-0 lg:border-l lg:border-white/15 lg:pl-5 lg:pt-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/20 pt-4">
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wider uppercase text-amber-200">
+                <span className="inline-flex items-center gap-1 text-xs font-bold tracking-wider uppercase text-amber-200">
                   <ArrowRightLeft aria-hidden="true" className="size-3.5" />
                   USD → PHP
                 </span>
@@ -410,7 +411,7 @@ export default function LiveIslandBar() {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-primary-200">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-primary-200">
                 {fx ? (
                   <>
                     <span>
@@ -446,7 +447,7 @@ export default function LiveIslandBar() {
                   aria-expanded={converterOpen}
                   aria-controls="usd-php-converter"
                   onClick={() => setConverterOpen(open => !open)}
-                  className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
                     converterOpen
                       ? 'bg-amber-300 text-primary-900'
                       : 'bg-white/10 text-white hover:bg-white/20'
@@ -456,22 +457,6 @@ export default function LiveIslandBar() {
                   <span>{copy('Convert', 'Kwenta')}</span>
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => void loadFeeds(true)}
-                disabled={refreshing}
-                aria-label={copy(
-                  'Refresh live weather and USD to PHP rate',
-                  'I-refresh ang panahon ug USD ngadto sa PHP'
-                )}
-                title={copy('Refresh live data', 'I-refresh')}
-                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md bg-white/10 text-primary-50 transition-colors hover:bg-white/20 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
-              >
-                <RefreshCw
-                  aria-hidden="true"
-                  className={`size-3.5 ${refreshing ? 'animate-spin' : ''}`}
-                />
-              </button>
             </div>
           </div>
         </div>
@@ -494,7 +479,7 @@ export default function LiveIslandBar() {
                   inputMode="decimal"
                   value={amountInput}
                   onChange={e => setAmountInput(e.target.value)}
-                  className="w-28 rounded-md border border-white/25 bg-white px-2.5 py-1 text-sm font-semibold text-gray-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-300"
+                  className="w-28 rounded-md border border-white/25 bg-surface px-2.5 py-1 text-base font-semibold text-gray-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-300"
                 />
               </label>
 
@@ -541,7 +526,7 @@ export default function LiveIslandBar() {
                     key={preset}
                     type="button"
                     onClick={() => setAmountInput(String(preset))}
-                    className="cursor-pointer rounded bg-white/10 px-2 py-1 text-[11px] font-medium text-primary-50 tabular-nums hover:bg-white/20"
+                    className="cursor-pointer rounded bg-white/10 px-2 py-1 text-xs font-medium text-primary-50 tabular-nums hover:bg-white/20"
                   >
                     {direction === 'usd-to-php'
                       ? `$${preset}`
@@ -551,10 +536,10 @@ export default function LiveIslandBar() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 text-[11px] text-primary-200">
+            <div className="flex items-center gap-3 text-xs text-primary-200">
               <span>
                 {copy(
-                  'Mid-market reference only; bank & remittance rates vary.',
+                  'Banks and remittance services may use different rates.',
                   'Reperensya lamang kini; managlahi ang presyo sa bangko ug money changer.'
                 )}
               </span>

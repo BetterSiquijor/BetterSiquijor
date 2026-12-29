@@ -35,7 +35,7 @@ const colleges = directory.colleges.map(college => ({
     .toLowerCase(),
 }));
 const control =
-  'w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm';
+  'w-full rounded-md border border-gray-300 bg-surface px-3 py-3 text-sm';
 const link = 'text-primary-600 underline';
 
 function CollegeCard({ college }: { college: College }) {
@@ -326,7 +326,7 @@ export default function Colleges() {
         description="Find public and private colleges in Siquijor. Compare courses, view campus locations, and contact college admissions or registrar offices."
       />
       <Section>
-        <Breadcrumbs className="mb-8" />
+        <Breadcrumbs className="mb-5" />
         <Heading>Colleges in Siquijor</Heading>
         <p className="text-gray-700 mb-7">
           Find a college near you, explore courses, and contact the admissions

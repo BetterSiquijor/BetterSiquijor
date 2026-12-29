@@ -1,0 +1,185 @@
+/* Keep brand blues for filled actions and the map's original legend colours.
+   Surface and text colours change independently so labels stay readable. */
+@media screen {
+  :root[data-theme='dark'] {
+    --paper: #091526;
+    --ink: #f4f8ff;
+    --link: #95c6ff;
+    --hint: #afc1d7;
+    --intro: #d4e3f6;
+    --coast-bg: #0b2347;
+    --shortcut-border: #314663;
+    --shortcut-surface: #152943;
+    --color-surface: #101f34;
+    --color-gray-50: #14263c;
+    --color-gray-100: #1c2e47;
+    --color-gray-200: #2b405b;
+    --color-gray-300: #445976;
+    --color-gray-400: #8196b1;
+    --color-gray-500: #a5b8cf;
+    --color-gray-600: #b1c2d8;
+    --color-gray-700: #c7d5e7;
+    --color-gray-800: #e0eaf7;
+    --color-gray-900: #f5f8ff;
+    --color-primary-50: #142e50;
+    --color-primary-100: #1d3a64;
+    --color-primary-200: #2d5484;
+    --color-primary-300: #4774a8;
+    --color-success-50: #0a352f;
+    --color-success-100: #10443a;
+    --color-success-200: #286056;
+    --color-success-300: #357d6f;
+    --color-error-50: #421f2b;
+    --color-warning-50: #3e301d;
+    --color-warning-100: #473320;
+    --color-warning-300: #926833;
+    --color-secondary-50: #482916;
+    --color-secondary-100: #61351f;
+    --color-secondary-200: #824727;
+    --color-accent-50: #402b17;
+    --color-accent-100: #55351a;
+    --color-accent-200: #815225;
+    --color-red-50: #401f2e;
+    --color-red-100: #532538;
+    --color-red-200: #83344a;
+    --color-red-300: #b44e61;
+    --color-amber-50: #392a18;
+    --color-amber-100: #453220;
+    --color-emerald-50: #11312e;
+    --color-emerald-100: #13423a;
+    --color-blue-50: #102f57;
+    --color-blue-100: #143964;
+    --color-indigo-50: #202a50;
+    --color-purple-100: #392854;
+    --color-orange-100: #502812;
+    --color-yellow-100: #463716;
+    --color-rose-100: #532437;
+    --color-slate-100: #273b54;
+    color-scheme: dark;
+    accent-color: #66a3f3;
+  }
+
+  [data-theme='dark'] {
+    .site-logo {
+      background: #fff;
+      padding: 3px;
+      border-radius: 50%;
+    }
+    .coast-photo {
+      filter: brightness(0.68);
+    }
+    .shortcut svg {
+      stroke: #aad0ff;
+    }
+    .shortcut svg [fill]:not([fill='none']) {
+      stroke: #102648;
+    }
+    .shortcut:is(:hover, :focus-visible) {
+      background: var(--color-primary-100);
+    }
+    .text-primary-50,
+    .text-primary-100,
+    .text-gray-100,
+    .text-gray-200,
+    .text-success-50 {
+      color: #dfefff;
+    }
+    .text-primary-200 {
+      color: #b6d6ff;
+    }
+    .text-primary-600,
+    .text-primary-700,
+    .text-blue-700,
+    .text-indigo-700 {
+      color: var(--link);
+    }
+    .text-primary-800,
+    .text-primary-800\/80,
+    .text-primary-900,
+    .text-blue-900,
+    .text-blue-900\/80,
+    .text-indigo-800,
+    .text-indigo-950,
+    .text-indigo-950\/90,
+    .text-indigo-100,
+    .text-slate-700,
+    .text-purple-900 {
+      color: #d9e9ff;
+    }
+    .text-error-900,
+    .text-red-700,
+    .text-red-800,
+    .text-red-900,
+    .text-red-900\/80,
+    .text-rose-900 {
+      color: #ffb8bc;
+    }
+    .text-success-700,
+    .text-success-800,
+    .text-success-900,
+    .text-emerald-800,
+    .text-emerald-900,
+    .text-emerald-900\/80,
+    .text-emerald-950 {
+      color: #9ef0d2;
+    }
+    .text-accent-800,
+    .text-secondary-800,
+    .text-secondary-900,
+    .text-warning-700,
+    .text-warning-900,
+    .text-amber-600,
+    .text-amber-700,
+    .text-amber-800,
+    .text-amber-900,
+    .text-amber-950,
+    .text-yellow-950,
+    .text-orange-900 {
+      color: #ffda90;
+    }
+    .text-amber-100 {
+      color: #fff2c4;
+    }
+    .bg-gray-900 {
+      background: #244975;
+    }
+    .hover\:bg-amber-200:hover {
+      background: #614022;
+    }
+    .bg-amber-300.text-primary-900 {
+      color: #00142f;
+    }
+    .bg-success-600 {
+      background: #006939;
+    }
+    .hover\:text-primary-600:hover,
+    .hover\:text-primary-700:hover,
+    .hover\:text-primary-800:hover,
+    .hover\:text-primary-900:hover,
+    .group:hover .group-hover\:text-primary-700 {
+      color: #ddecff;
+    }
+    :is(select, input, textarea) {
+      color-scheme: dark;
+    }
+    option {
+      background: var(--color-surface);
+      color: var(--ink);
+    }
+    :focus-visible,
+    .guide-page :is(input, select, textarea):focus-visible {
+      outline-color: #8cbfff;
+    }
+    .leaflet-container {
+      background: #1b314a;
+    }
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: var(--color-surface);
+      color: var(--ink);
+    }
+    .leaflet-popup-content a {
+      color: var(--link);
+    }
+  }
+}

@@ -74,7 +74,7 @@ export default function CommunityLinks() {
   return (
     <Section
       id="community"
-      className="border-y border-gray-200 bg-gray-50 py-9"
+      className="border-y border-primary-100 bg-primary-50/50 py-9"
     >
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-bold tracking-tight text-gray-900">
@@ -91,7 +91,7 @@ export default function CommunityLinks() {
       <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
         {groups.map(([Icon, title, links]) => (
           <div key={title}>
-            <h3 className="mb-2 flex items-center gap-2 font-bold text-gray-900">
+            <h3 className="mb-3 flex items-center gap-2 text-lg font-bold text-gray-900">
               <Icon
                 className="size-5 shrink-0 text-primary-600"
                 aria-hidden="true"
@@ -102,7 +102,7 @@ export default function CommunityLinks() {
               {links.map(([name, href]) => (
                 <li key={href}>
                   <Link
-                    className="inline-block py-2 text-sm text-primary-700 hover:underline"
+                    className="inline-block py-2 text-[.95rem] text-primary-700 hover:underline"
                     to={href}
                   >
                     {name}

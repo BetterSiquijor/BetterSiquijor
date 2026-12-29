@@ -22,7 +22,7 @@ export const recordLinks = [
 ];
 
 export const mainNavigation: NavLink[] = [
-  { label: 'Updates', href: paths.updates },
+  { label: 'Home', href: paths.home },
   { label: 'Services', href: paths.services, children: categories('services') },
   {
     label: 'Government',
@@ -38,6 +38,7 @@ export const mainNavigation: NavLink[] = [
       ...recordLinks.slice(1),
     ],
   },
+  { label: 'Updates', href: paths.updates },
   { label: 'Island Map', href: paths.map },
 ];
 

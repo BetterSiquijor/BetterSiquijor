@@ -188,7 +188,7 @@ export default function Power() {
     const isSupply = n.kind === 'supply';
     return (
       <article
-        className={`rounded-md border bg-white p-4 ${
+        className={`rounded-md border bg-surface p-4 ${
           isEmergency || isSupply
             ? 'border-red-300 border-l-4 border-l-red-600'
             : 'border-gray-200'
@@ -393,7 +393,7 @@ export default function Power() {
               'Banabana sa binulan nga bayranan sa PROSIELCO'
             )}
           </h3>
-          <span className="text-xs font-medium text-primary-800 bg-white border border-primary-200 rounded-full px-2.5 py-0.5 tabular-nums">
+          <span className="text-xs font-medium text-primary-800 bg-surface border border-primary-200 rounded-full px-2.5 py-0.5 tabular-nums">
             {label(rateClassName)} · {latest?.month}: ₱
             {latest?.rates[rateClass]}/kWh
           </span>
@@ -430,7 +430,7 @@ export default function Power() {
                   className={`rounded-full px-2.5 py-1 text-xs font-medium border transition-colors ${
                     validKwh === p.kwh
                       ? 'bg-primary-600 text-white border-primary-600'
-                      : 'bg-white text-primary-800 border-primary-200 hover:bg-primary-100'
+                      : 'bg-surface text-primary-800 border-primary-200 hover:bg-primary-100'
                   }`}
                 >
                   {copy(p.en, p.ceb)}
@@ -439,7 +439,7 @@ export default function Power() {
             </div>
           </div>
 
-          <div className="rounded-md bg-white border border-primary-200 p-4 space-y-2 tabular-nums">
+          <div className="rounded-md bg-surface border border-primary-200 p-4 space-y-2 tabular-nums">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-sm text-gray-700">
                 {copy(
@@ -474,7 +474,7 @@ export default function Power() {
       {/* Rate Trend Chart */}
       <section
         aria-labelledby="rate-trend-heading"
-        className="mt-5 rounded-lg border border-gray-200 bg-white p-5"
+        className="mt-5 rounded-lg border border-gray-200 bg-surface p-5"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
           <div>
@@ -527,7 +527,7 @@ export default function Power() {
               y1={padTop}
               x2={svgW - padX}
               y2={padTop}
-              stroke="#e9ecef"
+              stroke="var(--color-gray-200)"
               strokeDasharray="3 3"
             />
             <line
@@ -535,7 +535,7 @@ export default function Power() {
               y1={padTop + plotH / 2}
               x2={svgW - padX}
               y2={padTop + plotH / 2}
-              stroke="#e9ecef"
+              stroke="var(--color-gray-200)"
               strokeDasharray="3 3"
             />
             <line
@@ -543,7 +543,7 @@ export default function Power() {
               y1={padTop + plotH}
               x2={svgW - padX}
               y2={padTop + plotH}
-              stroke="#dee2e6"
+              stroke="var(--color-gray-300)"
             />
             {yearGroups.map((g, gi) => {
               const nextGroup = yearGroups[gi + 1];
@@ -594,7 +594,7 @@ export default function Power() {
                     textAnchor="middle"
                     fontSize="10"
                     fontWeight="700"
-                    fill="#334155"
+                    fill="var(--color-gray-700)"
                   >
                     {g.year === '2024'
                       ? '2024 (SIPCOR)'
@@ -626,7 +626,7 @@ export default function Power() {
                     y={padTop + plotH + 15}
                     textAnchor="middle"
                     fontSize="9.5"
-                    fill={active ? '#00295e' : '#495057'}
+                    fill={active ? 'var(--ink)' : 'var(--color-gray-700)'}
                     fontWeight={active ? '700' : '400'}
                   >
                     {c.month.slice(5)}
@@ -670,7 +670,7 @@ export default function Power() {
         <section
           id="generation-breakdown"
           aria-labelledby="generation-breakdown-heading"
-          className="mt-5 rounded-lg border border-gray-200 bg-white p-5"
+          className="mt-5 rounded-lg border border-gray-200 bg-surface p-5"
         >
           <div className="flex flex-wrap items-end justify-between gap-3 mb-3">
             <div>
@@ -705,7 +705,7 @@ export default function Power() {
                   )}
                   value={activeMonthRow.month}
                   onChange={e => setSelectedChartMonth(e.target.value)}
-                  className="rounded border border-gray-300 bg-white px-2 py-1 text-xs font-semibold text-gray-900 tabular-nums"
+                  className="rounded border border-gray-300 bg-surface px-2 py-1 text-xs font-semibold text-gray-900 tabular-nums"
                 >
                   {rows.map(r => (
                     <option key={r.month} value={r.month}>

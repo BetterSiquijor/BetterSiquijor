@@ -58,7 +58,7 @@ export default function EducationMap({
   jumpLabel,
   onJumpToItem,
 }: EducationMapProps) {
-  const [showMap, setShowMap] = useState(true);
+  const [showMap, setShowMap] = useState(false);
   const [showAdditional, setShowAdditional] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -219,7 +219,7 @@ export default function EducationMap({
   return (
     <section
       aria-label={title}
-      className="mb-8 rounded-lg border border-gray-300 bg-white overflow-hidden"
+      className="mb-8 rounded-lg border border-gray-300 bg-surface overflow-hidden"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 px-4 py-3">
         <div>
@@ -233,7 +233,7 @@ export default function EducationMap({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          {additionalPins.length > 0 ? (
+          {showMap && additionalPins.length > 0 ? (
             <label className="inline-flex items-center gap-2 text-xs text-gray-700 cursor-pointer">
               <input
                 type="checkbox"
@@ -348,7 +348,7 @@ export default function EducationMap({
                   <button
                     type="button"
                     onClick={handleZoomToSelected}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-800 hover:bg-gray-50"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-surface px-3 py-2 text-xs font-medium text-gray-800 hover:bg-gray-50"
                   >
                     <LocateFixed className="w-3.5 h-3.5" aria-hidden="true" />
                     Zoom to campus

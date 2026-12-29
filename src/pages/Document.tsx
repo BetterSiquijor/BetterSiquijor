@@ -7,7 +7,6 @@ import { ExternalLink, FileSpreadsheet } from 'lucide-react';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Banner } from '@bettergov/kapwa/banner';
-import { Card, CardHeader } from '@bettergov/kapwa/card';
 import {
   loadMarkdownContent,
   type MarkdownContent,
@@ -42,6 +41,20 @@ const standalonePages = import.meta.glob('../../content/pages/*.md', {
   import: 'default',
 });
 const components = createMarkdownComponents(getTypographyTheme('default'));
+const guideComponents = {
+  ...components,
+  h2: ({
+    children,
+    node,
+  }: React.PropsWithChildren<import('react-markdown').ExtraProps>) => (
+    <h2
+      className="section-heading mt-9 mb-4"
+      id={'part-' + node?.position?.start.line}
+    >
+      {children}
+    </h2>
+  ),
+};
 const urlTransform = (url: string) =>
   /^tel:[0-9+]+$/i.test(url) ? url : defaultUrlTransform(url);
 
@@ -52,6 +65,7 @@ export default function Document({
 }) {
   const { t, i18n } = useTranslation();
   const { copy } = useLanguage();
+  const [outlineOpen, setOutlineOpen] = useState(false);
   const { documentSlug, category } = useParams();
   const overview = t('guides.' + documentSlug, { defaultValue: '' });
   const [result, setResult] = useState<{
@@ -97,6 +111,12 @@ export default function Document({
       ? doc!.content.slice(citationIndex).replace(/^##[^\n]*\n/, '')
       : '';
 
+  const body = mainContent?.replace(/^# .+$/m, '');
+  const contents = (body || '').split('\n').flatMap((line, i) => {
+    if (!line.startsWith('## ')) return [];
+    return [{ id: 'part-' + (i + 1), title: line.slice(3).replace(/`/g, '') }];
+  });
+
   const matchingChecklist =
     categoryType === 'service' && documentSlug
       ? SERVICE_CHECKLISTS.find(c => c.slug === documentSlug) || null
@@ -121,8 +141,8 @@ export default function Document({
     <>
       <SEO title={loading ? 'Loading' : doc?.title || 'Page not found'} />
       <main>
-        <Section className="mb-12">
-          <Breadcrumbs className="mb-8" />
+        <Section>
+          <Breadcrumbs className="mb-5" />
           {loading ? (
             <p role="status">
               {copy('Loading information…', 'Gikarga ang impormasyon…')}
@@ -147,121 +167,172 @@ export default function Document({
             </>
           ) : doc ? (
             <>
-              {isDumanhogDetourPage && (
-                <Suspense
-                  fallback={
-                    <p className="mb-8 text-sm text-gray-600" role="status">
-                      {copy(
-                        'Loading interactive detour map…',
-                        'Gikarga ang mapa sa detour…'
-                      )}
-                    </p>
-                  }
-                >
-                  <DumanhogDetourMap />
-                </Suspense>
-              )}
-              {matchingUpdateLocation && (
-                <Suspense
-                  fallback={
-                    <p className="mb-8 text-sm text-gray-600" role="status">
-                      {copy(
-                        'Loading interactive location map…',
-                        'Gikarga ang mapa sa lokasyon…'
-                      )}
-                    </p>
-                  }
-                >
-                  <UpdateLocationMap
-                    mode="single"
-                    updateId={matchingUpdateLocation.updateId}
-                  />
-                </Suspense>
-              )}
-              {matchingChecklist && (
-                <div className="mb-6">
-                  <ChecklistWidget checklist={matchingChecklist} compact />
-                </div>
-              )}
-              <Card className="mb-8 markdown-content">
-                <CardHeader>
-                  {i18n.resolvedLanguage === 'ceb' && (
-                    <aside className="rounded-md p-4 bg-primary-50 mb-5">
-                      {overview && <p>{overview}</p>}
-                      <p className="text-sm">
-                        Ang tibuok dokumento sa ubos gisulat sa Ingles.
+              <h1 lang="en" className="max-w-4xl">
+                {doc.title}
+              </h1>
+              <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
+                {contents.length > 1 && (
+                  <nav
+                    aria-label={copy('On this page', 'Niining panid')}
+                    className="lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:max-h-[70vh] lg:overflow-y-auto"
+                  >
+                    <div className="guide-outline">
+                      <p className="hidden font-bold lg:block">
+                        {copy('On this page', 'Niining panid')}
                       </p>
+                      <button
+                        className="block w-full text-left font-bold text-primary-700 lg:hidden"
+                        onClick={() => setOutlineOpen(!outlineOpen)}
+                        type="button"
+                        aria-expanded={outlineOpen}
+                        aria-controls="guide-sections"
+                      >
+                        {copy('On this page', 'Niining panid')}{' '}
+                        <span aria-hidden="true">
+                          {outlineOpen ? '−' : '+'}
+                        </span>
+                      </button>
+                      <ul
+                        lang="en"
+                        id="guide-sections"
+                        className={outlineOpen ? 'block' : 'hidden lg:block'}
+                      >
+                        {contents.map(item => (
+                          <li key={item.id}>
+                            <a
+                              href={'#' + item.id}
+                              className="block py-2 font-medium text-primary-700 hover:underline"
+                            >
+                              {item.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </nav>
+                )}
+                <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+                  {isDumanhogDetourPage && (
+                    <Suspense
+                      fallback={
+                        <p className="mb-8 text-sm text-gray-600" role="status">
+                          {copy(
+                            'Loading interactive detour map…',
+                            'Gikarga ang mapa sa detour…'
+                          )}
+                        </p>
+                      }
+                    >
+                      <DumanhogDetourMap />
+                    </Suspense>
+                  )}
+                  {matchingUpdateLocation && (
+                    <Suspense
+                      fallback={
+                        <p className="mb-8 text-sm text-gray-600" role="status">
+                          {copy(
+                            'Loading interactive location map…',
+                            'Gikarga ang mapa sa lokasyon…'
+                          )}
+                        </p>
+                      }
+                    >
+                      <UpdateLocationMap
+                        mode="single"
+                        updateId={matchingUpdateLocation.updateId}
+                      />
+                    </Suspense>
+                  )}
+                  {matchingChecklist && (
+                    <div className="mb-6">
+                      <ChecklistWidget checklist={matchingChecklist} compact />
+                    </div>
+                  )}
+                  <article className="mb-8 markdown-content">
+                    {i18n.resolvedLanguage === 'ceb' && (
+                      <aside className="rounded-md p-4 bg-primary-50 mb-5">
+                        {overview && <p>{overview}</p>}
+                        <p className="text-sm">
+                          Ang tibuok dokumento sa ubos gisulat sa Ingles.
+                        </p>
+                      </aside>
+                    )}
+                    <div lang="en">
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={guideComponents}
+                        urlTransform={urlTransform}
+                      >
+                        {body}
+                      </ReactMarkdown>
+                      {citations ? (
+                        <details className="mt-8 border-t border-gray-200 pt-5">
+                          <summary className="cursor-pointer font-medium text-primary-700">
+                            {copy(
+                              'Sources and reference dates',
+                              'Mga tinubdan ug petsa'
+                            )}
+                          </summary>
+                          <div className="pt-5">
+                            <ReactMarkdown
+                              remarkPlugins={[remarkGfm]}
+                              components={components}
+                              urlTransform={urlTransform}
+                            >
+                              {citations}
+                            </ReactMarkdown>
+                          </div>
+                        </details>
+                      ) : null}
+                    </div>
+                  </article>
+                  {isMunicipalityPage && (
+                    <aside className="rounded-lg border border-primary-200 bg-primary-50/60 p-5 flex flex-wrap items-center justify-between gap-4">
+                      <div>
+                        <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
+                          <FileSpreadsheet
+                            className="w-4 h-4 text-primary-700"
+                            aria-hidden="true"
+                          />
+                          {copy(
+                            'National Budget Projects (FY 2020–2027) & Local Verification',
+                            'Nasodnong Badyet (FY 2020–2027) ug Pag-verify sa Datos'
+                          )}
+                        </h2>
+                        <p className="text-sm text-gray-700 mt-1 max-w-2xl">
+                          {copy(
+                            'Inspect Siquijor’s 83 FY 2027 national budget lines (NEP vs. House Bill 10858) and 486 enacted 2020–2026 GAA allocations on Budget BetterSiquijor, or help verify missing municipal ordinances and barangay rosters.',
+                            'Susiha ang 83 ka proyekto sa 2027 ug 486 ka alokasyon sa 2020–2026 GAA sa Budget BetterSiquijor, o tabangi sa pag-verify sa mga ordinansa ug kapitan.'
+                          )}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-3 text-sm font-semibold">
+                        <a
+                          href={BUDGET_PORTAL_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-primary-600 px-4 py-2 text-white hover:bg-primary-700"
+                        >
+                          {copy(
+                            'Open Budget Portal',
+                            'Ablihi ang Budget Portal'
+                          )}
+                          <ExternalLink
+                            className="w-4 h-4"
+                            aria-hidden="true"
+                          />
+                        </a>
+                        <Link
+                          to="/verify"
+                          className="inline-flex items-center rounded-md border border-primary-600 bg-surface px-4 py-2 text-primary-700 hover:bg-primary-50"
+                        >
+                          {copy('Help verify data', 'Tabang sa datos')} →
+                        </Link>
+                      </div>
                     </aside>
                   )}
-                  <div lang="en">
-                    <ReactMarkdown
-                      remarkPlugins={[remarkGfm]}
-                      components={components}
-                      urlTransform={urlTransform}
-                    >
-                      {mainContent}
-                    </ReactMarkdown>
-                    {citations ? (
-                      <details className="mt-8 border-t border-gray-200 pt-5">
-                        <summary className="cursor-pointer font-medium text-primary-700">
-                          {copy(
-                            'Sources and reference dates',
-                            'Mga tinubdan ug petsa'
-                          )}
-                        </summary>
-                        <div className="pt-5">
-                          <ReactMarkdown
-                            remarkPlugins={[remarkGfm]}
-                            components={components}
-                            urlTransform={urlTransform}
-                          >
-                            {citations}
-                          </ReactMarkdown>
-                        </div>
-                      </details>
-                    ) : null}
-                  </div>
-                </CardHeader>
-              </Card>
-              {isMunicipalityPage && (
-                <aside className="rounded-lg border border-primary-200 bg-primary-50/60 p-5 flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
-                      <FileSpreadsheet
-                        className="w-4 h-4 text-primary-700"
-                        aria-hidden="true"
-                      />
-                      {copy(
-                        'National Budget Projects (FY 2020–2027) & Local Verification',
-                        'Nasodnong Badyet (FY 2020–2027) ug Pag-verify sa Datos'
-                      )}
-                    </h2>
-                    <p className="text-sm text-gray-700 mt-1 max-w-2xl">
-                      {copy(
-                        'Inspect Siquijor’s 83 FY 2027 national budget lines (NEP vs. House Bill 10858) and 486 enacted 2020–2026 GAA allocations on Budget BetterSiquijor, or help verify missing municipal ordinances and barangay rosters.',
-                        'Susiha ang 83 ka proyekto sa 2027 ug 486 ka alokasyon sa 2020–2026 GAA sa Budget BetterSiquijor, o tabangi sa pag-verify sa mga ordinansa ug kapitan.'
-                      )}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-3 text-sm font-semibold">
-                    <a
-                      href={BUDGET_PORTAL_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md bg-primary-600 px-4 py-2 text-white hover:bg-primary-700"
-                    >
-                      {copy('Open Budget Portal', 'Ablihi ang Budget Portal')}
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    </a>
-                    <Link
-                      to="/verify"
-                      className="inline-flex items-center rounded-md border border-primary-600 bg-white px-4 py-2 text-primary-700 hover:bg-primary-50"
-                    >
-                      {copy('Help verify data', 'Tabang sa datos')} →
-                    </Link>
-                  </div>
-                </aside>
-              )}
+                </div>
+              </div>
             </>
           ) : null}
         </Section>

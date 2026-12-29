@@ -54,7 +54,6 @@ export default function SEO({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={fullDescription} />
       <meta name="twitter:image" content={ogImage} />
-      <meta name="theme-color" content="#0066eb" />
       <link rel="canonical" href={canonicalUrl} />
       <link rel="icon" type="image/svg+xml" href="/better-siquijor.svg" />
       <link rel="icon" type="image/png" href="/better-siquijor.png" />

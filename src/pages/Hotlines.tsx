@@ -202,10 +202,7 @@ export default function Hotlines() {
   return (
     <>
       <SEO
-        title={copy(
-          'Emergency hotlines in Siquijor',
-          'Mga numero sa emerhensiya sa Siquijor'
-        )}
+        title={copy('Emergency hotlines', 'Mga hotline sa emerhensiya')}
         description={copy(
           'Tap-to-call emergency hotlines for Siquijor Province and all six municipalities: 911, PDRRMO, MDRRMO, fire stations, police, Coast Guard, hospitals, RHUs, and utilities.',
           'Mga numero sa emerhensiya sa Probinsya sa Siquijor ug sa tanang unom ka lungsod: 911, PDRRMO, MDRRMO, bombero, pulis, Coast Guard, ospital, RHU, ug kuryente.'
@@ -213,27 +210,24 @@ export default function Hotlines() {
       />
       <Section>
         <div className="no-print">
-          <Breadcrumbs className="mb-8" />
+          <Breadcrumbs className="mb-5" />
         </div>
         <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
           <div>
             <Heading>
-              {copy(
-                'Emergency hotlines in Siquijor',
-                'Mga numero sa emerhensiya sa Siquijor'
-              )}
+              {copy('Emergency hotlines', 'Mga hotline sa emerhensiya')}
             </Heading>
             <p className="text-gray-700 mt-2 max-w-2xl">
               {copy(
-                'Choose your municipality for tap-to-call disaster, fire, police, Coast Guard, health, and utility response numbers, or print a compact card for your home or barangay hall.',
-                'Pilia ang imong lungsod para sa dali tawgan nga numero sa katalagman, bombero, pulis, Coast Guard, panglawas, ug kuryente, o pag-print og kard para sa inyong balay o barangay hall.'
+                'Choose a town and tap a number to call. You can also print a copy for your home.',
+                'Pilia ang imong lungsod ug pindota ang numero aron motawag. Mahimo usab nimo kining i-print.'
               )}
             </p>
           </div>
           <button
             type="button"
             onClick={() => window.print()}
-            className="no-print inline-flex items-center gap-2 rounded-md border border-primary-600 bg-white px-4 py-2.5 text-sm font-medium text-primary-700 hover:bg-primary-50"
+            className="no-print inline-flex items-center gap-2 rounded-md border border-primary-600 bg-surface px-4 py-2.5 text-sm font-medium text-primary-700 hover:bg-primary-50"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             {copy('Print emergency card', 'I-print ang kard sa emerhensiya')}
@@ -241,7 +235,7 @@ export default function Hotlines() {
         </div>
 
         {/* Immediate 911 banner */}
-        <div className="print-card border-l-4 border-error-600 bg-error-50 rounded-r-lg p-5 mb-7 flex flex-wrap items-center justify-between gap-4">
+        <div className="print-card border border-error-400 bg-error-50 rounded-xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4 sm:flex-nowrap">
           <div>
             <p className="font-bold text-lg text-error-900">
               {copy(
@@ -278,7 +272,7 @@ export default function Hotlines() {
               id="hotline-municipality"
               value={municipality}
               onChange={e => update('municipality', e.target.value)}
-              className="w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm"
+              className="w-full rounded-md border border-gray-300 bg-surface px-3 py-3 text-sm"
             >
               <option value="">
                 {copy(
@@ -304,7 +298,7 @@ export default function Hotlines() {
               id="hotline-category"
               value={category}
               onChange={e => update('category', e.target.value)}
-              className="w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm"
+              className="w-full rounded-md border border-gray-300 bg-surface px-3 py-3 text-sm"
             >
               {CATEGORY_OPTIONS.map(opt => (
                 <option key={opt.id} value={opt.id}>
@@ -330,20 +324,21 @@ export default function Hotlines() {
                 'e.g. fire, PROSIELCO, 0953',
                 'pananglitan: bombero, PROSIELCO, 0953'
               )}
-              className="w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm"
+              className="w-full rounded-md border border-gray-300 bg-surface px-3 py-3 text-sm"
             />
           </div>
         </div>
 
         {/* Quick municipality pills */}
-        <div className="no-print flex flex-wrap items-center gap-2 mb-8">
+        <div className="no-print flex flex-wrap items-center gap-2 mb-5">
           <button
             type="button"
             onClick={() => update('municipality', '')}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium border ${
+            aria-pressed={!municipality}
+            className={`hidden lg:block rounded-lg px-3.5 py-1.5 text-xs font-medium border ${
               !municipality
                 ? 'bg-primary-600 text-white border-primary-600'
-                : 'bg-white text-primary-700 border-gray-300 hover:bg-primary-50'
+                : 'bg-surface text-primary-700 border-gray-300 hover:bg-primary-50'
             }`}
           >
             {copy('All towns', 'Tanang lungsod')}
@@ -363,10 +358,11 @@ export default function Hotlines() {
               key={town}
               type="button"
               onClick={() => update('municipality', town)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium border ${
+              aria-pressed={municipality === town}
+              className={`hidden lg:block rounded-lg px-3.5 py-1.5 text-xs font-medium border ${
                 municipality === town
                   ? 'bg-primary-600 text-white border-primary-600'
-                  : 'bg-white text-primary-700 border-gray-300 hover:bg-primary-50'
+                  : 'bg-surface text-primary-700 border-gray-300 hover:bg-primary-50'
               }`}
             >
               {town}
@@ -398,7 +394,7 @@ export default function Hotlines() {
               {filteredMunicipalGroups.map(group => (
                 <article
                   key={group.municipality}
-                  className="print-card rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-white p-5 flex flex-col justify-between"
+                  className="print-card rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-surface p-5 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
@@ -552,7 +548,7 @@ export default function Hotlines() {
                 return (
                   <article
                     key={item.id}
-                    className="print-card rounded-lg border border-gray-300 bg-white p-4"
+                    className="print-card rounded-lg border border-gray-300 bg-surface p-4"
                   >
                     <h3 className="font-semibold text-gray-900 mb-1">
                       {item.office}

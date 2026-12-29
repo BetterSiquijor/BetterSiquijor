@@ -142,7 +142,7 @@ export default function Data() {
         description={seoMeta[dataset].description}
       />
       <Section>
-        <Breadcrumbs className="mb-8" />
+        <Breadcrumbs className="mb-5" />
         <Heading>
           {copy(
             'Local records & open data',
@@ -297,7 +297,7 @@ export default function Data() {
                   id="municipality-filter"
                   value={municipality}
                   onChange={e => update('municipality', e.target.value)}
-                  className="border border-gray-300 rounded-md bg-white w-full px-3 py-3 text-sm"
+                  className="border border-gray-300 rounded-md bg-surface w-full px-3 py-3 text-sm"
                 >
                   <option value="">
                     {copy('All six municipalities', 'Tanang unom ka lungsod')}
@@ -320,7 +320,7 @@ export default function Data() {
                   id="classification-filter"
                   value={classification}
                   onChange={e => update('classification', e.target.value)}
-                  className="border border-gray-300 rounded-md bg-white w-full px-3 py-3 text-sm"
+                  className="border border-gray-300 rounded-md bg-surface w-full px-3 py-3 text-sm"
                 >
                   <option value="">
                     {copy('Urban and rural', 'Urban ug rural')}

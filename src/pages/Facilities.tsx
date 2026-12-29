@@ -37,7 +37,7 @@ const municipalities = [
 ];
 
 const control =
-  'w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm';
+  'w-full rounded-md border border-gray-300 bg-surface px-3 py-3 text-sm';
 
 const date = new Intl.DateTimeFormat('en-PH', {
   day: 'numeric',
@@ -385,7 +385,7 @@ export default function Facilities({ kind }: { kind: FacilityView }) {
     <>
       <SEO title={titles[activeView]} description={intros[activeView]} />
       <Section>
-        <Breadcrumbs className="mb-8" />
+        <Breadcrumbs className="mb-5" />
         <Heading>{titles[activeView]}</Heading>
         <p className="text-gray-700 mb-5">{intros[activeView]}</p>
 
@@ -490,6 +490,7 @@ export default function Facilities({ kind }: { kind: FacilityView }) {
         {/* Interactive Leaflet + OSM Map */}
         {activeView !== 'coast-guard' ? (
           <FacilityMap
+            initiallyOpen={false}
             title={`Explore ${activeTabMeta.label.toLowerCase()} on the Siquijor map`}
             itemLabel={activeTabMeta.label.toLowerCase()}
             pins={mapPins}

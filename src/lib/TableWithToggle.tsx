@@ -48,7 +48,7 @@ export function TableWithToggle({
           type="button"
           aria-pressed={viewMode === 'table'}
           onClick={() => setViewMode('table')}
-          className={`px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 ${viewMode === 'table' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+          className={`px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 ${viewMode === 'table' ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
         >
           <Table size={16} aria-hidden="true" />
           Table
@@ -58,7 +58,7 @@ export function TableWithToggle({
           aria-pressed={viewMode === 'list'}
           disabled={rows.length === 0}
           onClick={() => setViewMode('list')}
-          className={`px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 ${viewMode === 'list' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+          className={`px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 ${viewMode === 'list' ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
         >
           <List size={16} aria-hidden="true" />
           List
@@ -69,7 +69,7 @@ export function TableWithToggle({
           {rows.map((cells, i) => (
             <dl
               key={i}
-              className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm space-y-3"
+              className="bg-surface border border-gray-200 rounded-lg p-4 shadow-sm space-y-3"
             >
               {headers.map((header, j) => (
                 <div key={j} className="grid sm:grid-cols-3 gap-1 sm:gap-3">

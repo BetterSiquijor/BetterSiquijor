@@ -41,7 +41,7 @@ function App() {
           <div className="min-h-screen flex flex-col">
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:p-4 focus:bg-white focus:text-primary-700"
+              className="sr-only focus:not-sr-only focus:fixed focus:z-[1200] focus:p-4 focus:bg-surface focus:text-primary-700"
             >
               {copy('Skip to content', 'Adto sa sulod')}
             </a>

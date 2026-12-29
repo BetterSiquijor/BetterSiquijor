@@ -325,7 +325,7 @@ export default function Waterways() {
         description="Explore 1,058 OpenStreetMap-mapped rivers, streams, canals, drains, ponds, and waterfalls across Siquijor Province for watershed and flood-awareness context."
       />
       <Section>
-        <Breadcrumbs className="mb-8" />
+        <Breadcrumbs className="mb-5" />
         <Heading>Siquijor waterways &amp; water bodies</Heading>
         <p className="text-gray-700 mb-5 max-w-3xl">
           Explore{' '}
@@ -359,7 +359,7 @@ export default function Waterways() {
               id="waterways-municipality"
               value={municipality}
               onChange={e => update('municipality', e.target.value)}
-              className="w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm"
+              className="w-full rounded-md border border-gray-300 bg-surface px-3 py-3 text-sm"
             >
               <option value="">All six municipalities</option>
               {waterwaysSummary.municipalityCounts.map(m => (
@@ -383,7 +383,7 @@ export default function Waterways() {
               maxLength={120}
               onChange={e => update('q', e.target.value)}
               placeholder="e.g. Cambugahay, Gabayan, Señora, Lugnason"
-              className="w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm"
+              className="w-full rounded-md border border-gray-300 bg-surface px-3 py-3 text-sm"
             />
           </div>
         </div>
@@ -399,7 +399,7 @@ export default function Waterways() {
             return (
               <label
                 key={cat}
-                className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-800 cursor-pointer hover:bg-gray-50"
+                className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-surface px-3 py-1.5 text-xs font-medium text-gray-800 cursor-pointer hover:bg-gray-50"
               >
                 <input
                   type="checkbox"
@@ -421,7 +421,7 @@ export default function Waterways() {
         {/* Interactive Leaflet Map */}
         <section
           aria-label="Interactive Siquijor waterways map"
-          className="rounded-lg border border-gray-300 bg-white overflow-hidden mb-8"
+          className="rounded-lg border border-gray-300 bg-surface overflow-hidden mb-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 px-4 py-3">
             <div>
@@ -470,7 +470,7 @@ export default function Waterways() {
                 return (
                   <article
                     key={item.id}
-                    className="rounded-lg border border-gray-300 bg-white p-4 flex flex-col justify-between gap-3"
+                    className="rounded-lg border border-gray-300 bg-surface p-4 flex flex-col justify-between gap-3"
                   >
                     <div>
                       <p className="text-xs font-medium text-primary-700 flex items-center gap-1.5">

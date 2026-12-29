@@ -148,7 +148,7 @@ export default function KnowSiquijorSection() {
   return (
     <Section
       id="know-siquijor"
-      className="scroll-mt-20 border-t border-gray-200 bg-linear-to-b from-primary-50/50 via-white to-white py-10 sm:py-12"
+      className="scroll-mt-20 border-t border-gray-200 bg-surface py-10 sm:py-12"
     >
       {/* Section Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -165,7 +165,7 @@ export default function KnowSiquijorSection() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-gray-700 sm:text-base">
             {copy(
-              'Discover the history, six municipalities, island facts, and zero-waste visitor reminders of the Philippines’ third-smallest province.',
+              'Explore the island’s history and six towns, or read the visitor guide before your trip.',
               'Ilha ang kasaysayan, unom ka lungsod, mga kamatuoran, ug mga pahimangno sa bisita sa ika-tulo nga kinagamyan nga probinsya sa Pilipinas.'
             )}
           </p>
@@ -173,7 +173,7 @@ export default function KnowSiquijorSection() {
 
         <Link
           to="/services/tourism/official-destination-guide"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-primary-200 bg-white px-4 py-2.5 text-sm font-semibold text-primary-700 shadow-2xs transition-colors hover:bg-primary-50"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-primary-200 bg-surface px-4 py-2.5 text-sm font-semibold text-primary-700 shadow-2xs transition-colors hover:bg-primary-50"
         >
           {copy('Destination guide', 'Giya sa mga lugar')}
           <ArrowRight aria-hidden="true" className="size-4" />
@@ -181,13 +181,10 @@ export default function KnowSiquijorSection() {
       </div>
 
       {/* Headline Metrics Strip */}
-      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-5 border-y border-gray-200 py-6 lg:grid-cols-4">
         {ISLAND_HIGHLIGHTS.map(stat => (
-          <div
-            key={stat.id}
-            className="rounded-xl border border-primary-100 bg-white px-4 py-3.5 shadow-2xs"
-          >
-            <p className="text-lg font-bold tracking-tight text-primary-900 tabular-nums sm:text-xl">
+          <div key={stat.id} className="min-w-0">
+            <p className="text-2xl font-bold tracking-tight text-primary-900 tabular-nums sm:text-3xl">
               {text(stat.value)}
             </p>
             <p className="mt-0.5 text-xs font-semibold text-primary-700">
@@ -228,11 +225,11 @@ export default function KnowSiquijorSection() {
               className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
                 selected
                   ? 'bg-primary-600 text-white shadow-xs'
-                  : 'text-gray-800 hover:bg-white hover:text-primary-700'
+                  : 'text-gray-800 hover:bg-surface hover:text-primary-700'
               }`}
             >
               <Icon aria-hidden="true" className="size-4 shrink-0" />
-              <span className="truncate">{text(label)}</span>
+              <span>{text(label)}</span>
             </button>
           );
         })}
@@ -246,7 +243,7 @@ export default function KnowSiquijorSection() {
           aria-labelledby="know-tab-history"
           className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]"
         >
-          <article className="flex flex-col justify-between gap-5 rounded-xl border border-gray-200 bg-white p-5 sm:p-6">
+          <article className="flex flex-col justify-between gap-5 rounded-xl border border-gray-200 bg-surface p-5 sm:p-6">
             <div className="space-y-3">
               <h3 className="flex items-center gap-2 text-lg font-bold text-gray-900">
                 <Flame
@@ -286,7 +283,7 @@ export default function KnowSiquijorSection() {
                       <span className="text-sm font-bold text-primary-900">
                         {item.name}
                       </span>
-                      <span className="rounded-full bg-white px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-200">
+                      <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-200">
                         {text(item.meaning)}
                       </span>
                     </div>
@@ -299,7 +296,7 @@ export default function KnowSiquijorSection() {
             </div>
           </article>
 
-          <article className="rounded-xl border border-gray-200 bg-white p-5 sm:p-6">
+          <article className="rounded-xl border border-gray-200 bg-surface p-5 sm:p-6">
             <h3 className="text-lg font-bold text-gray-900">
               {copy(
                 'Brief historical timeline',
@@ -359,7 +356,7 @@ export default function KnowSiquijorSection() {
             {MUNICIPALITY_PROFILES.map(town => (
               <article
                 key={town.slug}
-                className="flex flex-col justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-primary-300"
+                className="flex flex-col justify-between gap-4 rounded-xl border border-gray-200 bg-surface p-5 transition-colors hover:border-primary-300"
               >
                 <div className="space-y-3">
                   <div>
@@ -459,7 +456,7 @@ export default function KnowSiquijorSection() {
             {ISLAND_FACTS.map(fact => (
               <div
                 key={fact.id}
-                className="rounded-xl border border-gray-200 bg-white p-4"
+                className="rounded-xl border border-gray-200 bg-surface p-4"
               >
                 <div className="flex items-start gap-3">
                   <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
@@ -501,7 +498,7 @@ export default function KnowSiquijorSection() {
                   className={`flex items-start gap-3.5 rounded-xl border p-4 ${
                     idx === 0
                       ? 'border-success-200 bg-success-50/50'
-                      : 'border-gray-200 bg-white'
+                      : 'border-gray-200 bg-surface'
                   }`}
                 >
                   <span

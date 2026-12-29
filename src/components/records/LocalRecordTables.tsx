@@ -71,7 +71,7 @@ export function DatasetNavigation({
           className={`border rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
             selected === d.id
               ? 'bg-primary-600 text-white border-primary-600'
-              : 'border-gray-300 text-primary-700 bg-white hover:bg-primary-50'
+              : 'border-gray-300 text-primary-700 bg-surface hover:bg-primary-50'
           }`}
         >
           {label(d.label)}
@@ -279,7 +279,7 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
               {group.title} ({group.asOf})
             </summary>
             <p className="text-sm text-gray-700 mt-2 mb-3">{group.note}</p>
-            <div className="overflow-x-auto bg-white border border-gray-200 rounded-md">
+            <div className="overflow-x-auto bg-surface border border-gray-200 rounded-md">
               <table className="w-full text-sm text-left">
                 <thead className="bg-primary-50">
                   <tr>
@@ -613,7 +613,7 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
           className={`rounded-md px-3.5 py-2 text-sm font-semibold border transition-colors ${
             activePeriod === '2024'
               ? 'bg-primary-600 text-white border-primary-600'
-              : 'bg-white text-primary-700 border-gray-300 hover:bg-primary-50'
+              : 'bg-surface text-primary-700 border-gray-300 hover:bg-primary-50'
           }`}
         >
           {copy(
@@ -629,7 +629,7 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
           className={`rounded-md px-3.5 py-2 text-sm font-semibold border transition-colors ${
             activePeriod === '2025'
               ? 'bg-primary-600 text-white border-primary-600'
-              : 'bg-white text-primary-700 border-gray-300 hover:bg-primary-50'
+              : 'bg-surface text-primary-700 border-gray-300 hover:bg-primary-50'
           }`}
         >
           {copy(

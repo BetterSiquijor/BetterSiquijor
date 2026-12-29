@@ -46,22 +46,24 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' }) => {
 
   return (
     <nav
-      className={`flex flex-wrap items-center gap-1 text-sm text-gray-700 ${className}`}
+      className={`flex flex-wrap items-center gap-1.5 text-sm font-medium text-primary-700 ${className}`}
       aria-label={copy('Breadcrumb', 'Dalan sa panid')}
     >
       {breadcrumbItems.map((item, index) => (
         <React.Fragment key={index}>
-          {index === 0 && <Home className="h-4 w-4" />}
-          {index > 0 && <ChevronRight className="h-4 w-4 text-gray-400" />}
+          {index > 0 && <ChevronRight className="h-3.5 w-3.5 text-gray-400" />}
           {item.href ? (
             <Link
               to={item.href}
-              className="hover:text-primary-600 transition-colors duration-200"
+              className="inline-flex items-center gap-1.5 hover:text-primary-600 hover:underline"
             >
+              {index === 0 && (
+                <Home aria-hidden="true" className="h-3.5 w-3.5" />
+              )}
               {label(item.label)}
             </Link>
           ) : (
-            <span className="text-gray-900 font-medium" aria-current="page">
+            <span className="text-gray-600" aria-current="page">
               {label(item.label)}
             </span>
           )}

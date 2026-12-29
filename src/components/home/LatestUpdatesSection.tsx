@@ -1,24 +1,24 @@
 import { Link } from 'react-router';
 import { ArrowRight, ChevronRight } from 'lucide-react';
-import { ALL_UPDATES, formatIsoDate, formatTownScope } from '../../lib/updates';
-import { UrgencyBadge } from '../UpdateBadges';
+import {
+  ALL_UPDATES,
+  formatIsoDate,
+  formatTownScope,
+  getCategoryLabel,
+} from '../../lib/updates';
+import { CategoryIcon, UrgencyBadge } from '../UpdateBadges';
 import { useLanguage } from '../../hooks/useLanguage';
 
 export default function LatestUpdatesSection() {
-  const { bisaya, copy } = useLanguage();
+  const { bisaya, copy, label } = useLanguage();
   if (!ALL_UPDATES.length) return null;
 
   return (
     <section id="latest-updates" className="min-w-0">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900">
-          {copy('Updates & advisories', 'Mga balita ug pahibalo')}
-        </h2>
-        <Link
-          to="/updates"
-          className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-primary-700 hover:underline"
-        >
-          {copy('All updates', 'Tanang balita')}{' '}
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2">
+        <h2>{label('Latest updates')}</h2>
+        <Link to="/updates" className="home-action">
+          {copy('All updates', 'Tanang balita')}
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
@@ -27,22 +27,35 @@ export default function LatestUpdatesSection() {
           <li key={item.id}>
             <Link
               to={item.to}
-              className="group flex items-center justify-between gap-4 py-4"
+              className="group flex items-center justify-between gap-3 py-5 sm:gap-5"
             >
-              <div>
-                <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs text-gray-700">
-                  <UrgencyBadge
-                    urgency={item.urgency}
-                    bisaya={bisaya}
-                    compact
-                  />
-                  <time dateTime={item.publishedAt}>
+              <div className="flex-1">
+                <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[.8rem] text-gray-600 sm:gap-x-3">
+                  {item.urgency === 'update' ? (
+                    <span className="inline-flex items-center gap-1.5 font-bold text-primary-700">
+                      <CategoryIcon
+                        category={item.category}
+                        className="size-4"
+                      />
+                      {getCategoryLabel(item.category, bisaya)}
+                    </span>
+                  ) : (
+                    <UrgencyBadge
+                      urgency={item.urgency}
+                      bisaya={bisaya}
+                      compact
+                    />
+                  )}
+                  <time
+                    dateTime={item.publishedAt}
+                    className="border-l border-gray-300 pl-2 sm:pl-3"
+                  >
                     {formatIsoDate(item.publishedAt, bisaya)}
                   </time>
                   <span aria-hidden="true">·</span>
                   <span>{formatTownScope(item.towns, bisaya)}</span>
                 </div>
-                <h3 className="font-semibold text-gray-900 group-hover:text-primary-700 group-hover:underline">
+                <h3 className="text-base leading-snug font-semibold tracking-[-.015em] text-gray-900 group-hover:text-primary-700 group-hover:underline sm:text-lg">
                   {bisaya ? item.cebTitle : item.title}
                 </h3>
               </div>

@@ -72,7 +72,7 @@ export default function Barangays() {
   );
 
   const selected =
-    allBarangays.find(b => b.psgc === selectedPsgc) || filtered[0] || null;
+    filtered.find(b => b.psgc === selectedPsgc) || filtered[0] || null;
 
   const isPinned =
     Boolean(selected && homeArea) &&
@@ -81,6 +81,7 @@ export default function Barangays() {
 
   function update(key: string, value: string) {
     const next = new URLSearchParams(params);
+    if (key === 'q') next.delete('barangay');
     if (value) next.set(key, value);
     else next.delete(key);
     setParams(next, { replace: true });
@@ -148,11 +149,11 @@ export default function Barangays() {
         )}
       />
       <Section>
-        <Breadcrumbs className="mb-8" />
-        <Heading>{copy('Barangay lookup hub', 'Pangita og barangay')}</Heading>
+        <Breadcrumbs className="mb-5" />
+        <Heading>{copy('Find a barangay', 'Pangita og barangay')}</Heading>
         <p className="text-gray-700 mb-6 max-w-3xl">
           {copy(
-            'Search any of Siquijor’s 134 barangays across all six municipalities to view its 2024 census population, nearby schools, municipal hall contacts, and local emergency hotlines in one place.',
+            'Choose one of Siquijor’s 134 barangays to see its population, schools, municipal contacts, and local hotlines.',
             'Pangita sa 134 ka barangay sa tanang unom ka lungsod sa Siquijor aron makita ang populasyon sa 2024, mga eskwelahan, kontak sa munisipyo, ug mga hotline sa emerhensiya.'
           )}
         </p>
@@ -201,7 +202,7 @@ export default function Barangays() {
                   'e.g. Poblacion, Caipilan, San Antonio, Solangon',
                   'pananglitan: Poblacion, Caipilan, San Antonio, Solangon'
                 )}
-                className="w-full rounded-md border border-gray-300 bg-white pl-9 pr-3 py-3 text-sm"
+                className="w-full rounded-md border border-gray-300 bg-surface pl-9 pr-3 py-3 text-sm"
               />
             </div>
           </div>
@@ -222,7 +223,7 @@ export default function Barangays() {
                 next.delete('barangay');
                 setParams(next, { replace: true });
               }}
-              className="w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm"
+              className="w-full rounded-md border border-gray-300 bg-surface px-3 py-3 text-sm"
             >
               <option value="">
                 {copy(
@@ -242,7 +243,7 @@ export default function Barangays() {
 
         <div className="grid gap-6 lg:grid-cols-[1fr_1.5fr] items-start">
           {/* Left: scrollable barangay list */}
-          <div className="rounded-lg border border-gray-300 bg-white overflow-hidden">
+          <div className="rounded-lg border border-gray-300 bg-surface overflow-hidden">
             <div className="bg-gray-50 border-b border-gray-200 px-4 py-3 flex items-center justify-between">
               <p className="text-sm font-medium text-gray-800" role="status">
                 {copy(
@@ -260,14 +261,21 @@ export default function Barangays() {
                 </button>
               ) : null}
             </div>
-            <ul className="divide-y divide-gray-200 max-h-[540px] overflow-y-auto">
+            <ul className="divide-y divide-gray-200 max-h-72 lg:max-h-[540px] overflow-y-auto">
               {filtered.map(b => {
                 const active = selected?.psgc === b.psgc;
                 return (
                   <li key={b.psgc}>
                     <button
                       type="button"
-                      onClick={() => update('barangay', b.psgc)}
+                      onClick={() => {
+                        update('barangay', b.psgc);
+                        if (matchMedia('(width < 64rem)').matches) {
+                          requestAnimationFrame(() =>
+                            document.getElementById('barangay-profile')?.focus()
+                          );
+                        }
+                      }}
                       aria-current={active ? 'true' : undefined}
                       className={`w-full text-left px-4 py-3 flex items-center justify-between gap-3 transition-colors ${
                         active
@@ -303,7 +311,11 @@ export default function Barangays() {
 
           {/* Right: unified barangay profile */}
           {selected ? (
-            <article className="rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-white p-6 space-y-6">
+            <article
+              id="barangay-profile"
+              tabIndex={-1}
+              className="rounded-xl border border-gray-200 bg-surface p-5 sm:p-6 space-y-6"
+            >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-medium text-primary-700 uppercase tracking-wide">
@@ -332,7 +344,7 @@ export default function Barangays() {
                   className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold transition-colors ${
                     isPinned
                       ? 'border-success-500 bg-success-50 text-success-800'
-                      : 'border-primary-300 bg-white text-primary-700 hover:bg-primary-50'
+                      : 'border-primary-300 bg-surface text-primary-700 hover:bg-primary-50'
                   }`}
                 >
                   {isPinned ? (

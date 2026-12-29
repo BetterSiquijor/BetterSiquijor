@@ -1192,7 +1192,9 @@ export function runPortalSearch({
       if (!words.length) return true;
       return words.every(w => {
         if (haystack.includes(w)) return true;
-        const aliases = QUERY_ALIASES[w];
+        const aliases = Object.hasOwn(QUERY_ALIASES, w)
+          ? QUERY_ALIASES[w]
+          : undefined;
         return aliases ? aliases.some(a => haystack.includes(a)) : false;
       });
     })

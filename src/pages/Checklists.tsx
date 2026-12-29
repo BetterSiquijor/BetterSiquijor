@@ -58,7 +58,7 @@ export default function Checklists() {
       />
       <Section>
         <div className="no-print">
-          <Breadcrumbs className="mb-8" />
+          <Breadcrumbs className="mb-5" />
         </div>
         <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
           <div>
@@ -78,7 +78,7 @@ export default function Checklists() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="no-print inline-flex items-center gap-2 rounded-md border border-primary-600 bg-white px-4 py-2.5 text-sm font-medium text-primary-700 hover:bg-primary-50"
+            className="no-print inline-flex items-center gap-2 rounded-md border border-primary-600 bg-surface px-4 py-2.5 text-sm font-medium text-primary-700 hover:bg-primary-50"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             {copy('Print checklists', 'I-print ang checklist')}
@@ -99,7 +99,7 @@ export default function Checklists() {
               className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors ${
                 locationFilter === b.id
                   ? 'bg-primary-600 text-white border-primary-600'
-                  : 'bg-white text-primary-700 border-gray-300 hover:bg-primary-50'
+                  : 'bg-surface text-primary-700 border-gray-300 hover:bg-primary-50'
               }`}
             >
               {copy(b.en, b.ceb)}

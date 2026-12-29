@@ -103,7 +103,7 @@ export default function Essentials() {
         )}
       />
       <Section>
-        <Breadcrumbs className="mb-8" />
+        <Breadcrumbs className="mb-5" />
         <Heading>
           {copy(
             'Island essentials & utilities',
@@ -120,7 +120,7 @@ export default function Essentials() {
         {/* Core verified utilities */}
         <div className="grid gap-6 md:grid-cols-2 mb-10">
           {/* Electricity */}
-          <article className="rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-white p-5 flex flex-col justify-between gap-4">
+          <article className="rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-surface p-5 flex flex-col justify-between gap-4">
             <div>
               <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
                 <Zap className="w-5 h-5 text-primary-600" aria-hidden="true" />
@@ -175,7 +175,7 @@ export default function Essentials() {
           </article>
 
           {/* Water */}
-          <article className="rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-white p-5 flex flex-col justify-between gap-4">
+          <article className="rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-surface p-5 flex flex-col justify-between gap-4">
             <div>
               <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
                 <Droplets
@@ -242,7 +242,7 @@ export default function Essentials() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Link
               to="/services/business/public-markets"
-              className="rounded-lg border border-gray-300 bg-white p-4 hover:bg-primary-50 transition-colors"
+              className="rounded-lg border border-gray-300 bg-surface p-4 hover:bg-primary-50 transition-colors"
             >
               <ShoppingBasket
                 className="w-5 h-5 text-primary-600 mb-2"
@@ -260,7 +260,7 @@ export default function Essentials() {
             </Link>
             <Link
               to="/services/health/hospitals"
-              className="rounded-lg border border-gray-300 bg-white p-4 hover:bg-primary-50 transition-colors"
+              className="rounded-lg border border-gray-300 bg-surface p-4 hover:bg-primary-50 transition-colors"
             >
               <HeartPulse
                 className="w-5 h-5 text-primary-600 mb-2"
@@ -278,7 +278,7 @@ export default function Essentials() {
             </Link>
             <Link
               to="/gateways"
-              className="rounded-lg border border-gray-300 bg-white p-4 hover:bg-primary-50 transition-colors"
+              className="rounded-lg border border-gray-300 bg-surface p-4 hover:bg-primary-50 transition-colors"
             >
               <Ship
                 className="w-5 h-5 text-primary-600 mb-2"
@@ -296,7 +296,7 @@ export default function Essentials() {
             </Link>
             <Link
               to="/map"
-              className="rounded-lg border border-gray-300 bg-white p-4 hover:bg-primary-50 transition-colors"
+              className="rounded-lg border border-gray-300 bg-surface p-4 hover:bg-primary-50 transition-colors"
             >
               <Building2
                 className="w-5 h-5 text-primary-600 mb-2"
@@ -335,7 +335,7 @@ export default function Essentials() {
               return (
                 <article
                   key={item.id}
-                  className="rounded-lg border border-gray-300 bg-white p-5 flex flex-col justify-between gap-3"
+                  className="rounded-lg border border-gray-300 bg-surface p-5 flex flex-col justify-between gap-3"
                 >
                   <div>
                     <h3 className="font-bold text-gray-900 flex items-center gap-2">

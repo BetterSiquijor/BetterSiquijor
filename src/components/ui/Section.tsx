@@ -9,8 +9,8 @@ export default function Section({
   id?: string;
 }) {
   return (
-    <section className={cn('py-12 bg-white', className)} id={id}>
-      <div className="container mx-auto px-4">{children}</div>
+    <section className={cn('guide-page', className)} id={id}>
+      <div className="container mx-auto">{children}</div>
     </section>
   );
 }

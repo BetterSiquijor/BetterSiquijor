@@ -152,7 +152,7 @@ export default function VerifyData() {
         )}
       />
       <Section>
-        <Breadcrumbs className="mb-8" />
+        <Breadcrumbs className="mb-5" />
         <Heading>
           {copy(
             'Help verify Siquijor data',
@@ -168,7 +168,7 @@ export default function VerifyData() {
 
         {/* Top coverage KPI cards */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
-          <div className="rounded-lg border border-gray-300 bg-white p-4">
+          <div className="rounded-lg border border-gray-300 bg-surface p-4">
             <p className="text-xs font-semibold text-gray-600 uppercase">
               {copy('Barangay officials verified', 'Mga kapitan nga na-verify')}
             </p>
@@ -182,7 +182,7 @@ export default function VerifyData() {
               )}
             </p>
           </div>
-          <div className="rounded-lg border border-gray-300 bg-white p-4">
+          <div className="rounded-lg border border-gray-300 bg-surface p-4">
             <p className="text-xs font-semibold text-gray-600 uppercase">
               {copy('Municipal ordinances', 'Mga ordinansa sa munisipyo')}
             </p>
@@ -196,7 +196,7 @@ export default function VerifyData() {
               )}
             </p>
           </div>
-          <div className="rounded-lg border border-gray-300 bg-white p-4">
+          <div className="rounded-lg border border-gray-300 bg-surface p-4">
             <p className="text-xs font-semibold text-gray-600 uppercase">
               {copy(
                 'Infrastructure & power logs',
@@ -214,7 +214,7 @@ export default function VerifyData() {
               )}
             </p>
           </div>
-          <div className="rounded-lg border border-gray-300 bg-white p-4">
+          <div className="rounded-lg border border-gray-300 bg-surface p-4">
             <p className="text-xs font-semibold text-gray-600 uppercase">
               {copy('Mapped facilities (OSM)', 'Mga pasilidad sa mapa (OSM)')}
             </p>
@@ -242,7 +242,7 @@ export default function VerifyData() {
               'Coverage sa datos matag lungsod'
             )}
           </Heading>
-          <div className="overflow-x-auto border border-gray-300 rounded-lg bg-white">
+          <div className="overflow-x-auto border border-gray-300 rounded-lg bg-surface">
             <table className="w-full text-sm text-left">
               <thead className="bg-primary-50 text-gray-900">
                 <tr>
@@ -339,7 +339,7 @@ export default function VerifyData() {
                 id="foi-town"
                 value={selectedTown}
                 onChange={e => setSelectedTown(e.target.value)}
-                className="w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm"
+                className="w-full rounded-md border border-gray-300 bg-surface px-3 py-2.5 text-sm"
               >
                 {census.municipalities.map(m => (
                   <option key={m.psgc} value={m.name}>
@@ -359,7 +359,7 @@ export default function VerifyData() {
                 id="foi-topic"
                 value={topicId}
                 onChange={e => setTopicId(e.target.value)}
-                className="w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm"
+                className="w-full rounded-md border border-gray-300 bg-surface px-3 py-2.5 text-sm"
               >
                 {REQUEST_TOPICS.map(t => (
                   <option key={t.id} value={t.id}>
@@ -370,7 +370,7 @@ export default function VerifyData() {
             </div>
           </div>
 
-          <pre className="whitespace-pre-wrap font-sans text-sm bg-white border border-gray-300 rounded-md p-4 text-gray-800 mb-4">
+          <pre className="whitespace-pre-wrap font-sans text-sm bg-surface border border-gray-300 rounded-md p-4 text-gray-800 mb-4">
             {letterText}
           </pre>
 
@@ -395,7 +395,7 @@ export default function VerifyData() {
             {mailtoHref && (
               <a
                 href={mailtoHref}
-                className="inline-flex items-center gap-2 rounded-md border border-primary-600 bg-white px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50"
+                className="inline-flex items-center gap-2 rounded-md border border-primary-600 bg-surface px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 {copy(

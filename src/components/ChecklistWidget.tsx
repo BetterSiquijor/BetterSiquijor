@@ -75,7 +75,7 @@ export default function ChecklistWidget({
         : 'bg-primary-100 text-primary-900 border-primary-300';
 
   return (
-    <article className="print-card rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-white p-5">
+    <article className="print-card rounded-lg border border-gray-300 border-t-4 border-t-primary-600 bg-surface p-5">
       <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
         <span
           className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badgeTone}`}
@@ -122,7 +122,7 @@ export default function ChecklistWidget({
                 className={`w-full text-left flex items-start gap-2.5 rounded-md border p-2.5 text-sm transition-colors ${
                   isChecked
                     ? 'border-success-300 bg-success-50 text-gray-700 line-through'
-                    : 'border-gray-200 bg-white text-gray-900 hover:bg-gray-50'
+                    : 'border-gray-200 bg-surface text-gray-900 hover:bg-gray-50'
                 }`}
               >
                 {isChecked ? (

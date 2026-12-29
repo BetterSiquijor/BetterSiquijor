@@ -706,7 +706,7 @@ export default function Hazards() {
       />
       <main>
         <Section>
-          <Breadcrumbs className="mb-8" />
+          <Breadcrumbs className="mb-5" />
           <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
             <div>
               <Heading>
@@ -724,7 +724,7 @@ export default function Hazards() {
             </div>
             <Link
               to="/readiness"
-              className="inline-flex items-center gap-2 rounded-md border border-primary-600 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-primary-700 hover:bg-primary-50 shrink-0"
+              className="inline-flex items-center gap-2 rounded-md border border-primary-600 bg-surface px-3.5 py-2 text-xs sm:text-sm font-semibold text-primary-700 hover:bg-primary-50 shrink-0"
             >
               <ShieldAlert className="w-4 h-4" aria-hidden="true" />
               {copy(
@@ -765,7 +765,7 @@ export default function Hazards() {
                   className={`rounded-lg border p-3 text-left transition-colors ${
                     mode === 'combined'
                       ? 'border-gray-900 bg-gray-900 text-white shadow-sm'
-                      : 'border-gray-300 bg-white text-gray-900 hover:bg-gray-100'
+                      : 'border-gray-300 bg-surface text-gray-900 hover:bg-gray-100'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -794,7 +794,7 @@ export default function Hazards() {
                   className={`rounded-lg border p-3 text-left transition-colors ${
                     mode === 'landslide'
                       ? 'border-amber-800 bg-amber-800 text-white shadow-sm'
-                      : 'border-gray-300 bg-white text-gray-900 hover:bg-gray-100'
+                      : 'border-gray-300 bg-surface text-gray-900 hover:bg-gray-100'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -829,7 +829,7 @@ export default function Hazards() {
                   className={`rounded-lg border p-3 text-left transition-colors ${
                     mode === 'storm_surge'
                       ? 'border-indigo-700 bg-indigo-700 text-white shadow-sm'
-                      : 'border-gray-300 bg-white text-gray-900 hover:bg-gray-100'
+                      : 'border-gray-300 bg-surface text-gray-900 hover:bg-gray-100'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -863,7 +863,7 @@ export default function Hazards() {
                   className={`rounded-lg border p-3 text-left transition-colors ${
                     mode === 'flood'
                       ? 'border-primary-700 bg-primary-700 text-white shadow-sm'
-                      : 'border-gray-300 bg-white text-gray-900 hover:bg-gray-100'
+                      : 'border-gray-300 bg-surface text-gray-900 hover:bg-gray-100'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -897,7 +897,7 @@ export default function Hazards() {
 
             {/* Scenario selector for Storm Surge / Combined */}
             {(mode === 'storm_surge' || mode === 'combined') && (
-              <div className="rounded-lg border border-indigo-200 bg-white p-3.5">
+              <div className="rounded-lg border border-indigo-200 bg-surface p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <p className="text-xs font-bold text-gray-900">
                     {copy(
@@ -968,7 +968,7 @@ export default function Hazards() {
                         className={`rounded-full px-2.5 py-1 text-xs font-semibold border ${
                           floodPeriod === period
                             ? 'bg-amber-900 text-white border-amber-900'
-                            : 'bg-white text-amber-950 border-amber-300'
+                            : 'bg-surface text-amber-950 border-amber-300'
                         }`}
                       >
                         {copy(FLOOD_META[period].en, FLOOD_META[period].ceb)}
@@ -1026,7 +1026,7 @@ export default function Hazards() {
                   id="hazard-municipality"
                   value={municipality}
                   onChange={e => updateParam('municipality', e.target.value)}
-                  className="rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium"
+                  className="rounded-md border border-gray-300 bg-surface px-2.5 py-1.5 text-xs font-medium"
                 >
                   <option value="">
                     {copy('All six municipalities', 'Tanang unom ka lungsod')}
@@ -1085,7 +1085,7 @@ export default function Hazards() {
                       onClick={() => toggleSeverity(sev)}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${
                         on
-                          ? 'border-gray-900 bg-white text-gray-900 shadow-2xs'
+                          ? 'border-gray-900 bg-surface text-gray-900 shadow-2xs'
                           : 'border-gray-300 bg-gray-100 text-gray-500 line-through'
                       }`}
                     >
@@ -1109,7 +1109,7 @@ export default function Hazards() {
                   className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
                     showFacilities
                       ? 'border-gray-900 bg-gray-900 text-white'
-                      : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-100'
+                      : 'border-gray-300 bg-surface text-gray-700 hover:bg-gray-100'
                   }`}
                 >
                   {copy('Facilities (22)', 'Mga Pasilidad (22)')}
@@ -1121,7 +1121,7 @@ export default function Hazards() {
                   className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
                     showSchools
                       ? 'border-purple-700 bg-purple-700 text-white'
-                      : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-100'
+                      : 'border-gray-300 bg-surface text-gray-700 hover:bg-gray-100'
                   }`}
                 >
                   {copy('Schools (86)', 'Eskwelahan (86)')}
@@ -1133,7 +1133,7 @@ export default function Hazards() {
                   className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
                     showWaterways
                       ? 'border-sky-700 bg-sky-700 text-white'
-                      : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-100'
+                      : 'border-gray-300 bg-surface text-gray-700 hover:bg-gray-100'
                   }`}
                 >
                   {copy('Waterways', 'Mga Suba')}
@@ -1148,7 +1148,7 @@ export default function Hazards() {
                     id="hazard-opacity"
                     value={String(opacity)}
                     onChange={e => setOpacity(Number(e.target.value))}
-                    className="rounded border border-gray-300 bg-white px-1.5 py-1 text-xs"
+                    className="rounded border border-gray-300 bg-surface px-1.5 py-1 text-xs"
                   >
                     <option value="0.4">40%</option>
                     <option value="0.55">55%</option>
@@ -1166,7 +1166,7 @@ export default function Hazards() {
               'Interactive Project NOAH Siquijor hazard map and site inspector',
               'Interactive nga mapa sa peligro ug tigsusi sa dapit'
             )}
-            className="mb-10 rounded-xl border border-gray-300 bg-white overflow-hidden shadow-xs"
+            className="mb-10 rounded-xl border border-gray-300 bg-surface overflow-hidden shadow-xs"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 px-4 py-3">
               <div>
@@ -1368,7 +1368,7 @@ export default function Hazards() {
               </div>
 
               {/* Right Column: Live Multi-Hazard Site Inspector */}
-              <div className="p-4 sm:p-5 flex flex-col justify-between gap-4 bg-white">
+              <div className="p-4 sm:p-5 flex flex-col justify-between gap-4 bg-surface">
                 {inspected ? (
                   <div className="space-y-4">
                     <div>
@@ -1530,7 +1530,7 @@ export default function Hazards() {
                             { animate: true }
                           )
                         }
-                        className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-50"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-surface px-3 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-50"
                       >
                         <LocateFixed
                           className="w-3.5 h-3.5"
@@ -1640,7 +1640,7 @@ export default function Hazards() {
                   className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
                     siteFilterMode === 'exposed'
                       ? 'border-gray-900 bg-gray-900 text-white'
-                      : 'border-gray-300 bg-white text-gray-800 hover:bg-gray-100'
+                      : 'border-gray-300 bg-surface text-gray-800 hover:bg-gray-100'
                   }`}
                 >
                   {copy(
@@ -1654,7 +1654,7 @@ export default function Hazards() {
                   className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
                     siteFilterMode === 'all'
                       ? 'border-gray-900 bg-gray-900 text-white'
-                      : 'border-gray-300 bg-white text-gray-800 hover:bg-gray-100'
+                      : 'border-gray-300 bg-surface text-gray-800 hover:bg-gray-100'
                   }`}
                 >
                   {copy(
@@ -1681,7 +1681,7 @@ export default function Hazards() {
                       e.target.value as 'all' | 'facility' | 'school'
                     )
                   }
-                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-surface px-3 py-2 text-sm"
                 >
                   <option value="all">
                     {copy(
@@ -1720,7 +1720,7 @@ export default function Hazards() {
                     'e.g. Port of Lazi, Basac, Cangmunag',
                     'pananglitan: Port of Lazi, Basac'
                   )}
-                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-surface px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -1739,7 +1739,7 @@ export default function Hazards() {
                   return (
                     <article
                       key={site.id}
-                      className="rounded-lg border border-gray-300 bg-white p-4 flex flex-col justify-between gap-3"
+                      className="rounded-lg border border-gray-300 bg-surface p-4 flex flex-col justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">

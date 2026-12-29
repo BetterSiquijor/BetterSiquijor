@@ -4,7 +4,7 @@ import { sources } from '../../../data/sources/community-sources.json';
 import Report from '../Report';
 
 export const inputStyle =
-  'w-full min-w-0 px-3 py-2.5 mt-1 rounded-md bg-white text-base border border-gray-300 text-gray-900 focus:ring-2 focus:ring-primary-500';
+  'w-full min-w-0 px-3 py-2.5 mt-1 rounded-md bg-surface text-base border border-gray-300 text-gray-900 focus:ring-2 focus:ring-primary-500';
 export const linkStyle =
   'text-primary-700 underline underline-offset-2 hover:text-primary-900';
 export function Select({
@@ -48,7 +48,7 @@ export function FilterBar({
 }) {
   const { copy } = useLanguage();
   return (
-    <div className="p-4 bg-primary-50 rounded-lg mb-5 grid gap-3 sm:grid-cols-2 lg:flex lg:items-end [&>label]:flex-1">
+    <div className="p-4 sm:p-5 bg-primary-50 border border-primary-100 rounded-xl mb-5 grid gap-3 sm:grid-cols-2 lg:flex lg:items-end [&>label]:flex-1">
       {children}
       <button
         className="text-sm underline text-primary-700 py-3 px-2 justify-self-start"

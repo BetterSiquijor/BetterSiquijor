@@ -60,7 +60,7 @@ const additionalOsmFacilities = educationOsm.additionalFacilities.map(f => ({
     .toLowerCase(),
 }));
 const inputStyle =
-  'w-full rounded-md border border-gray-300 bg-white px-3 py-3 text-sm';
+  'w-full rounded-md border border-gray-300 bg-surface px-3 py-3 text-sm';
 const officeEntries = [
   ...new Map(
     schoolData.governingOffices
@@ -220,7 +220,7 @@ export default function Schools() {
         description="Find Siquijor elementary schools, high schools, integrated schools, and kindergarten centers. Explore locations, education levels, and school contacts."
       />
       <Section>
-        <Breadcrumbs className="mb-8" />
+        <Breadcrumbs className="mb-5" />
         <Heading>Find a school in Siquijor</Heading>
         <p className="text-gray-700 mb-4">
           Explore schools near you. Search by school name, DepEd ID, or
@@ -332,7 +332,7 @@ export default function Schools() {
             <details
               key={school.id}
               id={`school-${school.id}`}
-              className="rounded-lg border border-gray-300 border-t-4 border-t-primary-500 bg-white"
+              className="rounded-lg border border-gray-300 border-t-4 border-t-primary-500 bg-surface"
             >
               <summary className="cursor-pointer p-5 focus-visible:outline-2 focus-visible:outline-primary-600">
                 <span className="font-semibold text-lg text-primary-700">
@@ -444,7 +444,7 @@ export default function Schools() {
           </p>
         ) : null}
         {matchingAdditional.length > 0 ? (
-          <details className="mt-8 rounded-lg border border-gray-300 bg-white p-5">
+          <details className="mt-8 rounded-lg border border-gray-300 bg-surface p-5">
             <summary className="cursor-pointer font-semibold text-primary-700">
               Community-mapped day care centers and technical institute in
               OpenStreetMap ({matchingAdditional.length})

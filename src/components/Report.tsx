@@ -94,7 +94,7 @@ export default function Report({
               'e.g. New phone number or updated 2026 schedule',
               'pananglitan: Bag-ong numero o iskedyul sa 2026'
             )}
-            className="mt-1 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs"
+            className="mt-1 w-full rounded border border-gray-300 bg-surface px-2.5 py-1.5 text-xs"
           />
         </label>
         <label className="block text-xs font-medium text-gray-800">
@@ -108,7 +108,7 @@ export default function Report({
             maxLength={240}
             onChange={e => setSourceUrl(e.target.value)}
             placeholder="https://..."
-            className="mt-1 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs"
+            className="mt-1 w-full rounded border border-gray-300 bg-surface px-2.5 py-1.5 text-xs"
           />
         </label>
         <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -123,7 +123,7 @@ export default function Report({
           <button
             type="button"
             onClick={() => void handleCopy()}
-            className="inline-flex items-center gap-1 rounded border border-primary-300 bg-white px-2.5 py-1 text-xs font-semibold text-primary-800 hover:bg-primary-50"
+            className="inline-flex items-center gap-1 rounded border border-primary-300 bg-surface px-2.5 py-1 text-xs font-semibold text-primary-800 hover:bg-primary-50"
           >
             {copied ? (
               <>

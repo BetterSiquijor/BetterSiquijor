@@ -5,7 +5,7 @@ import {
   Calendar,
   ExternalLink,
   MapPin,
-  Newspaper,
+  Map,
   RotateCcw,
   Route,
   Search,
@@ -47,6 +47,7 @@ export default function Updates() {
     null
   );
 
+  const [showMap, setShowMap] = useState(false);
   const activeCategory = get('category') as '' | UpdateCategoryId;
   const activeTown = get('town');
   const query = get('q').slice(0, 120);
@@ -89,8 +90,8 @@ export default function Updates() {
 
   function handleShowOnMap(updateId: string) {
     setSelectedMapUpdateId(updateId);
-    const mapEl = document.getElementById('updates-map');
-    if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setShowMap(true);
+    document.getElementById('map-toggle')?.scrollIntoView({ block: 'start' });
   }
 
   function handleJumpToUpdate(updateId: string) {
@@ -113,7 +114,7 @@ export default function Updates() {
 
       <Section>
         <Breadcrumbs
-          className="mb-8"
+          className="mb-5"
           items={[
             { label: label('Home'), href: '/' },
             { label: copy('Updates & Advisories', 'Mga Balita ug Pahibalo') },
@@ -122,19 +123,15 @@ export default function Updates() {
 
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-gray-200">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary-700 flex items-center gap-1.5 mb-1">
-              <Newspaper className="w-3.5 h-3.5" aria-hidden="true" />
-              {copy('Civic Bulletin', 'Pahibalo sa Komunidad')}
-            </p>
             <Heading>
               {copy(
-                'Siquijor Updates & Public Advisories',
+                'Updates & advisories',
                 'Mga Bag-ong Balita ug Pahibalo sa Siquijor'
               )}
             </Heading>
             <p className="text-gray-700 mt-2 max-w-3xl">
               {copy(
-                'Source-backed advisories, schedules, infrastructure alerts, and newly added local records across Siquijor Province — sorted newest first.',
+                'Check new schedules, road closures, power notices, and public records across Siquijor.',
                 'Mga gisusi nga pahibalo, iskedyul sa biyahe, impormasyon sa dalan ug tulay, ug bag-ong gidugang nga mga rekord sa Probinsya sa Siquijor.'
               )}
             </p>
@@ -167,7 +164,7 @@ export default function Updates() {
               className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                 !activeCategory
                   ? 'bg-primary-600 text-white border-primary-600'
-                  : 'bg-white text-gray-800 border-gray-300 hover:bg-primary-50 hover:text-primary-700'
+                  : 'bg-surface text-gray-800 border-gray-300 hover:bg-primary-50 hover:text-primary-700'
               }`}
             >
               {copy('All topics', 'Tanang hilisgutan')} ({ALL_UPDATES.length})
@@ -187,7 +184,7 @@ export default function Updates() {
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                     selected
                       ? 'bg-primary-600 text-white border-primary-600'
-                      : 'bg-white text-gray-800 border-gray-300 hover:bg-primary-50 hover:text-primary-700'
+                      : 'bg-surface text-gray-800 border-gray-300 hover:bg-primary-50 hover:text-primary-700'
                   }`}
                 >
                   <CategoryIcon category={cat.id} className="w-3.5 h-3.5" />
@@ -222,7 +219,7 @@ export default function Updates() {
                   'Search bridge, brownout, Ceres, Capilay, Lazi…',
                   'Pangita og tulay, brownout, Ceres, Capilay, Lazi…'
                 )}
-                className="w-full rounded-md border border-gray-300 bg-white pl-9 pr-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600"
+                className="w-full rounded-md border border-gray-300 bg-surface pl-9 pr-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600"
               />
             </div>
 
@@ -234,7 +231,7 @@ export default function Updates() {
               )}
               value={activeTown}
               onChange={e => set('town', e.target.value)}
-              className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600"
+              className="w-full rounded-md border border-gray-300 bg-surface px-3 py-2 text-sm text-gray-900 focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600"
             >
               <option value="">
                 {copy('All municipalities', 'Tanang lungsod')}
@@ -253,7 +250,7 @@ export default function Updates() {
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-gray-300 bg-white px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-gray-300 bg-surface px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 {copy('Clear', 'Limpyohi')}
@@ -263,30 +260,50 @@ export default function Updates() {
         </div>
 
         {/* Interactive updates & detour overview map */}
-        <div className="mt-6">
-          <Suspense
-            fallback={
-              <p className="mb-8 text-sm text-gray-600" role="status">
-                {copy(
-                  'Loading interactive updates map…',
-                  'Gikarga ang interaktibong mapa sa mga balita…'
-                )}
-              </p>
-            }
+        <div className="mt-5">
+          <button
+            type="button"
+            id="map-toggle"
+            aria-expanded={showMap}
+            aria-controls="updates-overview"
+            className="inline-flex items-center gap-2 rounded-lg border border-primary-200 bg-primary-50 px-4 py-2.5 text-sm font-bold text-primary-700 hover:bg-primary-100"
+            onClick={() => setShowMap(!showMap)}
           >
-            <UpdateLocationMap
-              mode="feed"
-              visibleUpdateIds={filtered.map(item => item.id)}
-              totalUpdateCount={filtered.length}
-              selectedUpdateId={selectedMapUpdateId}
-              onSelectUpdate={setSelectedMapUpdateId}
-              onJumpToUpdate={handleJumpToUpdate}
-            />
-          </Suspense>
+            <Map className="size-4" aria-hidden="true" />
+            {showMap
+              ? copy('Hide map', 'Itago ang mapa')
+              : copy(
+                  'Show updates on the map',
+                  'Tan-awa ang mga balita sa mapa'
+                )}
+          </button>
+          <div id="updates-overview" className="mt-4" hidden={!showMap}>
+            {showMap && (
+              <Suspense
+                fallback={
+                  <p className="mb-8 text-sm text-gray-600" role="status">
+                    {copy(
+                      'Loading interactive updates map…',
+                      'Gikarga ang interaktibong mapa sa mga balita…'
+                    )}
+                  </p>
+                }
+              >
+                <UpdateLocationMap
+                  mode="feed"
+                  visibleUpdateIds={filtered.map(item => item.id)}
+                  totalUpdateCount={filtered.length}
+                  selectedUpdateId={selectedMapUpdateId}
+                  onSelectUpdate={setSelectedMapUpdateId}
+                  onJumpToUpdate={handleJumpToUpdate}
+                />
+              </Suspense>
+            )}
+          </div>
         </div>
 
         {/* Feed results */}
-        <div className="mt-8 space-y-6" aria-live="polite">
+        <div className="mt-5 space-y-6" aria-live="polite">
           {filtered.length === 0 ? (
             <div className="rounded-xl border border-gray-200 bg-gray-50 p-8 text-center">
               <p className="text-base font-semibold text-gray-900">
@@ -321,7 +338,7 @@ export default function Updates() {
                 <article
                   key={item.id}
                   id={item.id}
-                  className="scroll-mt-24 grid grid-cols-1 md:grid-cols-[10rem_1fr] gap-3 md:gap-6 items-start"
+                  className="scroll-mt-24 grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)] gap-3 md:gap-6 items-start"
                 >
                   {/* Date column */}
                   <div className="md:pt-5 md:text-right flex md:flex-col flex-wrap items-center md:items-end gap-x-3 gap-y-1 text-xs text-gray-600">
@@ -350,7 +367,7 @@ export default function Updates() {
                   </div>
 
                   {/* Editorial card */}
-                  <div className="rounded-xl border border-gray-200 bg-white p-5 sm:p-6 shadow-xs">
+                  <div className="rounded-xl border border-gray-200 bg-surface p-5 sm:p-6 shadow-xs">
                     <div className="flex flex-wrap items-center gap-2 text-xs mb-3">
                       <UrgencyBadge urgency={item.urgency} bisaya={bisaya} />
                       <CategoryPill category={item.category} bisaya={bisaya} />
@@ -370,11 +387,16 @@ export default function Updates() {
                     </p>
 
                     {item.highlights && item.highlights.length > 0 && (
-                      <ul className="mt-4 rounded-lg bg-gray-50 border border-gray-200/80 p-4 space-y-2 text-sm text-gray-700 list-disc pl-8">
-                        {item.highlights.map((h, idx) => (
-                          <li key={idx}>{bisaya ? h.ceb : h.en}</li>
-                        ))}
-                      </ul>
+                      <details className="mt-4">
+                        <summary className="font-semibold text-sm text-primary-700 hover:underline">
+                          {copy('More details', 'Dugang detalye')}
+                        </summary>
+                        <ul className="mt-3 rounded-lg bg-gray-50 p-4 space-y-2 text-sm text-gray-700 list-disc pl-8">
+                          {item.highlights.map((h, idx) => (
+                            <li key={idx}>{bisaya ? h.ceb : h.en}</li>
+                          ))}
+                        </ul>
+                      </details>
                     )}
 
                     <div className="mt-5 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
@@ -405,7 +427,7 @@ export default function Updates() {
                         {item.secondaryTo && item.secondaryEn && (
                           <Link
                             to={item.secondaryTo}
-                            className="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 px-3 py-2 text-xs sm:text-sm font-medium transition-colors"
+                            className="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-surface hover:bg-gray-50 text-gray-800 px-3 py-2 text-xs sm:text-sm font-medium transition-colors"
                           >
                             {bisaya
                               ? item.secondaryCeb || item.secondaryEn
@@ -462,7 +484,7 @@ export default function Updates() {
             </Link>
             <a
               href="/data/updates.json"
-              className="inline-flex items-center gap-1.5 rounded-md border border-primary-300 bg-white hover:bg-primary-50 text-primary-800 px-3.5 py-2 text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md border border-primary-300 bg-surface hover:bg-primary-50 text-primary-800 px-3.5 py-2 text-xs font-semibold transition-colors"
             >
               JSON
             </a>
