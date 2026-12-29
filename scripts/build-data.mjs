@@ -10,6 +10,7 @@ import { writeWaterwaysOsm } from './lib/waterways-osm.mjs';
 import { writeNoahHazards } from './lib/noah-hazards.mjs';
 import { writeUpdates } from './lib/updates.mjs';
 import { writeProsielcoHistory } from './lib/prosielco-history.mjs';
+import { writeDataCatalog } from './lib/data-catalog.mjs';
 import { salaryCsv } from './lib/salaries.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -143,6 +144,7 @@ writeFileSync('content/government/transparency/receipts-2025.md', receiptPage);
 
 // This import produces the catalogue from the same canonical source registers.
 await import('./update-source-catalogue.mjs');
+await writeDataCatalog();
 console.log(
   `Generated record downloads, barangay CSV, and ${exportedGuideCount} guide exports from canonical files.`
 );

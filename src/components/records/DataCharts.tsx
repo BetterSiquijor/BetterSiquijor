@@ -1,5 +1,6 @@
 import census from '../../../data/records/census.json';
 import finances from '../../../data/records/financial-records.json';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const fmt = (n: number) => n.toLocaleString('en-PH');
 
@@ -14,6 +15,7 @@ export function CensusPopulationChart({
   activeMunicipality: string;
   onSelectMunicipality: (municipality: string) => void;
 }) {
+  const { copy } = useLanguage();
   const sorted = [...census.municipalities].sort(
     (a, b) => b.population - a.population
   );
@@ -31,15 +33,20 @@ export function CensusPopulationChart({
             id="census-chart-heading"
             className="text-base font-semibold text-gray-900"
           >
-            Population by municipality (2024 POPCEN)
+            {copy(
+              'Population by municipality (2024 POPCEN)',
+              'Populasyon matag lungsod (2024 POPCEN)'
+            )}
           </h2>
           <p className="text-xs text-gray-600 mt-0.5">
-            Reference date: 1 July 2024 · Click a municipality to filter the
-            barangay table below
+            {copy(
+              'Reference date: 1 July 2024 · Click a municipality to filter the barangay table below',
+              'Petsa sa reperensya: 1 Hulyo 2024 · I-klik ang lungsod aron salain ang talaan sa ubos'
+            )}
           </p>
         </div>
         <span className="text-xs font-mono text-gray-700">
-          Province total: {fmt(total)}
+          {copy('Province total:', 'Kinatibuk-an sa probinsya:')} {fmt(total)}
         </span>
       </div>
       <div className="space-y-3">
@@ -61,7 +68,7 @@ export function CensusPopulationChart({
                 <span className="font-medium text-gray-900">
                   {m.name}{' '}
                   <span className="text-xs font-normal text-gray-600">
-                    ({m.barangayCount} barangays)
+                    ({m.barangayCount} {copy('barangays', 'ka barangay')})
                   </span>
                 </span>
                 <span className="font-mono text-xs text-gray-800 shrink-0">
@@ -89,6 +96,7 @@ export function CensusPopulationChart({
  * Preserves DBM BESF 2026 Table F.10 source precision and caveats.
  */
 export function FinancialBreakdownChart() {
+  const { copy } = useLanguage();
   const statement = finances.records.find(
     r => r.recordType === 'statement-of-receipts-and-expenditures'
   );
@@ -100,17 +108,26 @@ export function FinancialBreakdownChart() {
   const receiptsBars = [
     {
       key: 'national_tax_allotment',
-      label: 'National Tax Allotment (NTA)',
+      label: copy(
+        'National Tax Allotment (NTA)',
+        'National Tax Allotment (NTA)'
+      ),
       color: 'bg-primary-600',
     },
     {
       key: 'total_nonincome_receipts',
-      label: 'Non-income receipts (incl. loans)',
+      label: copy(
+        'Non-income receipts (incl. loans)',
+        'Non-income receipts (lakip utang)'
+      ),
       color: 'bg-primary-400',
     },
     {
       key: 'total_local_sources',
-      label: 'Local sources (tax + non-tax)',
+      label: copy(
+        'Local sources (tax + non-tax)',
+        'Lokal nga tinubdan (buhis ug uban pa)'
+      ),
       color: 'bg-success-600',
     },
   ]
@@ -120,27 +137,30 @@ export function FinancialBreakdownChart() {
   const expenditureBars = [
     {
       key: 'social_services_expenditures',
-      label: 'Social services',
+      label: copy('Social services', 'Serbisyong sosyal'),
       color: 'bg-secondary-500',
     },
     {
       key: 'general_services_expenditures',
-      label: 'General services',
+      label: copy('General services', 'Kinatibuk-ang serbisyo'),
       color: 'bg-accent-500',
     },
     {
       key: 'economic_services_expenditures',
-      label: 'Economic services',
+      label: copy('Economic services', 'Serbisyong pang-ekonomiya'),
       color: 'bg-primary-500',
     },
     {
       key: 'total_nonoperating_expenditures',
-      label: 'Non-operating (incl. capital outlay)',
+      label: copy(
+        'Non-operating (incl. capital outlay)',
+        'Non-operating (lakip capital outlay)'
+      ),
       color: 'bg-gray-600',
     },
     {
       key: 'debt_services_expenditures',
-      label: 'Debt services',
+      label: copy('Debt services', 'Bayad sa utang'),
       color: 'bg-gray-400',
     },
   ]
@@ -161,26 +181,32 @@ export function FinancialBreakdownChart() {
           id="finance-chart-heading"
           className="text-base font-semibold text-gray-900"
         >
-          FY 2024 provincial receipts vs. expenditures (PHP million)
+          {copy(
+            'FY 2024 provincial receipts vs. expenditures (PHP million)',
+            'FY 2024 kita batok gasto sa probinsya (milyon ka pesos)'
+          )}
         </h3>
         <p className="text-xs text-gray-600 mt-0.5">
-          Provincial Government of Siquijor only · Source: DBM BESF 2026, Table
-          F.10 (rounded to 2 decimal places; separate from the 2025 page-1
-          extract)
+          {copy(
+            'Provincial Government of Siquijor only · Source: DBM BESF 2026, Table F.10 (rounded to 2 decimal places; separate from the 2025 page-1 extract)',
+            'Probinsya sa Siquijor lamang · Tinubdan: DBM BESF 2026, Table F.10 (lahi kini sa 2025 page-1 extract)'
+          )}
         </p>
       </div>
 
       {/* Headline summary cards */}
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-md bg-primary-50 border border-primary-200 p-3.5">
-          <p className="text-xs text-primary-800 font-medium">Total receipts</p>
+          <p className="text-xs text-primary-800 font-medium">
+            {copy('Total receipts', 'Kinatibuk-ang nadawat')}
+          </p>
           <p className="text-xl font-bold text-primary-900 font-mono mt-0.5">
             ₱{get('total_receipts')?.sourceValue}M
           </p>
         </div>
         <div className="rounded-md bg-secondary-50 border border-secondary-200 p-3.5">
           <p className="text-xs text-secondary-900 font-medium">
-            Total expenditures
+            {copy('Total expenditures', 'Kinatibuk-ang gasto')}
           </p>
           <p className="text-xl font-bold text-secondary-900 font-mono mt-0.5">
             ₱{get('total_expenditures')?.sourceValue}M
@@ -188,7 +214,7 @@ export function FinancialBreakdownChart() {
         </div>
         <div className="rounded-md bg-gray-50 border border-gray-200 p-3.5">
           <p className="text-xs text-gray-700 font-medium">
-            Ending cash balance
+            {copy('Ending cash balance', 'Nahibiling salapi')}
           </p>
           <p className="text-xl font-bold text-gray-900 font-mono mt-0.5">
             ₱{endingCash?.sourceValue}M
@@ -199,7 +225,10 @@ export function FinancialBreakdownChart() {
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <h4 className="text-sm font-semibold text-gray-900 mb-3">
-            Where receipts came from (FY 2024)
+            {copy(
+              'Where receipts came from (FY 2024)',
+              'Diin gikan ang kita ug nadawat (FY 2024)'
+            )}
           </h4>
           <div className="space-y-3">
             {receiptsBars.map(bar => {
@@ -229,7 +258,10 @@ export function FinancialBreakdownChart() {
 
         <div>
           <h4 className="text-sm font-semibold text-gray-900 mb-3">
-            How expenditures were allocated (FY 2024)
+            {copy(
+              'How expenditures were allocated (FY 2024)',
+              'Giunsa paggasto ang pondo (FY 2024)'
+            )}
           </h4>
           <div className="space-y-3">
             {expenditureBars.map(bar => {

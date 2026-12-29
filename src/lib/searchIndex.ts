@@ -650,6 +650,26 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'tesda',
     'siquijor',
   ],
+  datos: ['open data', 'datasets', 'local records', 'download', 'csv', 'json'],
+  dataset: [
+    'open data',
+    'datasets',
+    'local records',
+    'download',
+    'csv',
+    'json',
+  ],
+  datasets: [
+    'open data',
+    'local records',
+    'download',
+    'csv',
+    'json',
+    'geojson',
+  ],
+  csv: ['open data', 'datasets', 'download', 'local records'],
+  geojson: ['open data', 'datasets', 'osm', 'waterways', 'education', 'map'],
+  pmtiles: ['open data', 'datasets', 'noah', 'hazard', 'map'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -697,6 +717,19 @@ const documentEntries: SearchEntry[] = Object.entries(documents).map(
 );
 
 const hubEntries: SearchEntry[] = [
+  {
+    id: 'hub:/data',
+    url: '/data',
+    title: 'Local records & open data catalog',
+    cebTitle: 'Mga lokal nga rekord ug open data',
+    description:
+      'Browse and download every verified Siquijor dataset (CSV, JSON, GeoJSON, PMTiles, PDF): barangays, officials, offices, finances, salaries, PROSIELCO outage archives, ferries, hotlines, Project NOAH hazards, schools, colleges, OSM maps, and source registers.',
+    cebDescription:
+      'Tan-awa ug i-download ang tanang gisusi nga dataset sa Siquijor (CSV, JSON, GeoJSON, PMTiles, PDF): barangay, opisyal, opisina, panalapi, sweldo, arkibo sa PROSIELCO, barko, hotline, Project NOAH, eskwelahan, kolehiyo, mapa sa OSM, ug tinubdan.',
+    type: 'tools',
+    content:
+      'open data catalog datasets local records download csv json geojson pmtiles pdf datos rekord barangays census officials offices finances procurement coa salaries prosielco power history ferries hotlines hospitals police facilities project noah hazards schools colleges waterways osm updates service guides source catalogue',
+  },
   {
     id: 'hub:/data?dataset=salaries',
     url: '/data?dataset=salaries',

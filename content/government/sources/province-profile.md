@@ -30,7 +30,7 @@ See the [municipality profiles](/government/municipalities) for the six componen
 | Siquijor | 42 | 30,215 |
 | **Province total** | **134** | **107,642** |
 
-Find a barangay by name, municipality, or geographic code. [Search all 134 barangays](/data) or download the [CSV](/data/barangays.csv) and [JSON](/data/census.json).
+Find a barangay by name, municipality, or geographic code. [Search all 134 barangays](/data?dataset=barangays) or download the [CSV](/data/barangays.csv) and [JSON](/data/census.json).
 
 ## Sources and review
 

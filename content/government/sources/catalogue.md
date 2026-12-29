@@ -1,20 +1,26 @@
 # Sources and downloads
 
-Find the government and institutional publications behind Siquijor’s service guides and local directories. Download the data or choose a topic to explore.
+Find the government and institutional publications behind Siquijor’s service guides and local directories. Browse the complete [Open Data & Local Records hub](/data), download datasets below, or choose a topic to explore.
 
 ## Download the information
 
+- [Complete Open Data catalog manifest (JSON)](/data/data-catalog.json).
 - [All 134 barangay records (CSV)](/data/barangays.csv) and [full census JSON](/data/census.json).
-- [71 officials (JSON)](/data/officials.json).
+- [71 officials (JSON)](/data/officials.json) and [officials sources (JSON)](/data/officials-sources.json).
 - [25 office contacts (JSON)](/data/offices.json).
+- [93 DepEd schools (JSON)](/data/schools.json) and [CSV](/data/schools.csv).
 - [Colleges (JSON)](/data/colleges.json) and [CSV](/data/colleges.csv).
 - [Education facilities map data (OpenStreetMap GeoJSON)](/data/education-facilities-osm.geojson) and [named facilities CSV](/data/education-facilities-osm.csv).
-- [Project NOAH Siquijor hazard vector tiles (PMTiles)](/data/siquijor-noah-hazards.pmtiles), [hazard area summary (JSON)](/data/noah-hazards-summary.json), and [facility & school screening table (CSV)](/data/noah-facility-exposure.csv).
-- [PROSIELCO 2023–2026 power outage & advisory history (JSON)](/data/prosielco-history.json), [spreadsheet (CSV)](/data/prosielco-history.csv), and [monthly summary (JSON)](/data/prosielco-history-summary.json).
+- [9 hospitals & police facilities (JSON)](/data/facilities.json) and [CSV](/data/facilities.csv).
 - [Emergency and disaster hotlines (JSON)](/data/emergency-hotlines.json) and [CSV](/data/emergency-hotlines.csv).
-- [Provincial financial records (JSON)](/data/financial-records.json).
+- [Project NOAH Siquijor hazard vector tiles (PMTiles)](/data/siquijor-noah-hazards.pmtiles), [hazard area summary (JSON)](/data/noah-hazards-summary.json), and [facility & school screening table (CSV)](/data/noah-facility-exposure.csv).
+- [Waterways & water bodies (1,058 OSM features, GeoJSON)](/data/waterways-osm.geojson) and [CSV](/data/waterways-osm.csv).
+- [PROSIELCO 2023–2026 power outage & advisory history (JSON)](/data/prosielco-history.json), [spreadsheet (CSV)](/data/prosielco-history.csv), and [monthly summary (JSON)](/data/prosielco-history-summary.json).
+- [Provincial financial records (JSON)](/data/financial-records.json) and [financial sources (JSON)](/data/financial-sources.json).
 - [Salaries and allowances](/data?dataset=salaries) ([province and municipalities](/data/local-government-pay.json), [individual CSV](/data/salaries.csv), [itemized JSON](/data/salaries.json), [sources](/data/salary-sources.json)).
 - [Community directories (JSON)](/data/community.json) and [their sources](/data/community-sources.json).
+- [18 verified updates & advisories (JSON)](/data/updates.json) and [mapped locations & detours (JSON)](/data/update-maps.json).
+- [Service guides (JSON)](/data/service-guides.json), [business guides (JSON)](/data/business-service-guides.json), and [citizen guides (JSON)](/data/citizen-service-guides.json).
 - [Source catalogue (JSON)](/data/source-catalogue.json) and [CSV](/data/source-catalogue.csv).
 
 ## Source register

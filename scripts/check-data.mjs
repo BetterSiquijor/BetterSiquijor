@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { collectRoutes } from './lib/routes.mjs';
 import { createHash } from 'node:crypto';
 import {
@@ -370,8 +370,75 @@ for (const loc of updateMaps.updateLocations) {
   }
 }
 
+const dataCatalog = readJSON('public/data/data-catalog.json');
+assert.deepEqual(
+  readJSON('data/derived/data-catalog.json'),
+  dataCatalog,
+  'Derived data catalog agrees with public/data/data-catalog.json'
+);
+const catalogCategoryIds = new Set(dataCatalog.categories.map(c => c.id));
+assert(dataCatalog.datasets.length > 0, 'Data catalog lists datasets');
+assert.equal(
+  new Set(dataCatalog.datasets.map(d => d.id)).size,
+  dataCatalog.datasets.length,
+  'Data catalog dataset IDs are unique'
+);
+const listedPublicDataFiles = new Set();
+for (const ds of dataCatalog.datasets) {
+  assert(
+    catalogCategoryIds.has(ds.category),
+    `Valid data catalog category: ${ds.id}`
+  );
+  assert(
+    ds.titleEn &&
+      ds.titleCeb &&
+      ds.summaryEn &&
+      ds.summaryCeb &&
+      ds.metricsEn &&
+      ds.metricsCeb &&
+      ds.periodEn &&
+      ds.periodCeb,
+    `Bilingual data catalog fields present: ${ds.id}`
+  );
+  assert(
+    /^\d{4}-\d\d-\d\d$/.test(ds.reviewedAt),
+    `Valid reviewedAt date on catalog dataset: ${ds.id}`
+  );
+  for (const link of [ds.viewer, ...(ds.relatedLinks || [])]) {
+    const cleanPath = decodeURIComponent(link.path.split(/[?#]/)[0]);
+    assert(
+      routes.has(cleanPath),
+      `Data catalog internal route resolves: ${ds.id} → ${cleanPath}`
+    );
+  }
+  assert(ds.downloads.length > 0, `Catalog dataset has downloads: ${ds.id}`);
+  for (const dl of ds.downloads) {
+    assert(
+      existsSync('public' + dl.href),
+      `Data catalog download exists: ${ds.id} → ${dl.href}`
+    );
+    if (dl.href.startsWith('/data/')) listedPublicDataFiles.add(dl.href);
+  }
+}
+function walkPublicData(dir, prefix = '/data') {
+  const files = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = `${dir}/${entry.name}`;
+    const href = `${prefix}/${entry.name}`;
+    if (entry.isDirectory()) files.push(...walkPublicData(full, href));
+    else files.push(href);
+  }
+  return files;
+}
+for (const href of walkPublicData('public/data')) {
+  assert(
+    listedPublicDataFiles.has(href),
+    `Every public/data file is listed in /data catalog: ${href}`
+  );
+}
+
 console.log(
-  `Data integrity passed: ${barangays.length} barangays, ${officials.officials.length} officials, ${offices.offices.length} offices, ${salaries.records.length} salary records, 74 financial fields across two distinct periods, 5 notices, ${updatesFeed.updates.length} updates, ${updateMaps.updateLocations.length} mapped update locations, ${pages.length} indexed pages.`
+  `Data integrity passed: ${barangays.length} barangays, ${officials.officials.length} officials, ${offices.offices.length} offices, ${salaries.records.length} salary records, 74 financial fields across two distinct periods, 5 notices, ${updatesFeed.updates.length} updates, ${updateMaps.updateLocations.length} mapped update locations, ${dataCatalog.datasets.length} cataloged datasets (${listedPublicDataFiles.size} downloadable files), ${pages.length} indexed pages.`
 );
 console.log(
   'Checks validate local consistency and provenance fields; factual changes still require primary-source review.'

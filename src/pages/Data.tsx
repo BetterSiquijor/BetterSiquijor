@@ -1,9 +1,11 @@
 import { useSearchParams, Link } from 'react-router';
 import { Download, Search as SearchIcon } from 'lucide-react';
 import census from '../../data/records/census.json';
+import catalog from '../../data/derived/data-catalog.json';
 import { useLanguage } from '../hooks/useLanguage';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
+import DataCatalog from '../components/records/DataCatalog';
 import LocalRecordTables, {
   DatasetNavigation,
 } from '../components/records/LocalRecordTables';
@@ -20,19 +22,35 @@ const records = census.municipalities.flatMap(m =>
 );
 const fmt = (n: number) => n.toLocaleString('en-PH');
 
+const INLINE_DATASETS = [
+  'barangays',
+  'officials',
+  'offices',
+  'finances',
+  'salaries',
+] as const;
+
+type DatasetView = 'all' | (typeof INLINE_DATASETS)[number];
+
+function resolveDataset(params: URLSearchParams): DatasetView {
+  const requested = params.get('dataset');
+  if (requested && (INLINE_DATASETS as readonly string[]).includes(requested)) {
+    return requested as DatasetView;
+  }
+  if (
+    !requested &&
+    (params.has('municipality') || params.has('classification'))
+  ) {
+    return 'barangays';
+  }
+  return 'all';
+}
+
 export default function Data() {
   const { copy } = useLanguage();
   const [params, setParams] = useSearchParams();
-  const requestedDataset = params.get('dataset') || 'barangays';
-  const dataset = [
-    'barangays',
-    'officials',
-    'offices',
-    'finances',
-    'salaries',
-  ].includes(requestedDataset)
-    ? requestedDataset
-    : 'barangays';
+  const dataset = resolveDataset(params);
+
   const query = (params.get('q') || '').slice(0, 120);
   const municipality = params.get('municipality') || '';
   const classification = params.get('classification') || '';
@@ -45,48 +63,121 @@ export default function Data() {
         (r.name + ' ' + r.municipality + ' ' + r.psgc).toLowerCase().includes(w)
       )
   );
+
   function update(key: string, value: string) {
     const next = new URLSearchParams(params);
+    next.set('dataset', 'barangays');
     if (value) next.set(key, value);
     else next.delete(key);
     setParams(next, { replace: true });
   }
+
+  const seoMeta: Record<DatasetView, { title: string; description: string }> = {
+    all: {
+      title: copy(
+        'Siquijor Open Data & Local Records',
+        'Open Data ug Mga Lokal nga Rekord sa Siquijor'
+      ),
+      description: copy(
+        `Browse and download all ${catalog.metadata.datasetCount} verified Siquijor datasets (${catalog.metadata.downloadFileCount} files): census barangays, officials, offices, finances, salaries, PROSIELCO outage archives, ferries, hotlines, Project NOAH hazards, schools, colleges, OSM maps, and source registers.`,
+        `Tan-awa ug i-download ang tanang ${catalog.metadata.datasetCount} ka gisusi nga dataset sa Siquijor (${catalog.metadata.downloadFileCount} ka file): barangay, opisyal, opisina, panalapi, sweldo, arkibo sa PROSIELCO, barko, hotline, Project NOAH, eskwelahan, kolehiyo, mapa sa OSM, ug tinubdan.`
+      ),
+    },
+    barangays: {
+      title: copy(
+        'Siquijor Barangays & 2024 Population Census',
+        'Mga Barangay ug Sensus sa Siquijor (2024)'
+      ),
+      description: copy(
+        `Search all ${census.province.barangayCount} Siquijor barangays across ${census.province.municipalityCount} municipalities with PSA PSGC codes, urban/rural classifications, and 2024 POPCEN populations.`,
+        `Pangita sa tanang ${census.province.barangayCount} ka barangay sa ${census.province.municipalityCount} ka lungsod sa Siquijor lakip ang PSA PSGC code, klasipikasyon, ug populasyon sa 2024 POPCEN.`
+      ),
+    },
+    officials: {
+      title: copy(
+        'Siquijor Provincial & Municipal Officials',
+        'Mga Opisyal sa Probinsya ug Lungsod sa Siquijor'
+      ),
+      description: copy(
+        'Search Siquijor’s 71 elected provincial and municipal officials for the 2025–2028 term, office emails, directory dates, and historical ordinance signatories.',
+        'Pangita sa 71 ka napiling opisyal sa probinsya ug lungsod sa Siquijor alang sa termino 2025–2028, email sa opisina, petsa sa direktoryo, ug kanhing rekord.'
+      ),
+    },
+    offices: {
+      title: copy(
+        'Siquijor Government Office Contacts',
+        'Kontak sa mga Opisina sa Gobyerno sa Siquijor'
+      ),
+      description: copy(
+        'Search published addresses, telephone numbers, emails, office hours, and Facebook pages for government offices in Siquijor.',
+        'Pangita og adres, numero sa telepono, email, oras sa opisina, ug Facebook page sa mga opisina sa gobyerno sa Siquijor.'
+      ),
+    },
+    finances: {
+      title: copy(
+        'Siquijor Provincial Financial Records & Procurement',
+        'Mga Rekord sa Panalapi ug Pagpamalit sa Probinsya sa Siquijor'
+      ),
+      description: copy(
+        'Explore FY 2024 complete receipts and expenditures, FY 2025 cash and receipts extract, PhilGEPS procurement notices, and COA audit records for Siquijor Province.',
+        'Susiha ang kita ug gasto sa FY 2024, nadawat sa FY 2025, mga pahibalo sa subasta sa PhilGEPS, ug rekord sa audit sa COA alang sa Probinsya sa Siquijor.'
+      ),
+    },
+    salaries: {
+      title: copy(
+        'Siquijor salaries and allowances',
+        'Mga sweldo ug allowance sa Siquijor'
+      ),
+      description: copy(
+        'Compare provincial and municipal DBM salary schedules, historical COA personnel spending, and individual COA ROSA compensation records in Siquijor.',
+        'Itandi ang mga iskedyul sa sweldo sa probinsya ug unom ka lungsod, kanhing gasto sa kawani, ug mga rekord sa COA ROSA sa Siquijor.'
+      ),
+    },
+  };
+
   return (
     <>
       <SEO
-        title={
-          dataset === 'salaries'
-            ? copy(
-                'Siquijor salaries and allowances',
-                'Mga sweldo ug allowance sa Siquijor'
-              )
-            : copy('Local records', 'Mga lokal nga rekord')
-        }
-        description={copy(
-          'Find Siquijor barangays, officials, office contacts, salaries and provincial financial records.',
-          'Pangita og mga barangay, opisyal, kontak sa opisina, sweldo ug rekord sa panalapi sa probinsya sa Siquijor.'
-        )}
+        title={seoMeta[dataset].title}
+        description={seoMeta[dataset].description}
       />
       <Section>
         <Breadcrumbs className="mb-8" />
-        <Heading>{copy('Local records', 'Mga lokal nga rekord')}</Heading>
-        <div className="flex flex-wrap gap-5 mb-4">
+        <Heading>
+          {copy(
+            'Local records & open data',
+            'Mga lokal nga rekord ug open data'
+          )}
+        </Heading>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 mb-5 text-sm">
           <Link
-            className="text-primary-700 underline"
+            className="text-primary-700 underline font-medium"
             to="/government/municipalities/compare"
           >
             {copy('Compare municipalities', 'Itandi ang mga lungsod')} →
           </Link>
-          <Link className="text-primary-700 underline" to="/verify">
+          <Link className="text-primary-700 underline font-medium" to="/verify">
             {copy(
               'Help verify missing Siquijor records',
               'Tabangi sa pag-verify sa kulang nga datos'
             )}{' '}
             →
           </Link>
+          <Link
+            className="text-primary-700 underline font-medium"
+            to="/government/sources/catalogue"
+          >
+            {copy(
+              `Source register (${fmt(catalog.metadata.sourceCount)})`,
+              `Talaan sa tinubdan (${fmt(catalog.metadata.sourceCount)})`
+            )}{' '}
+            →
+          </Link>
         </div>
-        <DatasetNavigation />
-        {dataset !== 'barangays' ? (
+        <DatasetNavigation activeDataset={dataset} />
+        {dataset === 'all' ? (
+          <DataCatalog />
+        ) : dataset !== 'barangays' ? (
           <LocalRecordTables dataset={dataset} />
         ) : (
           <>
@@ -105,8 +196,8 @@ export default function Data() {
               </h2>
               <p className="text-primary-900">
                 {copy(
-                  `6 municipalities · 134 barangays · ${fmt(census.province.population)} residents. Population: 2024 POPCEN, reference date 1 July 2024. Geographic listing on the PSA pages: 31 July 2025.`,
-                  `6 ka lungsod · 134 ka barangay · ${fmt(census.province.population)} ka lumulupyo. Populasyon: 2024 POPCEN (petsa sa reperensya: 1 Hulyo 2024). Listahan sa PSA: 31 Hulyo 2025.`
+                  `${census.province.municipalityCount} municipalities · ${census.province.barangayCount} barangays · ${fmt(census.province.population)} residents. Population: ${census.metadata.census}, reference date 1 July 2024. Geographic listing on the PSA pages: 31 July 2025.`,
+                  `${census.province.municipalityCount} ka lungsod · ${census.province.barangayCount} ka barangay · ${fmt(census.province.population)} ka lumulupyo. Populasyon: ${census.metadata.census} (petsa sa reperensya: 1 Hulyo 2024). Listahan sa PSA: 31 Hulyo 2025.`
                 )}
               </p>
               <p className="text-sm text-primary-900 mt-3">
@@ -130,7 +221,7 @@ export default function Data() {
               activeMunicipality={municipality}
               onSelectMunicipality={m => update('municipality', m)}
             />
-            <div className="flex flex-wrap gap-4 mb-8 text-primary-600 font-medium">
+            <div className="flex flex-wrap gap-4 mb-8 text-primary-600 font-medium text-sm">
               <a
                 className="inline-flex items-center gap-2 underline"
                 href="/data/barangays.csv"
@@ -138,8 +229,8 @@ export default function Data() {
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 {copy(
-                  'Download 134 records (CSV)',
-                  'I-download ang 134 ka rekord (CSV)'
+                  `Download ${census.province.barangayCount} records (CSV)`,
+                  `I-download ang ${census.province.barangayCount} ka rekord (CSV)`
                 )}
               </a>
               <a
@@ -151,6 +242,17 @@ export default function Data() {
                 {copy(
                   'Download census data (JSON)',
                   'I-download ang datos sa sensus (JSON)'
+                )}
+              </a>
+              <a
+                className="inline-flex items-center gap-2 underline"
+                href="/data/census-sources.json"
+                download
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                {copy(
+                  'Download census sources (JSON)',
+                  'I-download ang tinubdan sa sensus (JSON)'
                 )}
               </a>
             </div>
@@ -236,8 +338,11 @@ export default function Data() {
                 )}
               </p>
               <button
+                type="button"
                 className="text-primary-600 underline text-sm"
-                onClick={() => setParams({}, { replace: true })}
+                onClick={() =>
+                  setParams({ dataset: 'barangays' }, { replace: true })
+                }
               >
                 {copy('Clear filters', 'Hawani ang filter')}
               </button>
@@ -297,7 +402,9 @@ export default function Data() {
                         {r.psgc}
                       </td>
                       <td className="p-4">{r.classification}</td>
-                      <td className="p-4 text-right">{fmt(r.population)}</td>
+                      <td className="p-4 text-right tabular-nums">
+                        {fmt(r.population)}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -311,111 +418,55 @@ export default function Data() {
                 )}
               </p>
             ) : null}
-            <div className="mt-10">
-              <Heading level={2}>
-                {copy('More about Siquijor', 'Dugang pa bahin sa Siquijor')}
-              </Heading>
-              <ul className="space-y-3 text-primary-600">
-                <li>
-                  <Link to="/government/departments/provincial-officials">
-                    {copy(
-                      'Provincial and municipal officials',
-                      'Mga opisyal sa probinsya ug lungsod'
-                    )}{' '}
-                    →
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/government/departments/office-directory">
-                    {copy('Office contacts', 'Kontak sa opisina')} →
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/government/transparency">
-                    {copy(
-                      'Financial disclosures and procurement records',
-                      'Mga rekord sa panalapi ug pagpamalit'
-                    )}{' '}
-                    →
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/map">
-                    {copy(
-                      'Unified Siquijor island map (all facilities & waterways)',
-                      'Hiniusa nga mapa sa Siquijor (tanang pasilidad ug suba)'
-                    )}{' '}
-                    →
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/hazards">
-                    {copy(
-                      'Project NOAH natural hazard maps (landslide & storm surge SSA 1–4)',
-                      'Mapa sa peligro gikan sa Project NOAH (landslide ug storm surge SSA 1–4)'
-                    )}{' '}
-                    →
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/waterways">
-                    {copy(
-                      'Siquijor waterways & water bodies map (1,058 OSM features)',
-                      'Mapa sa mga suba ug busay sa Siquijor (1,058 ka feature sa OSM)'
-                    )}{' '}
-                    →
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/services">
-                    {copy(
-                      'Service requirements and procedures',
-                      'Mga kinahanglanon ug lakang sa serbisyo'
-                    )}{' '}
-                    →
-                  </Link>
-                </li>
-              </ul>
+            <div className="mt-8 flex flex-wrap gap-5 text-sm font-medium text-primary-700">
+              <Link to="/data" className="underline">
+                ←{' '}
+                {copy(
+                  `Browse all ${catalog.metadata.datasetCount} Siquijor datasets`,
+                  `Tan-awa ang tanang ${catalog.metadata.datasetCount} ka dataset sa Siquijor`
+                )}
+              </Link>
+              <Link to="/barangays" className="underline">
+                {copy('Open Barangay Lookup Hub', 'Ablihi ang Barangay Hub')} →
+              </Link>
             </div>
+            <details className="mt-8 border-t border-gray-300 pt-6">
+              <summary className="cursor-pointer font-medium text-primary-700">
+                {copy('Sources and reference dates', 'Mga tinubdan ug petsa')}
+              </summary>
+              <p className="text-sm text-gray-700 my-4">
+                {copy(
+                  `Publisher: ${census.metadata.publisher}. Retrieved ${census.metadata.retrievedOn}. The tables retain PSA's published names, codes, classifications, and population figures. No missing population values were filled or estimated. Data licensed ${census.metadata.license}; reformatted as local tables, CSV, and JSON.`,
+                  `Tigpatik: ${census.metadata.publisher} (gikuha niadtong ${census.metadata.retrievedOn}). Gipabilin ang opisyal nga ngalan, kodigo, klasipikasyon, ug populasyon gikan sa PSA. Lisensya: ${census.metadata.license}.`
+                )}
+              </p>
+              <ul className="space-y-2 text-sm">
+                {census.municipalities.map(m => (
+                  <li key={m.psgc}>
+                    <a
+                      className="text-primary-600 underline"
+                      href={m.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      PSA: {m.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm mt-4">
+                <a
+                  className="text-primary-600 underline"
+                  href={census.metadata.licenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {census.metadata.license} license
+                </a>
+              </p>
+            </details>
           </>
         )}
-        {dataset === 'barangays' ? (
-          <details className="mt-8 border-t border-gray-300 pt-6">
-            <summary className="cursor-pointer font-medium text-primary-700">
-              {copy('Sources and reference dates', 'Mga tinubdan ug petsa')}
-            </summary>
-            <p className="text-sm text-gray-700 my-4">
-              {copy(
-                "Publisher: Philippine Statistics Authority. Retrieved 17 November 2026. The tables retain PSA's published names, codes, classifications, and population figures. No missing population values were filled or estimated. Data licensed CC BY 4.0; reformatted as local tables, CSV, and JSON.",
-                'Tigpatik: Philippine Statistics Authority (gikuha niadtong 17 Nobiyembre 2026). Gipabilin ang opisyal nga ngalan, kodigo, klasipikasyon, ug populasyon gikan sa PSA. Lisensya: CC BY 4.0.'
-              )}
-            </p>
-            <ul className="space-y-2 text-sm">
-              {census.municipalities.map(m => (
-                <li key={m.psgc}>
-                  <a
-                    className="text-primary-600 underline"
-                    href={m.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    PSA: {m.name}{' '}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm mt-4">
-              <a
-                className="text-primary-600 underline"
-                href="https://creativecommons.org/licenses/by/4.0/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                CC BY 4.0 license
-              </a>
-            </p>
-          </details>
-        ) : null}
       </Section>
     </>
   );

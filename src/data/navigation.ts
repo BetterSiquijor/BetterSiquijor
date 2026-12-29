@@ -14,6 +14,7 @@ const categories = (group: Group) =>
   }));
 
 export const recordLinks = [
+  { label: 'All datasets', href: paths.data },
   { label: 'Officials', href: '/data?dataset=officials' },
   { label: 'Office contacts', href: '/data?dataset=offices' },
   { label: 'Financial records', href: '/data?dataset=finances' },
@@ -31,7 +32,11 @@ export const mainNavigation: NavLink[] = [
   {
     label: 'Local records',
     href: paths.data,
-    children: [{ label: 'Barangays', href: paths.barangays }, ...recordLinks],
+    children: [
+      { label: 'All datasets', href: paths.data },
+      { label: 'Barangays', href: paths.barangays },
+      ...recordLinks.slice(1),
+    ],
   },
   { label: 'Island Map', href: paths.map },
 ];

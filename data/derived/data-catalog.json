@@ -1,0 +1,1411 @@
+{
+  "metadata": {
+    "title": "BetterSiquijor Open Data & Local Records Catalog",
+    "latestReviewedAt": "2026-12-27",
+    "datasetCount": 18,
+    "downloadFileCount": 50,
+    "sourceCount": 213,
+    "inlineCounts": {
+      "barangays": 134,
+      "officials": 71,
+      "offices": 25,
+      "finances": 8,
+      "salaries": 371,
+      "localPayLgus": 7
+    }
+  },
+  "categories": [
+    {
+      "id": "governance",
+      "en": "Governance, Census & Finance",
+      "ceb": "Gobyerno, Sensus ug Panalapi"
+    },
+    {
+      "id": "power-transit",
+      "en": "Power, Transit & Advisories",
+      "ceb": "Kuryente, Biyahe ug Pahibalo"
+    },
+    {
+      "id": "safety-health",
+      "en": "Health, Safety & Hazards",
+      "ceb": "Panglawas, Kaluwasan ug Peligro"
+    },
+    {
+      "id": "education",
+      "en": "Schools & Higher Education",
+      "ceb": "Mga Eskwelahan ug Kolehiyo"
+    },
+    {
+      "id": "maps-geo",
+      "en": "Maps & OpenStreetMap Data",
+      "ceb": "Mga Mapa ug Datos sa OpenStreetMap"
+    },
+    {
+      "id": "community-guides",
+      "en": "Community, Guides & Sources",
+      "ceb": "Komunidad, Giya ug Tinubdan"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "barangays",
+      "category": "governance",
+      "inlineDataset": "barangays",
+      "titleEn": "Barangays & 2024 Population Census",
+      "titleCeb": "Mga Barangay ug Sensus sa Populasyon (2024)",
+      "summaryEn": "All 134 barangays across Siquijor’s six municipalities with official PSA 10-digit PSGC codes, urban/rural classifications, and 2024 POPCEN population counts.",
+      "summaryCeb": "Tanang 134 ka barangay sa unom ka lungsod sa Siquijor lakip ang opisyal nga 10-digit PSGC code, klasipikasyon nga urban/rural, ug populasyon sa 2024 POPCEN.",
+      "metricsEn": "134 barangays · 6 municipalities · 107,642 residents",
+      "metricsCeb": "134 ka barangay · 6 ka lungsod · 107,642 ka lumulupyo",
+      "recordCount": 134,
+      "periodEn": "2024 POPCEN (1 Jul 2024) · PSGC 31 Jul 2025",
+      "periodCeb": "2024 POPCEN (1 Hul 2024) · PSGC 31 Hul 2025",
+      "reviewedAt": "2026-11-17",
+      "publisher": "Philippine Statistics Authority",
+      "license": "CC BY 4.0",
+      "viewer": {
+        "path": "/data?dataset=barangays",
+        "labelEn": "Explore barangay table",
+        "labelCeb": "Tan-awa ang talaan sa barangay"
+      },
+      "relatedLinks": [
+        {
+          "path": "/barangays",
+          "labelEn": "Barangay Lookup Hub",
+          "labelCeb": "Pangita og barangay"
+        },
+        {
+          "path": "/government/municipalities/compare",
+          "labelEn": "Compare municipalities",
+          "labelCeb": "Itandi ang mga lungsod"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/barangays.csv",
+          "format": "CSV",
+          "labelEn": "Barangays CSV",
+          "labelCeb": "Mga barangay (CSV)",
+          "sizeBytes": 16740,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/census.json",
+          "format": "JSON",
+          "labelEn": "Full census JSON",
+          "labelCeb": "Sensus (JSON)",
+          "sizeBytes": 28861,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/census-sources.json",
+          "format": "JSON",
+          "labelEn": "Census sources JSON",
+          "labelCeb": "Tinubdan sa sensus (JSON)",
+          "sizeBytes": 3816,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "barangay",
+        "census",
+        "population",
+        "populasyon",
+        "psgc",
+        "psa",
+        "popcen",
+        "municipality",
+        "lungsod",
+        "urban",
+        "rural"
+      ]
+    },
+    {
+      "id": "officials",
+      "category": "governance",
+      "inlineDataset": "officials",
+      "titleEn": "Provincial & Municipal Elected Officials",
+      "titleCeb": "Mga Napiling Opisyal sa Probinsya ug Lungsod",
+      "summaryEn": "Dated roster of Siquijor’s provincial leadership, lone-district House representative, and all six municipal mayors, vice mayors, and councilors for the 2025–2028 term, plus historical ordinance signatory records.",
+      "summaryCeb": "Lista sa mga opisyal sa probinsya, representante sa Kongreso, ug mga mayor, bise mayor, ug konsehal sa unom ka lungsod para sa termino 2025–2028, lakip ang mga kanhing rekord sa ordinansa.",
+      "metricsEn": "71 elected officials (2025–2028) · 1 historical record",
+      "metricsCeb": "71 ka napiling opisyal (2025–2028) · 1 ka kanhing rekord",
+      "recordCount": 71,
+      "periodEn": "2025–2028 term · DILG Feb 2026 & DBM 2026",
+      "periodCeb": "Termino 2025–2028 · DILG Peb 2026 ug DBM 2026",
+      "reviewedAt": "2026-12-22",
+      "publisher": "DILG & DBM",
+      "license": null,
+      "viewer": {
+        "path": "/data?dataset=officials",
+        "labelEn": "Explore officials table",
+        "labelCeb": "Tan-awa ang talaan sa opisyal"
+      },
+      "relatedLinks": [
+        {
+          "path": "/government/departments/provincial-officials",
+          "labelEn": "Officials & source notes",
+          "labelCeb": "Mga opisyal ug tinubdan"
+        },
+        {
+          "path": "/government/departments/barangay-officials",
+          "labelEn": "Barangay Officials (5)",
+          "labelCeb": "Mga opisyal sa barangay (5)"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/officials.json",
+          "format": "JSON",
+          "labelEn": "Officials JSON",
+          "labelCeb": "Mga opisyal (JSON)",
+          "sizeBytes": 45302,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/officials-sources.json",
+          "format": "JSON",
+          "labelEn": "Officials sources JSON",
+          "labelCeb": "Tinubdan sa opisyal (JSON)",
+          "sizeBytes": 3559,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "officials",
+        "opisyal",
+        "governor",
+        "mayor",
+        "vice mayor",
+        "councilor",
+        "konsehal",
+        "sanggunian",
+        "dilg",
+        "elected"
+      ]
+    },
+    {
+      "id": "offices",
+      "category": "governance",
+      "inlineDataset": "offices",
+      "titleEn": "Government Office Contacts Directory",
+      "titleCeb": "Kontak sa mga Opisina sa Gobyerno",
+      "summaryEn": "Published addresses, telephone numbers, emails, office hours, and official pages for provincial offices, municipal halls, Provincial Health Office - Siquijor, DepEd Division, and PhilHealth.",
+      "summaryCeb": "Gipublikar nga adres, numero sa telepono, email, oras sa opisina, ug opisyal nga panid sa mga opisina sa probinsya, munisipyo, Provincial Health Office - Siquijor, DepEd, ug PhilHealth.",
+      "metricsEn": "25 published government offices",
+      "metricsCeb": "25 ka opisina sa gobyerno",
+      "recordCount": 25,
+      "periodEn": "Published office directories & direct confirmations",
+      "periodCeb": "Mga direktoryo ug direktang kumpirmasyon",
+      "reviewedAt": "2026-12-27",
+      "publisher": "Provincial Gov., LGUs, PHO, DepEd, PhilHealth, DILG & DBM",
+      "license": null,
+      "viewer": {
+        "path": "/data?dataset=offices",
+        "labelEn": "Explore offices table",
+        "labelCeb": "Tan-awa ang talaan sa opisina"
+      },
+      "relatedLinks": [
+        {
+          "path": "/government/departments/office-directory",
+          "labelEn": "Office details & source dates",
+          "labelCeb": "Detalye ug petsa sa opisina"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/offices.json",
+          "format": "JSON",
+          "labelEn": "Offices JSON",
+          "labelCeb": "Mga opisina (JSON)",
+          "sizeBytes": 17424,
+          "kind": "primary"
+        }
+      ],
+      "keywords": [
+        "office",
+        "offices",
+        "opisina",
+        "contact",
+        "kontak",
+        "phone",
+        "email",
+        "capitol",
+        "municipal hall",
+        "provincial health office",
+        "pho",
+        "philhealth"
+      ]
+    },
+    {
+      "id": "finances",
+      "category": "governance",
+      "inlineDataset": "finances",
+      "titleEn": "Provincial Financial Records, Procurement & Audits",
+      "titleCeb": "Rekord sa Panalapi, Subasta ug Audit sa Probinsya",
+      "summaryEn": "Provincial Government of Siquijor FY 2024 complete Statement of Receipts & Expenditures (50 measures), FY 2025 page-1 cash & receipts extract (24 measures), PhilGEPS procurement notices, and COA 2022 audit catalogue entry.",
+      "summaryCeb": "Kompletong taho sa kita ug gasto sa Probinsya sa Siquijor alang sa FY 2024 (50 ka sukdanan), FY 2025 page-1 extract (24 ka sukdanan), mga pahibalo sa subasta sa PhilGEPS, ug katalogo sa audit sa COA 2022.",
+      "metricsEn": "8 records · 74 SRE measures · 5 PhilGEPS notices · 1 COA audit entry",
+      "metricsCeb": "8 ka rekord · 74 ka sukdanan sa SRE · 5 ka subasta sa PhilGEPS · 1 ka rekord sa COA",
+      "recordCount": 8,
+      "periodEn": "FY 2022–2026 (DBM BESF 2026 & 2027, PhilGEPS, COA)",
+      "periodCeb": "FY 2022–2026 (DBM BESF 2026 ug 2027, PhilGEPS, COA)",
+      "reviewedAt": "2026-11-17",
+      "publisher": "DBM, DOF–BLGF, PhilGEPS & COA",
+      "license": null,
+      "viewer": {
+        "path": "/data?dataset=finances",
+        "labelEn": "Explore financial records",
+        "labelCeb": "Tan-awa ang rekord sa panalapi"
+      },
+      "relatedLinks": [
+        {
+          "path": "/government/transparency/receipts-2025",
+          "labelEn": "2025 receipts extract",
+          "labelCeb": "Mga nadawat sa 2025"
+        },
+        {
+          "path": "/government/transparency/procurement",
+          "labelEn": "Procurement notices",
+          "labelCeb": "Mga pahibalo sa pagpamalit"
+        },
+        {
+          "path": "/government/transparency",
+          "labelEn": "Transparency hub",
+          "labelCeb": "Publikong rekord"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/financial-records.json",
+          "format": "JSON",
+          "labelEn": "Financial records JSON",
+          "labelCeb": "Rekord sa panalapi (JSON)",
+          "sizeBytes": 36612,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/financial-sources.json",
+          "format": "JSON",
+          "labelEn": "Financial sources JSON",
+          "labelCeb": "Tinubdan sa panalapi (JSON)",
+          "sizeBytes": 4615,
+          "kind": "source"
+        },
+        {
+          "href": "/documents/siquijor-finance-sre-2024-dbm-besf2026-f10.pdf",
+          "format": "PDF",
+          "labelEn": "FY 2024 SRE PDF",
+          "labelCeb": "FY 2024 SRE (PDF)",
+          "sizeBytes": 259697,
+          "kind": "source"
+        },
+        {
+          "href": "/documents/siquijor-finance-sre-2025-receipts-dbm-besf2027-f10.pdf",
+          "format": "PDF",
+          "labelEn": "FY 2025 Page 1 PDF",
+          "labelCeb": "FY 2025 Panid 1 (PDF)",
+          "sizeBytes": 244906,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "finance",
+        "financial",
+        "panalapi",
+        "budget",
+        "badyet",
+        "receipts",
+        "expenditures",
+        "kita",
+        "gasto",
+        "procurement",
+        "philgeps",
+        "coa",
+        "audit",
+        "dbm",
+        "besf",
+        "nta"
+      ]
+    },
+    {
+      "id": "salaries",
+      "category": "governance",
+      "inlineDataset": "salaries",
+      "titleEn": "Salaries, Allowances & Local Government Pay",
+      "titleCeb": "Mga Sweldo, Allowance ug Iskedyul sa LGU",
+      "summaryEn": "DBM Local Budget Circular 172 monthly basic pay schedules for Siquijor Province and all 6 municipalities, 2002–2007 COA LGU Personal Services totals, and itemized COA ROSA compensation records for Siquijor State College and Metro Siquijor Water District.",
+      "summaryCeb": "Mga iskedyul sa binuwan nga sweldo gikan sa DBM LBC 172 alang sa probinsya ug 6 ka lungsod, kanhing gasto sa Personal Services sa COA (2002–2007), ug indibidwal nga rekord sa COA ROSA alang sa SSC ug MSWD.",
+      "metricsEn": "7 LGU schedules (2026) · 371 individual COA ROSA records (2009–2025)",
+      "metricsCeb": "7 ka iskedyul sa LGU (2026) · 371 ka rekord sa COA ROSA (2009–2025)",
+      "recordCount": 371,
+      "periodEn": "2026 DBM LBC 172 · 2002–2007 LGU PS · 2009–2025 COA ROSA",
+      "periodCeb": "2026 DBM LBC 172 · 2002–2007 LGU PS · 2009–2025 COA ROSA",
+      "reviewedAt": "2026-12-25",
+      "publisher": "DBM, DOF, COA & BetterGov.ph (Datasets 44 & 45)",
+      "license": "CC0 1.0 (BetterGov COA ROSA)",
+      "viewer": {
+        "path": "/data?dataset=salaries",
+        "labelEn": "Explore salaries & schedules",
+        "labelCeb": "Tan-awa ang mga sweldo"
+      },
+      "relatedLinks": [
+        {
+          "path": "/data?dataset=salaries&view=reported",
+          "labelEn": "Individual COA records (371)",
+          "labelCeb": "Rekord sa COA matag tawo (371)"
+        },
+        {
+          "path": "/government/transparency/salaries",
+          "labelEn": "How to read salary records",
+          "labelCeb": "Giunsa pagbasa ang sweldo"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/local-government-pay.json",
+          "format": "JSON",
+          "labelEn": "LGU salary schedules JSON",
+          "labelCeb": "Iskedyul sa LGU (JSON)",
+          "sizeBytes": 9263,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/salaries.csv",
+          "format": "CSV",
+          "labelEn": "COA ROSA CSV",
+          "labelCeb": "COA ROSA (CSV)",
+          "sizeBytes": 49152,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/salaries.json",
+          "format": "JSON",
+          "labelEn": "COA ROSA itemized JSON",
+          "labelCeb": "COA ROSA may detalye (JSON)",
+          "sizeBytes": 277231,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/salary-sources.json",
+          "format": "JSON",
+          "labelEn": "Salary sources JSON",
+          "labelCeb": "Tinubdan sa sweldo (JSON)",
+          "sizeBytes": 6664,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "salary",
+        "salaries",
+        "sweldo",
+        "suweldo",
+        "allowance",
+        "pay",
+        "coa",
+        "rosa",
+        "dbm",
+        "lbc 172",
+        "bettergov",
+        "ssc",
+        "mswd"
+      ]
+    },
+    {
+      "id": "prosielco-history",
+      "category": "power-transit",
+      "titleEn": "PROSIELCO Power Outage & Advisory Archive (2023–2026)",
+      "titleCeb": "Arkibo sa Brownout ug Pahibalo sa PROSIELCO (2023–2026)",
+      "summaryEn": "Three-year operational archive of PROSIELCO power interruptions, supply shortages, emergency outages, billing advisories, and power supply milestones across Siquijor, classified by cause, feeder, substation, and municipality.",
+      "summaryCeb": "Tulo ka tuig nga arkibo sa mga brownout, kakulang sa suplay, emergency outage, ug pahibalo sa bayranan gikan sa PROSIELCO sa tibuok Siquijor, gihan-ay sumala sa hinungdan, feeder, ug lungsod.",
+      "metricsEn": "855 notices · 763 outages (256 scheduled, 223 supply, 218 unscheduled, 66 emergency)",
+      "metricsCeb": "855 ka pahibalo · 763 ka brownout (256 eskedyul, 223 suplay, 218 kalit, 66 emerhensiya)",
+      "recordCount": 855,
+      "periodEn": "2023-12-06 to 2026-12-22",
+      "periodCeb": "2023-12-06 hangtod 2026-12-22",
+      "reviewedAt": "2026-12-26",
+      "publisher": "PROSIELCO",
+      "license": null,
+      "viewer": {
+        "path": "/services/citizen-services/brownouts",
+        "labelEn": "Open Brownout Tracker & Archive",
+        "labelCeb": "Ablihi ang Brownout Tracker"
+      },
+      "relatedLinks": [
+        {
+          "path": "/services/citizen-services/utilities",
+          "labelEn": "Electricity & billing guide",
+          "labelCeb": "Giya sa kuryente ug bayranan"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/prosielco-history.csv",
+          "format": "CSV",
+          "labelEn": "Outage archive CSV",
+          "labelCeb": "Arkibo sa brownout (CSV)",
+          "sizeBytes": 537513,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/prosielco-history.json",
+          "format": "JSON",
+          "labelEn": "Full archive JSON",
+          "labelCeb": "Kompletong arkibo (JSON)",
+          "sizeBytes": 840958,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/prosielco-history-summary.json",
+          "format": "JSON",
+          "labelEn": "Monthly analytics summary JSON",
+          "labelCeb": "Sumada matag bulan (JSON)",
+          "sizeBytes": 14699,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "prosielco",
+        "power",
+        "brownout",
+        "blackout",
+        "outage",
+        "kuryente",
+        "electricity",
+        "feeder",
+        "substation",
+        "sipcor",
+        "tpi",
+        "isla dilaab"
+      ]
+    },
+    {
+      "id": "power-and-ferries",
+      "category": "power-transit",
+      "titleEn": "Monthly Power Rates, Active Outages, Ferries & Rolling Cargo",
+      "titleCeb": "Binulan nga Presyo sa Kuryente, Barko ug Rolling Cargo",
+      "summaryEn": "Structured monthly PROSIELCO electricity rate sheets and generation breakdowns (2024 & 2026), recent power interruption notices, island ferry & Ceres bus+RoRo sailings, and Lite Ferry Ten rolling cargo tariffs.",
+      "summaryCeb": "Binulan nga taripa sa kuryente ug generation charge sa PROSIELCO (2024 ug 2026), pinakabag-ong pahibalo sa brownout, iskedyul sa barko ug Ceres bus+RoRo, ug taripa sa rolling cargo sa Lite Ferry Ten.",
+      "metricsEn": "23 monthly rate sheets (2024 & 2026) · 33 power notices · 25 ferry/bus sailings · 1 rolling cargo tariff",
+      "metricsCeb": "23 ka binulan nga taripa (2024 ug 2026) · 33 ka pahibalo sa brownout · 25 ka biyahe sa barko/bus · 1 ka taripa sa rolling cargo",
+      "recordCount": 81,
+      "periodEn": "2024 & 2026 rates · Dec 2026 schedules",
+      "periodCeb": "Taripa sa 2024 ug 2026 · Iskedyul Dis 2026",
+      "reviewedAt": "2026-12-27",
+      "publisher": "PROSIELCO, Lite Shipping, OceanJet, Montenegro, Aleson & Ceres Liner",
+      "license": null,
+      "viewer": {
+        "path": "/services/tourism/ferries",
+        "labelEn": "Open Ferry Finder",
+        "labelCeb": "Ablihi ang Ferry Finder"
+      },
+      "relatedLinks": [
+        {
+          "path": "/services/citizen-services/brownouts",
+          "labelEn": "Compare PROSIELCO rates",
+          "labelCeb": "Itandi ang presyo sa PROSIELCO"
+        },
+        {
+          "path": "/services/tourism/ports-and-ferries",
+          "labelEn": "Ports & sea travel guide",
+          "labelCeb": "Mga pantalan ug biyahe sa dagat"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/community.json",
+          "format": "JSON",
+          "labelEn": "Community & schedules JSON",
+          "labelCeb": "Datos sa komunidad ug iskedyul (JSON)",
+          "sizeBytes": 115317,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/community-sources.json",
+          "format": "JSON",
+          "labelEn": "Community sources JSON",
+          "labelCeb": "Mga tinubdan sa komunidad (JSON)",
+          "sizeBytes": 34924,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "ferry",
+        "ferries",
+        "barko",
+        "port",
+        "pantalan",
+        "lite ferry",
+        "oceanjet",
+        "montenegro",
+        "aleson",
+        "ceres",
+        "roro",
+        "rolling cargo",
+        "kwh",
+        "rate",
+        "prosielco",
+        "larena",
+        "dumaguete",
+        "cebu",
+        "bohol"
+      ]
+    },
+    {
+      "id": "updates",
+      "category": "power-transit",
+      "titleEn": "Updates, Public Advisories & Detour Map Data",
+      "titleCeb": "Mga Balita, Pahibalo ug Datos sa Mapa sa Detour",
+      "summaryEn": "Bilingual feed of verified Siquijor advisories—road and bridge closures (including Dumanhog Bridge detour routes), PROSIELCO notices, ferry schedules, rice redemption, holidays, and local ordinances—plus mapped coordinates.",
+      "summaryCeb": "Pinakabag-ong mga balita ug pahibalo sa Siquijor—sirado nga dalan ug tulay (lakip ang detour sa Dumanhog Bridge), brownout, barko, ₱20/kilo nga bugas, holiday, ug ordinansa—uban sa mga koordinate sa mapa.",
+      "metricsEn": "18 verified updates · 11 mapped locations · 3 Dumanhog detour routes",
+      "metricsCeb": "18 ka gisusi nga balita · 11 ka dapit sa mapa · 3 ka ruta sa detour sa Dumanhog",
+      "recordCount": 18,
+      "periodEn": "Latest update: 2026-12-27",
+      "periodCeb": "Pinakabag-o: 2026-12-27",
+      "reviewedAt": "2026-12-27",
+      "publisher": "DPWH, PROSIELCO, Siquijor LGUs, NFA, BSP & Operators",
+      "license": null,
+      "viewer": {
+        "path": "/updates",
+        "labelEn": "Open Updates & Advisories",
+        "labelCeb": "Ablihi ang Mga Balita"
+      },
+      "relatedLinks": [
+        {
+          "path": "/government/transparency/infrastructure",
+          "labelEn": "Infrastructure tracker",
+          "labelCeb": "Mga proyekto sa imprastraktura"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/updates.json",
+          "format": "JSON",
+          "labelEn": "Updates feed JSON",
+          "labelCeb": "Feed sa mga balita (JSON)",
+          "sizeBytes": 50299,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/update-maps.json",
+          "format": "JSON",
+          "labelEn": "Update locations & detours JSON",
+          "labelCeb": "Mapa sa mga pahibalo ug detour (JSON)",
+          "sizeBytes": 35142,
+          "kind": "primary"
+        }
+      ],
+      "keywords": [
+        "updates",
+        "news",
+        "balita",
+        "advisory",
+        "pahibalo",
+        "dumanhog",
+        "bridge",
+        "tulay",
+        "detour",
+        "dpwh",
+        "rice",
+        "bugas",
+        "paleng-qr",
+        "holiday"
+      ]
+    },
+    {
+      "id": "hotlines",
+      "category": "safety-health",
+      "titleEn": "Emergency & Disaster Response Hotlines",
+      "titleCeb": "Mga Numero sa Emerhensiya ug Katalagman",
+      "summaryEn": "Normalized emergency assistance and disaster-response contact directory covering 911, Provincial PDRRMO, Maria Emergency Rescue Team, and all six municipalities (MDRRMO, RHU, PNP, BFP, PCG), preserving source discrepancies transparently.",
+      "summaryCeb": "Direktoryo sa mga numero sa emerhensiya alang sa 911, PDRRMO sa probinsya, Maria Emergency Rescue Team, ug tanang unom ka lungsod (MDRRMO, RHU, PNP, BFP, PCG).",
+      "metricsEn": "47 normalized hotline entries · Provincial & all 6 municipalities",
+      "metricsCeb": "47 ka numero sa hotline · Probinsya ug 6 ka lungsod",
+      "recordCount": 47,
+      "periodEn": "National 911 + PDRRMO & municipal rescue cards",
+      "periodCeb": "911 + mga direktoryo sa PDRRMO ug lungsod",
+      "reviewedAt": "2026-12-25",
+      "publisher": "Province of Siquijor PDRRMO & Municipality of Maria",
+      "license": null,
+      "viewer": {
+        "path": "/hotlines",
+        "labelEn": "Open Emergency Hotlines",
+        "labelCeb": "Ablihi ang Mga Hotline"
+      },
+      "relatedLinks": [
+        {
+          "path": "/readiness",
+          "labelEn": "Typhoon & Sea Readiness",
+          "labelCeb": "Pagpangandam sa bagyo ug dagat"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/emergency-hotlines.csv",
+          "format": "CSV",
+          "labelEn": "Hotlines CSV",
+          "labelCeb": "Mga hotline (CSV)",
+          "sizeBytes": 7006,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/emergency-hotlines.json",
+          "format": "JSON",
+          "labelEn": "Normalized hotlines JSON",
+          "labelCeb": "Mga hotline (JSON)",
+          "sizeBytes": 12746,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/hotlines/siquijor_emergency_hotlines.json",
+          "format": "JSON",
+          "labelEn": "Raw PDRRMO directory JSON",
+          "labelCeb": "Orihinal nga direktoryo sa PDRRMO (JSON)",
+          "sizeBytes": 5987,
+          "kind": "raw"
+        },
+        {
+          "href": "/data/hotlines/siquijor_emergency_assistance_contacts.json",
+          "format": "JSON",
+          "labelEn": "Raw assistance list JSON",
+          "labelCeb": "Orihinal nga listahan sa tabang (JSON)",
+          "sizeBytes": 1517,
+          "kind": "raw"
+        },
+        {
+          "href": "/data/hotlines/siquijor_maria_and_pdrrmo_hotlines.json",
+          "format": "JSON",
+          "labelEn": "Raw Maria & PDRRMO cards JSON",
+          "labelCeb": "Orihinal nga kard sa Maria ug PDRRMO (JSON)",
+          "sizeBytes": 2109,
+          "kind": "raw"
+        }
+      ],
+      "keywords": [
+        "hotline",
+        "hotlines",
+        "emergency",
+        "emerhensiya",
+        "911",
+        "pdrrmo",
+        "mdrrmo",
+        "rescue",
+        "fire",
+        "bfp",
+        "police",
+        "pnp",
+        "coast guard",
+        "pcg",
+        "rhu"
+      ]
+    },
+    {
+      "id": "facilities",
+      "category": "safety-health",
+      "titleEn": "Hospitals, Police Stations & Mapped Public Facilities",
+      "titleCeb": "Mga Ospital, Estasyon sa Pulis ug Publikong Pasilidad",
+      "summaryEn": "Verified records for Siquijor’s hospitals and police stations (PhilHealth & PNP directories) combined with OpenStreetMap coordinates for RHUs, fire stations, Coast Guard sub-stations, seaports, and Siquijor Airport (IQR).",
+      "summaryCeb": "Mga rekord sa mga ospital ug estasyon sa pulis sa Siquijor uban ang mga koordinate sa OpenStreetMap alang sa RHU, bombero, Coast Guard, pantalan, ug tugpahanan sa Siquijor (IQR).",
+      "metricsEn": "9 core records (2 hospitals, 7 police offices/stations) · 22 OSM-mapped public facilities",
+      "metricsCeb": "9 ka nag-unang rekord (2 ka ospital, 7 ka opisina/estasyon sa pulis) · 22 ka pasilidad sa mapa",
+      "recordCount": 9,
+      "periodEn": "PhilHealth Sep 2026 & station directories",
+      "periodCeb": "PhilHealth Sep 2026 ug mga direktoryo sa estasyon",
+      "reviewedAt": "2026-11-18",
+      "publisher": "PhilHealth, PNP Siquijor, BFP, PCG, PPA & CAAP",
+      "license": null,
+      "viewer": {
+        "path": "/services/health/hospitals",
+        "labelEn": "Open Hospitals & Facilities",
+        "labelCeb": "Ablihi ang Mga Ospital ug Pasilidad"
+      },
+      "relatedLinks": [
+        {
+          "path": "/services/public-safety/police-stations",
+          "labelEn": "Police stations",
+          "labelCeb": "Mga estasyon sa pulis"
+        },
+        {
+          "path": "/gateways",
+          "labelEn": "Ports & Airport Map",
+          "labelCeb": "Mapa sa pantalan ug tugpahanan"
+        },
+        {
+          "path": "/map",
+          "labelEn": "Unified Island Map",
+          "labelCeb": "Hiniusa nga mapa sa isla"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/facilities.csv",
+          "format": "CSV",
+          "labelEn": "Facilities CSV",
+          "labelCeb": "Mga pasilidad (CSV)",
+          "sizeBytes": 1789,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/facilities.json",
+          "format": "JSON",
+          "labelEn": "Facilities JSON",
+          "labelCeb": "Mga pasilidad (JSON)",
+          "sizeBytes": 12492,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/facility-sources.json",
+          "format": "JSON",
+          "labelEn": "Facility sources JSON",
+          "labelCeb": "Tinubdan sa pasilidad (JSON)",
+          "sizeBytes": 8890,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "hospital",
+        "ospital",
+        "rhu",
+        "health",
+        "police",
+        "pulis",
+        "fire",
+        "bombero",
+        "coast guard",
+        "port",
+        "airport",
+        "facility",
+        "facilities",
+        "pasilidad"
+      ]
+    },
+    {
+      "id": "noah-hazards",
+      "category": "safety-health",
+      "titleEn": "Project NOAH Natural Hazard Maps & Facility Screening",
+      "titleCeb": "Mapa sa Peligro sa Project NOAH ug Exposure sa mga Pasilidad",
+      "summaryEn": "Siquijor Province vector tile extract of Project NOAH rain-induced landslide susceptibility (with Flow-R debris flow) and Storm Surge Advisory tiers (SSA 1–4), plus coordinate hazard screening for 108 schools and public facilities.",
+      "summaryCeb": "Vector tiles sa Project NOAH para sa Siquijor alang sa landslide ug Storm Surge Advisory (SSA 1–4), lakip ang pagsusi sa exposure sa 108 ka eskwelahan ug publikong pasilidad.",
+      "metricsEn": "140 vector tiles (9 layers, z0–z14) · 108 screened sites (11 in mapped zones)",
+      "metricsCeb": "140 ka vector tile (9 ka layer, z0–z14) · 108 ka gisusi nga dapit (11 sa mapped zone)",
+      "recordCount": 108,
+      "periodEn": "BetterGov Dataset 22 · Extracted 2026-12-26",
+      "periodCeb": "BetterGov Dataset 22 · Gikuha 2026-12-26",
+      "reviewedAt": "2026-12-26",
+      "publisher": "UP Resilience Institute / Project NOAH via BetterGov.ph",
+      "license": "ODC-ODbL 1.0",
+      "viewer": {
+        "path": "/hazards",
+        "labelEn": "Open NOAH Hazard Maps",
+        "labelCeb": "Ablihi ang Mapa sa Peligro (NOAH)"
+      },
+      "relatedLinks": [
+        {
+          "path": "/map",
+          "labelEn": "View on Unified Island Map",
+          "labelCeb": "Tan-awa sa Hiniusa nga Mapa"
+        },
+        {
+          "path": "/readiness",
+          "labelEn": "Typhoon & Sea Readiness",
+          "labelCeb": "Pagpangandam sa bagyo"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/siquijor-noah-hazards.pmtiles",
+          "format": "PMTiles",
+          "labelEn": "Siquijor NOAH PMTiles",
+          "labelCeb": "NOAH PMTiles",
+          "sizeBytes": 3311956,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/noah-facility-exposure.csv",
+          "format": "CSV",
+          "labelEn": "Facility & school exposure CSV",
+          "labelCeb": "Exposure sa pasilidad ug eskwelahan (CSV)",
+          "sizeBytes": 16960,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/noah-hazards-summary.json",
+          "format": "JSON",
+          "labelEn": "Hazard area summary JSON",
+          "labelCeb": "Sumada sa peligro (JSON)",
+          "sizeBytes": 108028,
+          "kind": "primary"
+        }
+      ],
+      "keywords": [
+        "noah",
+        "hazard",
+        "hazards",
+        "peligro",
+        "katalagman",
+        "landslide",
+        "dahili",
+        "storm surge",
+        "daluyong",
+        "ssa",
+        "flood",
+        "baha",
+        "pmtiles",
+        "typhoon",
+        "bagyo"
+      ]
+    },
+    {
+      "id": "schools",
+      "category": "education",
+      "titleEn": "DepEd Elementary & Secondary Schools Directory",
+      "titleCeb": "Direktoryo sa mga Eskwelahan (Elementarya ug Hayskul)",
+      "summaryEn": "Combined and deduplicated directory of public and private elementary, integrated, and secondary schools in Siquijor Province keyed by DepEd school ID, alongside the original raw elementary and high school exports.",
+      "summaryCeb": "Gihiusa nga direktoryo sa mga eskwelahan sa elementarya, integrated, ug hayskul sa Siquijor gamit ang DepEd school ID, lakip ang orihinal nga listahan sa elementarya ug hayskul.",
+      "metricsEn": "93 unique schools (110 source rows deduplicated)",
+      "metricsCeb": "93 ka eskwelahan (110 ka orihinal nga rekord)",
+      "recordCount": 93,
+      "periodEn": "DepEd Siquijor lists · Exported 17 Nov 2026",
+      "periodCeb": "Lista sa DepEd Siquijor · Gikuha 17 Nob 2026",
+      "reviewedAt": "2026-11-17",
+      "publisher": "DepEd Schools Division of Siquijor",
+      "license": null,
+      "viewer": {
+        "path": "/services/education/find-school",
+        "labelEn": "Open Find a School",
+        "labelCeb": "Ablihi ang Pangita og Eskwelahan"
+      },
+      "relatedLinks": [
+        {
+          "path": "/barangays",
+          "labelEn": "Schools by barangay",
+          "labelCeb": "Eskwelahan matag barangay"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/schools.csv",
+          "format": "CSV",
+          "labelEn": "Schools CSV",
+          "labelCeb": "Mga eskwelahan (CSV)",
+          "sizeBytes": 13236,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/schools.json",
+          "format": "JSON",
+          "labelEn": "Schools JSON",
+          "labelCeb": "Mga eskwelahan (JSON)",
+          "sizeBytes": 382018,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/schools/siquijor_elementary_schools.json",
+          "format": "JSON",
+          "labelEn": "Raw elementary list JSON",
+          "labelCeb": "Orihinal nga lista sa elementarya (JSON)",
+          "sizeBytes": 132975,
+          "kind": "raw"
+        },
+        {
+          "href": "/data/schools/siquijor_high_schools.json",
+          "format": "JSON",
+          "labelEn": "Raw high schools list JSON",
+          "labelCeb": "Orihinal nga lista sa hayskul (JSON)",
+          "sizeBytes": 64669,
+          "kind": "raw"
+        }
+      ],
+      "keywords": [
+        "school",
+        "schools",
+        "eskwelahan",
+        "deped",
+        "elementary",
+        "high school",
+        "hayskul",
+        "kindergarten",
+        "education",
+        "edukasyon"
+      ]
+    },
+    {
+      "id": "colleges",
+      "category": "education",
+      "titleEn": "Colleges & Higher Education Institutions",
+      "titleCeb": "Mga Kolehiyo ug Institusyon sa Mas Taas nga Edukasyon",
+      "summaryEn": "UniFAST-listed public and private colleges in Siquijor Province with campus locations, published contacts, and campus-specific degree catalogues backed by field-level citations.",
+      "summaryCeb": "Mga pampubliko ug pribadong kolehiyo sa Siquijor nga nakalista sa UniFAST, uban sa lokasyon sa campus, kontak, ug mga tanyag nga kurso.",
+      "metricsEn": "4 colleges & campus degree catalogues",
+      "metricsCeb": "4 ka kolehiyo ug katalogo sa mga kurso",
+      "recordCount": 4,
+      "periodEn": "UniFAST RA 10931 & CHED HEIDA",
+      "periodCeb": "UniFAST RA 10931 ug CHED HEIDA",
+      "reviewedAt": "2026-11-20",
+      "publisher": "UniFAST, CHED & Siquijor Colleges",
+      "license": null,
+      "viewer": {
+        "path": "/services/education/colleges",
+        "labelEn": "Open Colleges Directory",
+        "labelCeb": "Ablihi ang Mga Kolehiyo"
+      },
+      "relatedLinks": [
+        {
+          "path": "/services/education/scholarships",
+          "labelEn": "Scholarship Finder",
+          "labelCeb": "Pangita og scholarship"
+        },
+        {
+          "path": "/services/education/tesda",
+          "labelEn": "TESDA Directory",
+          "labelCeb": "Mga sentro sa TESDA"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/colleges.csv",
+          "format": "CSV",
+          "labelEn": "Colleges CSV",
+          "labelCeb": "Mga kolehiyo (CSV)",
+          "sizeBytes": 2504,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/colleges.json",
+          "format": "JSON",
+          "labelEn": "Colleges JSON",
+          "labelCeb": "Mga kolehiyo (JSON)",
+          "sizeBytes": 12146,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/college-sources.json",
+          "format": "JSON",
+          "labelEn": "College sources JSON",
+          "labelCeb": "Tinubdan sa kolehiyo (JSON)",
+          "sizeBytes": 8173,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "college",
+        "colleges",
+        "kolehiyo",
+        "university",
+        "ssc",
+        "siquijor state college",
+        "unifast",
+        "ched",
+        "degree",
+        "courses",
+        "kurso"
+      ]
+    },
+    {
+      "id": "education-osm",
+      "category": "maps-geo",
+      "titleEn": "Education Facilities Map Data (OpenStreetMap / HOTOSM)",
+      "titleCeb": "Mapa sa mga Pasilidad sa Edukasyon (OpenStreetMap / HOTOSM)",
+      "summaryEn": "Siquijor Province extract (PH07061) of OpenStreetMap education polygons and points via HOTOSM/HDX, matched to DepEd schools and colleges for interactive mapping.",
+      "summaryCeb": "Datos sa OpenStreetMap para sa Siquijor (PH07061) sa mga eskwelahan ug bilding sa edukasyon gikan sa HOTOSM/HDX.",
+      "metricsEn": "566 OSM features · 103 named · 86/93 schools matched",
+      "metricsCeb": "566 ka feature sa OSM · 103 may ngalan · 86/93 ka eskwelahan natugma",
+      "recordCount": 566,
+      "periodEn": "HOTOSM snapshot 2026-11-15",
+      "periodCeb": "Snapshot sa HOTOSM 2026-11-15",
+      "reviewedAt": "2026-11-16",
+      "publisher": "OpenStreetMap contributors via HOTOSM / HDX",
+      "license": "ODC-ODbL 1.0",
+      "viewer": {
+        "path": "/services/education/find-school",
+        "labelEn": "View on School Map",
+        "labelCeb": "Tan-awa sa Mapa sa Eskwelahan"
+      },
+      "relatedLinks": [
+        {
+          "path": "/map",
+          "labelEn": "Unified Island Map",
+          "labelCeb": "Hiniusa nga mapa sa isla"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/education-facilities-osm.geojson",
+          "format": "GeoJSON",
+          "labelEn": "Education OSM GeoJSON",
+          "labelCeb": "Edukasyon OSM (GeoJSON)",
+          "sizeBytes": 393423,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/education-facilities-osm.csv",
+          "format": "CSV",
+          "labelEn": "Named facilities CSV",
+          "labelCeb": "May ngalan nga pasilidad (CSV)",
+          "sizeBytes": 21438,
+          "kind": "primary"
+        }
+      ],
+      "keywords": [
+        "osm",
+        "openstreetmap",
+        "hotosm",
+        "geojson",
+        "gis",
+        "map",
+        "mapa",
+        "education",
+        "school",
+        "coordinates"
+      ]
+    },
+    {
+      "id": "waterways-osm",
+      "category": "maps-geo",
+      "titleEn": "Waterways, Rivers, Springs & Waterfalls (OpenStreetMap)",
+      "titleCeb": "Mga Suba, Tubod ug Busay (OpenStreetMap)",
+      "summaryEn": "Siquijor Province extract (PH07061) of rivers, streams, drains, springs, and waterfalls mapped in OpenStreetMap via HOTOSM/HDX, supporting drainage and watershed exploration.",
+      "summaryCeb": "Datos sa OpenStreetMap para sa Siquijor (PH07061) sa mga suba, sapa, kanal, tubod, ug busay sa isla.",
+      "metricsEn": "1,058 OSM features · 28 named rivers, springs & falls",
+      "metricsCeb": "1,058 ka feature sa OSM · 28 may ngalan nga suba, tubod ug busay",
+      "recordCount": 1058,
+      "periodEn": "HOTOSM snapshot 2026-11-15",
+      "periodCeb": "Snapshot sa HOTOSM 2026-11-15",
+      "reviewedAt": "2026-11-16",
+      "publisher": "OpenStreetMap contributors via HOTOSM / HDX",
+      "license": "ODC-ODbL 1.0",
+      "viewer": {
+        "path": "/waterways",
+        "labelEn": "Open Waterways Map",
+        "labelCeb": "Ablihi ang Mapa sa Suba ug Busay"
+      },
+      "relatedLinks": [
+        {
+          "path": "/map",
+          "labelEn": "Unified Island Map",
+          "labelCeb": "Hiniusa nga mapa sa isla"
+        },
+        {
+          "path": "/hazards",
+          "labelEn": "Project NOAH Hazard Maps",
+          "labelCeb": "Mapa sa Peligro (NOAH)"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/waterways-osm.geojson",
+          "format": "GeoJSON",
+          "labelEn": "Waterways GeoJSON",
+          "labelCeb": "Mga suba ug busay (GeoJSON)",
+          "sizeBytes": 943094,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/waterways-osm.csv",
+          "format": "CSV",
+          "labelEn": "Waterways CSV",
+          "labelCeb": "Mga suba ug busay (CSV)",
+          "sizeBytes": 156469,
+          "kind": "primary"
+        }
+      ],
+      "keywords": [
+        "waterway",
+        "waterways",
+        "river",
+        "suba",
+        "stream",
+        "waterfall",
+        "busay",
+        "spring",
+        "tubod",
+        "drainage",
+        "osm",
+        "geojson",
+        "gis"
+      ]
+    },
+    {
+      "id": "community-directories",
+      "category": "community-guides",
+      "titleEn": "Community Directories (Ordinances, Infrastructure, Fares, Markets & More)",
+      "titleCeb": "Mga Direktoryo sa Komunidad (Ordinansa, Proyekto, Plete, Merkado ug Uban Pa)",
+      "summaryEn": "Nine bilingual community directories backed by dated public sources: municipal ordinances, DPWH/LGU infrastructure projects, barangay officials, tricycle & multicab fares, public markets, local events, scholarships, TESDA centers, and student opportunities.",
+      "summaryCeb": "Siyam ka direktoryo sa komunidad nga adunay tinubdan: mga ordinansa, proyekto sa imprastraktura, kapitan sa barangay, taripa sa plete, merkado, mga kalihokan, scholarship, TESDA, ug kahigayonan sa estudyante.",
+      "metricsEn": "73 records across 9 directories (22 fares, 9 scholarships, 8 TESDA, 7 events, 6 markets, 6 projects, 6 student ops, 5 barangay officials, 4 ordinances)",
+      "metricsCeb": "73 ka rekord sa 9 ka direktoryo (22 plete, 9 scholarship, 8 TESDA, 7 kalihokan, 6 merkado, 6 proyekto, 6 estudyante, 5 kapitan, 4 ordinansa)",
+      "recordCount": 73,
+      "periodEn": "Dated LGU, DPWH, TESDA & agency records",
+      "periodCeb": "Mga rekord gikan sa LGU, DPWH, TESDA ug ahensya",
+      "reviewedAt": "2026-12-27",
+      "publisher": "Siquijor LGUs, DPWH, TESDA, DOST, CHED & Provincial Gov.",
+      "license": null,
+      "viewer": {
+        "path": "/government/transparency/ordinances",
+        "labelEn": "Ordinance Library",
+        "labelCeb": "Mga ordinansa"
+      },
+      "relatedLinks": [
+        {
+          "path": "/government/transparency/infrastructure",
+          "labelEn": "Infrastructure (6)",
+          "labelCeb": "Imprastraktura (6)"
+        },
+        {
+          "path": "/government/departments/barangay-officials",
+          "labelEn": "Barangay Officials (5)",
+          "labelCeb": "Mga kapitan (5)"
+        },
+        {
+          "path": "/services/tourism/local-fares",
+          "labelEn": "Local Fares (22)",
+          "labelCeb": "Plete (22)"
+        },
+        {
+          "path": "/services/business/public-markets",
+          "labelEn": "Markets (6)",
+          "labelCeb": "Merkado (6)"
+        },
+        {
+          "path": "/services/tourism/events",
+          "labelEn": "Events (7)",
+          "labelCeb": "Kalihokan (7)"
+        },
+        {
+          "path": "/services/education/scholarships",
+          "labelEn": "Scholarships (9)",
+          "labelCeb": "Scholarships (9)"
+        },
+        {
+          "path": "/services/education/tesda",
+          "labelEn": "TESDA (8)",
+          "labelCeb": "TESDA (8)"
+        },
+        {
+          "path": "/services/education/student-opportunities",
+          "labelEn": "Student Ops (6)",
+          "labelCeb": "Estudyante (6)"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/community.json",
+          "format": "JSON",
+          "labelEn": "All community records JSON",
+          "labelCeb": "Tanang rekord sa komunidad (JSON)",
+          "sizeBytes": 115317,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/community-sources.json",
+          "format": "JSON",
+          "labelEn": "Community sources JSON",
+          "labelCeb": "Mga tinubdan sa komunidad (JSON)",
+          "sizeBytes": 34924,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "ordinance",
+        "ordinansa",
+        "infrastructure",
+        "imprastraktura",
+        "dpwh",
+        "fare",
+        "plete",
+        "tricycle",
+        "market",
+        "merkado",
+        "kadiwa",
+        "event",
+        "pista",
+        "scholarship",
+        "tesda",
+        "student",
+        "kapitan",
+        "punong barangay",
+        "capilay",
+        "tulapos"
+      ]
+    },
+    {
+      "id": "service-guides",
+      "category": "community-guides",
+      "titleEn": "Citizen, Business & General Service Guides",
+      "titleCeb": "Mga Giya sa Serbisyo sa Lungsoranon ug Negosyo",
+      "summaryEn": "Machine-readable exports of BetterSiquijor’s verified government service guides—including requirements, procedures, fees, and source registers for PSA certificates, passports, AICS, business permits, BIR, LTO, PhilHealth, utilities, and travel.",
+      "summaryCeb": "Ma-download nga mga giya sa serbisyo sa gobyerno sa BetterSiquijor—lakip ang mga kinahanglanon, lakang, bayranan, ug tinubdan alang sa PSA, pasaporte, AICS, permiso sa negosyo, BIR, LTO, ug PhilHealth.",
+      "metricsEn": "33 exported guides (27 general, 4 business, 2 structured citizen guides)",
+      "metricsCeb": "33 ka giya (27 kinatibuk-an, 4 negosyo, 2 serbisyo sa lungsoranon)",
+      "recordCount": 33,
+      "periodEn": "Verified agency charters & procedures",
+      "periodCeb": "Mga charter ug proseso sa ahensya",
+      "reviewedAt": "2026-12-27",
+      "publisher": "PSA, PhilHealth, DepEd, DSWD, DFA, DTI, BIR, LTO & LGUs",
+      "license": null,
+      "viewer": {
+        "path": "/services",
+        "labelEn": "Browse All Services",
+        "labelCeb": "Tan-awa ang Tanang Serbisyo"
+      },
+      "relatedLinks": [
+        {
+          "path": "/checklists",
+          "labelEn": "Service Checklists",
+          "labelCeb": "Checklist sa mga serbisyo"
+        },
+        {
+          "path": "/services/business",
+          "labelEn": "Business & Livelihood",
+          "labelCeb": "Negosyo ug panginabuhian"
+        },
+        {
+          "path": "/services/citizen-services",
+          "labelEn": "Citizen Services",
+          "labelCeb": "Serbisyo sa lungsoranon"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/service-guides.json",
+          "format": "JSON",
+          "labelEn": "Service guides JSON",
+          "labelCeb": "Mga giya sa serbisyo (JSON)",
+          "sizeBytes": 211296,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/business-service-guides.json",
+          "format": "JSON",
+          "labelEn": "Business guides JSON",
+          "labelCeb": "Giya sa negosyo (JSON)",
+          "sizeBytes": 17561,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/citizen-service-guides.json",
+          "format": "JSON",
+          "labelEn": "Citizen guides JSON",
+          "labelCeb": "Giya sa lungsoranon (JSON)",
+          "sizeBytes": 9409,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/service-sources.json",
+          "format": "JSON",
+          "labelEn": "Service sources JSON",
+          "labelCeb": "Tinubdan sa serbisyo (JSON)",
+          "sizeBytes": 49060,
+          "kind": "source"
+        },
+        {
+          "href": "/data/business-service-sources.json",
+          "format": "JSON",
+          "labelEn": "Business sources JSON",
+          "labelCeb": "Tinubdan sa negosyo (JSON)",
+          "sizeBytes": 5472,
+          "kind": "source"
+        },
+        {
+          "href": "/data/citizen-service-sources.json",
+          "format": "JSON",
+          "labelEn": "Citizen sources JSON",
+          "labelCeb": "Tinubdan sa lungsoranon (JSON)",
+          "sizeBytes": 2941,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "service",
+        "services",
+        "serbisyo",
+        "guide",
+        "giya",
+        "psa",
+        "passport",
+        "aics",
+        "dswd",
+        "business",
+        "permit",
+        "dti",
+        "bir",
+        "lto",
+        "philhealth",
+        "checklist"
+      ]
+    },
+    {
+      "id": "source-catalogue",
+      "category": "community-guides",
+      "titleEn": "Master Source Catalogue & Data Manifest",
+      "titleCeb": "Kinatibuk-ang Talaan sa Tinubdan ug Manifest sa Datos",
+      "summaryEn": "Complete deduplicated register of every primary government publication, official agency URL, edition date, review date, and archived source document cited across BetterSiquijor, plus this machine-readable dataset catalog.",
+      "summaryCeb": "Kompletong listahan sa matag opisyal nga publikasyon sa gobyerno, URL, petsa sa edisyon, ug petsa sa pagsusi nga gikutlo sa BetterSiquijor, lakip kining manifest sa tanang dataset.",
+      "metricsEn": "213 verified primary-source citations",
+      "metricsCeb": "213 ka gisusi nga tinubdan",
+      "recordCount": 213,
+      "periodEn": "Catalogue reviewed 2026-12-27",
+      "periodCeb": "Gisusi niadtong 2026-12-27",
+      "reviewedAt": "2026-12-27",
+      "publisher": "BetterSiquijor (compiled from official agency publications)",
+      "license": null,
+      "viewer": {
+        "path": "/government/sources/catalogue",
+        "labelEn": "Open Source Catalogue",
+        "labelCeb": "Ablihi ang Talaan sa Tinubdan"
+      },
+      "relatedLinks": [
+        {
+          "path": "/verify",
+          "labelEn": "Verify Siquijor Data & FOI",
+          "labelCeb": "Tabang sa pag-verify sa datos"
+        },
+        {
+          "path": "/government/sources",
+          "labelEn": "Sources & Methodology",
+          "labelCeb": "Mga tinubdan ug pamaagi"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/source-catalogue.csv",
+          "format": "CSV",
+          "labelEn": "Source catalogue CSV",
+          "labelCeb": "Talaan sa tinubdan (CSV)",
+          "sizeBytes": 46825,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/source-catalogue.json",
+          "format": "JSON",
+          "labelEn": "Source catalogue JSON",
+          "labelCeb": "Talaan sa tinubdan (JSON)",
+          "sizeBytes": 123077,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/data-catalog.json",
+          "format": "JSON",
+          "labelEn": "Data catalog manifest JSON",
+          "labelCeb": "Manifest sa tanang datos (JSON)",
+          "sizeBytes": null,
+          "kind": "source"
+        }
+      ],
+      "keywords": [
+        "source",
+        "sources",
+        "tinubdan",
+        "catalogue",
+        "catalog",
+        "citations",
+        "manifest",
+        "open data",
+        "metadata",
+        "methodology",
+        "verify"
+      ]
+    }
+  ]
+}
