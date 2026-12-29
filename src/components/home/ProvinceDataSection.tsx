@@ -15,7 +15,7 @@ export default function ProvinceDataSection() {
       <div className="grid gap-9 lg:grid-cols-2 lg:gap-14">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">
-            {copy('Siquijor at a glance', 'Ilha ang Siquijor')}
+            {copy('Siquijor at a glance', 'Siquijor sa usa ka tan-aw')}
           </h2>
           <p className="my-4 text-sm text-gray-700">
             {census.province.population.toLocaleString('en-PH')}{' '}

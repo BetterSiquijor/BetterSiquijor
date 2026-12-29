@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router';
-import { ArrowRight, Database, Search } from 'lucide-react';
+import { ArrowRight, Compass, Database, Search } from 'lucide-react';
 import catalog from '../../../data/derived/data-catalog.json';
 import { useLanguage } from '../../hooks/useLanguage';
 import IslandScenery from './IslandScenery';
@@ -81,6 +81,16 @@ export default function Hero() {
                 className="size-3.5 shrink-0 text-amber-200"
               />
             </Link>
+            <a
+              href="#know-siquijor"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20 sm:text-sm"
+            >
+              <Compass
+                aria-hidden="true"
+                className="size-4 shrink-0 text-amber-200"
+              />
+              <span>{copy('Know Siquijor', 'Ilha ang Siquijor')}</span>
+            </a>
           </div>
         </div>
       </div>

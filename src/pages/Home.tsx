@@ -1,5 +1,6 @@
 import CommunityLinks from '../components/home/CommunityLinks';
 import Hero from '../components/home/Hero';
+import KnowSiquijorSection from '../components/home/KnowSiquijorSection';
 import LiveIslandBar from '../components/home/LiveIslandBar';
 import LatestUpdatesSection from '../components/home/LatestUpdatesSection';
 import MyAreaCard from '../components/home/MyAreaCard';
@@ -12,8 +13,8 @@ export default function Home() {
     <>
       <SEO
         title="Home"
-        description="Independent community portal for Siquijor Province. Find latest public advisories and updates, emergency hotlines, all 134 barangays, national budget projects (FY 2020–2027), interactive maps for schools, hospitals, ports, Siquijor Airport (IQR), and waterways, plus service guides and public records."
-        keywords="Siquijor, updates, public advisories, news, government services, national budget, emergency hotlines, barangays, ports, Siquijor Airport, schools, hospitals, public records"
+        description="Independent community portal for Siquijor Province. Know Siquijor’s history, six municipalities, island facts, and zero-waste visitor reminders, plus latest advisories, emergency hotlines, all 134 barangays, national budget projects, interactive maps, service guides, and open data."
+        keywords="Siquijor, Know Siquijor, About Siquijor, Isla de Fuego, updates, public advisories, news, government services, national budget, emergency hotlines, barangays, ports, Siquijor Airport, schools, hospitals, public records"
       />
       <main className="flex-grow">
         <LiveIslandBar />
@@ -23,6 +24,7 @@ export default function Home() {
           <LatestUpdatesSection />
           <MyAreaCard />
         </div>
+        <KnowSiquijorSection />
         <CommunityLinks />
         <ProvinceDataSection />
       </main>
