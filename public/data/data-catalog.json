@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "BetterSiquijor Open Data & Local Records Catalog",
-    "latestReviewedAt": "2026-12-27",
+    "latestReviewedAt": "2026-12-29",
     "datasetCount": 18,
     "downloadFileCount": 50,
-    "sourceCount": 213,
+    "sourceCount": 214,
     "inlineCounts": {
       "barangays": 134,
       "officials": 71,
@@ -486,13 +486,13 @@
       "titleCeb": "Binulan nga Presyo sa Kuryente, Barko ug Rolling Cargo",
       "summaryEn": "Structured monthly PROSIELCO electricity rate sheets and generation breakdowns (2024 & 2026), recent power interruption notices, island ferry & Ceres bus+RoRo sailings, and Lite Ferry Ten rolling cargo tariffs.",
       "summaryCeb": "Binulan nga taripa sa kuryente ug generation charge sa PROSIELCO (2024 ug 2026), pinakabag-ong pahibalo sa brownout, iskedyul sa barko ug Ceres bus+RoRo, ug taripa sa rolling cargo sa Lite Ferry Ten.",
-      "metricsEn": "23 monthly rate sheets (2024 & 2026) · 33 power notices · 25 ferry/bus sailings · 1 rolling cargo tariff",
-      "metricsCeb": "23 ka binulan nga taripa (2024 ug 2026) · 33 ka pahibalo sa brownout · 25 ka biyahe sa barko/bus · 1 ka taripa sa rolling cargo",
-      "recordCount": 81,
+      "metricsEn": "23 monthly rate sheets (2024 & 2026) · 33 power notices · 26 ferry/bus sailings · 1 rolling cargo tariff",
+      "metricsCeb": "23 ka binulan nga taripa (2024 ug 2026) · 33 ka pahibalo sa brownout · 26 ka biyahe sa barko/bus · 1 ka taripa sa rolling cargo",
+      "recordCount": 82,
       "periodEn": "2024 & 2026 rates · Dec 2026 schedules",
       "periodCeb": "Taripa sa 2024 ug 2026 · Iskedyul Dis 2026",
-      "reviewedAt": "2026-12-27",
-      "publisher": "PROSIELCO, Lite Shipping, OceanJet, Montenegro, Aleson & Ceres Liner",
+      "reviewedAt": "2026-12-29",
+      "publisher": "PROSIELCO, Port of Siquijor, Lite Shipping, OceanJet, Montenegro, Aleson, HS Star Marine & Ceres Liner",
       "license": null,
       "viewer": {
         "path": "/services/tourism/ferries",
@@ -517,7 +517,7 @@
           "format": "JSON",
           "labelEn": "Community & schedules JSON",
           "labelCeb": "Datos sa komunidad ug iskedyul (JSON)",
-          "sizeBytes": 115317,
+          "sizeBytes": 119740,
           "kind": "primary"
         },
         {
@@ -525,7 +525,7 @@
           "format": "JSON",
           "labelEn": "Community sources JSON",
           "labelCeb": "Mga tinubdan sa komunidad (JSON)",
-          "sizeBytes": 34924,
+          "sizeBytes": 36017,
           "kind": "source"
         }
       ],
@@ -535,10 +535,13 @@
         "barko",
         "port",
         "pantalan",
+        "port of siquijor",
         "lite ferry",
         "oceanjet",
         "montenegro",
         "aleson",
+        "hs star marine",
+        "anika star",
         "ceres",
         "roro",
         "rolling cargo",
@@ -558,12 +561,12 @@
       "titleCeb": "Mga Balita, Pahibalo ug Datos sa Mapa sa Detour",
       "summaryEn": "Bilingual feed of verified Siquijor advisories—road and bridge closures (including Dumanhog Bridge detour routes), PROSIELCO notices, ferry schedules, rice redemption, holidays, and local ordinances—plus mapped coordinates.",
       "summaryCeb": "Pinakabag-ong mga balita ug pahibalo sa Siquijor—sirado nga dalan ug tulay (lakip ang detour sa Dumanhog Bridge), brownout, barko, ₱20/kilo nga bugas, holiday, ug ordinansa—uban sa mga koordinate sa mapa.",
-      "metricsEn": "18 verified updates · 11 mapped locations · 3 Dumanhog detour routes",
-      "metricsCeb": "18 ka gisusi nga balita · 11 ka dapit sa mapa · 3 ka ruta sa detour sa Dumanhog",
-      "recordCount": 18,
-      "periodEn": "Latest update: 2026-12-27",
-      "periodCeb": "Pinakabag-o: 2026-12-27",
-      "reviewedAt": "2026-12-27",
+      "metricsEn": "19 verified updates · 12 mapped locations · 3 Dumanhog detour routes",
+      "metricsCeb": "19 ka gisusi nga balita · 12 ka dapit sa mapa · 3 ka ruta sa detour sa Dumanhog",
+      "recordCount": 19,
+      "periodEn": "Latest update: 2026-12-29",
+      "periodCeb": "Pinakabag-o: 2026-12-29",
+      "reviewedAt": "2026-12-29",
       "publisher": "DPWH, PROSIELCO, Siquijor LGUs, NFA, BSP & Operators",
       "license": null,
       "viewer": {
@@ -584,7 +587,7 @@
           "format": "JSON",
           "labelEn": "Updates feed JSON",
           "labelCeb": "Feed sa mga balita (JSON)",
-          "sizeBytes": 50299,
+          "sizeBytes": 54061,
           "kind": "primary"
         },
         {
@@ -592,7 +595,7 @@
           "format": "JSON",
           "labelEn": "Update locations & detours JSON",
           "labelCeb": "Mapa sa mga pahibalo ug detour (JSON)",
-          "sizeBytes": 35142,
+          "sizeBytes": 36814,
           "kind": "primary"
         }
       ],
@@ -1138,7 +1141,7 @@
       "recordCount": 73,
       "periodEn": "Dated LGU, DPWH, TESDA & agency records",
       "periodCeb": "Mga rekord gikan sa LGU, DPWH, TESDA ug ahensya",
-      "reviewedAt": "2026-12-27",
+      "reviewedAt": "2026-12-29",
       "publisher": "Siquijor LGUs, DPWH, TESDA, DOST, CHED & Provincial Gov.",
       "license": null,
       "viewer": {
@@ -1194,7 +1197,7 @@
           "format": "JSON",
           "labelEn": "All community records JSON",
           "labelCeb": "Tanang rekord sa komunidad (JSON)",
-          "sizeBytes": 115317,
+          "sizeBytes": 119740,
           "kind": "primary"
         },
         {
@@ -1202,7 +1205,7 @@
           "format": "JSON",
           "labelEn": "Community sources JSON",
           "labelCeb": "Mga tinubdan sa komunidad (JSON)",
-          "sizeBytes": 34924,
+          "sizeBytes": 36017,
           "kind": "source"
         }
       ],
@@ -1241,7 +1244,7 @@
       "recordCount": 33,
       "periodEn": "Verified agency charters & procedures",
       "periodCeb": "Mga charter ug proseso sa ahensya",
-      "reviewedAt": "2026-12-27",
+      "reviewedAt": "2026-12-29",
       "publisher": "PSA, PhilHealth, DepEd, DSWD, DFA, DTI, BIR, LTO & LGUs",
       "license": null,
       "viewer": {
@@ -1272,7 +1275,7 @@
           "format": "JSON",
           "labelEn": "Service guides JSON",
           "labelCeb": "Mga giya sa serbisyo (JSON)",
-          "sizeBytes": 211296,
+          "sizeBytes": 219018,
           "kind": "primary"
         },
         {
@@ -1296,7 +1299,7 @@
           "format": "JSON",
           "labelEn": "Service sources JSON",
           "labelCeb": "Tinubdan sa serbisyo (JSON)",
-          "sizeBytes": 49060,
+          "sizeBytes": 49986,
           "kind": "source"
         },
         {
@@ -1342,12 +1345,12 @@
       "titleCeb": "Kinatibuk-ang Talaan sa Tinubdan ug Manifest sa Datos",
       "summaryEn": "Complete deduplicated register of every primary government publication, official agency URL, edition date, review date, and archived source document cited across BetterSiquijor, plus this machine-readable dataset catalog.",
       "summaryCeb": "Kompletong listahan sa matag opisyal nga publikasyon sa gobyerno, URL, petsa sa edisyon, ug petsa sa pagsusi nga gikutlo sa BetterSiquijor, lakip kining manifest sa tanang dataset.",
-      "metricsEn": "213 verified primary-source citations",
-      "metricsCeb": "213 ka gisusi nga tinubdan",
-      "recordCount": 213,
-      "periodEn": "Catalogue reviewed 2026-12-27",
-      "periodCeb": "Gisusi niadtong 2026-12-27",
-      "reviewedAt": "2026-12-27",
+      "metricsEn": "214 verified primary-source citations",
+      "metricsCeb": "214 ka gisusi nga tinubdan",
+      "recordCount": 214,
+      "periodEn": "Catalogue reviewed 2026-12-29",
+      "periodCeb": "Gisusi niadtong 2026-12-29",
+      "reviewedAt": "2026-12-29",
       "publisher": "BetterSiquijor (compiled from official agency publications)",
       "license": null,
       "viewer": {
@@ -1373,7 +1376,7 @@
           "format": "CSV",
           "labelEn": "Source catalogue CSV",
           "labelCeb": "Talaan sa tinubdan (CSV)",
-          "sizeBytes": 46825,
+          "sizeBytes": 47166,
           "kind": "primary"
         },
         {
@@ -1381,7 +1384,7 @@
           "format": "JSON",
           "labelEn": "Source catalogue JSON",
           "labelCeb": "Talaan sa tinubdan (JSON)",
-          "sizeBytes": 123077,
+          "sizeBytes": 124087,
           "kind": "primary"
         },
         {

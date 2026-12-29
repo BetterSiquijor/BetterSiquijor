@@ -106,6 +106,17 @@
       "localPage": "/services/tourism/ferries"
     },
     {
+      "id": "sq-port-siquijor-2026-12",
+      "publisher": "Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor)",
+      "title": "Port of Siquijor Updated Daily Schedule of Trips (Siquijor ↔ Dumaguete & Tagbilaran–Cebu)",
+      "url": "https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl",
+      "sourceDate": "2026-12-20",
+      "reviewedAt": "2026-12-29",
+      "coverage": "Municipal Port of Siquijor Updated Daily Schedule of Trips posted 20 December 2026: 17 outbound sailings from Port of Siquijor (15 to Dumaguete + 2 OceanJet 888 trips to Tagbilaran–Cebu at 8:20 AM & 2:30 PM) and 15 inbound sailings from Dumaguete, with vessel names, ETD, ETA, and CONFIRMED status across Montenegro Lines (M/V Maria Gloria, M/V Reina Neptuna, RoRo), Aleson Shipping Lines (M/V Ciara Joie 2 RoRo), OceanJet Fast Ferries (OceanJet 888, 388, 588, 288), and HS Star Marine Shipping (M/V Anika Star). All schedules subject to change without prior notice.",
+      "localPage": "/services/tourism/ferries",
+      "sourceType": "port-ticketing-social"
+    },
+    {
       "id": "sq-lite",
       "publisher": "Lite Ferries",
       "title": "Published sailings via Larena",

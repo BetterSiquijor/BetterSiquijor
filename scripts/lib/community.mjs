@@ -60,12 +60,27 @@ export function communityMirrors() {
       lines.push(
         'Published departure references only. Confirm with the operator before travel.'
       );
-      for (const row of ferries)
+      for (const row of ferries) {
+        const distinctVessels = row.sailings
+          ? new Set(row.sailings.map(s => s.vessel).filter(Boolean)).size > 1
+          : false;
+        const timesLabel = row.sailings
+          ? row.sailings
+              .map(
+                s =>
+                  formatTime(s.time) +
+                  ' (ETA ' +
+                  formatTime(s.eta) +
+                  (distinctVessels && s.vessel ? ' · ' + s.vessel : '') +
+                  ')'
+              )
+              .join(', ')
+          : row.times.map(formatTime).join(', ');
         add(row, [
           row.from + ' → ' + row.to + (row.via ? ' (via ' + row.via + ')' : ''),
           row.vessel ? row.operator + ' (' + row.vessel + ')' : row.operator,
           [row.phone, row.altPhone].filter(Boolean).join(' / '),
-          row.times.map(formatTime).join(', '),
+          timesLabel,
           row.eta &&
             'ETA ' +
               formatTime(row.eta) +
@@ -76,6 +91,8 @@ export function communityMirrors() {
               .join(', '),
           row.operatorTimes &&
             'Operator schedule ' + row.operatorTimes.map(formatTime).join(', '),
+          row.ppaTimes &&
+            'Undated PPA listing ' + row.ppaTimes.map(formatTime).join(', '),
           row.dates.join(', ') ||
             row.days
               .map(
@@ -84,6 +101,7 @@ export function communityMirrors() {
               .join(', ') ||
             'Daily',
         ]);
+      }
       for (const tariff of rollingCargo || []) {
         add(tariff, [
           tariff.vessel + ' Rolling Cargo & Passage Promo',

@@ -591,7 +591,7 @@ export async function writeDataCatalog() {
       periodCeb: `Taripa sa ${powerYears.join(' ug ')} · Iskedyul Dis 2026`,
       reviewedAt: communityReviewed,
       publisher:
-        'PROSIELCO, Lite Shipping, OceanJet, Montenegro, Aleson & Ceres Liner',
+        'PROSIELCO, Port of Siquijor, Lite Shipping, OceanJet, Montenegro, Aleson, HS Star Marine & Ceres Liner',
       license: null,
       viewer: {
         path: '/services/tourism/ferries',
@@ -631,10 +631,13 @@ export async function writeDataCatalog() {
         'barko',
         'port',
         'pantalan',
+        'port of siquijor',
         'lite ferry',
         'oceanjet',
         'montenegro',
         'aleson',
+        'hs star marine',
+        'anika star',
         'ceres',
         'roro',
         'rolling cargo',

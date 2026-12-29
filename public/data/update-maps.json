@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-27",
+  "reviewedAt": "2026-12-29",
   "coordinateNotes": {
     "en": "Dumanhog Bridge detour corridors are georeferenced from the official DPWH Siquijor DEO alternate-route advisory map (Project ID 26RJ0018 RE-IB) anchored to OpenStreetMap facilities and Google Plus Codes. Lines are approximate guidance — always follow on-site DPWH/LGU traffic personnel, signs, and barricades.",
     "ceb": "Ang mga ruta sa detour sa Dumanhog Bridge gibase sa opisyal nga mapa sa DPWH Siquijor DEO (Project ID 26RJ0018 RE-IB) ug gipahimutang gamit ang OpenStreetMap ug Google Plus Codes. Giya lamang kini — sunda kanunay ang mga traffic enforcer, karatula, ug barikada sa dalan."
@@ -339,6 +339,32 @@
     ]
   },
   "updateLocations": [
+    {
+      "updateId": "port-siquijor-daily-schedule-2026-12",
+      "guideSlug": "ports-and-ferries",
+      "name": "Port of Siquijor (Daily Ferry Schedule)",
+      "cebName": "Pantalan sa Siquijor (Adlaw-adlaw nga Iskedyul sa Barko)",
+      "municipality": "Siquijor",
+      "barangay": "Poblacion",
+      "lat": 9.21768,
+      "lon": 123.51223,
+      "color": "#0284c7",
+      "coordinateSource": "OpenStreetMap relation/13880435 (Port of Siquijor, Poblacion, Siquijor, Siquijor)",
+      "cebCoordinateSource": "OpenStreetMap relation/13880435 (Pantalan sa Siquijor, Poblacion, Siquijor, Siquijor)",
+      "osmUrl": "https://www.openstreetmap.org/relation/13880435",
+      "enPinSummary": "Port of Siquijor updated daily schedule (posted 20 December 2026): 17 outbound trips (15 to Dumaguete, 6:00 AM–7:30 PM; 2 OceanJet 888 to Tagbilaran–Cebu, 8:20 AM & 2:30 PM) and 15 inbound trips from Dumaguete (5:00 AM–7:10 PM) via Montenegro, Aleson, OceanJet, and HS Star Marine.",
+      "cebPinSummary": "Bag-ong adlaw-adlaw nga iskedyul sa Port of Siquijor (gipost 20 Disyembre 2026): 17 ka biyahe paingon gawas (15 sa Dumaguete, 6:00 AM–7:30 PM; 2 ka OceanJet 888 sa Tagbilaran–Cebu, 8:20 AM ug 2:30 PM) ug 15 ka biyahe gikan Dumaguete (5:00 AM–7:10 PM) sa Montenegro, Aleson, OceanJet, ug HS Star Marine.",
+      "nearbyReferences": [
+        {
+          "id": "st-francis-parish",
+          "name": "St. Francis of Assisi Parish Church",
+          "cebName": "Simbahan sa St. Francis of Assisi",
+          "subtitle": "~350 m southeast in Poblacion, Siquijor (OSM way/547595467)",
+          "lat": 9.21502,
+          "lon": 123.51396
+        }
+      ]
+    },
     {
       "updateId": "lite-ferry-ten-larena-rates-2026-12",
       "guideSlug": "ports-and-ferries",

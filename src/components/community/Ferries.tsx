@@ -389,6 +389,24 @@ export default function Ferries() {
           const eta = 'eta' in f ? f.eta : undefined;
           const etaNextDay = 'etaNextDay' in f && Boolean(f.etaNextDay);
           const fareNote = 'fareNote' in f ? f.fareNote : undefined;
+          const sailings =
+            'sailings' in f && Array.isArray(f.sailings)
+              ? (f.sailings as Array<{
+                  time: string;
+                  eta: string;
+                  vessel?: string;
+                }>)
+              : undefined;
+          const sailingByTime = sailings
+            ? new Map(sailings.map(s => [s.time, s]))
+            : null;
+          const hasVaryingVessels = sailings
+            ? new Set(sailings.map(s => s.vessel).filter(Boolean)).size > 1
+            : false;
+          const ppaTimes =
+            'ppaTimes' in f && Array.isArray(f.ppaTimes)
+              ? (f.ppaTimes as string[])
+              : undefined;
           const frequency = dated
             ? date
             : f.days.length
@@ -409,17 +427,22 @@ export default function Ferries() {
                         'Ceres Bus + RoRo · Recurring schedule',
                         'Ceres Bus + RoRo · Regular nga iskedyul'
                       )
-                    : 'mode' in f && f.mode === 'operator-counter'
+                    : 'mode' in f && f.mode === 'port-board'
                       ? copy(
-                          'Operator counter · Recurring schedule',
-                          'Ticketing counter · Regular nga iskedyul'
+                          'Port of Siquijor board (20 Dec 2026)',
+                          'Iskedyul sa Port of Siquijor (20 Dis 2026)'
                         )
-                      : dated
-                        ? copy('Operator listing', 'Iskedyul sa kompanya')
-                        : copy(
-                            'PPA · Recurring reference',
-                            'PPA · Regular nga iskedyul'
-                          )}{' '}
+                      : 'mode' in f && f.mode === 'operator-counter'
+                        ? copy(
+                            'Operator counter · Recurring schedule',
+                            'Ticketing counter · Regular nga iskedyul'
+                          )
+                        : dated
+                          ? copy('Operator listing', 'Iskedyul sa kompanya')
+                          : copy(
+                              'PPA · Recurring reference',
+                              'PPA · Regular nga iskedyul'
+                            )}{' '}
                   · {frequency}
                 </span>
                 {nextTime && (
@@ -469,18 +492,52 @@ export default function Ferries() {
                 {f.times.map(time => {
                   const passed = isToday && timeToMinutes(time) <= minutesNow;
                   const isNext = nextTime === time;
+                  const sailing = sailingByTime?.get(time);
                   return (
                     <li
-                      className={`font-semibold px-3 py-1 rounded-md tabular-nums ${
+                      className={`px-3 py-1.5 rounded-md tabular-nums ${
                         isNext
                           ? 'bg-success-600 text-white ring-2 ring-success-200'
                           : passed
-                            ? 'bg-gray-100 text-gray-500 line-through'
+                            ? 'bg-gray-100 text-gray-500'
                             : 'bg-primary-50 text-primary-900'
                       }`}
                       key={time}
                     >
-                      <time dateTime={time}>{formatTime(time)}</time>
+                      <div className="flex items-baseline gap-1.5">
+                        <time
+                          dateTime={time}
+                          className={`font-semibold ${passed ? 'line-through' : ''}`}
+                        >
+                          {formatTime(time)}
+                        </time>
+                        {sailing && (
+                          <span
+                            className={`text-xs font-normal ${
+                              isNext
+                                ? 'text-success-50'
+                                : passed
+                                  ? 'text-gray-400'
+                                  : 'text-primary-800/80'
+                            }`}
+                          >
+                            → {formatTime(sailing.eta)}
+                          </span>
+                        )}
+                      </div>
+                      {sailing && hasVaryingVessels && sailing.vessel && (
+                        <div
+                          className={`text-[11px] leading-tight mt-0.5 ${
+                            isNext
+                              ? 'text-success-50'
+                              : passed
+                                ? 'text-gray-400'
+                                : 'text-gray-600'
+                          }`}
+                        >
+                          {sailing.vessel}
+                        </div>
+                      )}
                       {passed && (
                         <span className="sr-only">
                           {' '}
@@ -505,6 +562,19 @@ export default function Ferries() {
                   )}{' '}
                   · {f.operatorTimes.map(formatTime).join(', ')}.{' '}
                   {copy('Call to confirm.', 'Tawag aron makumpirma.')}
+                </p>
+              )}
+              {ppaTimes && (
+                <p className="text-xs text-gray-600 mt-2">
+                  {copy(
+                    'Older undated PPA webpage lists',
+                    'Lahi ang walay petsa nga lista sa PPA'
+                  )}{' '}
+                  · {ppaTimes.map(formatTime).join(', ')}.{' '}
+                  {copy(
+                    'Confirm before travel.',
+                    'Kumpirmaha sa dili pa mobiyahe.'
+                  )}
                 </p>
               )}
               {f.fares && (

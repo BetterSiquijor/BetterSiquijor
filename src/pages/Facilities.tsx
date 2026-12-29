@@ -132,9 +132,9 @@ const portFacilities: SimpleFacility[] = [
     ],
     details: [
       {
-        label: 'Routes listed by PPA',
+        label: 'Routes listed by PPA & Port of Siquijor board',
         value:
-          'RoRo and fastcraft ferries to Dumaguete; PPA schedule page also lists Tagbilaran.',
+          'Primary gateway for RoRo and fastcraft ferries to Dumaguete (15 daily trips each way on the 20 December 2026 schedule) plus daily OceanJet fastcraft sailings to Tagbilaran–Cebu (8:20 AM & 2:30 PM).',
       },
       {
         label: 'Shipping lines listed by PPA',
@@ -142,7 +142,7 @@ const portFacilities: SimpleFacility[] = [
       },
     ],
     sourceLabel:
-      'Philippine Ports Authority — PMO Negros Oriental / Siquijor (checked 18 November 2026)',
+      'PPA PMO-NOS & Port of Siquijor updated daily schedule (reviewed 29 December 2026)',
     sourceUrl: 'https://ppapmo-nos.com/schedules/port-of-sqiuijor/',
   },
   {

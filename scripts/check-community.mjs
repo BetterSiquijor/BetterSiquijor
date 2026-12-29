@@ -126,11 +126,20 @@ for (const trip of ferries) {
       trip.times.length
   );
   assert(
-    [...trip.times, ...(trip.operatorTimes || [])].every(time =>
-      /^([01]\d|2[0-3]):[0-5]\d$/.test(time)
-    )
+    [
+      ...trip.times,
+      ...(trip.operatorTimes || []),
+      ...(trip.ppaTimes || []),
+    ].every(time => /^([01]\d|2[0-3]):[0-5]\d$/.test(time))
   );
   if (trip.eta) assert(/^([01]\d|2[0-3]):[0-5]\d$/.test(trip.eta));
+  if (trip.sailings) {
+    assert.equal(trip.sailings.length, trip.times.length);
+    for (const [idx, sailing] of trip.sailings.entries()) {
+      assert.equal(sailing.time, trip.times[idx]);
+      assert(/^([01]\d|2[0-3]):[0-5]\d$/.test(sailing.eta));
+    }
+  }
   assert(trip.days.every(day => Number.isInteger(day) && day >= 0 && day <= 6));
   assert(trip.dates.every(validDate));
   assert(!trip.dates.length || !trip.days.length);

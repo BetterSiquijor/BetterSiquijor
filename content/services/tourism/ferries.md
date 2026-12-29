@@ -6,23 +6,25 @@ Pangita og barko · Pilia ang pantalan, adtoan ug petsa sa biyahe.
 
 Published departure references only. Confirm with the operator before travel.
 
-Siquijor → Dumaguete · Aleson · 0906-178-3152 · 6:00 AM, 1:30 PM, 6:00 PM · Daily (sq-ppa-siq)
+Siquijor → Dumaguete · Aleson (M/V Ciara Joie 2 (RoRo)) · 0906-178-3152 · 6:00 AM (ETA 7:30 AM), 1:30 PM (ETA 3:00 PM) · Undated PPA listing 6:00 AM, 1:30 PM, 6:00 PM · Daily (sq-port-siquijor-2026-12, sq-ppa-siq)
 
-Dumaguete → Siquijor · Aleson · 0906-178-3152 · 8:00 AM, 10:00 AM, 6:00 PM · Daily (sq-ppa-dgt)
+Dumaguete → Siquijor · Aleson (M/V Ciara Joie 2 (RoRo)) · 0906-178-3152 · 10:00 AM (ETA 11:30 AM), 6:00 PM (ETA 7:30 PM) · Undated PPA listing 8:00 AM, 10:00 AM, 6:00 PM · Daily (sq-port-siquijor-2026-12, sq-ppa-dgt)
 
-Siquijor → Dumaguete · Montenegro · 0926-207-7391 · 7:00 AM, 10:00 AM, 1:00 PM, 2:00 PM, 4:30 PM · Regular ₱260, Student ₱208, Senior/PWD ₱185, Children 3–7 ₱130 · Operator schedule 6:00 AM, 7:30 AM, 10:00 AM, 2:00 PM, 4:30 PM, 7:30 PM · Daily (sq-ppa-siq, sq-mon-siq)
+Siquijor → Dumaguete · Montenegro (M/V Maria Gloria / M/V Reina Neptuna (RoRo)) · 0926-207-7391 · 6:00 AM (ETA 7:30 AM · M/V Maria Gloria (RoRo)), 7:30 AM (ETA 9:00 AM · RoRo), 10:00 AM (ETA 11:30 AM · M/V Reina Neptuna (RoRo)), 2:00 PM (ETA 3:30 PM · M/V Maria Gloria (RoRo)), 4:30 PM (ETA 6:00 PM · M/V Reina Neptuna (RoRo)), 7:30 PM (ETA 9:00 PM · RoRo) · Regular ₱260, Student ₱208, Senior/PWD ₱185, Children 3–7 ₱130 · Undated PPA listing 7:00 AM, 10:00 AM, 1:00 PM, 2:00 PM, 4:30 PM · Daily (sq-port-siquijor-2026-12, sq-mon-siq, sq-ppa-siq)
 
-Dumaguete → Siquijor · Montenegro · 0926-207-7391 · 7:00 AM, 9:00 AM, 10:00 AM, 2:00 PM, 3:30 PM, 6:00 PM · Regular ₱260, Student ₱208, Senior/PWD ₱185, Children 3–7 ₱130 · Operator schedule 5:00 AM, 7:00 AM, 8:00 AM, 10:00 AM, 12:00 PM, 2:00 PM, 6:00 PM · Daily (sq-ppa-dgt, sq-mon-dgt)
+Dumaguete → Siquijor · Montenegro (RoRo) · 0926-207-7391 · 5:00 AM (ETA 6:30 AM), 7:00 AM (ETA 8:30 AM), 10:00 AM (ETA 11:30 AM), 12:00 PM (ETA 1:30 PM), 2:00 PM (ETA 3:30 PM), 6:00 PM (ETA 7:30 PM) · Regular ₱260, Student ₱208, Senior/PWD ₱185, Children 3–7 ₱130 · Operator schedule 5:00 AM, 7:00 AM, 8:00 AM, 10:00 AM, 12:00 PM, 2:00 PM, 6:00 PM · Undated PPA listing 7:00 AM, 9:00 AM, 10:00 AM, 2:00 PM, 3:30 PM, 6:00 PM · Daily (sq-port-siquijor-2026-12, sq-mon-dgt, sq-ppa-dgt)
 
-Siquijor → Dumaguete · OceanJet · 0965-190-9972 · 6:00 AM, 10:00 AM, 12:00 PM, 6:00 PM · Operator schedule 6:00 AM, 6:00 PM · Daily (sq-ppa-siq, sq-ocean)
+Siquijor → Dumaguete · OceanJet (OceanJet 888 / 388) · 0965-190-9972 · 6:00 AM (ETA 6:45 AM · OceanJet 888), 10:00 AM (ETA 10:45 AM · OceanJet 388), 12:00 PM (ETA 12:45 PM · OceanJet 388), 6:00 PM (ETA 6:45 PM · OceanJet 888) · Operator schedule 6:00 AM, 6:00 PM · Daily (sq-port-siquijor-2026-12, sq-ppa-siq, sq-ocean)
 
-Dumaguete → Siquijor · OceanJet · 0965-190-9972 · 7:20 AM, 11:00 AM, 1:00 PM, 7:20 PM · Operator schedule 7:20 AM, 7:10 PM · Daily (sq-ppa-dgt, sq-ocean)
+Dumaguete → Siquijor · OceanJet (OceanJet 588 / 288) · 0965-190-9972 · 7:20 AM (ETA 8:15 AM · OceanJet 588), 11:00 AM (ETA 11:45 AM · OceanJet 288), 1:00 PM (ETA 1:45 PM · OceanJet 288), 7:10 PM (ETA 7:55 PM · OceanJet 288) · Operator schedule 7:20 AM, 7:10 PM · Undated PPA listing 7:20 AM, 11:00 AM, 1:00 PM, 7:20 PM · Daily (sq-port-siquijor-2026-12, sq-ppa-dgt, sq-ocean)
 
-Siquijor → Dumaguete · HS Star Marine · 0951-141-7376 · 7:35 AM, 10:45 AM, 2:20 PM, 5:30 PM · Daily (sq-ppa-siq)
+Siquijor → Dumaguete · HS Star Marine (M/V Anika Star) · 0951-141-7376 · 7:35 AM (ETA 8:20 AM), 2:20 PM (ETA 3:05 PM), 5:30 PM (ETA 6:15 PM) · Undated PPA listing 7:35 AM, 10:45 AM, 2:20 PM, 5:30 PM · Daily (sq-port-siquijor-2026-12, sq-ppa-siq)
 
-Dumaguete → Siquijor · HS Star Marine · 0951-141-7376 · 6:00 AM, 9:20 AM, 12:30 PM, 4:00 PM · Daily (sq-ppa-dgt)
+Dumaguete → Siquijor · HS Star Marine (M/V Anika Star) · 0951-141-7376 · 6:20 AM (ETA 7:05 AM), 9:20 AM (ETA 10:05 AM), 4:00 PM (ETA 4:45 PM) · Undated PPA listing 6:00 AM, 9:20 AM, 12:30 PM, 4:00 PM · Daily (sq-port-siquijor-2026-12, sq-ppa-dgt)
 
-Siquijor → Tagbilaran · OceanJet · 0965-190-9972 · 8:20 AM, 2:30 PM · Daily (sq-ppa-siq)
+Siquijor → Tagbilaran · OceanJet (OceanJet 888) · 0965-190-9972 · 8:20 AM, 2:30 PM · Daily (sq-port-siquijor-2026-12, sq-ppa-siq)
+
+Siquijor → Cebu City (via Tagbilaran) · OceanJet (OceanJet 888) · 0965-190-9972 · 8:20 AM (ETA 12:30 PM), 2:30 PM (ETA 7:00 PM) · Daily (sq-port-siquijor-2026-12)
 
 Larena → Samboan · Maayo · 0965-216-3960 · 1:00 PM · Tue, Wed, Thu, Fri, Sat (sq-ppa-lar)
 
@@ -97,6 +99,8 @@ Rolling cargo · Motorcycle / Bigbike — w/ sidecar · LAR/PLAR ₱2256 · LAR/
 Rolling cargo · Motorcycle / Bigbike — Tribike · LAR/PLAR ₱4448 · LAR/TAGB ₱3044 · LAR/CEBU ₱5168
 
 ## Sources
+
+sq-port-siquijor-2026-12 · [Port of Siquijor Updated Daily Schedule of Trips (Siquijor ↔ Dumaguete & Tagbilaran–Cebu)](https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl) · Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor) · 2026-12-20 · Reviewed 2026-12-29
 
 sq-ppa-siq · [Port of Siquijor departures](https://ppapmo-nos.com/schedules/port-of-sqiuijor/) · PPA PMO Negros Oriental / Siquijor · Undated · Reviewed 2026-12-12
 

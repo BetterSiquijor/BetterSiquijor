@@ -6,7 +6,7 @@ Find Siquijor’s ports, managing port offices, and shipping-line contacts publi
 
 | Port             | Location                          | Overview and routes listed by PPA                                                                                                     |
 | ---------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Port of Siquijor | Siquijor, Siquijor                | Primary gateway for RoRo and fastcraft ferries to and from Dumaguete; PPA schedule page also lists Tagbilaran [1–2]                   |
+| Port of Siquijor | Siquijor, Siquijor                | Primary gateway for RoRo and fastcraft ferries to and from Dumaguete, plus daily OceanJet fastcraft sailings to Tagbilaran–Cebu (`TAGBI-CEBU`) [1–2, 11]                                                                                  |
 | Port of Larena   | North Poblacion, Larena, Siquijor | RoRo and fastcraft gateway; PPA schedule page lists Plaridel, Tagbilaran, and Samboan, and Lite Shipping (`M/V Lite Ferry Ten`) posts sailings to Plaridel, Tagbilaran, and Cebu via Tagbilaran [1, 3, 10] |
 | Port of Lazi     | Tigbawan, Lazi, Siquijor          | 65 m berth and 68-passenger terminal building; PIA reported a Lazi–Tagbilaran–Plaridel ferry route launched on 23 October 2026 [1, 4]                                                                       |
 
@@ -19,12 +19,60 @@ Find Siquijor’s ports, managing port offices, and shipping-line contacts publi
 
 ## Operator contacts (PPA schedule pages & port counters)
 
-Vessel schedules and rates are subject to change without prior notice. Confirm departure times, fares, vehicle measurements, and weather advisories directly with the shipping line or PPA PMO-NOS before travelling. [2–3, 10]
+Vessel schedules and rates are subject to change without prior notice. Confirm departure times, fares, vehicle measurements, and weather advisories directly with the shipping line or PPA PMO-NOS before travelling. [2–3, 10–11]
 
 | Port                 | Shipping lines and published contact numbers                                                                                                                                                                    |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Port of Siquijor** | Aleson Shipping Lines (`0906 178 3152`) · Montenegro Shipping Lines (`0926 207 7391`) · Ocean Fast Ferries (`0965 190 9972`) · HS Star Marine (`0951 141 7376` / `0968 501 8900`) [2]                           |
 | **Port of Larena**   | Lite Shipping ([`0997-170-2950`](tel:09971702950) Larena counter [10] · [`0955 978 7238`](tel:09559787238) PPA listing [3]) · Maayo Shipping (`0965 216 3960`) · Momovillage Panglao Adventure (`0906 939 6658`) [3] |
+
+## Port of Siquijor — Updated daily schedule of trips (posted 20 December 2026)
+
+The tables below transcribe the **Updated Daily Schedule of Trips** for the **Municipality of Siquijor — Port of Siquijor** posted on **20 December 2026** by **Siquijor Traveler’s Lounge and Ticketing Office** (**17 outbound trips** from Port of Siquijor and **15 inbound trips** from Dumaguete, all marked `CONFIRMED` as of posting). All schedules are **subject to change without prior notice**; filter live next departures in the [Ferry Finder (from Siquijor)](/services/tourism/ferries?from=Siquijor) or [Ferry Finder (from Dumaguete)](/services/tourism/ferries?from=Dumaguete). [11]
+
+### Siquijor → Dumaguete & Tagbilaran–Cebu (17 daily trips)
+
+| Shipping line           | Name of vessel            | Destination                 | Est. departure (ETD) | Est. arrival (ETA) | Status    |
+| ----------------------- | ------------------------- | --------------------------- | -------------------- | ------------------ | --------- |
+| Montenegro Lines        | `M/V Maria Gloria (RoRo)` | Dumaguete                   | **6:00 AM**          | 7:30 AM            | Confirmed |
+| Aleson Shipping Lines   | `M/V Ciara Joie 2 (RoRo)` | Dumaguete                   | **6:00 AM**          | 7:30 AM            | Confirmed |
+| OceanJet Fast Ferries   | `OceanJet 888`            | Dumaguete                   | **6:00 AM**          | 6:45 AM            | Confirmed |
+| Montenegro Lines        | `(RoRo)`                  | Dumaguete                   | **7:30 AM**          | 9:00 AM            | Confirmed |
+| HS Star Marine Shipping | `M/V Anika Star`          | Dumaguete                   | **7:35 AM**          | 8:20 AM            | Confirmed |
+| OceanJet Fast Ferries   | `OceanJet 888`            | **Tagbilaran–Cebu**         | **8:20 AM**          | 12:30 PM           | Confirmed |
+| OceanJet Fast Ferries   | `OceanJet 388`            | Dumaguete                   | **10:00 AM**         | 10:45 AM           | Confirmed |
+| Montenegro Lines        | `M/V Reina Neptuna (RoRo)` | Dumaguete                  | **10:00 AM**         | 11:30 AM           | Confirmed |
+| OceanJet Fast Ferries   | `OceanJet 388`            | Dumaguete                   | **12:00 PM**         | 12:45 PM           | Confirmed |
+| Aleson Shipping Lines   | `M/V Ciara Joie 2 (RoRo)` | Dumaguete                   | **1:30 PM**          | 3:00 PM            | Confirmed |
+| Montenegro Lines        | `M/V Maria Gloria (RoRo)` | Dumaguete                   | **2:00 PM**          | 3:30 PM            | Confirmed |
+| HS Star Marine Shipping | `M/V Anika Star`          | Dumaguete                   | **2:20 PM**          | 3:05 PM            | Confirmed |
+| OceanJet Fast Ferries   | `OceanJet 888`            | **Tagbilaran–Cebu**         | **2:30 PM**          | 7:00 PM            | Confirmed |
+| Montenegro Lines        | `M/V Reina Neptuna (RoRo)` | Dumaguete                  | **4:30 PM**          | 6:00 PM            | Confirmed |
+| HS Star Marine Shipping | `M/V Anika Star`          | Dumaguete                   | **5:30 PM**          | 6:15 PM            | Confirmed |
+| OceanJet Fast Ferries   | `OceanJet 888`            | Dumaguete                   | **6:00 PM**          | 6:45 PM            | Confirmed |
+| Montenegro Lines        | `(RoRo)`                  | Dumaguete                   | **7:30 PM**          | 9:00 PM            | Confirmed |
+
+### Dumaguete → Siquijor (15 daily trips)
+
+| Shipping line           | Name of vessel            | Destination | Est. departure (ETD) | Est. arrival (ETA) | Status    |
+| ----------------------- | ------------------------- | ----------- | -------------------- | ------------------ | --------- |
+| Montenegro Lines        | `RoRo`                    | Siquijor    | **5:00 AM**          | 6:30 AM            | Confirmed |
+| HS Star Marine Shipping | `M/V Anika Star`          | Siquijor    | **6:20 AM**          | 7:05 AM            | Confirmed |
+| Montenegro Lines        | `RoRo`                    | Siquijor    | **7:00 AM**          | 8:30 AM            | Confirmed |
+| OceanJet Fast Ferries   | `OceanJet 588`            | Siquijor    | **7:20 AM**          | 8:15 AM            | Confirmed |
+| HS Star Marine Shipping | `M/V Anika Star`          | Siquijor    | **9:20 AM**          | 10:05 AM           | Confirmed |
+| Montenegro Lines        | `RoRo`                    | Siquijor    | **10:00 AM**         | 11:30 AM           | Confirmed |
+| Aleson Shipping Lines   | `M/V Ciara Joie 2 (RoRo)` | Siquijor    | **10:00 AM**         | 11:30 AM           | Confirmed |
+| OceanJet Fast Ferries   | `OceanJet 288`            | Siquijor    | **11:00 AM**         | 11:45 AM           | Confirmed |
+| Montenegro Lines        | `RoRo`                    | Siquijor    | **12:00 PM**         | 1:30 PM            | Confirmed |
+| OceanJet Fast Ferries   | `OceanJet 288`            | Siquijor    | **1:00 PM**          | 1:45 PM            | Confirmed |
+| Montenegro Lines        | `RoRo`                    | Siquijor    | **2:00 PM**          | 3:30 PM            | Confirmed |
+| HS Star Marine Shipping | `M/V Anika Star`          | Siquijor    | **4:00 PM**          | 4:45 PM            | Confirmed |
+| Montenegro Lines        | `RoRo`                    | Siquijor    | **6:00 PM**          | 7:30 PM            | Confirmed |
+| Aleson Shipping Lines   | `M/V Ciara Joie 2 (RoRo)` | Siquijor    | **6:00 PM**          | 7:30 PM            | Confirmed |
+| OceanJet Fast Ferries   | `OceanJet 288`            | Siquijor    | **7:10 PM**          | 7:55 PM            | Confirmed |
+
+_Source notes: Sorted chronologically for readability (on the original outbound graphic, Montenegro’s 2:00 PM sailing appears one row below HS Star Marine’s 2:20 PM sailing). OceanJet’s `TAGBI-CEBU` arrivals (`12:30 PM` and `7:00 PM`) represent total arrival times in Cebu via Tagbilaran; intermediate Tagbilaran ETAs, return Cebu/Tagbilaran → Siquijor sailings, and ticket fares are not printed on these two tables. Older undated PPA PMO-NOS schedule pages still list slightly different departure slots for Aleson, Montenegro, HS Star Marine, and OceanJet’s evening Dumaguete trip (preserved in the [Ferry Finder](/services/tourism/ferries) for comparison)._ [2, 11]
 
 ## Lite Shipping Corp. (`M/V Lite Ferry Ten`) — Port of Larena schedule & rates
 
@@ -80,7 +128,7 @@ Sunlight Air lists direct commercial turboprop service between **Mactan–Cebu (
 
 ## Sources and reference dates
 
-Telephone numbers have not been call-tested. Schedules and fares are subject to change without prior notice; PPA schedule pages are linked rather than copied in full, while Port of Larena counter notices dated 20 November 2026 for `M/V Lite Ferry Ten` are transcribed for reference and should be confirmed directly with the shipping line before travel.
+Telephone numbers have not been call-tested. Schedules and fares are subject to change without prior notice; undated PPA schedule pages are linked rather than copied in full, while the 20 December 2026 Port of Siquijor daily schedule board and 20 November 2026 Port of Larena counter notices for `M/V Lite Ferry Ten` are transcribed for reference and should be confirmed directly with the shipping line before travel.
 
 1. [PPA PMO-NOS — TMO-Larena / Siquijor Port Profiles](https://ppapmo-nos.com/sub-ports/539-2/), undated, checked 18 November 2026.
 2. [PPA PMO-NOS — Port of Siquijor schedule listing](https://ppapmo-nos.com/schedules/port-of-sqiuijor/), undated, checked 18 November 2026.
@@ -92,5 +140,6 @@ Telephone numbers have not been call-tested. Schedules and fares are subject to 
 8. [Sunlight Air — Airport Locations (`IQR` Siquijor & `CEB` Cebu)](https://www.sunlightair.ph/airport-locations), undated, checked 4 December 2026.
 9. [DPWH Siquijor District Engineering Office — `26RJ0018 (Re-IB)` Dumanhog Bridge (`B00012SJ`) Contract Agreement](https://www.dpwh.gov.ph/DPWH/sites/default/files/webform/civil_works/contract_of_agreement/26rj0018_re-ib_contract.pdf) and supplied English/Bisaya travel advisory & detour route posters (effective 1 December 2026), reviewed 22 December 2026.
 10. [Lite Shipping Corp. (Lite Ferries) — Official Website](https://liteferries.com.ph/) and user-supplied Port of Larena ticketing counter notices (`M/V Lite Ferry Ten` Tue/Thu/Sun departure schedule, Christmas Promo reduced passage rates effective 20 November 2026, rolling cargo rates as of 20 November 2026, and Larena contact `0997-170-2950`), reviewed 27 December 2026.
+11. [Siquijor Traveler’s Lounge and Ticketing Office — Port of Siquijor Updated Daily Schedule of Trips (Facebook post, 20 December 2026)](https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl), reviewed 29 December 2026.
 
-Source review: **27 December 2026**.
+Source review: **29 December 2026**.

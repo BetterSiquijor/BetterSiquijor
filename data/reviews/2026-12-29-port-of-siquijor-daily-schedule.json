@@ -1,0 +1,20 @@
+{
+  "reviewDate": "2026-12-29",
+  "scope": "Port of Siquijor Updated Daily Schedule of Trips (Siquijor ↔ Dumaguete and Siquijor → Tagbilaran–Cebu) posted 20 December 2026 by Siquijor Traveler's Lounge and Ticketing Office (Municipality of Siquijor — Port of Siquijor).",
+  "checks": [
+    {
+      "sources": [
+        "sq-port-siquijor-2026-12",
+        "port-siquijor-daily-schedule-2026-12"
+      ],
+      "result": "Verified the user-supplied Facebook post (https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl): published by 'Siquijor Traveler's Lounge and Ticketing Office' on 20 December 2026 at 12:28 PM with caption 'MUNICIPALITY OF SIQUIJOR / Port of Siquijor / UPDATED / DAILY SCHEDULE OF TRIPS' and two schedule graphics. Cropped and zoomed both schedule tables cell by cell to transcribe all 17 outbound trips from Port of Siquijor (15 to Dumaguete + 2 OceanJet 888 trips marked TAGBI-CEBU at 8:20 AM ETA 12:30 PM and 2:30 PM ETA 7:00 PM) and all 15 inbound trips from Dumaguete to Siquijor across Montenegro Lines (M/V Maria Gloria RoRo, M/V Reina Neptuna RoRo, and unnamed RoRo trips), Aleson Shipping Lines (M/V Ciara Joie 2 RoRo), OceanJet Fast Ferries (OceanJet 888, 388, 588, and 288), and HS Star Marine Shipping (M/V Anika Star). Cross-checked every departure against existing undated PPA PMO-NOS tables (sq-ppa-siq, sq-ppa-dgt) and operator websites (sq-mon-siq, sq-mon-dgt, sq-ocean): the 20 December 2026 board matches Montenegro's Siquijor→Dumaguete operator schedule identically (6 trips), matches OceanJet's 7:10 PM Dumaguete→Siquijor evening sailing (vs. PPA's 7:20 PM), updates Aleson to 2 roundtrips/day (dropping PPA's 6:00 PM Siquijor→Dumaguete and 8:00 AM Dumaguete→Siquijor), and updates HS Star Marine (M/V Anika Star) to 3 roundtrips/day (7:35 AM, 2:20 PM, 5:30 PM from Siquijor; 6:20 AM, 9:20 AM, 4:00 PM from Dumaguete). Undated PPA and differing operator listings remain preserved alongside each card via ppaTimes and operatorTimes for full provenance."
+    }
+  ],
+  "limitations": [
+    "Both schedule graphics display the footer 'NOTE: ALL SCHEDULE ARE SUBJECT TO CHANGE WITHOUT PRIOR NOTICE'. All rows are marked 'CONFIRMED' as of the 20 December 2026 posting, not live real-time sailing status.",
+    "No passenger fares, terminal fees, rolling cargo tariffs, or operator telephone numbers are printed on the two schedule graphics; existing verified Montenegro passenger fares (sq-mon-siq, sq-mon-dgt) and PPA-listed operator telephone numbers (sq-ppa-siq, sq-ppa-dgt) are retained with their original source IDs and no unverified fares were invented.",
+    "The two OceanJet 888 trips marked 'TAGBI-CEBU' (8:20 AM ETA 12:30 PM; 2:30 PM ETA 7:00 PM) list total arrival times to Cebu via Tagbilaran without printing intermediate Tagbilaran arrival times, and the board does not list return Cebu/Tagbilaran → Siquijor sailings; neither intermediate ETAs nor return schedules were invented.",
+    "Minor source-graphic formatting quirks noted verbatim during review: row 6 of the outbound table prints 'OCEANJET FAST FERRIRS' (typo for FERRIES); evening OceanJet rows print 'OCEAN JET 888' and 'OCEAN JET 288' with a space; Montenegro's 2:00 PM outbound row appears below HS Star Marine's 2:20 PM row in the original graphic (sorted chronologically in structured data); Montenegro's 7:30 AM and 7:30 PM outbound rows print '(RORO)' and all six Dumaguete→Siquijor Montenegro rows print 'RORO' without individual vessel names; OceanJet 588's 7:20 AM Dumaguete→Siquijor sailing prints a 55-minute duration (ETA 8:15 AM) while other Dumaguete↔Siquijor fastcraft sailings print 45 minutes.",
+    "Uploaded source photos were transcribed and not archived in the repository."
+  ]
+}

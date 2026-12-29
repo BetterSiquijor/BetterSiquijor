@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-27",
+  "reviewedAt": "2026-12-29",
   "autoSince": "2026-12-22",
   "autoBaselines": {
     "powerNoticeDate": "2026-12-23",
@@ -28,6 +28,45 @@
     }
   ],
   "updates": [
+    {
+      "id": "port-siquijor-daily-schedule-2026-12",
+      "publishedAt": "2026-12-29",
+      "effectiveDate": "2026-12-20",
+      "category": "Transport & Ferries",
+      "urgency": "update",
+      "towns": ["Siquijor"],
+      "covers": [
+        "ferry-source:sq-port-siquijor-2026-12",
+        "guide:content/services/tourism/ports-and-ferries.md",
+        "guide:content/services/tourism/airport-and-regional-transit.md"
+      ],
+      "title": "Port of Siquijor updated daily ferry schedule (Siquijor ↔ Dumaguete & Tagbilaran–Cebu)",
+      "cebTitle": "Bag-ong adlaw-adlaw nga iskedyul sa barko sa Port of Siquijor (Siquijor ↔ Dumaguete ug Tagbilaran–Cebu)",
+      "summary": "Updated the Ferry Finder and Ports & Sea Travel guide with the Port of Siquijor daily schedule posted 20 December 2026 (17 outbound trips from Siquijor and 15 inbound trips from Dumaguete) with vessel names and estimated arrival times across Montenegro Lines, Aleson Shipping Lines, OceanJet Fast Ferries, and HS Star Marine Shipping.",
+      "cebSummary": "Gi-update ang Ferry Finder ug giya sa mga pantalan gamit ang adlaw-adlaw nga iskedyul sa Port of Siquijor nga gipost niadtong Disyembre 20, 2026 (17 ka biyahe gikan Siquijor ug 15 ka biyahe gikan Dumaguete) uban ang ngalan sa barko ug oras sa pag-abot sa Montenegro Lines, Aleson Shipping Lines, OceanJet Fast Ferries, ug HS Star Marine Shipping.",
+      "highlights": [
+        {
+          "en": "From Port of Siquijor (17 trips): 15 daily sailings to Dumaguete from 6:00 AM to 7:30 PM (Montenegro 6×, OceanJet 4×, HS Star Marine M/V Anika Star 3×, Aleson M/V Ciara Joie 2 2×) plus 2 OceanJet 888 trips to Tagbilaran–Cebu (8:20 AM ETA 12:30 PM; 2:30 PM ETA 7:00 PM).",
+          "ceb": "Gikan Port of Siquijor (17 ka biyahe): 15 ka biyahe matag adlaw paingon sa Dumaguete gikan 6:00 AM hangtod 7:30 PM (Montenegro 6×, OceanJet 4×, HS Star Marine M/V Anika Star 3×, Aleson M/V Ciara Joie 2 2×) ug 2 ka biyahe sa OceanJet 888 paingon sa Tagbilaran–Cebu (8:20 AM abot 12:30 PM; 2:30 PM abot 7:00 PM)."
+        },
+        {
+          "en": "From Dumaguete to Siquijor (15 trips): 5:00 AM to 7:10 PM across Montenegro RoRo (6×: 5:00 AM–6:00 PM), OceanJet 588/288 (4×: 7:20 AM, 11:00 AM, 1:00 PM, 7:10 PM), HS Star Marine M/V Anika Star (3×: 6:20 AM, 9:20 AM, 4:00 PM), and Aleson M/V Ciara Joie 2 (2×: 10:00 AM, 6:00 PM).",
+          "ceb": "Gikan Dumaguete paingon Siquijor (15 ka biyahe): 5:00 AM hangtod 7:10 PM sa Montenegro RoRo (6×: 5:00 AM–6:00 PM), OceanJet 588/288 (4×: 7:20 AM, 11:00 AM, 1:00 PM, 7:10 PM), HS Star Marine M/V Anika Star (3×: 6:20 AM, 9:20 AM, 4:00 PM), ug Aleson M/V Ciara Joie 2 (2×: 10:00 AM, 6:00 PM)."
+        },
+        {
+          "en": "Changes vs. older undated PPA listings (retained in Ferry Finder for comparison): Montenegro Siquijor departures now align with its 6-trip operator schedule (6:00 AM–7:30 PM), OceanJet evening Dumaguete trip is 7:10 PM (not 7:20 PM), Aleson runs 2 roundtrips/day, and HS Star Marine runs 3 roundtrips/day. All schedules are subject to change without prior notice.",
+          "ceb": "Kausaban itandi sa walay petsa nga lista sa PPA (gitipigan gihapon sa Ferry Finder): nagtugma na ang 6 ka biyahe sa Montenegro gikan Siquijor (6:00 AM–7:30 PM), 7:10 PM na ang gabii nga OceanJet gikan Dumaguete (dili 7:20 PM), 2 ka roundtrip ang Aleson, ug 3 ka roundtrip ang HS Star Marine. Mahimong mausab ang iskedyul nga walay daang pahibalo."
+        }
+      ],
+      "to": "/services/tourism/ferries?from=Siquijor",
+      "ctaEn": "Open Ferry Finder",
+      "ctaCeb": "Ablihi ang Ferry Finder",
+      "secondaryTo": "/services/tourism/ports-and-ferries",
+      "secondaryEn": "Full schedule tables",
+      "secondaryCeb": "Kompletong iskedyul",
+      "sourceName": "Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor)",
+      "sourceUrl": "https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl"
+    },
     {
       "id": "provincial-health-office-siquijor-contacts-2026-12",
       "publishedAt": "2026-12-27",

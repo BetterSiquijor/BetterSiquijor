@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-27",
-  "sourceCount": 213,
+  "reviewed": "2026-12-29",
+  "sourceCount": 214,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1833,6 +1833,21 @@
       "localPages": [
         "/services/health/provincial-health-contacts",
         "/government/departments/office-directory"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "port-siquijor-daily-schedule-2026-12",
+      "name": "Siquijor Traveler's Lounge and Ticketing Office — Port of Siquijor Updated Daily Schedule of Trips",
+      "publisher": "Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor)",
+      "url": "https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl",
+      "sourceDate": "2026-12-20",
+      "reviewed": "2026-12-29",
+      "coverage": "Municipal Port of Siquijor Updated Daily Schedule of Trips posted 20 December 2026: 17 outbound trips from Port of Siquijor (15 to Dumaguete and 2 OceanJet 888 trips to Tagbilaran–Cebu) and 15 inbound trips from Dumaguete, with vessel names, ETD, ETA, and CONFIRMED status across Montenegro Lines, Aleson Shipping Lines, OceanJet Fast Ferries, and HS Star Marine Shipping.",
+      "sourceType": "port-ticketing-social",
+      "localPages": [
+        "/services/tourism/ports-and-ferries",
+        "/services/tourism/ferries"
       ],
       "localDocument": null
     },

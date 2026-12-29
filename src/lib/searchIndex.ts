@@ -670,6 +670,58 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   csv: ['open data', 'datasets', 'download', 'local records'],
   geojson: ['open data', 'datasets', 'osm', 'waterways', 'education', 'map'],
   pmtiles: ['open data', 'datasets', 'noah', 'hazard', 'map'],
+  montenegro: [
+    'ferry',
+    'barko',
+    'roro',
+    'maria gloria',
+    'reina neptuna',
+    'dumaguete',
+    'siquijor',
+    'port of siquijor',
+  ],
+  aleson: [
+    'ferry',
+    'barko',
+    'roro',
+    'ciara joie',
+    'dumaguete',
+    'siquijor',
+    'port of siquijor',
+  ],
+  oceanjet: [
+    'ferry',
+    'barko',
+    'fastcraft',
+    '888',
+    '388',
+    '588',
+    '288',
+    'dumaguete',
+    'tagbilaran',
+    'cebu',
+    'siquijor',
+  ],
+  anika: [
+    'hs star marine',
+    'anika star',
+    'fastcraft',
+    'ferry',
+    'barko',
+    'dumaguete',
+    'siquijor',
+  ],
+  fastcraft: [
+    'oceanjet',
+    'anika star',
+    'hs star marine',
+    'ferry',
+    'barko',
+    'dumaguete',
+    'siquijor',
+  ],
+  tagbi: ['tagbilaran', 'bohol', 'cebu', 'oceanjet', 'ferry', 'barko'],
+  biyahe: ['schedule', 'ferry', 'barko', 'port', 'dumaguete', 'ceres'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -885,6 +937,18 @@ const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => {
   const vessel = 'vessel' in f ? f.vessel : undefined;
   const via = 'via' in f ? f.via : undefined;
   const altPhone = 'altPhone' in f ? f.altPhone : undefined;
+  const sailingVessels =
+    'sailings' in f && Array.isArray(f.sailings)
+      ? (f.sailings as Array<{ vessel?: string }>)
+          .map(s => s.vessel)
+          .filter(Boolean)
+      : [];
+  const municipality =
+    f.from === 'Larena' || f.to === 'Larena'
+      ? 'Larena'
+      : f.from === 'Siquijor' || f.to === 'Siquijor'
+        ? 'Siquijor'
+        : undefined;
   return {
     id: `ferry:${i}:${f.from}-${f.to}-${f.operator}`,
     url: `/services/tourism/ferries?from=${encodeURIComponent(f.from)}&to=${encodeURIComponent(f.to)}`,
@@ -893,8 +957,7 @@ const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => {
     description: `Ferry schedule (${f.times.length} listed departure${f.times.length === 1 ? '' : 's'}): ${f.times.join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
     cebDescription: `Iskedyul sa barko (${f.times.length} ka biyahe): ${f.times.join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
     type: 'tools' as const,
-    municipality:
-      f.from === 'Larena' || f.to === 'Larena' ? 'Larena' : undefined,
+    municipality,
     content: [
       'ferry barko port shipping',
       f.from,
@@ -902,6 +965,7 @@ const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => {
       via,
       f.operator,
       vessel,
+      ...sailingVessels,
       f.phone,
       f.phone?.replace(/\D/g, ''),
       altPhone,
