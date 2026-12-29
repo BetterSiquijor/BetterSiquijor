@@ -1,5 +1,6 @@
-import { useNavigate } from 'react-router';
-import { Search } from 'lucide-react';
+import { Link, useNavigate } from 'react-router';
+import { ArrowRight, Database, Search } from 'lucide-react';
+import catalog from '../../../data/derived/data-catalog.json';
 import { useLanguage } from '../../hooks/useLanguage';
 import IslandScenery from './IslandScenery';
 
@@ -60,6 +61,27 @@ export default function Hero() {
               {label('Search')}
             </button>
           </form>
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/data"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/15 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/25 sm:text-sm"
+            >
+              <Database
+                aria-hidden="true"
+                className="size-4 shrink-0 text-amber-200"
+              />
+              <span>
+                {copy(
+                  `Open Data: ${catalog.metadata.datasetCount} datasets · ${catalog.metadata.downloadFileCount} files`,
+                  `Open Data: ${catalog.metadata.datasetCount} ka dataset · ${catalog.metadata.downloadFileCount} ka file`
+                )}
+              </span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-3.5 shrink-0 text-amber-200"
+              />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

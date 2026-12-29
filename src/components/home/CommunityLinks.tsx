@@ -62,6 +62,7 @@ export default function CommunityLinks() {
       Landmark,
       copy('Local government', 'Lokal nga gobyerno'),
       [
+        [copy('Open Data Catalog', 'Open Data Catalog'), '/data'],
         [label('Office contacts'), '/government/departments/office-directory'],
         tool('barangay-officials'),
         tool('compare'),

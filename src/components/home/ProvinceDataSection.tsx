@@ -1,12 +1,15 @@
+import { ArrowRight, Database } from 'lucide-react';
 import { Link } from 'react-router';
 import { useLanguage } from '../../hooks/useLanguage';
 import census from '../../../data/records/census.json';
+import catalog from '../../../data/derived/data-catalog.json';
 import Section from '../ui/Section';
 import { recordLinks } from '../../data/navigation';
 import BudgetPortalSection from './BudgetPortalSection';
 
 export default function ProvinceDataSection() {
   const { copy, label } = useLanguage();
+  const inlineRecordLinks = recordLinks.filter(link => link.href !== '/data');
   return (
     <Section className="py-10">
       <div className="grid gap-9 lg:grid-cols-2 lg:gap-14">
@@ -71,11 +74,43 @@ export default function ProvinceDataSection() {
           </p>
         </div>
         <div id="government">
-          <h2 className="text-2xl font-bold tracking-tight">
-            {label('Local records')}
-          </h2>
-          <ul className="mt-3 divide-y divide-gray-200">
-            {recordLinks.map(link => (
+          <div className="rounded-xl border border-primary-200 bg-primary-50/70 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-gray-900">
+                <Database
+                  className="size-5 shrink-0 text-primary-600"
+                  aria-hidden="true"
+                />
+                {copy('Open Data & Local Records', 'Open Data ug Mga Rekord')}
+              </h2>
+              <span className="rounded-full border border-primary-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-primary-800">
+                {copy(
+                  `${catalog.metadata.datasetCount} datasets · ${catalog.metadata.downloadFileCount} files`,
+                  `${catalog.metadata.datasetCount} ka dataset · ${catalog.metadata.downloadFileCount} ka file`
+                )}
+              </span>
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-gray-700">
+              {copy(
+                `Browse and download verified CSV, JSON, GeoJSON, PMTiles, and PDF files—covering census, officials, offices, finances, salaries, PROSIELCO outages, ferries, hotlines, Project NOAH hazards, schools, OSM maps, and ${catalog.metadata.sourceCount} cited sources.`,
+                `Tan-awa ug i-download ang gisusi nga mga file (CSV, JSON, GeoJSON, PMTiles, PDF)—lakip ang sensus, opisyal, opisina, panalapi, sweldo, brownout sa PROSIELCO, barko, hotline, Project NOAH, eskwelahan, mapa sa OSM, ug ${catalog.metadata.sourceCount} ka tinubdan.`
+              )}
+            </p>
+            <div className="mt-4">
+              <Link
+                to="/data"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+              >
+                {copy(
+                  'Explore Open Data Catalog',
+                  'Ablihi ang Open Data Catalog'
+                )}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <ul className="mt-4 divide-y divide-gray-200">
+            {inlineRecordLinks.map(link => (
               <li key={link.href}>
                 <Link
                   to={link.href}

@@ -30,7 +30,7 @@ export const mainNavigation: NavLink[] = [
     children: categories('government'),
   },
   {
-    label: 'Local records',
+    label: 'Open Data',
     href: paths.data,
     children: [
       { label: 'All datasets', href: paths.data },
@@ -54,6 +54,7 @@ export const footerNavigation = [
   {
     title: 'Explore',
     links: [
+      { label: 'Open Data', href: paths.data },
       { label: 'Updates & Advisories', href: paths.updates },
       { label: 'Barangays', href: paths.barangays },
       { label: 'Island Map', href: paths.map },
@@ -82,7 +83,6 @@ export const footerNavigation = [
     links: [
       { label: 'About BetterSiquijor', href: '/about' },
       { label: 'Government', href: paths.government },
-      { label: 'Local records', href: paths.data },
       { label: 'Sources & Methodology', href: '/government/sources' },
       { label: 'Verify Siquijor Data', href: paths.verify },
       {
