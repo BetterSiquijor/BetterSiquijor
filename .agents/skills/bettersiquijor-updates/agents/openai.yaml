@@ -1,0 +1,4 @@
+interface:
+  display_name: 'BetterSiquijor Updates'
+  short_description: 'Verify local notices and update the bilingual feed'
+  default_prompt: 'Use $bettersiquijor-updates to verify this notice, check for duplicates, and prepare the English and Bisaya updates for review.'
