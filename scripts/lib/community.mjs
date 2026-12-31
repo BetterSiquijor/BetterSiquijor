@@ -4,9 +4,14 @@ const read = path => JSON.parse(readFileSync(path, 'utf8'));
 
 export function communityMirrors() {
   const pages = read('src/data/community.json');
-  const { power, ferries, listings, comparison, rollingCargo } = read(
-    'data/records/community.json'
-  );
+  const {
+    power,
+    ferries,
+    listings,
+    comparison,
+    rollingCargo,
+    ferryAdvisories,
+  } = read('data/records/community.json');
   const { sources } = read('data/sources/community-sources.json');
   const { municipalities } = read('data/records/census.json');
   const mirrors = new Map();
@@ -141,6 +146,18 @@ export function communityMirrors() {
             ].join(' · ')
           );
         }
+      }
+      for (const adv of ferryAdvisories || []) {
+        add(adv, [
+          adv.advisoryNumber,
+          adv.issuer,
+          adv.operator + ' (' + adv.vessel + ')',
+          adv.route,
+          adv.dates.join(', '),
+          adv.time && formatTime(adv.time),
+          adv.en,
+          adv.ceb,
+        ]);
       }
     } else if (slug === 'compare') {
       for (const m of municipalities)

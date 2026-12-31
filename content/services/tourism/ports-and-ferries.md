@@ -16,6 +16,7 @@ Find Siquijor’s ports, managing port offices, and shipping-line contacts publi
 | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **PPA Port Management Office — Negros Oriental / Siquijor (PMO-NOS)** | Port Operations Building, Looc, Dumaguete City, Negros Oriental 6200 · `(035) 527-2079` · `+63 915 052 1161` · `pmonos_official@ppa.com.ph` · [PMO-NOS website](https://ppapmo-nos.com/) · [Facebook page](https://www.facebook.com/pmo.nos.7/) [5–6] |
 | **Terminal Management Office — Larena (TMO-Larena)**                  | `naopinion@ppa.com.ph` [1]                                                                                                                                                                                                                            |
+| **Philippine Coast Guard — Coast Guard Station Siquijor (CGS Siquijor)** | Brgy. Candanay Sur, Siquijor, Siquijor · [`+63 970 467 3521`](tel:+639704673521) · `cgssiquijor2026@gmail.com` · [Facebook page](https://www.facebook.com/cgssiquijor) [13] |
 
 ## Operator contacts (PPA schedule pages & port counters)
 
@@ -56,7 +57,20 @@ Vessel schedules and rates are subject to change without prior notice. Confirm d
 | **Dumaguete → Siquijor** | **4:00 PM**    | Anika Star (HS Star Marine) |
 | **Dumaguete → Siquijor** | **6:00 PM**    | Montenegro                 |
 
-_Scope note: The 1 January 2027 text notice does not print vessel hull numbers (other than `Anika Star`), estimated arrival times (ETAs), or fares, and does not cover Port of Larena, Port of Lazi, Ceres Liner bus + RoRo, or inbound Cebu/Tagbilaran → Siquijor trips. Confirm holiday operations directly with your shipping line before travel. Regular daily Port of Siquijor sailings for other dates remain below._ [12]
+_Scope note: The 1 January 2027 Port of Siquijor text notice does not print vessel hull numbers (other than `Anika Star`), estimated arrival times (ETAs), or fares, and does not cover Port of Larena (see the Coast Guard Station Siquijor cancellation advisory below for Maayo Shipping’s `M/V MARTIN 8`), Port of Lazi, Ceres Liner bus + RoRo, or inbound Cebu/Tagbilaran → Siquijor trips. Confirm holiday operations directly with your shipping line before travel. Regular daily Port of Siquijor sailings for other dates remain below._ [12–13]
+
+## Port of Larena — New Year’s Day cancellation advisory (1 January 2027)
+
+> **Sea Travel Advisory Nr. 01 (as of 10:30 AM, 31 December 2026):** **Philippine Coast Guard — Coast Guard Station Siquijor** (signed by **CAPT JANSEN Y BENJAMIN PCG**, Station Commander) announced that, in reference to the **Cancellation letter of Maayo Shipping Inc.** as of **10:30 AM, 31 December 2026**, scheduled trips of **`M/V MARTIN 8`** from **Port of Liloan, Santander, Cebu** bound to **Port of Larena, Siquijor** **vice versa** on **1 January 2027, 1:00 PM**, are **temporarily cancelled** in celebration of **New Year’s Day**. Check Port of Larena advisories in the [Ferry Finder (Port of Larena, Jan 1, 2027)](/services/tourism/ferries?from=Larena&date=2027-01-01). [13]
+
+- **Advisory & date issued:** **SEA TRAVEL ADVISORY Nr. 01**, as of **10:30 AM, 31 December 2026** (posted 11:13 AM PHT). [13]
+- **Issuing authority:** **Philippine Coast Guard — Coast Guard Station Siquijor** (signed by **CAPT JANSEN Y BENJAMIN PCG**, Station Commander). [13]
+- **Operator & vessel:** **Maayo Shipping Inc.** — **`M/V MARTIN 8`** (in reference to Maayo Shipping Inc.’s cancellation letter as of 10:30 AM, 31 December 2026). [13]
+- **Affected route:** **Port of Liloan, Santander, Cebu ↔ Port of Larena, Siquijor** _(vice versa)_. [13]
+- **Cancelled date & time:** **1 January 2027, 1:00 PM** — **Temporarily cancelled** _(in celebration of New Year’s Day)_. [13]
+- **Verification contacts:** Maayo Shipping Larena ([`0965 216 3960`](tel:09652163960), PPA listing [3]) · Coast Guard Station Siquijor ([`+63 970 467 3521`](tel:+639704673521) · `cgssiquijor2026@gmail.com` [13]).
+
+_Scope & resumption note: SEA TRAVEL ADVISORY Nr. 01 does not specify when `M/V MARTIN 8` trips resume, does not cover other Port of Larena operators (Lite Shipping Corp. and Momovillage Panglao Adventure), and does not name Ceres Liner (`via Maayo Shipping`). Older undated PPA PMO-NOS listings show Maayo’s recurring Port of Larena departure at 1:00 PM as `Larena → Samboan`; recurring timetables remain preserved for other dates, while travelers on 1 January 2027 should confirm all Maayo Shipping, Port of Larena, and Ceres Liner departures directly with the operator before heading to the pier._ [3, 13]
 
 ## Port of Siquijor — Updated daily schedule of trips (posted 20 December 2026)
 
@@ -160,7 +174,7 @@ Sunlight Air lists direct commercial turboprop service between **Mactan–Cebu (
 
 ## Sources and reference dates
 
-Telephone numbers have not been call-tested. Schedules and fares are subject to change without prior notice; undated PPA schedule pages are linked rather than copied in full, while the 1 January 2027 New Year’s Day special Port of Siquijor notice, the 20 December 2026 Port of Siquijor daily schedule board, and the 20 November 2026 Port of Larena counter notices for `M/V Lite Ferry Ten` are transcribed for reference and should be confirmed directly with the shipping line before travel.
+Telephone numbers have not been call-tested. Schedules and fares are subject to change without prior notice; undated PPA schedule pages are linked rather than copied in full, while the 31 December 2026 Coast Guard Station Siquijor `SEA TRAVEL ADVISORY Nr. 01` (`M/V MARTIN 8` cancellation for 1 January 2027), the 1 January 2027 New Year’s Day special Port of Siquijor notice, the 20 December 2026 Port of Siquijor daily schedule board, and the 20 November 2026 Port of Larena counter notices for `M/V Lite Ferry Ten` are transcribed for reference and should be confirmed directly with the shipping line before travel.
 
 1. [PPA PMO-NOS — TMO-Larena / Siquijor Port Profiles](https://ppapmo-nos.com/sub-ports/539-2/), undated, checked 18 November 2026.
 2. [PPA PMO-NOS — Port of Siquijor schedule listing](https://ppapmo-nos.com/schedules/port-of-sqiuijor/), undated, checked 18 November 2026.
@@ -174,5 +188,6 @@ Telephone numbers have not been call-tested. Schedules and fares are subject to 
 10. [Lite Shipping Corp. (Lite Ferries) — Official Website](https://liteferries.com.ph/) and user-supplied Port of Larena ticketing counter notices (`M/V Lite Ferry Ten` Tue/Thu/Sun departure schedule, Christmas Promo reduced passage rates effective 20 November 2026, rolling cargo rates as of 20 November 2026, and Larena contact `0997-170-2950`), reviewed 27 December 2026.
 11. [Siquijor Traveler’s Lounge and Ticketing Office — Port of Siquijor Updated Daily Schedule of Trips (Facebook post, 20 December 2026)](https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl), reviewed 29 December 2026.
 12. [Siquijor Traveler’s Lounge and Ticketing Office — Port of Siquijor Schedule of Trips for January 01, 2027 (Facebook post, 31 December 2026)](https://www.facebook.com/100091515630723/posts/1119610987766079/), reviewed 31 December 2026.
+13. [Philippine Coast Guard — Coast Guard Station Siquijor — SEA TRAVEL ADVISORY Nr. 01 as of 10:30 AM, 31 December 2026 (`M/V MARTIN 8` / Maayo Shipping Inc., 1 January 2027, 1:00 PM)](https://www.facebook.com/cgssiquijor/posts/sea-travel-advisory-nr-01-as-of-31-december-2026/1491571436491607/), reviewed 31 December 2026.
 
 Source review: **31 December 2026**.

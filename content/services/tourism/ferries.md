@@ -114,6 +114,8 @@ Rolling cargo · Motorcycle / Bigbike — w/ sidecar · LAR/PLAR ₱2256 · LAR/
 
 Rolling cargo · Motorcycle / Bigbike — Tribike · LAR/PLAR ₱4448 · LAR/TAGB ₱3044 · LAR/CEBU ₱5168
 
+SEA TRAVEL ADVISORY Nr. 01 · Coast Guard Station Siquijor (PCG) · Maayo Shipping Inc. (M/V MARTIN 8) · Port of Liloan, Santander, Cebu ↔ Port of Larena, Siquijor · 2027-01-01 · 1:00 PM · Coast Guard Station Siquijor SEA TRAVEL ADVISORY Nr. 01 (as of 10:30 AM, 31 December 2026): Referencing Maayo Shipping Inc.’s cancellation letter, scheduled trips of M/V MARTIN 8 from Port of Liloan, Santander, Cebu bound to Port of Larena, Siquijor vice versa on 1 January 2027, 1:00 PM, are temporarily cancelled in celebration of New Year’s Day. No resumption date is stated on the notice—confirm next sailings directly with Maayo Shipping (0965-216-3960) or CGS Siquijor (+639704673521). · Coast Guard Station Siquijor SEA TRAVEL ADVISORY Nr. 01 (alas 10:30 AM, 31 Disyembre 2026): Subay sa sulat sa kanselasyon sa Maayo Shipping Inc., temporaryong gikanselar ang nakaiskedyul nga mga biyahe sa M/V MARTIN 8 gikan sa Port of Liloan, Santander, Cebu paingon sa Port of Larena, Siquijor ug pabalik sa 1 Enero 2027, 1:00 PM, alang sa pagsaulog sa Bag-ong Tuig. Walay gitakdang petsa sa pagbalik sa biyahe sa pahibalo—kumpirmaha direkta sa Maayo Shipping (0965-216-3960) o sa CGS Siquijor (+639704673521). (sq-cgs-advisory-2026-12-31)
+
 ## Sources
 
 sq-port-siquijor-2026-12 · [Port of Siquijor Updated Daily Schedule of Trips (Siquijor ↔ Dumaguete & Tagbilaran–Cebu)](https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl) · Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor) · 2026-12-20 · Reviewed 2026-12-29
@@ -137,3 +139,5 @@ sq-lite-larena-2026 · [M/V Lite Ferry Ten Larena schedule, Christmas Promo pass
 sq-lite · [Published sailings via Larena](https://liteferries.com.ph/schedule/schedule.php/index) · Lite Ferries · 2026-12-12 to 2026-12-27 · Reviewed 2026-12-12
 
 sq-ceres-cebu · [Cebu South – Siquijor bus + RoRo schedule](https://www.ygbcbooking.com/fare-schedule) · Vallacar Transit Inc. (Ceres Liner) · Undated · Reviewed 2026-12-22
+
+sq-cgs-advisory-2026-12-31 · [SEA TRAVEL ADVISORY Nr. 01 — Maayo Shipping M/V Martin 8 cancellation (1 January 2027)](https://www.facebook.com/cgssiquijor/posts/sea-travel-advisory-nr-01-as-of-31-december-2026/1491571436491607/) · Philippine Coast Guard — Coast Guard Station Siquijor · 2026-12-31 · Reviewed 2026-12-31

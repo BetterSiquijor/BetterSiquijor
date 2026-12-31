@@ -29,6 +29,41 @@
   ],
   "updates": [
     {
+      "id": "cgs-siquijor-mv-martin-8-cancelled-2027-01-01",
+      "publishedAt": "2026-12-31",
+      "effectiveDate": "2027-01-01",
+      "category": "Transport & Ferries",
+      "urgency": "advisory",
+      "towns": ["Larena"],
+      "covers": ["guide:content/services/tourism/ports-and-ferries.md"],
+      "title": "M/V Martin 8 (Liloan–Larena) trips cancelled for New Year’s Day (Jan 1, 2027)",
+      "cebTitle": "Gikanselar ang biyahe sa M/V Martin 8 (Liloan–Larena) sa Bag-ong Tuig (Ene 1, 2027)",
+      "summary": "Coast Guard Station Siquijor (SEA TRAVEL ADVISORY Nr. 01, as of 10:30 AM, 31 December 2026) announced that scheduled trips of Maayo Shipping Inc.’s M/V MARTIN 8 between Port of Liloan, Santander, Cebu and Port of Larena, Siquijor vice versa on 1 January 2027, 1:00 PM, are temporarily cancelled in celebration of New Year’s Day.",
+      "cebSummary": "Gipahibalo sa Coast Guard Station Siquijor (SEA TRAVEL ADVISORY Nr. 01, alas 10:30 AM, 31 Disyembre 2026) nga temporaryong gikanselar ang nakaiskedyul nga mga biyahe sa M/V MARTIN 8 sa Maayo Shipping Inc. gikan sa Port of Liloan, Santander, Cebu paingon sa Port of Larena, Siquijor ug pabalik sa 1 Enero 2027, 1:00 PM, alang sa pagsaulog sa Bag-ong Tuig.",
+      "highlights": [
+        {
+          "en": "Affected vessel & route: Maayo Shipping Inc. M/V MARTIN 8 · Port of Liloan, Santander, Cebu ↔ Port of Larena, Siquijor · 1 January 2027, 1:00 PM (referencing Maayo Shipping Inc.’s 10:30 AM, 31 Dec 2026 cancellation letter).",
+          "ceb": "Apektadong barko ug ruta: M/V MARTIN 8 sa Maayo Shipping Inc. · Port of Liloan, Santander, Cebu ↔ Port of Larena, Siquijor · 1 Enero 2027, 1:00 PM (subay sa sulat sa kanselasyon sa Maayo Shipping Inc. alas 10:30 AM, 31 Dis 2026)."
+        },
+        {
+          "en": "No resumption date is stated on the notice. Confirm trip resumption, other Port of Larena operators (Lite Shipping, Momovillage), and Ceres Liner (via Maayo Shipping) departures directly with operators before travel.",
+          "ceb": "Walay gitakdang petsa sa pagbalik sa biyahe sa pahibalo. Kumpirmaha direkta sa kompanya ang pagbalik sa biyahe, ang ubang operator sa Port of Larena (Lite Shipping, Momovillage), ug ang Ceres Liner (via Maayo Shipping) sa dili pa mobiyahe."
+        },
+        {
+          "en": "Contacts: Maayo Shipping Larena (0965-216-3960, PPA listing) · Coast Guard Station Siquijor (+63 970 467 3521 · cgssiquijor2026@gmail.com; Brgy. Candanay Sur, Siquijor).",
+          "ceb": "Mga kontak: Maayo Shipping Larena (0965-216-3960, lista sa PPA) · Coast Guard Station Siquijor (+63 970 467 3521 · cgssiquijor2026@gmail.com; Brgy. Candanay Sur, Siquijor)."
+        }
+      ],
+      "to": "/services/tourism/ferries?from=Larena&date=2027-01-01",
+      "ctaEn": "Check Jan 1 Larena advisories",
+      "ctaCeb": "Tan-awa sa Ferry Finder (Larena)",
+      "secondaryTo": "/services/tourism/ports-and-ferries",
+      "secondaryEn": "Ports & Sea Travel guide",
+      "secondaryCeb": "Giya sa mga pantalan",
+      "sourceName": "Coast Guard Station Siquijor (PCG)",
+      "sourceUrl": "https://www.facebook.com/cgssiquijor/posts/sea-travel-advisory-nr-01-as-of-31-december-2026/1491571436491607/"
+    },
+    {
       "id": "port-siquijor-new-years-day-schedule-2027-01-01",
       "publishedAt": "2026-12-31",
       "effectiveDate": "2027-01-01",

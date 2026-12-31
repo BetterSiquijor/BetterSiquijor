@@ -13,9 +13,8 @@ assert.equal(
   '2026-12-13 · 7:00 PM'
 );
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
-const { power, ferries, listings, comparison, rollingCargo } = read(
-  'data/records/community.json'
-);
+const { power, ferries, listings, comparison, rollingCargo, ferryAdvisories } =
+  read('data/records/community.json');
 const { municipalities } = read('data/records/census.json');
 const towns = new Map(municipalities.map(m => [m.name, m]));
 const { sources } = read('data/sources/community-sources.json');
@@ -176,6 +175,34 @@ for (const tariff of rollingCargo || []) {
       row.vehicle && row.larPlar > 0 && row.larTagb > 0 && row.larCebu > 0
     );
     if (row.larTagbAlt !== undefined) assert(row.larTagbAlt > 0);
+  }
+}
+if (ferryAdvisories) {
+  unique(ferryAdvisories.map(a => a.id));
+  for (const adv of ferryAdvisories) {
+    assert(
+      adv.id &&
+        adv.advisoryNumber &&
+        adv.issuedAt.endsWith('+08:00') &&
+        Number.isFinite(Date.parse(adv.issuedAt)) &&
+        adv.dates.length &&
+        adv.dates.every(validDate) &&
+        adv.issuer &&
+        adv.operator &&
+        adv.vessel &&
+        adv.route &&
+        adv.en &&
+        adv.ceb &&
+        adv.sourceIds.length
+    );
+    if (adv.time) assert(/^([01]\d|2[0-3]):[0-5]\d$/.test(adv.time));
+    unique(adv.dates);
+    for (const sid of adv.sourceIds) {
+      assert(
+        sources.some(s => s.id === sid),
+        `Ferry advisory source exists: ${adv.id} → ${sid}`
+      );
+    }
   }
 }
 console.log(

@@ -722,6 +722,22 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   ],
   tagbi: ['tagbilaran', 'bohol', 'cebu', 'oceanjet', 'ferry', 'barko'],
   biyahe: ['schedule', 'ferry', 'barko', 'port', 'dumaguete', 'ceres'],
+  maayo: [
+    'ferry',
+    'barko',
+    'martin 8',
+    'liloan',
+    'santander',
+    'larena',
+    'samboan',
+    'ceres',
+    'advisory',
+  ],
+  martin: ['m/v martin 8', 'maayo', 'liloan', 'santander', 'larena', 'ferry'],
+  liloan: ['santander', 'cebu', 'larena', 'maayo', 'martin 8', 'ferry'],
+  santander: ['liloan', 'cebu', 'larena', 'maayo', 'martin 8', 'ferry'],
+  pcg: ['coast guard', 'sea travel advisory', 'cgs siquijor', 'ferry', 'port'],
+  kanselar: ['cancelled', 'cancellation', 'gikanselar', 'canceled'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -983,6 +999,46 @@ const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => {
   };
 });
 
+const ferryAdvisoryEntries: SearchEntry[] = (
+  communityData.ferryAdvisories || []
+).map(adv => {
+  const firstPort = adv.ports[0];
+  const firstDate = adv.dates[0];
+  const params = new URLSearchParams();
+  if (firstPort) params.set('from', firstPort);
+  if (firstDate) params.set('date', firstDate);
+  return {
+    id: `ferry-advisory:${adv.id}`,
+    url: `/services/tourism/ferries${params.toString() ? `?${params.toString()}` : ''}`,
+    title: `${adv.advisoryNumber} · ${adv.vessel} (${adv.route})`,
+    cebTitle: `${adv.advisoryNumber} · ${adv.vessel} (${adv.route})`,
+    description: adv.en,
+    cebDescription: adv.ceb,
+    type: 'tools' as const,
+    municipality: adv.ports.length === 1 ? adv.ports[0] : undefined,
+    content: [
+      'ferry barko port shipping advisory cancelled cancellation coast guard pcg',
+      adv.advisoryNumber,
+      adv.issuer,
+      adv.signatory,
+      adv.operator,
+      adv.vessel,
+      adv.route,
+      ...adv.ports,
+      ...adv.dates,
+      adv.time,
+      adv.operatorPhone,
+      adv.operatorPhone?.replace(/\D/g, ''),
+      adv.issuerPhone,
+      adv.issuerPhone?.replace(/\D/g, ''),
+      adv.en,
+      adv.ceb,
+    ]
+      .filter(Boolean)
+      .join(' '),
+  };
+});
+
 const rollingCargoEntries: SearchEntry[] = (
   communityData.rollingCargo || []
 ).map(tariff => ({
@@ -1158,6 +1214,7 @@ export const ALL_SEARCH_ENTRIES: SearchEntry[] = [
   ...hotlineEntries,
   ...facilityEntries,
   ...collegeEntries,
+  ...ferryAdvisoryEntries,
   ...rollingCargoEntries,
   ...ferryRecordEntries,
   ...communityRecordEntries,

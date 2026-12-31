@@ -3016,5 +3016,30 @@
         }
       ]
     }
+  ],
+  "ferryAdvisories": [
+    {
+      "id": "cgs-siquijor-sea-advisory-01-2026-12-31",
+      "advisoryNumber": "SEA TRAVEL ADVISORY Nr. 01",
+      "issuedAt": "2026-12-31T10:30:00+08:00",
+      "dates": ["2027-01-01"],
+      "time": "13:00",
+      "status": "temporarily-cancelled",
+      "issuer": "Coast Guard Station Siquijor (PCG)",
+      "signatory": "CAPT JANSEN Y BENJAMIN PCG",
+      "operator": "Maayo Shipping Inc.",
+      "vessel": "M/V MARTIN 8",
+      "ports": ["Larena"],
+      "route": "Port of Liloan, Santander, Cebu ↔ Port of Larena, Siquijor",
+      "affectedOperators": ["Maayo", "Ceres Liner (via Maayo Shipping)"],
+      "reasonEn": "Celebration of New Year’s Day (per Maayo Shipping Inc. cancellation letter as of 10:30 AM, 31 December 2026)",
+      "reasonCeb": "Pagsaulog sa Bag-ong Tuig (subay sa sulat sa kanselasyon sa Maayo Shipping Inc. alas 10:30 AM, 31 Disyembre 2026)",
+      "en": "Coast Guard Station Siquijor SEA TRAVEL ADVISORY Nr. 01 (as of 10:30 AM, 31 December 2026): Referencing Maayo Shipping Inc.’s cancellation letter, scheduled trips of M/V MARTIN 8 from Port of Liloan, Santander, Cebu bound to Port of Larena, Siquijor vice versa on 1 January 2027, 1:00 PM, are temporarily cancelled in celebration of New Year’s Day. No resumption date is stated on the notice—confirm next sailings directly with Maayo Shipping (0965-216-3960) or CGS Siquijor (+639704673521).",
+      "ceb": "Coast Guard Station Siquijor SEA TRAVEL ADVISORY Nr. 01 (alas 10:30 AM, 31 Disyembre 2026): Subay sa sulat sa kanselasyon sa Maayo Shipping Inc., temporaryong gikanselar ang nakaiskedyul nga mga biyahe sa M/V MARTIN 8 gikan sa Port of Liloan, Santander, Cebu paingon sa Port of Larena, Siquijor ug pabalik sa 1 Enero 2027, 1:00 PM, alang sa pagsaulog sa Bag-ong Tuig. Walay gitakdang petsa sa pagbalik sa biyahe sa pahibalo—kumpirmaha direkta sa Maayo Shipping (0965-216-3960) o sa CGS Siquijor (+639704673521).",
+      "operatorPhone": "0965-216-3960",
+      "issuerPhone": "+639704673521",
+      "issuerEmail": "cgssiquijor2026@gmail.com",
+      "sourceIds": ["sq-cgs-advisory-2026-12-31"]
+    }
   ]
 }

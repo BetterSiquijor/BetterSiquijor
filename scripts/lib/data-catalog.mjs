@@ -578,20 +578,21 @@ export async function writeDataCatalog() {
       titleEn: 'Monthly Power Rates, Active Outages, Ferries & Rolling Cargo',
       titleCeb: 'Binulan nga Presyo sa Kuryente, Barko ug Rolling Cargo',
       summaryEn:
-        'Structured monthly PROSIELCO electricity rate sheets and generation breakdowns (2024 & 2026), recent power interruption notices, island ferry & Ceres bus+RoRo sailings, and Lite Ferry Ten rolling cargo tariffs.',
+        'Structured monthly PROSIELCO electricity rate sheets and generation breakdowns (2024 & 2026), recent power interruption notices, island ferry & Ceres bus+RoRo sailings, Coast Guard sea travel advisories, and Lite Ferry Ten rolling cargo tariffs.',
       summaryCeb:
-        'Binulan nga taripa sa kuryente ug generation charge sa PROSIELCO (2024 ug 2026), pinakabag-ong pahibalo sa brownout, iskedyul sa barko ug Ceres bus+RoRo, ug taripa sa rolling cargo sa Lite Ferry Ten.',
-      metricsEn: `${community.power.months.length} monthly rate sheets (${powerYears.join(' & ')}) · ${community.power.notices.length} power notices · ${community.ferries.length} ferry/bus sailings · ${(community.rollingCargo || []).length} rolling cargo tariff`,
-      metricsCeb: `${community.power.months.length} ka binulan nga taripa (${powerYears.join(' ug ')}) · ${community.power.notices.length} ka pahibalo sa brownout · ${community.ferries.length} ka biyahe sa barko/bus · ${(community.rollingCargo || []).length} ka taripa sa rolling cargo`,
+        'Binulan nga taripa sa kuryente ug generation charge sa PROSIELCO (2024 ug 2026), pinakabag-ong pahibalo sa brownout, iskedyul sa barko ug Ceres bus+RoRo, pahibalo sa Coast Guard sa biyahe sa dagat, ug taripa sa rolling cargo sa Lite Ferry Ten.',
+      metricsEn: `${community.power.months.length} monthly rate sheets (${powerYears.join(' & ')}) · ${community.power.notices.length} power notices · ${community.ferries.length} ferry/bus sailings · ${(community.ferryAdvisories || []).length} sea travel advisory · ${(community.rollingCargo || []).length} rolling cargo tariff`,
+      metricsCeb: `${community.power.months.length} ka binulan nga taripa (${powerYears.join(' ug ')}) · ${community.power.notices.length} ka pahibalo sa brownout · ${community.ferries.length} ka biyahe sa barko/bus · ${(community.ferryAdvisories || []).length} ka pahibalo sa dagat · ${(community.rollingCargo || []).length} ka taripa sa rolling cargo`,
       recordCount:
         community.power.months.length +
         community.power.notices.length +
-        community.ferries.length,
+        community.ferries.length +
+        (community.ferryAdvisories || []).length,
       periodEn: `${powerYears.join(' & ')} rates · Dec 2026–Jan 2027 schedules`,
       periodCeb: `Taripa sa ${powerYears.join(' ug ')} · Iskedyul Dis 2026–Ene 2027`,
       reviewedAt: communityReviewed,
       publisher:
-        'PROSIELCO, Port of Siquijor, Lite Shipping, OceanJet, Montenegro, Aleson, HS Star Marine & Ceres Liner',
+        'PROSIELCO, Coast Guard Station Siquijor, Port of Siquijor, Lite Shipping, OceanJet, Montenegro, Aleson, HS Star Marine & Ceres Liner',
       license: null,
       viewer: {
         path: '/services/tourism/ferries',
