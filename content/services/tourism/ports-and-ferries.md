@@ -27,9 +27,22 @@ Vessel schedules and rates are subject to change without prior notice. Confirm d
 | **Port of Siquijor** | Aleson Shipping Lines (`0906 178 3152`) · Montenegro Shipping Lines (`0926 207 7391`) · Ocean Fast Ferries (`0965 190 9972`) · HS Star Marine (`0951 141 7376` / `0968 501 8900`) [2]                           |
 | **Port of Larena**   | Lite Shipping ([`0997-170-2950`](tel:09971702950) Larena counter [10] · [`0955 978 7238`](tel:09559787238) PPA listing [3]) · Maayo Shipping (`0965 216 3960`) · Momovillage Panglao Adventure (`0906 939 6658`) [3] |
 
-## Port of Siquijor — New Year’s Day special schedule (1 January 2027)
+## Port of Siquijor — New Year’s Day special schedule & Aleson cancellation (1 January 2027)
 
-> **Holiday advisory (1 January 2027 only):** **Siquijor Traveler’s Lounge and Ticketing Office** posted a **reduced New Year’s Day schedule** on **31 December 2026** covering **16 trips** for Port of Siquijor (down from 32 regular daily sailings): **7 Siquijor → Dumaguete**, **7 Dumaguete → Siquijor**, and **2 OceanJet Siquijor → Tagbilaran–Cebu** departures. **No Aleson Shipping Lines trips are listed** on this notice (`0906 178 3152`), and **schedules can change without prior notice**. Filter this date directly in the [Ferry Finder (from Siquijor, Jan 1, 2027)](/services/tourism/ferries?from=Siquijor&date=2027-01-01) or [Ferry Finder (from Dumaguete, Jan 1, 2027)](/services/tourism/ferries?from=Dumaguete&date=2027-01-01). [12]
+> **Holiday advisory (1 January 2027 only):** **Siquijor Traveler’s Lounge and Ticketing Office** posted a **reduced New Year’s Day schedule** on **31 December 2026** covering **16 trips** for Port of Siquijor (down from 32 regular daily sailings): **7 Siquijor → Dumaguete**, **7 Dumaguete → Siquijor**, and **2 OceanJet Siquijor → Tagbilaran–Cebu** departures. **No Aleson Shipping Lines trips are listed** on that notice, and **Philippine Coast Guard — Coast Guard Station Siquijor** separately issued **`SEA TRAVEL ADVISORY Nr. 02`** temporarily cancelling Aleson Shipping Lines’ **`MV CIARA JOIE 2`** and **`SEAJET`** trips for **1 January 2027**. **Schedules can change without prior notice.** Filter this date directly in the [Ferry Finder (from Siquijor, Jan 1, 2027)](/services/tourism/ferries?from=Siquijor&date=2027-01-01) or [Ferry Finder (from Dumaguete, Jan 1, 2027)](/services/tourism/ferries?from=Dumaguete&date=2027-01-01). [12, 14]
+
+### Coast Guard Station Siquijor — SEA TRAVEL ADVISORY Nr. 02 (Aleson Shipping Lines, 1 January 2027)
+
+> **Sea Travel Advisory Nr. 02 (as of 1:20 PM, 31 December 2026):** **Philippine Coast Guard — Coast Guard Station Siquijor** (signed by **CAPT JANSEN Y BENJAMIN PCG**, Station Commander) announced that, in reference to the **Cancellation letter of Aleson Shipping Lines Inc.** _(printed as of 1:30 PM, 31 December 2026)_, scheduled trips of **`MV CIARA JOIE 2`** and **`SEAJET`** from **Port of Siquijor, Siquijor** bound for **Port of Dumaguete City** **and vice versa** on **1 January 2027** at **6:00 AM, 7:30 AM, 1:30 PM, and 4:30 PM** are **temporarily cancelled** in celebration of **New Year’s Day**. [14]
+
+- **Advisory & date issued:** **SEA TRAVEL ADVISORY Nr. 02**, printed as of **1:20 PM, 31 December 2026** (posted **2:16 PM PHT** on Coast Guard Station Siquijor Facebook; Item 1 cites Aleson Shipping Lines Inc.’s cancellation letter printed as of **1:30 PM, 31 December 2026** — both printed times are preserved verbatim). [14]
+- **Issuing authority:** **Philippine Coast Guard — Coast Guard Station Siquijor** (signed by **CAPT JANSEN Y BENJAMIN PCG**, Station Commander). [14]
+- **Operator & vessels:** **Aleson Shipping Lines Inc.** — **`MV CIARA JOIE 2`** and **`SEAJET`**. [14]
+- **Affected route:** **Port of Siquijor, Siquijor ↔ Port of Dumaguete City** _(and vice versa)_. [14]
+- **Cancelled date & listed times:** **1 January 2027** — **6:00 AM, 7:30 AM, 1:30 PM, and 4:30 PM** — **Temporarily cancelled** _(in celebration of New Year’s Day)_. [14]
+- **Verification contacts:** Aleson Shipping Lines ([`0906 178 3152`](tel:09061783152), PPA listing [2]) · Coast Guard Station Siquijor ([`+63 970 467 3521`](tel:+639704673521) · `cgssiquijor2026@gmail.com` [14]).
+
+_Scope & resumption note: SEA TRAVEL ADVISORY Nr. 02 lists four times (`6:00 AM, 7:30 AM, 1:30 PM, and 4:30 PM`) with `"and vice versa"` without splitting which departures belong to `MV CIARA JOIE 2` versus `SEAJET` or Siquijor-origin versus Dumaguete-origin, and does not state a resumption date or time. Regular daily Port of Siquijor `M/V Ciara Joie 2` schedules remain preserved for other dates below; confirm trip resumption and any `SEAJET` schedule directly with Aleson Shipping Lines or Coast Guard Station Siquijor before travel._ [11, 14]
 
 ### 1 January 2027 — Siquijor → Dumaguete (7 trips) & Tagbilaran–Cebu (2 trips)
 
@@ -57,7 +70,7 @@ Vessel schedules and rates are subject to change without prior notice. Confirm d
 | **Dumaguete → Siquijor** | **4:00 PM**    | Anika Star (HS Star Marine) |
 | **Dumaguete → Siquijor** | **6:00 PM**    | Montenegro                 |
 
-_Scope note: The 1 January 2027 Port of Siquijor text notice does not print vessel hull numbers (other than `Anika Star`), estimated arrival times (ETAs), or fares, and does not cover Port of Larena (see the Coast Guard Station Siquijor cancellation advisory below for Maayo Shipping’s `M/V MARTIN 8`), Port of Lazi, Ceres Liner bus + RoRo, or inbound Cebu/Tagbilaran → Siquijor trips. Confirm holiday operations directly with your shipping line before travel. Regular daily Port of Siquijor sailings for other dates remain below._ [12–13]
+_Scope note: The 1 January 2027 Port of Siquijor text notice does not print vessel hull numbers (other than `Anika Star`), estimated arrival times (ETAs), or fares, and does not cover Port of Larena (see Coast Guard Station Siquijor `SEA TRAVEL ADVISORY Nr. 01` below for Maayo Shipping’s `M/V MARTIN 8`), Port of Lazi, Ceres Liner bus + RoRo, or inbound Cebu/Tagbilaran → Siquijor trips. Confirm holiday operations directly with your shipping line before travel. Regular daily Port of Siquijor sailings for other dates remain below._ [12–14]
 
 ## Port of Larena — New Year’s Day cancellation advisory (1 January 2027)
 
@@ -174,7 +187,7 @@ Sunlight Air lists direct commercial turboprop service between **Mactan–Cebu (
 
 ## Sources and reference dates
 
-Telephone numbers have not been call-tested. Schedules and fares are subject to change without prior notice; undated PPA schedule pages are linked rather than copied in full, while the 31 December 2026 Coast Guard Station Siquijor `SEA TRAVEL ADVISORY Nr. 01` (`M/V MARTIN 8` cancellation for 1 January 2027), the 1 January 2027 New Year’s Day special Port of Siquijor notice, the 20 December 2026 Port of Siquijor daily schedule board, and the 20 November 2026 Port of Larena counter notices for `M/V Lite Ferry Ten` are transcribed for reference and should be confirmed directly with the shipping line before travel.
+Telephone numbers have not been call-tested. Schedules and fares are subject to change without prior notice; undated PPA schedule pages are linked rather than copied in full, while the 31 December 2026 Coast Guard Station Siquijor `SEA TRAVEL ADVISORY Nr. 02` (`MV CIARA JOIE 2` and `SEAJET` cancellation for 1 January 2027) and `SEA TRAVEL ADVISORY Nr. 01` (`M/V MARTIN 8` cancellation for 1 January 2027), the 1 January 2027 New Year’s Day special Port of Siquijor notice, the 20 December 2026 Port of Siquijor daily schedule board, and the 20 November 2026 Port of Larena counter notices for `M/V Lite Ferry Ten` are transcribed for reference and should be confirmed directly with the shipping line before travel.
 
 1. [PPA PMO-NOS — TMO-Larena / Siquijor Port Profiles](https://ppapmo-nos.com/sub-ports/539-2/), undated, checked 18 November 2026.
 2. [PPA PMO-NOS — Port of Siquijor schedule listing](https://ppapmo-nos.com/schedules/port-of-sqiuijor/), undated, checked 18 November 2026.
@@ -189,5 +202,6 @@ Telephone numbers have not been call-tested. Schedules and fares are subject to 
 11. [Siquijor Traveler’s Lounge and Ticketing Office — Port of Siquijor Updated Daily Schedule of Trips (Facebook post, 20 December 2026)](https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl), reviewed 29 December 2026.
 12. [Siquijor Traveler’s Lounge and Ticketing Office — Port of Siquijor Schedule of Trips for January 01, 2027 (Facebook post, 31 December 2026)](https://www.facebook.com/100091515630723/posts/1119610987766079/), reviewed 31 December 2026.
 13. [Philippine Coast Guard — Coast Guard Station Siquijor — SEA TRAVEL ADVISORY Nr. 01 as of 10:30 AM, 31 December 2026 (`M/V MARTIN 8` / Maayo Shipping Inc., 1 January 2027, 1:00 PM)](https://www.facebook.com/cgssiquijor/posts/sea-travel-advisory-nr-01-as-of-31-december-2026/1491571436491607/), reviewed 31 December 2026.
+14. [Philippine Coast Guard — Coast Guard Station Siquijor — SEA TRAVEL ADVISORY Nr. 02 as of 1:20 PM, 31 December 2026 (`MV CIARA JOIE 2` and `SEAJET` / Aleson Shipping Lines Inc., 1 January 2027, 6:00 AM, 7:30 AM, 1:30 PM, and 4:30 PM)](https://www.facebook.com/cgssiquijor/posts/sea-travel-advisory-nr-02-as-of-31-december-2026/1491693229812761/), reviewed 31 December 2026.
 
 Source review: **31 December 2026**.

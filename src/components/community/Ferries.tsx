@@ -84,6 +84,52 @@ function addOneDay(isoDate: string) {
   return dt.toISOString().slice(0, 10);
 }
 
+type FerryAdvisory = (typeof ferryAdvisories)[number];
+
+function getAdvisoryTimes(adv: FerryAdvisory): string[] {
+  if ('times' in adv && Array.isArray(adv.times) && adv.times.length) {
+    return adv.times;
+  }
+  if ('time' in adv && typeof adv.time === 'string' && adv.time) {
+    return [adv.time];
+  }
+  return [];
+}
+
+function formatAdvisoryTimes(adv: FerryAdvisory): string {
+  const times = getAdvisoryTimes(adv);
+  return times.length ? times.map(formatTime).join(', ') : '';
+}
+
+function formatAdvisoryPorts(ports: string[]): string {
+  return ports.map(p => `Port of ${p}`).join(' / ');
+}
+
+function advisoryMatchesFilter(
+  adv: FerryAdvisory,
+  from: string,
+  to: string,
+  rows: Array<{ operator: string }>
+): boolean {
+  if (!from && !to) return true;
+  if (rows.some(r => adv.affectedOperators.includes(r.operator))) return true;
+  const counterparts =
+    'counterpartPorts' in adv && Array.isArray(adv.counterpartPorts)
+      ? adv.counterpartPorts
+      : [];
+  if (from && to) {
+    if (counterparts.length) {
+      return (
+        (adv.ports.includes(from) && counterparts.includes(to)) ||
+        (counterparts.includes(from) && adv.ports.includes(to))
+      );
+    }
+    return adv.ports.includes(from) || adv.ports.includes(to);
+  }
+  const activePort = from || to;
+  return adv.ports.includes(activePort) || counterparts.includes(activePort);
+}
+
 function FareEstimator({
   fares,
 }: {
@@ -242,11 +288,7 @@ export default function Ferries() {
 
   const activeAdvisories = (ferryAdvisories || []).filter(
     adv =>
-      adv.dates.includes(date) &&
-      ((!from && !to) ||
-        adv.ports.includes(from) ||
-        adv.ports.includes(to) ||
-        rows.some(r => adv.affectedOperators.includes(r.operator)))
+      adv.dates.includes(date) && advisoryMatchesFilter(adv, from, to, rows)
   );
   const upcomingAdvisories = (ferryAdvisories || [])
     .map(adv => ({
@@ -257,14 +299,11 @@ export default function Ferries() {
       (
         entry
       ): entry is {
-        adv: (typeof ferryAdvisories)[number];
+        adv: FerryAdvisory;
         nextDate: string;
       } =>
         Boolean(entry.nextDate) &&
-        ((!from && !to) ||
-          entry.adv.ports.includes(from) ||
-          entry.adv.ports.includes(to) ||
-          rows.some(r => entry.adv.affectedOperators.includes(r.operator)))
+        advisoryMatchesFilter(entry.adv, from, to, rows)
     );
 
   const canSwap =
@@ -326,46 +365,50 @@ export default function Ferries() {
       </FilterBar>
 
       {/* Active Coast Guard / operator sea travel cancellation advisories */}
-      {activeAdvisories.map(adv => (
-        <div
-          key={adv.id}
-          role="alert"
-          className="mb-5 rounded-lg border border-error-300 bg-error-50 p-4 text-error-900"
-        >
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex items-start gap-2.5 text-sm max-w-4xl">
-              <AlertTriangle
-                className="w-5 h-5 shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <div className="space-y-1.5">
-                <p className="font-bold">
-                  {copy(
-                    `Trip temporarily cancelled (${formatIsoDate(date, false)}${adv.time ? `, ${formatTime(adv.time)}` : ''}): ${adv.vessel} — ${adv.route}`,
-                    `Temporaryong gikanselar ang biyahe (${formatIsoDate(date, true)}${adv.time ? `, ${formatTime(adv.time)}` : ''}): ${adv.vessel} — ${adv.route}`
-                  )}
-                </p>
-                <p className="text-xs leading-relaxed">
-                  {bisaya ? adv.ceb : adv.en}
-                </p>
-                <p className="text-xs flex flex-wrap gap-x-3 gap-y-1">
-                  <span>
-                    {copy('Operator:', 'Kompanya:')} {adv.operator} (
-                    <Phone phone={adv.operatorPhone} />)
-                  </span>
-                  <span>
-                    {adv.issuer} (<Phone phone={adv.issuerPhone} />)
-                  </span>
-                </p>
+      {activeAdvisories.map(adv => {
+        const timeText = formatAdvisoryTimes(adv);
+        const multipleTimes = getAdvisoryTimes(adv).length > 1;
+        return (
+          <div
+            key={adv.id}
+            role="alert"
+            className="mb-5 rounded-lg border border-error-300 bg-error-50 p-4 text-error-900"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex items-start gap-2.5 text-sm max-w-4xl">
+                <AlertTriangle
+                  className="w-5 h-5 shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <div className="space-y-1.5">
+                  <p className="font-bold">
+                    {copy(
+                      `${multipleTimes ? 'Trips' : 'Trip'} temporarily cancelled (${formatIsoDate(date, false)}${timeText ? ` · ${timeText}` : ''}): ${adv.vessel} — ${adv.route}`,
+                      `Temporaryong gikanselar ang ${multipleTimes ? 'mga biyahe' : 'biyahe'} (${formatIsoDate(date, true)}${timeText ? ` · ${timeText}` : ''}): ${adv.vessel} — ${adv.route}`
+                    )}
+                  </p>
+                  <p className="text-xs leading-relaxed">
+                    {bisaya ? adv.ceb : adv.en}
+                  </p>
+                  <p className="text-xs flex flex-wrap gap-x-3 gap-y-1">
+                    <span>
+                      {copy('Operator:', 'Kompanya:')} {adv.operator} (
+                      <Phone phone={adv.operatorPhone} />)
+                    </span>
+                    <span>
+                      {adv.issuer} (<Phone phone={adv.issuerPhone} />)
+                    </span>
+                  </p>
+                </div>
               </div>
             </div>
+            <Evidence
+              ids={adv.sourceIds}
+              record={`${adv.issuer} · ${adv.advisoryNumber} · ${adv.vessel} (${date})`}
+            />
           </div>
-          <Evidence
-            ids={adv.sourceIds}
-            record={`${adv.issuer} · ${adv.advisoryNumber} · ${adv.vessel} (${date})`}
-          />
-        </div>
-      ))}
+        );
+      })}
 
       {/* Active special holiday schedule banner */}
       {hasSpecialPortBoard && (
@@ -385,8 +428,8 @@ export default function Ferries() {
               <p className="text-xs mt-1 leading-relaxed">
                 {date === '2027-01-01'
                   ? copy(
-                      'Showing the reduced New Year’s Day schedule posted 31 December 2026 (16 sailings: 7 Siquijor → Dumaguete, 7 Dumaguete → Siquijor, and 2 OceanJet Siquijor → Tagbilaran–Cebu). Regular daily Port of Siquijor trips not on this notice—including Aleson Shipping Lines—are hidden for this date. Schedules can change without prior notice; see the Coast Guard cancellation notice for Port of Larena (Maayo Shipping M/V MARTIN 8) and confirm other Port of Larena, Port of Lazi, and Ceres Liner trips directly with operators.',
-                      'Gipakita ang gipamubo nga iskedyul sa Bag-ong Tuig nga gipost niadtong 31 Disyembre 2026 (16 ka biyahe: 7 Siquijor → Dumaguete, 7 Dumaguete → Siquijor, ug 2 ka OceanJet Siquijor → Tagbilaran–Cebu). Gitago una ang regular nga biyahe nga wala malista—lakip ang Aleson Shipping Lines. Mahimong mausab ang iskedyul nga walay daang pahibalo; tan-awa ang pahibalo sa Coast Guard bahin sa kanselasyon sa Port of Larena (Maayo Shipping M/V MARTIN 8) ug kumpirmaha direkta sa kompanya ang ubang biyahe sa Larena, Lazi, ug Ceres Liner.'
+                      'Showing the reduced New Year’s Day schedule posted 31 December 2026 (16 sailings: 7 Siquijor → Dumaguete, 7 Dumaguete → Siquijor, and 2 OceanJet Siquijor → Tagbilaran–Cebu). Regular daily Port of Siquijor trips not on this notice—including Aleson Shipping Lines (whose MV CIARA JOIE 2 and SEAJET trips are also temporarily cancelled under Coast Guard SEA TRAVEL ADVISORY Nr. 02)—are hidden for this date. Schedules can change without prior notice; see also Coast Guard SEA TRAVEL ADVISORY Nr. 01 for Port of Larena (Maayo Shipping M/V MARTIN 8) and confirm other Port of Larena, Port of Lazi, and Ceres Liner trips directly with operators.',
+                      'Gipakita ang gipamubo nga iskedyul sa Bag-ong Tuig nga gipost niadtong 31 Disyembre 2026 (16 ka biyahe: 7 Siquijor → Dumaguete, 7 Dumaguete → Siquijor, ug 2 ka OceanJet Siquijor → Tagbilaran–Cebu). Gitago una ang regular nga biyahe nga wala malista—lakip ang Aleson Shipping Lines (kansang MV CIARA JOIE 2 ug SEAJET temporaryong gikanselar usab ubos sa Coast Guard SEA TRAVEL ADVISORY Nr. 02). Mahimong mausab ang iskedyul nga walay daang pahibalo; tan-awa usab ang Coast Guard SEA TRAVEL ADVISORY Nr. 01 alang sa Port of Larena (Maayo Shipping M/V MARTIN 8) ug kumpirmaha direkta sa kompanya ang ubang biyahe sa Larena, Lazi, ug Ceres Liner.'
                     )
                   : copy(
                       'Showing the dated Port of Siquijor special schedule only. Regular daily Port of Siquijor trips not on this notice are hidden for this date; confirm all sailings with operators before travel.',
@@ -410,45 +453,49 @@ export default function Ferries() {
       )}
 
       {/* Heads-up notice when an upcoming sea travel cancellation advisory exists */}
-      {upcomingAdvisories.map(({ adv, nextDate }) => (
-        <div
-          key={`upcoming-${adv.id}`}
-          role="status"
-          className="mb-5 rounded-lg border border-error-300 bg-error-50 p-4 flex flex-wrap items-center justify-between gap-3 text-error-900"
-        >
-          <div className="flex items-start gap-2.5 text-sm max-w-3xl">
-            <AlertTriangle
-              className="w-5 h-5 shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="font-semibold">
-                {copy(
-                  `Upcoming sea travel cancellation: ${formatIsoDate(nextDate, false)} (${adv.vessel}, Port of Larena)`,
-                  `Umaabot nga kanselasyon sa biyahe: ${formatIsoDate(nextDate, true)} (${adv.vessel}, Port of Larena)`
-                )}
-              </p>
-              <p className="text-xs mt-1 leading-relaxed">
-                {copy(
-                  `${adv.issuer} ${adv.advisoryNumber} temporarily cancels ${adv.operator}’s ${adv.vessel} (${adv.route}, ${formatIsoDate(nextDate, false)}${adv.time ? `, ${formatTime(adv.time)}` : ''}) for New Year’s Day. Switch travel date to inspect full advisory details.`,
-                  `Temporaryong gikanselar sa ${adv.issuer} (${adv.advisoryNumber}) ang ${adv.vessel} sa ${adv.operator} (${adv.route}, ${formatIsoDate(nextDate, true)}${adv.time ? `, ${formatTime(adv.time)}` : ''}) alang sa Bag-ong Tuig. Ilisi ang petsa aron makita ang kompletong pahibalo.`
-                )}
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => set('date', nextDate)}
-            className="rounded-md bg-primary-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-primary-700 cursor-pointer"
+      {upcomingAdvisories.map(({ adv, nextDate }) => {
+        const timeText = formatAdvisoryTimes(adv);
+        const portLabel = formatAdvisoryPorts(adv.ports);
+        return (
+          <div
+            key={`upcoming-${adv.id}`}
+            role="status"
+            className="mb-5 rounded-lg border border-error-300 bg-error-50 p-4 flex flex-wrap items-center justify-between gap-3 text-error-900"
           >
-            {copy(
-              `View ${formatIsoDate(nextDate, false)} advisory`,
-              `Tan-awa ang pahibalo (${formatIsoDate(nextDate, true)})`
-            )}{' '}
-            →
-          </button>
-        </div>
-      ))}
+            <div className="flex items-start gap-2.5 text-sm max-w-3xl">
+              <AlertTriangle
+                className="w-5 h-5 shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-semibold">
+                  {copy(
+                    `Upcoming sea travel cancellation: ${formatIsoDate(nextDate, false)} (${adv.vessel}, ${portLabel})`,
+                    `Umaabot nga kanselasyon sa biyahe: ${formatIsoDate(nextDate, true)} (${adv.vessel}, ${portLabel})`
+                  )}
+                </p>
+                <p className="text-xs mt-1 leading-relaxed">
+                  {copy(
+                    `${adv.issuer} ${adv.advisoryNumber} temporarily cancels ${adv.operator}’s ${adv.vessel} (${adv.route}, ${formatIsoDate(nextDate, false)}${timeText ? ` · ${timeText}` : ''}) for New Year’s Day. Switch travel date to inspect full advisory details.`,
+                    `Temporaryong gikanselar sa ${adv.issuer} (${adv.advisoryNumber}) ang ${adv.vessel} sa ${adv.operator} (${adv.route}, ${formatIsoDate(nextDate, true)}${timeText ? ` · ${timeText}` : ''}) alang sa Bag-ong Tuig. Ilisi ang petsa aron makita ang kompletong pahibalo.`
+                  )}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => set('date', nextDate)}
+              className="rounded-md bg-primary-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-primary-700 cursor-pointer"
+            >
+              {copy(
+                `View ${formatIsoDate(nextDate, false)} advisory`,
+                `Tan-awa ang pahibalo (${formatIsoDate(nextDate, true)})`
+              )}{' '}
+              →
+            </button>
+          </div>
+        );
+      })}
 
       {/* Heads-up notice when an upcoming Port of Siquijor special schedule exists */}
       {!hasSpecialPortBoard && upcomingSpecialDate && (
@@ -468,8 +515,8 @@ export default function Ferries() {
               <p className="text-xs mt-1 leading-relaxed">
                 {upcomingSpecialDate === '2027-01-01'
                   ? copy(
-                      'Port of Siquijor posted a reduced New Year’s Day timetable (16 trips total; no Aleson sailings listed). Switch travel date to inspect exact Jan 1 departures.',
-                      'Gipagawas sa Port of Siquijor ang gipamubo nga iskedyul sa Bag-ong Tuig (16 ka biyahe tanan; walay nalista nga biyahe sa Aleson). Ilisi ang petsa aron makita ang eksaktong biyahe sa Ene 1.'
+                      'Port of Siquijor posted a reduced New Year’s Day timetable (16 trips total; Aleson Shipping MV CIARA JOIE 2 and SEAJET trips are temporarily cancelled per Coast Guard SEA TRAVEL ADVISORY Nr. 02). Switch travel date to inspect exact Jan 1 departures.',
+                      'Gipagawas sa Port of Siquijor ang gipamubo nga iskedyul sa Bag-ong Tuig (16 ka biyahe tanan; temporaryong gikanselar ang MV CIARA JOIE 2 ug SEAJET sa Aleson Shipping subay sa Coast Guard SEA TRAVEL ADVISORY Nr. 02). Ilisi ang petsa aron makita ang eksaktong biyahe sa Ene 1.'
                     )
                   : copy(
                       'A dated special schedule is posted for Port of Siquijor on this upcoming date. Switch travel date to inspect exact departures.',
@@ -840,7 +887,10 @@ export default function Ferries() {
                 activeAdvisories
                   .filter(adv => adv.affectedOperators.includes(f.operator))
                   .map(adv => {
-                    const isDirectOperator = f.operator === 'Maayo';
+                    const isDirectOperator =
+                      adv.affectedOperators[0] === f.operator;
+                    const timeText = formatAdvisoryTimes(adv);
+                    const portLabel = formatAdvisoryPorts(adv.ports);
                     return (
                       <div
                         key={adv.id}
@@ -857,12 +907,12 @@ export default function Ferries() {
                         <p>
                           {isDirectOperator
                             ? copy(
-                                `CGS Siquijor ${adv.advisoryNumber} (${formatIsoDate(adv.issuedAt.slice(0, 10), false)}): ${adv.operator}’s ${adv.vessel} (${adv.route}, ${formatIsoDate(date, false)}${adv.time ? `, ${formatTime(adv.time)}` : ''}) is temporarily cancelled for New Year’s Day. Confirm all Maayo Port of Larena sailings before travel.`,
-                                `CGS Siquijor ${adv.advisoryNumber} (${formatIsoDate(adv.issuedAt.slice(0, 10), true)}): Temporaryong gikanselar ang ${adv.vessel} sa ${adv.operator} (${adv.route}, ${formatIsoDate(date, true)}${adv.time ? `, ${formatTime(adv.time)}` : ''}) alang sa Bag-ong Tuig. Kumpirmaha ang tanang biyahe sa Maayo sa Port of Larena sa dili pa mobiyahe.`
+                                `CGS Siquijor ${adv.advisoryNumber} (${formatIsoDate(adv.issuedAt.slice(0, 10), false)}): ${adv.operator}’s ${adv.vessel} (${adv.route}, ${formatIsoDate(date, false)}${timeText ? ` · ${timeText}` : ''}) is temporarily cancelled for New Year’s Day. Confirm all ${f.operator} ${portLabel} sailings before travel.`,
+                                `CGS Siquijor ${adv.advisoryNumber} (${formatIsoDate(adv.issuedAt.slice(0, 10), true)}): Temporaryong gikanselar ang ${adv.vessel} sa ${adv.operator} (${adv.route}, ${formatIsoDate(date, true)}${timeText ? ` · ${timeText}` : ''}) alang sa Bag-ong Tuig. Kumpirmaha ang tanang biyahe sa ${f.operator} sa ${portLabel} sa dili pa mobiyahe.`
                               )
                             : copy(
-                                `Confirm before travel: CGS Siquijor ${adv.advisoryNumber} temporarily cancels ${adv.operator}’s ${adv.vessel} (${adv.route}, ${formatIsoDate(date, false)}${adv.time ? `, ${formatTime(adv.time)}` : ''}) for New Year’s Day. The advisory does not name Ceres Liner—confirm directly with the operator before heading to the port.`,
-                                `Kumpirmaha sa dili pa mobiyahe: Temporaryong gikanselar sa CGS Siquijor ${adv.advisoryNumber} ang ${adv.vessel} sa ${adv.operator} (${adv.route}, ${formatIsoDate(date, true)}${adv.time ? `, ${formatTime(adv.time)}` : ''}) alang sa Bag-ong Tuig. Wala ginganli ang Ceres Liner sa pahibalo—kumpirmaha direkta sa kompanya sa dili pa moadto sa pantalan.`
+                                `Confirm before travel: CGS Siquijor ${adv.advisoryNumber} temporarily cancels ${adv.operator}’s ${adv.vessel} (${adv.route}, ${formatIsoDate(date, false)}${timeText ? ` · ${timeText}` : ''}) for New Year’s Day. The advisory does not name ${f.operator}—confirm directly with the operator before heading to the port.`,
+                                `Kumpirmaha sa dili pa mobiyahe: Temporaryong gikanselar sa CGS Siquijor ${adv.advisoryNumber} ang ${adv.vessel} sa ${adv.operator} (${adv.route}, ${formatIsoDate(date, true)}${timeText ? ` · ${timeText}` : ''}) alang sa Bag-ong Tuig. Wala ginganli ang ${f.operator} sa pahibalo—kumpirmaha direkta sa kompanya sa dili pa moadto sa pantalan.`
                               )}
                         </p>
                       </div>

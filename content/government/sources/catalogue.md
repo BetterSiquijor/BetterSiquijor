@@ -20,7 +20,7 @@ Find the government and institutional publications behind Siquijor’s service g
 - [Provincial financial records (JSON)](/data/financial-records.json) and [financial sources (JSON)](/data/financial-sources.json).
 - [Salaries and allowances](/data?dataset=salaries) ([province and municipalities](/data/local-government-pay.json), [individual CSV](/data/salaries.csv), [itemized JSON](/data/salaries.json), [sources](/data/salary-sources.json)).
 - [Community directories (JSON)](/data/community.json) and [their sources](/data/community-sources.json).
-- [21 verified updates & advisories (JSON)](/data/updates.json) and [mapped locations & detours (JSON)](/data/update-maps.json).
+- [22 verified updates & advisories (JSON)](/data/updates.json) and [mapped locations & detours (JSON)](/data/update-maps.json).
 - [Service guides (JSON)](/data/service-guides.json), [business guides (JSON)](/data/business-service-guides.json), and [citizen guides (JSON)](/data/citizen-service-guides.json).
 - [Source catalogue (JSON)](/data/source-catalogue.json) and [CSV](/data/source-catalogue.csv).
 
@@ -178,6 +178,7 @@ Find the government and institutional publications behind Siquijor’s service g
 | Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor) | [Siquijor Traveler's Lounge and Ticketing Office — Port of Siquijor Updated Daily Schedule of Trips](https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl) | [View information](/services/tourism/ports-and-ferries) |
 | Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor) | [Siquijor Traveler's Lounge and Ticketing Office — Port of Siquijor Schedule of Trips (January 01, 2027)](https://www.facebook.com/100091515630723/posts/1119610987766079/) | [View information](/services/tourism/ports-and-ferries) |
 | Philippine Coast Guard — Coast Guard Station Siquijor | [Coast Guard Station Siquijor — SEA TRAVEL ADVISORY Nr. 01 (Maayo Shipping M/V Martin 8 cancellation for 1 January 2027)](https://www.facebook.com/cgssiquijor/posts/sea-travel-advisory-nr-01-as-of-31-december-2026/1491571436491607/) | [View information](/services/tourism/ports-and-ferries) |
+| Philippine Coast Guard — Coast Guard Station Siquijor | [Coast Guard Station Siquijor — SEA TRAVEL ADVISORY Nr. 02 (Aleson Shipping MV Ciara Joie 2 & SeaJet cancellation for 1 January 2027)](https://www.facebook.com/cgssiquijor/posts/sea-travel-advisory-nr-02-as-of-31-december-2026/1491693229812761/) | [View information](/services/tourism/ports-and-ferries) |
 | OpenStreetMap contributors via Humanitarian OpenStreetMap Team (HOT) / HDX & BetterGov.ph | [BetterGov.ph Dataset 31 — Points of Interest of Philippines (HOTOSM / OpenStreetMap ODbL 1.0, Siquijor PH07061 Extract)](https://data.bettergov.ph/datasets/31) | [View information](/places) |
 | Department of Trade and Industry | [BNRS Frequently Asked Questions](https://bnrs.dti.gov.ph/faq) | [View information](/services/business) |
 | Department of Trade and Industry | [BNRS Registration Guide](https://bnrs.dti.gov.ph/resources/registration-guide) | [View information](/services/business) |

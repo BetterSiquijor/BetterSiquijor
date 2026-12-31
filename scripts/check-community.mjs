@@ -187,6 +187,7 @@ if (ferryAdvisories) {
         Number.isFinite(Date.parse(adv.issuedAt)) &&
         adv.dates.length &&
         adv.dates.every(validDate) &&
+        adv.ports?.length &&
         adv.issuer &&
         adv.operator &&
         adv.vessel &&
@@ -196,6 +197,13 @@ if (ferryAdvisories) {
         adv.sourceIds.length
     );
     if (adv.time) assert(/^([01]\d|2[0-3]):[0-5]\d$/.test(adv.time));
+    if (adv.times) {
+      assert(
+        Array.isArray(adv.times) &&
+          adv.times.every(t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t))
+      );
+      unique(adv.times);
+    }
     unique(adv.dates);
     for (const sid of adv.sourceIds) {
       assert(

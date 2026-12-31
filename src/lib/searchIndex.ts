@@ -685,9 +685,33 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'barko',
     'roro',
     'ciara joie',
+    'seajet',
     'dumaguete',
     'siquijor',
     'port of siquijor',
+    'advisory',
+    'cancelled',
+  ],
+  seajet: [
+    'aleson',
+    'ciara joie 2',
+    'fastcraft',
+    'ferry',
+    'barko',
+    'dumaguete',
+    'siquijor',
+    'port of siquijor',
+    'advisory',
+  ],
+  ciara: [
+    'ciara joie 2',
+    'aleson',
+    'seajet',
+    'roro',
+    'ferry',
+    'barko',
+    'dumaguete',
+    'siquijor',
   ],
   oceanjet: [
     'ferry',
@@ -715,6 +739,8 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'oceanjet',
     'anika star',
     'hs star marine',
+    'seajet',
+    'aleson',
     'ferry',
     'barko',
     'dumaguete',
@@ -1057,6 +1083,16 @@ const ferryAdvisoryEntries: SearchEntry[] = (
   const params = new URLSearchParams();
   if (firstPort) params.set('from', firstPort);
   if (firstDate) params.set('date', firstDate);
+  const times =
+    'times' in adv && Array.isArray(adv.times)
+      ? adv.times
+      : 'time' in adv && typeof adv.time === 'string' && adv.time
+        ? [adv.time]
+        : [];
+  const counterparts =
+    'counterpartPorts' in adv && Array.isArray(adv.counterpartPorts)
+      ? adv.counterpartPorts
+      : [];
   return {
     id: `ferry-advisory:${adv.id}`,
     url: `/services/tourism/ferries${params.toString() ? `?${params.toString()}` : ''}`,
@@ -1075,8 +1111,9 @@ const ferryAdvisoryEntries: SearchEntry[] = (
       adv.vessel,
       adv.route,
       ...adv.ports,
+      ...counterparts,
       ...adv.dates,
-      adv.time,
+      ...times,
       adv.operatorPhone,
       adv.operatorPhone?.replace(/\D/g, ''),
       adv.issuerPhone,

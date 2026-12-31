@@ -148,13 +148,18 @@ export function communityMirrors() {
         }
       }
       for (const adv of ferryAdvisories || []) {
+        const times = adv.times?.length
+          ? adv.times
+          : adv.time
+            ? [adv.time]
+            : [];
         add(adv, [
           adv.advisoryNumber,
           adv.issuer,
           adv.operator + ' (' + adv.vessel + ')',
           adv.route,
           adv.dates.join(', '),
-          adv.time && formatTime(adv.time),
+          times.length && times.map(formatTime).join(', '),
           adv.en,
           adv.ceb,
         ]);

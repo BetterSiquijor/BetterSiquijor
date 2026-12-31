@@ -582,7 +582,7 @@ export async function writeDataCatalog() {
         'Structured monthly PROSIELCO electricity rate sheets and generation breakdowns (2024 & 2026), recent power interruption notices, island ferry & Ceres bus+RoRo sailings, Coast Guard sea travel advisories, and Lite Ferry Ten rolling cargo tariffs.',
       summaryCeb:
         'Binulan nga taripa sa kuryente ug generation charge sa PROSIELCO (2024 ug 2026), pinakabag-ong pahibalo sa brownout, iskedyul sa barko ug Ceres bus+RoRo, pahibalo sa Coast Guard sa biyahe sa dagat, ug taripa sa rolling cargo sa Lite Ferry Ten.',
-      metricsEn: `${community.power.months.length} monthly rate sheets (${powerYears.join(' & ')}) · ${community.power.notices.length} power notices · ${community.ferries.length} ferry/bus sailings · ${(community.ferryAdvisories || []).length} sea travel advisory · ${(community.rollingCargo || []).length} rolling cargo tariff`,
+      metricsEn: `${community.power.months.length} monthly rate sheets (${powerYears.join(' & ')}) · ${community.power.notices.length} power notices · ${community.ferries.length} ferry/bus sailings · ${(community.ferryAdvisories || []).length} sea travel ${(community.ferryAdvisories || []).length === 1 ? 'advisory' : 'advisories'} · ${(community.rollingCargo || []).length} rolling cargo tariff`,
       metricsCeb: `${community.power.months.length} ka binulan nga taripa (${powerYears.join(' ug ')}) · ${community.power.notices.length} ka pahibalo sa brownout · ${community.ferries.length} ka biyahe sa barko/bus · ${(community.ferryAdvisories || []).length} ka pahibalo sa dagat · ${(community.rollingCargo || []).length} ka taripa sa rolling cargo`,
       recordCount:
         community.power.months.length +

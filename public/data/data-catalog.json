@@ -4,7 +4,7 @@
     "latestReviewedAt": "2026-12-31",
     "datasetCount": 19,
     "downloadFileCount": 52,
-    "sourceCount": 217,
+    "sourceCount": 218,
     "inlineCounts": {
       "barangays": 134,
       "officials": 71,
@@ -486,9 +486,9 @@
       "titleCeb": "Binulan nga Presyo sa Kuryente, Barko ug Rolling Cargo",
       "summaryEn": "Structured monthly PROSIELCO electricity rate sheets and generation breakdowns (2024 & 2026), recent power interruption notices, island ferry & Ceres bus+RoRo sailings, Coast Guard sea travel advisories, and Lite Ferry Ten rolling cargo tariffs.",
       "summaryCeb": "Binulan nga taripa sa kuryente ug generation charge sa PROSIELCO (2024 ug 2026), pinakabag-ong pahibalo sa brownout, iskedyul sa barko ug Ceres bus+RoRo, pahibalo sa Coast Guard sa biyahe sa dagat, ug taripa sa rolling cargo sa Lite Ferry Ten.",
-      "metricsEn": "23 monthly rate sheets (2024 & 2026) · 33 power notices · 34 ferry/bus sailings · 1 sea travel advisory · 1 rolling cargo tariff",
-      "metricsCeb": "23 ka binulan nga taripa (2024 ug 2026) · 33 ka pahibalo sa brownout · 34 ka biyahe sa barko/bus · 1 ka pahibalo sa dagat · 1 ka taripa sa rolling cargo",
-      "recordCount": 91,
+      "metricsEn": "23 monthly rate sheets (2024 & 2026) · 33 power notices · 34 ferry/bus sailings · 2 sea travel advisories · 1 rolling cargo tariff",
+      "metricsCeb": "23 ka binulan nga taripa (2024 ug 2026) · 33 ka pahibalo sa brownout · 34 ka biyahe sa barko/bus · 2 ka pahibalo sa dagat · 1 ka taripa sa rolling cargo",
+      "recordCount": 92,
       "periodEn": "2024 & 2026 rates · Dec 2026–Jan 2027 schedules",
       "periodCeb": "Taripa sa 2024 ug 2026 · Iskedyul Dis 2026–Ene 2027",
       "reviewedAt": "2026-12-31",
@@ -517,7 +517,7 @@
           "format": "JSON",
           "labelEn": "Community & schedules JSON",
           "labelCeb": "Datos sa komunidad ug iskedyul (JSON)",
-          "sizeBytes": 124784,
+          "sizeBytes": 127281,
           "kind": "primary"
         },
         {
@@ -525,7 +525,7 @@
           "format": "JSON",
           "labelEn": "Community sources JSON",
           "labelCeb": "Mga tinubdan sa komunidad (JSON)",
-          "sizeBytes": 38309,
+          "sizeBytes": 39598,
           "kind": "source"
         }
       ],
@@ -561,9 +561,9 @@
       "titleCeb": "Mga Balita, Pahibalo ug Datos sa Mapa sa Detour",
       "summaryEn": "Bilingual feed of verified Siquijor advisories—road and bridge closures (including Dumanhog Bridge detour routes), PROSIELCO notices, ferry schedules, rice redemption, holidays, and local ordinances—plus mapped coordinates.",
       "summaryCeb": "Pinakabag-ong mga balita ug pahibalo sa Siquijor—sirado nga dalan ug tulay (lakip ang detour sa Dumanhog Bridge), brownout, barko, ₱20/kilo nga bugas, holiday, ug ordinansa—uban sa mga koordinate sa mapa.",
-      "metricsEn": "21 verified updates · 12 mapped locations · 3 Dumanhog detour routes",
-      "metricsCeb": "21 ka gisusi nga balita · 12 ka dapit sa mapa · 3 ka ruta sa detour sa Dumanhog",
-      "recordCount": 21,
+      "metricsEn": "22 verified updates · 12 mapped locations · 3 Dumanhog detour routes",
+      "metricsCeb": "22 ka gisusi nga balita · 12 ka dapit sa mapa · 3 ka ruta sa detour sa Dumanhog",
+      "recordCount": 22,
       "periodEn": "Latest update: 2026-12-31",
       "periodCeb": "Pinakabag-o: 2026-12-31",
       "reviewedAt": "2026-12-31",
@@ -587,7 +587,7 @@
           "format": "JSON",
           "labelEn": "Updates feed JSON",
           "labelCeb": "Feed sa mga balita (JSON)",
-          "sizeBytes": 60485,
+          "sizeBytes": 64005,
           "kind": "primary"
         },
         {
@@ -1282,7 +1282,7 @@
           "format": "JSON",
           "labelEn": "All community records JSON",
           "labelCeb": "Tanang rekord sa komunidad (JSON)",
-          "sizeBytes": 124784,
+          "sizeBytes": 127281,
           "kind": "primary"
         },
         {
@@ -1290,7 +1290,7 @@
           "format": "JSON",
           "labelEn": "Community sources JSON",
           "labelCeb": "Mga tinubdan sa komunidad (JSON)",
-          "sizeBytes": 38309,
+          "sizeBytes": 39598,
           "kind": "source"
         }
       ],
@@ -1360,7 +1360,7 @@
           "format": "JSON",
           "labelEn": "Service guides JSON",
           "labelCeb": "Mga giya sa serbisyo (JSON)",
-          "sizeBytes": 225760,
+          "sizeBytes": 228971,
           "kind": "primary"
         },
         {
@@ -1384,7 +1384,7 @@
           "format": "JSON",
           "labelEn": "Service sources JSON",
           "labelCeb": "Tinubdan sa serbisyo (JSON)",
-          "sizeBytes": 53446,
+          "sizeBytes": 54786,
           "kind": "source"
         },
         {
@@ -1430,9 +1430,9 @@
       "titleCeb": "Kinatibuk-ang Talaan sa Tinubdan ug Manifest sa Datos",
       "summaryEn": "Complete deduplicated register of every primary government publication, official agency URL, edition date, review date, and archived source document cited across BetterSiquijor, plus this machine-readable dataset catalog.",
       "summaryCeb": "Kompletong listahan sa matag opisyal nga publikasyon sa gobyerno, URL, petsa sa edisyon, ug petsa sa pagsusi nga gikutlo sa BetterSiquijor, lakip kining manifest sa tanang dataset.",
-      "metricsEn": "217 verified primary-source citations",
-      "metricsCeb": "217 ka gisusi nga tinubdan",
-      "recordCount": 217,
+      "metricsEn": "218 verified primary-source citations",
+      "metricsCeb": "218 ka gisusi nga tinubdan",
+      "recordCount": 218,
       "periodEn": "Catalogue reviewed 2026-12-31",
       "periodCeb": "Gisusi niadtong 2026-12-31",
       "reviewedAt": "2026-12-31",
@@ -1461,7 +1461,7 @@
           "format": "CSV",
           "labelEn": "Source catalogue CSV",
           "labelCeb": "Talaan sa tinubdan (CSV)",
-          "sizeBytes": 48188,
+          "sizeBytes": 48589,
           "kind": "primary"
         },
         {
@@ -1469,7 +1469,7 @@
           "format": "JSON",
           "labelEn": "Source catalogue JSON",
           "labelCeb": "Talaan sa tinubdan (JSON)",
-          "sizeBytes": 127664,
+          "sizeBytes": 129088,
           "kind": "primary"
         },
         {

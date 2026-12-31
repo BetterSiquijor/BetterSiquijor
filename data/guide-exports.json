@@ -158,7 +158,7 @@
         {
           "path": "content/services/tourism/ports-and-ferries.md",
           "title": "Ports and sea travel",
-          "scope": "PPA port profiles, Coast Guard Station Siquijor and shipping-line contacts, Port of Siquijor 1 January 2027 New Year's Day special schedule and 20 December 2026 daily schedule, Port of Larena Coast Guard Sea Travel Advisory Nr. 01 (Maayo Shipping M/V Martin 8 cancellation for 1 January 2027), and M/V Lite Ferry Ten schedule, Christmas Promo passage rates, and rolling cargo tariff",
+          "scope": "PPA port profiles, Coast Guard Station Siquijor and shipping-line contacts, Port of Siquijor 1 January 2027 New Year's Day special schedule, Coast Guard Sea Travel Advisories Nr. 01 (Maayo Shipping M/V Martin 8, Port of Larena) and Nr. 02 (Aleson Shipping MV Ciara Joie 2 & SeaJet, Port of Siquijor) for 1 January 2027, 20 December 2026 daily schedule, and M/V Lite Ferry Ten schedule, Christmas Promo passage rates, and rolling cargo tariff",
           "reviewed": "2026-12-31",
           "sources": [
             "ppa-pmo-nos",
@@ -173,7 +173,8 @@
             "lite-ferry-ten-larena-2026",
             "port-siquijor-daily-schedule-2026-12",
             "port-siquijor-schedule-2027-01-01",
-            "cgs-siquijor-sea-advisory-01-2026-12-31"
+            "cgs-siquijor-sea-advisory-01-2026-12-31",
+            "cgs-siquijor-sea-advisory-02-2026-12-31"
           ]
         },
         {
