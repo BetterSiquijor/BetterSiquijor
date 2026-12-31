@@ -14,6 +14,7 @@ Find the government and institutional publications behind Siquijor’s service g
 - [9 hospitals & police facilities (JSON)](/data/facilities.json) and [CSV](/data/facilities.csv).
 - [Emergency and disaster hotlines (JSON)](/data/emergency-hotlines.json) and [CSV](/data/emergency-hotlines.csv).
 - [Project NOAH Siquijor hazard vector tiles (PMTiles)](/data/siquijor-noah-hazards.pmtiles), [hazard area summary (JSON)](/data/noah-hazards-summary.json), and [facility & school screening table (CSV)](/data/noah-facility-exposure.csv).
+- [Points of interest (1,056 OSM features, GeoJSON)](/data/points-of-interest-osm.geojson) and [CSV](/data/points-of-interest-osm.csv).
 - [Waterways & water bodies (1,058 OSM features, GeoJSON)](/data/waterways-osm.geojson) and [CSV](/data/waterways-osm.csv).
 - [PROSIELCO 2023–2026 power outage & advisory history (JSON)](/data/prosielco-history.json), [spreadsheet (CSV)](/data/prosielco-history.csv), and [monthly summary (JSON)](/data/prosielco-history-summary.json).
 - [Provincial financial records (JSON)](/data/financial-records.json) and [financial sources (JSON)](/data/financial-sources.json).
@@ -177,6 +178,7 @@ Find the government and institutional publications behind Siquijor’s service g
 | Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor) | [Siquijor Traveler's Lounge and Ticketing Office — Port of Siquijor Updated Daily Schedule of Trips](https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl) | [View information](/services/tourism/ports-and-ferries) |
 | Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor) | [Siquijor Traveler's Lounge and Ticketing Office — Port of Siquijor Schedule of Trips (January 01, 2027)](https://www.facebook.com/100091515630723/posts/1119610987766079/) | [View information](/services/tourism/ports-and-ferries) |
 | Philippine Coast Guard — Coast Guard Station Siquijor | [Coast Guard Station Siquijor — SEA TRAVEL ADVISORY Nr. 01 (Maayo Shipping M/V Martin 8 cancellation for 1 January 2027)](https://www.facebook.com/cgssiquijor/posts/sea-travel-advisory-nr-01-as-of-31-december-2026/1491571436491607/) | [View information](/services/tourism/ports-and-ferries) |
+| OpenStreetMap contributors via Humanitarian OpenStreetMap Team (HOT) / HDX & BetterGov.ph | [BetterGov.ph Dataset 31 — Points of Interest of Philippines (HOTOSM / OpenStreetMap ODbL 1.0, Siquijor PH07061 Extract)](https://data.bettergov.ph/datasets/31) | [View information](/places) |
 | Department of Trade and Industry | [BNRS Frequently Asked Questions](https://bnrs.dti.gov.ph/faq) | [View information](/services/business) |
 | Department of Trade and Industry | [BNRS Registration Guide](https://bnrs.dti.gov.ph/resources/registration-guide) | [View information](/services/business) |
 | Board of Investments / Department of Trade and Industry | [2026 Cost of Doing Business, 11 March 2026](https://boi.gov.ph/wp-content/uploads/2026/03/2026-Cost-of-Doing-Business_11March2026.pdf) | [View information](/services/business) |

@@ -14,11 +14,15 @@ import {
   Zap,
 } from 'lucide-react';
 import { power, listings } from '../../data/records/community.json';
+import poiSummary from '../../data/derived/points-of-interest-osm.json';
 import { useLanguage } from '../hooks/useLanguage';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
+
+const poiSubtypeCount = (key: string) =>
+  poiSummary.subtypes.find(s => s.key === key)?.count ?? 0;
 
 const OSM_LOOKUPS = [
   {
@@ -26,6 +30,8 @@ const OSM_LOOKUPS = [
     Icon: Landmark,
     en: 'ATMs & Banks in Siquijor',
     ceb: 'Mga ATM ug Bangko sa Siquijor',
+    localCount: poiSummary.presetCounts['atm-bank'].total,
+    localTo: '/places?preset=atm-bank',
     descEn:
       'Check mapped bank branches and ATM machines across Siquijor. Bring backup cash during brownouts or weekends when machines go offline.',
     descCeb:
@@ -40,6 +46,8 @@ const OSM_LOOKUPS = [
     Icon: Pill,
     en: 'Pharmacies & Drugstores',
     ceb: 'Mga Botika ug Parmasya',
+    localCount: poiSubtypeCount('amenity:pharmacy'),
+    localTo: '/places?subtype=amenity:pharmacy',
     descEn:
       'Find mapped pharmacies near town centers (Poblacion Siquijor, Larena, Lazi, San Juan, Maria, Enrique Villanueva).',
     descCeb:
@@ -54,6 +62,8 @@ const OSM_LOOKUPS = [
     Icon: Fuel,
     en: 'Fuel & Gas Stations',
     ceb: 'Mga Estasyon sa Gasolina',
+    localCount: poiSubtypeCount('amenity:fuel'),
+    localTo: '/places?subtype=amenity:fuel',
     descEn:
       'Locate refueling stations along the circumferential road before traveling across the island or ahead of storms.',
     descCeb:
@@ -68,6 +78,8 @@ const OSM_LOOKUPS = [
     Icon: Wifi,
     en: 'Work-Friendly Cafes & Public Wi-Fi',
     ceb: 'Mga Cafe nga naay Wi-Fi',
+    localCount: poiSubtypeCount('amenity:cafe'),
+    localTo: '/places?subtype=amenity:cafe',
     descEn:
       'Search community-mapped cafes and work spots around San Juan, Siquijor, and Larena when you need backup connectivity.',
     descCeb:
@@ -315,18 +327,29 @@ export default function Essentials() {
           </div>
         </section>
 
-        {/* Live map searches for commercial essentials (transparently external OSM/Maps) */}
+        {/* Mapped Siquijor Points of Interest + live map fallbacks */}
         <section>
-          <Heading level={2} className="mb-2">
-            {copy(
-              'ATMs, pharmacies, fuel & Wi-Fi (live map lookups)',
-              'ATM, botika, gasolina ug Wi-Fi (live nga pagpangita sa mapa)'
-            )}
-          </Heading>
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <Heading level={2} className="mb-0">
+              {copy(
+                'ATMs, pharmacies, fuel & cafes (OpenStreetMap POIs)',
+                'ATM, botika, gasolina ug cafe (OpenStreetMap POIs)'
+              )}
+            </Heading>
+            <Link
+              to="/places"
+              className="text-sm font-semibold text-primary-700 underline"
+            >
+              {copy(
+                `Browse all ${poiSummary.metadata.featureCount.toLocaleString('en-PH')} Siquijor places →`,
+                `Tan-awa ang tanang ${poiSummary.metadata.featureCount.toLocaleString('en-PH')} ka lugar →`
+              )}
+            </Link>
+          </div>
           <p className="text-sm text-gray-700 mb-5 max-w-3xl">
             {copy(
-              'Because private business hours, ATM cash availability, and Wi-Fi status change frequently, these links open live OpenStreetMap and Google Maps searches centered on Siquijor rather than publishing unverified static listings.',
-              'Tungod kay dali mausab ang oras sa negosyo, cash sa ATM, ug Wi-Fi, kini nga mga link moabli sa live nga OpenStreetMap ug Google Maps alang sa Siquijor.'
+              'Explore mapped locations from the BetterGov.ph Dataset 31 / OpenStreetMap Siquijor extract directly on BetterSiquijor, or open live OpenStreetMap and Google Maps searches to double-check current hours, ATM cash availability, and Wi-Fi status.',
+              'Tan-awa ang mga namapa nga lokasyon gikan sa BetterGov.ph Dataset 31 / OpenStreetMap dinhi sa BetterSiquijor, o ablihi ang live nga OpenStreetMap ug Google Maps aron masusi ang oras, cash sa ATM, ug Wi-Fi.'
             )}
           </p>
           <div className="grid gap-4 md:grid-cols-2">
@@ -349,7 +372,16 @@ export default function Essentials() {
                       {copy(item.descEn, item.descCeb)}
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-3 text-xs font-semibold pt-2 border-t border-gray-100">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold pt-2 border-t border-gray-100">
+                    <Link
+                      to={item.localTo}
+                      className="inline-flex items-center gap-1 rounded-md bg-primary-50 border border-primary-200 px-2.5 py-1 text-primary-800 hover:bg-primary-100"
+                    >
+                      {copy(
+                        `View ${item.localCount} on Siquijor map →`,
+                        `Tan-awa ang ${item.localCount} sa mapa →`
+                      )}
+                    </Link>
                     <a
                       href={item.osmUrl}
                       target="_blank"

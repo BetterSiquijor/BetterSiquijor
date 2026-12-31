@@ -1000,6 +1000,18 @@
       "sourceDate": "2026-12-31",
       "coverage": "SEA TRAVEL ADVISORY Nr. 01 as of 10:30 AM, 31 December 2026 (posted 11:13 AM PHT on Coast Guard Station Siquijor Facebook; shared via https://www.facebook.com/share/1MHeaPX753/), signed by CAPT JANSEN Y BENJAMIN PCG, Station Commander, CGS Siquijor (Brgy. Candanay Sur, Siquijor; cgssiquijor2026@gmail.com; +639704673521). Referencing Maayo Shipping Inc.'s cancellation letter as of 10:30 AM, 31 December 2026, temporarily cancels scheduled trips of M/V MARTIN 8 from Port of Liloan, Santander, Cebu bound to Port of Larena, Siquijor vice versa on 01 January 2027, 1:00 PM, in celebration of New Year's Day.",
       "localPage": "/services/tourism/ports-and-ferries"
+    },
+    {
+      "id": "bettergov-31-hotosm-poi",
+      "title": "BetterGov.ph Dataset 31 — Points of Interest of Philippines (HOTOSM / OpenStreetMap ODbL 1.0, Siquijor PH07061 Extract)",
+      "url": "https://data.bettergov.ph/datasets/31",
+      "hdxUrl": "https://data.humdata.org/dataset/hotosm_phl_points_of_interest",
+      "publisher": "OpenStreetMap contributors via Humanitarian OpenStreetMap Team (HOT) / HDX & BetterGov.ph",
+      "sourceType": "community-mapped-geodata",
+      "reviewed": "2026-12-31",
+      "sourceDate": "2026-12-01",
+      "coverage": "Siquijor Province (PH07061) extract of 1,056 OpenStreetMap points of interest (823 named, 233 unnamed; 604 points, 419 polygons, 32 lines, 1 multipolygon; 630 amenity, 188 tourism, 148 shop, and 97 man_made tags with 7 dual-tagged features across 117 tag subtypes and all 6 municipalities) filtered from the 423,346-feature nationwide hotosm_phl_points_of_interest_osm_geojson.zip archive (Geofabrik PHL 2026-12-01 snapshot, exported 2026-12-03T07:07:52Z via oex 0.4.36, SHA-256 8abe50c598e47c879c979110e03517c8e99da0d6d3af4da5ea7ee357e1e6403d) published on BetterGov.ph Dataset 31 and HDX under ODC-ODbL 1.0.",
+      "localPage": "/places"
     }
   ]
 }

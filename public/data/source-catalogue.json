@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-31",
-  "sourceCount": 216,
+  "sourceCount": 217,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1879,6 +1879,18 @@
         "/services/tourism/ports-and-ferries",
         "/services/tourism/ferries"
       ],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-31-hotosm-poi",
+      "name": "BetterGov.ph Dataset 31 — Points of Interest of Philippines (HOTOSM / OpenStreetMap ODbL 1.0, Siquijor PH07061 Extract)",
+      "publisher": "OpenStreetMap contributors via Humanitarian OpenStreetMap Team (HOT) / HDX & BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/31",
+      "sourceDate": "2026-12-01",
+      "reviewed": "2026-12-31",
+      "coverage": "Siquijor Province (PH07061) extract of 1,056 OpenStreetMap points of interest (823 named, 233 unnamed; 604 points, 419 polygons, 32 lines, 1 multipolygon; 630 amenity, 188 tourism, 148 shop, and 97 man_made tags with 7 dual-tagged features across 117 tag subtypes and all 6 municipalities) filtered from the 423,346-feature nationwide hotosm_phl_points_of_interest_osm_geojson.zip archive (Geofabrik PHL 2026-12-01 snapshot, exported 2026-12-03T07:07:52Z via oex 0.4.36, SHA-256 8abe50c598e47c879c979110e03517c8e99da0d6d3af4da5ea7ee357e1e6403d) published on BetterGov.ph Dataset 31 and HDX under ODC-ODbL 1.0.",
+      "sourceType": "community-mapped-geodata",
+      "localPages": ["/places"],
       "localDocument": null
     },
     {

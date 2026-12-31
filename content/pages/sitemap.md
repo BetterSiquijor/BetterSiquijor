@@ -6,6 +6,7 @@
 - [Updates and public advisories](/updates)
 - [Emergency hotlines](/hotlines)
 - [Island map](/map)
+- [Points of interest map](/places)
 - [Project NOAH hazard maps](/hazards)
 - [Barangay lookup hub](/barangays)
 - [Ports and airport map](/gateways)

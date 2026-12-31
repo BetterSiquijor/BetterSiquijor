@@ -9,6 +9,7 @@ export const paths = {
   hotlines: '/hotlines',
   barangays: '/barangays',
   waterways: '/waterways',
+  places: '/places',
   hazards: '/hazards',
   gateways: '/gateways',
   map: '/map',

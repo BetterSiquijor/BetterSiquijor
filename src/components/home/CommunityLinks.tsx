@@ -28,6 +28,7 @@ export default function CommunityLinks() {
         tool('brownouts'),
         tool('public-markets'),
         tool('events'),
+        [label('Points of Interest'), '/places'],
         [label('Island Essentials'), '/essentials'],
         [label('Service Checklists'), '/checklists'],
       ],

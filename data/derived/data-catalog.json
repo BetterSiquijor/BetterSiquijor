@@ -2,9 +2,9 @@
   "metadata": {
     "title": "BetterSiquijor Open Data & Local Records Catalog",
     "latestReviewedAt": "2026-12-31",
-    "datasetCount": 18,
-    "downloadFileCount": 50,
-    "sourceCount": 216,
+    "datasetCount": 19,
+    "downloadFileCount": 52,
+    "sourceCount": 217,
     "inlineCounts": {
       "barangays": 134,
       "officials": 71,
@@ -1130,6 +1130,91 @@
       ]
     },
     {
+      "id": "points-of-interest-osm",
+      "category": "maps-geo",
+      "titleEn": "Points of Interest — Amenities, Shops, Tourism & Landmarks (OpenStreetMap)",
+      "titleCeb": "Mga Lugar ug Points of Interest — Pasilidad, Tindahan, Turismo ug Landmark (OpenStreetMap)",
+      "summaryEn": "Siquijor Province extract (PH07061) of public-facing amenities, shops, tourist attractions, stays, and man-made landmarks from BetterGov.ph Dataset 31 / HOTOSM OpenStreetMap exports (amenity, shop, tourism, man_made tags).",
+      "summaryCeb": "Datos sa OpenStreetMap para sa Siquijor (PH07061) sa mga publikong pasilidad, tindahan, suroyanan, tulganan, ug landmark gikan sa BetterGov.ph Dataset 31 / HOTOSM.",
+      "metricsEn": "1,056 OSM features · 823 named · 117 tag subtypes",
+      "metricsCeb": "1,056 ka feature sa OSM · 823 may ngalan · 117 ka klase sa tag",
+      "recordCount": 1056,
+      "periodEn": "BetterGov.ph Dataset 31 · OSM snapshot 2026-12-01",
+      "periodCeb": "BetterGov.ph Dataset 31 · OSM snapshot 2026-12-01",
+      "reviewedAt": "2026-12-31",
+      "publisher": "OpenStreetMap contributors via HOTOSM / HDX & BetterGov.ph",
+      "license": "ODC-ODbL 1.0",
+      "viewer": {
+        "path": "/places",
+        "labelEn": "Open Points of Interest Map",
+        "labelCeb": "Ablihi ang Mapa sa Mga Lugar"
+      },
+      "relatedLinks": [
+        {
+          "path": "/map",
+          "labelEn": "Unified Island Map",
+          "labelCeb": "Hiniusa nga mapa sa isla"
+        },
+        {
+          "path": "/essentials",
+          "labelEn": "Island Essentials",
+          "labelCeb": "Mga batakang panginahanglan"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/points-of-interest-osm.geojson",
+          "format": "GeoJSON",
+          "labelEn": "Points of Interest GeoJSON",
+          "labelCeb": "Mga lugar (GeoJSON)",
+          "sizeBytes": 789423,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/points-of-interest-osm.csv",
+          "format": "CSV",
+          "labelEn": "Points of Interest CSV",
+          "labelCeb": "Mga lugar (CSV)",
+          "sizeBytes": 210019,
+          "kind": "primary"
+        }
+      ],
+      "keywords": [
+        "poi",
+        "points of interest",
+        "places",
+        "mga lugar",
+        "amenity",
+        "shop",
+        "tindahan",
+        "tourism",
+        "turismo",
+        "man_made",
+        "landmarks",
+        "atm",
+        "bank",
+        "pharmacy",
+        "botika",
+        "restaurant",
+        "cafe",
+        "hotel",
+        "resort",
+        "fuel",
+        "bakery",
+        "viewpoint",
+        "lighthouse",
+        "bridge",
+        "pier",
+        "bettergov",
+        "dataset 31",
+        "osm",
+        "openstreetmap",
+        "hotosm",
+        "geojson",
+        "gis"
+      ]
+    },
+    {
       "id": "community-directories",
       "category": "community-guides",
       "titleEn": "Community Directories (Ordinances, Infrastructure, Fares, Markets & More)",
@@ -1299,7 +1384,7 @@
           "format": "JSON",
           "labelEn": "Service sources JSON",
           "labelCeb": "Tinubdan sa serbisyo (JSON)",
-          "sizeBytes": 52232,
+          "sizeBytes": 53446,
           "kind": "source"
         },
         {
@@ -1345,9 +1430,9 @@
       "titleCeb": "Kinatibuk-ang Talaan sa Tinubdan ug Manifest sa Datos",
       "summaryEn": "Complete deduplicated register of every primary government publication, official agency URL, edition date, review date, and archived source document cited across BetterSiquijor, plus this machine-readable dataset catalog.",
       "summaryCeb": "Kompletong listahan sa matag opisyal nga publikasyon sa gobyerno, URL, petsa sa edisyon, ug petsa sa pagsusi nga gikutlo sa BetterSiquijor, lakip kining manifest sa tanang dataset.",
-      "metricsEn": "216 verified primary-source citations",
-      "metricsCeb": "216 ka gisusi nga tinubdan",
-      "recordCount": 216,
+      "metricsEn": "217 verified primary-source citations",
+      "metricsCeb": "217 ka gisusi nga tinubdan",
+      "recordCount": 217,
       "periodEn": "Catalogue reviewed 2026-12-31",
       "periodCeb": "Gisusi niadtong 2026-12-31",
       "reviewedAt": "2026-12-31",
@@ -1376,7 +1461,7 @@
           "format": "CSV",
           "labelEn": "Source catalogue CSV",
           "labelCeb": "Talaan sa tinubdan (CSV)",
-          "sizeBytes": 47892,
+          "sizeBytes": 48188,
           "kind": "primary"
         },
         {
@@ -1384,7 +1469,7 @@
           "format": "JSON",
           "labelEn": "Source catalogue JSON",
           "labelCeb": "Talaan sa tinubdan (JSON)",
-          "sizeBytes": 126501,
+          "sizeBytes": 127664,
           "kind": "primary"
         },
         {

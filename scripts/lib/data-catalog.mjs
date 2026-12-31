@@ -95,6 +95,7 @@ export async function writeDataCatalog() {
   const colleges = readJSON('data/records/colleges.json');
   const educationOsm = readJSON('data/derived/education-osm.json');
   const waterwaysOsm = readJSON('data/derived/waterways-osm.json');
+  const poiOsm = readJSON('data/derived/points-of-interest-osm.json');
   const guideExports = readJSON('data/guide-exports.json');
   const sourceCatalogue = readJSON('public/data/source-catalogue.json');
 
@@ -1197,6 +1198,91 @@ export async function writeDataCatalog() {
         'tubod',
         'drainage',
         'osm',
+        'geojson',
+        'gis',
+      ],
+    },
+    {
+      id: 'points-of-interest-osm',
+      category: 'maps-geo',
+      titleEn:
+        'Points of Interest — Amenities, Shops, Tourism & Landmarks (OpenStreetMap)',
+      titleCeb:
+        'Mga Lugar ug Points of Interest — Pasilidad, Tindahan, Turismo ug Landmark (OpenStreetMap)',
+      summaryEn:
+        'Siquijor Province extract (PH07061) of public-facing amenities, shops, tourist attractions, stays, and man-made landmarks from BetterGov.ph Dataset 31 / HOTOSM OpenStreetMap exports (amenity, shop, tourism, man_made tags).',
+      summaryCeb:
+        'Datos sa OpenStreetMap para sa Siquijor (PH07061) sa mga publikong pasilidad, tindahan, suroyanan, tulganan, ug landmark gikan sa BetterGov.ph Dataset 31 / HOTOSM.',
+      metricsEn: `${fmt(poiOsm.metadata.featureCount)} OSM features · ${fmt(poiOsm.metadata.namedFeatureCount)} named · ${poiOsm.metadata.distinctSubtypes} tag subtypes`,
+      metricsCeb: `${fmt(poiOsm.metadata.featureCount)} ka feature sa OSM · ${fmt(poiOsm.metadata.namedFeatureCount)} may ngalan · ${poiOsm.metadata.distinctSubtypes} ka klase sa tag`,
+      recordCount: poiOsm.metadata.featureCount,
+      periodEn: `BetterGov.ph Dataset 31 · OSM snapshot ${poiOsm.metadata.snapshotDate}`,
+      periodCeb: `BetterGov.ph Dataset 31 · OSM snapshot ${poiOsm.metadata.snapshotDate}`,
+      reviewedAt: '2026-12-31',
+      publisher: 'OpenStreetMap contributors via HOTOSM / HDX & BetterGov.ph',
+      license: 'ODC-ODbL 1.0',
+      viewer: {
+        path: '/places',
+        labelEn: 'Open Points of Interest Map',
+        labelCeb: 'Ablihi ang Mapa sa Mga Lugar',
+      },
+      relatedLinks: [
+        {
+          path: '/map',
+          labelEn: 'Unified Island Map',
+          labelCeb: 'Hiniusa nga mapa sa isla',
+        },
+        {
+          path: '/essentials',
+          labelEn: 'Island Essentials',
+          labelCeb: 'Mga batakang panginahanglan',
+        },
+      ],
+      downloads: [
+        download(
+          '/data/points-of-interest-osm.geojson',
+          'GeoJSON',
+          'Points of Interest GeoJSON',
+          'Mga lugar (GeoJSON)'
+        ),
+        download(
+          '/data/points-of-interest-osm.csv',
+          'CSV',
+          'Points of Interest CSV',
+          'Mga lugar (CSV)'
+        ),
+      ],
+      keywords: [
+        'poi',
+        'points of interest',
+        'places',
+        'mga lugar',
+        'amenity',
+        'shop',
+        'tindahan',
+        'tourism',
+        'turismo',
+        'man_made',
+        'landmarks',
+        'atm',
+        'bank',
+        'pharmacy',
+        'botika',
+        'restaurant',
+        'cafe',
+        'hotel',
+        'resort',
+        'fuel',
+        'bakery',
+        'viewpoint',
+        'lighthouse',
+        'bridge',
+        'pier',
+        'bettergov',
+        'dataset 31',
+        'osm',
+        'openstreetmap',
+        'hotosm',
         'geojson',
         'gis',
       ],

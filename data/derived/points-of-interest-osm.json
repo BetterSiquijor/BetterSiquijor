@@ -1,0 +1,977 @@
+{
+  "metadata": {
+    "datasetId": "hotosm_phl_points_of_interest-osm",
+    "bettergovDatasetId": 31,
+    "bettergovDatasetUrl": "https://data.bettergov.ph/datasets/31",
+    "title": "Siquijor Points of Interest (OpenStreetMap / HOTOSM extract)",
+    "source": "OpenStreetMap contributors via HOTOSM / HDX oex (BetterGov.ph Dataset 31)",
+    "sourceUrl": "https://www.openstreetmap.org/",
+    "hdxUrl": "https://data.humdata.org/dataset/hotosm_phl_points_of_interest",
+    "snapshotDate": "2026-12-01",
+    "exportedAt": "2026-12-03T07:07:52Z",
+    "oexVersion": "0.4.36",
+    "license": "Open Database License (ODC-ODbL 1.0)",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "sourceArchive": "hotosm_phl_points_of_interest_osm_geojson.zip",
+    "sourceArchiveUrl": "https://production-raw-data-api.s3.amazonaws.com/ISO3/PHL/points_of_interest/hotosm_phl_points_of_interest_osm_geojson.zip",
+    "sourceArchiveSha256": "8abe50c598e47c879c979110e03517c8e99da0d6d3af4da5ea7ee357e1e6403d",
+    "nationwideFeatureCount": 423346,
+    "filter": "adm2_pcode == PH07061 (adm2_name == Siquijor)",
+    "featureCount": 1056,
+    "namedFeatureCount": 823,
+    "unnamedFeatureCount": 233,
+    "multiTaggedFeatureCount": 7,
+    "caveat": "OpenStreetMap data is crowd-sourced and reflects where volunteer mappers have been active; urban and tourist areas are usually better represented than remote barangays. Business hours, availability, and OCHA ADM3/ADM4 boundary assignments should be cross-checked locally.",
+    "file": "data/osm/siquijor_points_of_interest.geojson",
+    "sha256": "df47012f2f6e477b34df0bb653cb05a2314bcae6e97320d3088e267050c737fe",
+    "distinctSubtypes": 117,
+    "mappedBarangays": 55,
+    "publicGeojsonDownload": "/data/points-of-interest-osm.geojson",
+    "publicCsvDownload": "/data/points-of-interest-osm.csv"
+  },
+  "tagCounts": {
+    "amenity": 630,
+    "tourism": 188,
+    "shop": 148,
+    "man_made": 97
+  },
+  "primaryCategoryCounts": {
+    "amenity": 625,
+    "tourism": 186,
+    "shop": 148,
+    "man_made": 97
+  },
+  "geometryCounts": {
+    "Polygon": 419,
+    "Point": 604,
+    "LineString": 32,
+    "MultiPolygon": 1
+  },
+  "presetCounts": {
+    "atm-bank": {
+      "total": 19,
+      "named": 8
+    },
+    "pharmacy-health": {
+      "total": 76,
+      "named": 73
+    },
+    "food-drink": {
+      "total": 122,
+      "named": 104
+    },
+    "fuel-transit": {
+      "total": 39,
+      "named": 15
+    },
+    "stays": {
+      "total": 117,
+      "named": 107
+    },
+    "attractions": {
+      "total": 82,
+      "named": 63
+    },
+    "shops-markets": {
+      "total": 161,
+      "named": 116
+    },
+    "civic-worship": {
+      "total": 327,
+      "named": 314
+    },
+    "landmarks-structures": {
+      "total": 97,
+      "named": 23
+    }
+  },
+  "municipalityCounts": [
+    {
+      "municipality": "Enrique Villanueva",
+      "total": 132,
+      "named": 114,
+      "unnamed": 18,
+      "amenity": 107,
+      "tourism": 8,
+      "shop": 2,
+      "man_made": 15,
+      "barangayCount": 6
+    },
+    {
+      "municipality": "Larena",
+      "total": 107,
+      "named": 75,
+      "unnamed": 32,
+      "amenity": 57,
+      "tourism": 17,
+      "shop": 14,
+      "man_made": 19,
+      "barangayCount": 7
+    },
+    {
+      "municipality": "Lazi",
+      "total": 210,
+      "named": 157,
+      "unnamed": 53,
+      "amenity": 116,
+      "tourism": 31,
+      "shop": 39,
+      "man_made": 24,
+      "barangayCount": 12
+    },
+    {
+      "municipality": "Maria",
+      "total": 94,
+      "named": 60,
+      "unnamed": 34,
+      "amenity": 61,
+      "tourism": 11,
+      "shop": 7,
+      "man_made": 15,
+      "barangayCount": 7
+    },
+    {
+      "municipality": "San Juan",
+      "total": 256,
+      "named": 204,
+      "unnamed": 52,
+      "amenity": 133,
+      "tourism": 78,
+      "shop": 39,
+      "man_made": 6,
+      "barangayCount": 7
+    },
+    {
+      "municipality": "Siquijor",
+      "total": 257,
+      "named": 213,
+      "unnamed": 44,
+      "amenity": 151,
+      "tourism": 41,
+      "shop": 47,
+      "man_made": 18,
+      "barangayCount": 16
+    }
+  ],
+  "subtypes": [
+    {
+      "key": "amenity:townhall",
+      "tagKey": "amenity",
+      "value": "townhall",
+      "count": 90,
+      "namedCount": 89
+    },
+    {
+      "key": "amenity:school",
+      "tagKey": "amenity",
+      "value": "school",
+      "count": 86,
+      "namedCount": 86
+    },
+    {
+      "key": "amenity:restaurant",
+      "tagKey": "amenity",
+      "value": "restaurant",
+      "count": 74,
+      "namedCount": 65
+    },
+    {
+      "key": "amenity:health_post",
+      "tagKey": "amenity",
+      "value": "health_post",
+      "count": 53,
+      "namedCount": 53
+    },
+    {
+      "key": "tourism:hotel",
+      "tagKey": "tourism",
+      "value": "hotel",
+      "count": 50,
+      "namedCount": 44
+    },
+    {
+      "key": "amenity:place_of_worship",
+      "tagKey": "amenity",
+      "value": "place_of_worship",
+      "count": 49,
+      "namedCount": 39
+    },
+    {
+      "key": "amenity:reception_desk",
+      "tagKey": "amenity",
+      "value": "reception_desk",
+      "count": 44,
+      "namedCount": 44
+    },
+    {
+      "key": "tourism:guest_house",
+      "tagKey": "tourism",
+      "value": "guest_house",
+      "count": 37,
+      "namedCount": 36
+    },
+    {
+      "key": "man_made:dyke",
+      "tagKey": "man_made",
+      "value": "dyke",
+      "count": 23,
+      "namedCount": 0
+    },
+    {
+      "key": "amenity:parking",
+      "tagKey": "amenity",
+      "value": "parking",
+      "count": 22,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:bakery",
+      "tagKey": "shop",
+      "value": "bakery",
+      "count": 19,
+      "namedCount": 17
+    },
+    {
+      "key": "tourism:attraction",
+      "tagKey": "tourism",
+      "value": "attraction",
+      "count": 19,
+      "namedCount": 18
+    },
+    {
+      "key": "shop:convenience",
+      "tagKey": "shop",
+      "value": "convenience",
+      "count": 18,
+      "namedCount": 9
+    },
+    {
+      "key": "amenity:fast_food",
+      "tagKey": "amenity",
+      "value": "fast_food",
+      "count": 17,
+      "namedCount": 13
+    },
+    {
+      "key": "tourism:yes",
+      "tagKey": "tourism",
+      "value": "yes",
+      "count": 17,
+      "namedCount": 16
+    },
+    {
+      "key": "man_made:bridge",
+      "tagKey": "man_made",
+      "value": "bridge",
+      "count": 16,
+      "namedCount": 14
+    },
+    {
+      "key": "shop:ticket",
+      "tagKey": "shop",
+      "value": "ticket",
+      "count": 16,
+      "namedCount": 11
+    },
+    {
+      "key": "tourism:hostel",
+      "tagKey": "tourism",
+      "value": "hostel",
+      "count": 16,
+      "namedCount": 15
+    },
+    {
+      "key": "tourism:viewpoint",
+      "tagKey": "tourism",
+      "value": "viewpoint",
+      "count": 16,
+      "namedCount": 9
+    },
+    {
+      "key": "amenity:bar",
+      "tagKey": "amenity",
+      "value": "bar",
+      "count": 15,
+      "namedCount": 14
+    },
+    {
+      "key": "amenity:kindergarten",
+      "tagKey": "amenity",
+      "value": "kindergarten",
+      "count": 14,
+      "namedCount": 14
+    },
+    {
+      "key": "amenity:pharmacy",
+      "tagKey": "amenity",
+      "value": "pharmacy",
+      "count": 14,
+      "namedCount": 12
+    },
+    {
+      "key": "man_made:flagpole",
+      "tagKey": "man_made",
+      "value": "flagpole",
+      "count": 14,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:marketplace",
+      "tagKey": "amenity",
+      "value": "marketplace",
+      "count": 13,
+      "namedCount": 13
+    },
+    {
+      "key": "man_made:pier",
+      "tagKey": "man_made",
+      "value": "pier",
+      "count": 12,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:childcare",
+      "tagKey": "amenity",
+      "value": "childcare",
+      "count": 11,
+      "namedCount": 11
+    },
+    {
+      "key": "amenity:dive_centre",
+      "tagKey": "amenity",
+      "value": "dive_centre",
+      "count": 11,
+      "namedCount": 10
+    },
+    {
+      "key": "shop:general",
+      "tagKey": "shop",
+      "value": "general",
+      "count": 11,
+      "namedCount": 11
+    },
+    {
+      "key": "amenity:atm",
+      "tagKey": "amenity",
+      "value": "atm",
+      "count": 10,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:motorcycle",
+      "tagKey": "shop",
+      "value": "motorcycle",
+      "count": 10,
+      "namedCount": 8
+    },
+    {
+      "key": "shop:pawnbroker",
+      "tagKey": "shop",
+      "value": "pawnbroker",
+      "count": 10,
+      "namedCount": 10
+    },
+    {
+      "key": "amenity:cafe",
+      "tagKey": "amenity",
+      "value": "cafe",
+      "count": 9,
+      "namedCount": 8
+    },
+    {
+      "key": "amenity:fuel",
+      "tagKey": "amenity",
+      "value": "fuel",
+      "count": 9,
+      "namedCount": 9
+    },
+    {
+      "key": "man_made:tower",
+      "tagKey": "man_made",
+      "value": "tower",
+      "count": 9,
+      "namedCount": 2
+    },
+    {
+      "key": "amenity:police",
+      "tagKey": "amenity",
+      "value": "police",
+      "count": 8,
+      "namedCount": 8
+    },
+    {
+      "key": "tourism:apartment",
+      "tagKey": "tourism",
+      "value": "apartment",
+      "count": 8,
+      "namedCount": 7
+    },
+    {
+      "key": "tourism:picnic_site",
+      "tagKey": "tourism",
+      "value": "picnic_site",
+      "count": 7,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:bank",
+      "tagKey": "amenity",
+      "value": "bank",
+      "count": 6,
+      "namedCount": 6
+    },
+    {
+      "key": "amenity:food_court",
+      "tagKey": "amenity",
+      "value": "food_court",
+      "count": 6,
+      "namedCount": 3
+    },
+    {
+      "key": "amenity:ferry_terminal",
+      "tagKey": "amenity",
+      "value": "ferry_terminal",
+      "count": 5,
+      "namedCount": 5
+    },
+    {
+      "key": "amenity:fire_station",
+      "tagKey": "amenity",
+      "value": "fire_station",
+      "count": 5,
+      "namedCount": 5
+    },
+    {
+      "key": "amenity:internet_cafe",
+      "tagKey": "amenity",
+      "value": "internet_cafe",
+      "count": 5,
+      "namedCount": 5
+    },
+    {
+      "key": "amenity:social_centre",
+      "tagKey": "amenity",
+      "value": "social_centre",
+      "count": 5,
+      "namedCount": 5
+    },
+    {
+      "key": "amenity:toilets",
+      "tagKey": "amenity",
+      "value": "toilets",
+      "count": 5,
+      "namedCount": 0
+    },
+    {
+      "key": "man_made:lighthouse",
+      "tagKey": "man_made",
+      "value": "lighthouse",
+      "count": 5,
+      "namedCount": 5
+    },
+    {
+      "key": "shop:gift",
+      "tagKey": "shop",
+      "value": "gift",
+      "count": 5,
+      "namedCount": 3
+    },
+    {
+      "key": "shop:hairdresser",
+      "tagKey": "shop",
+      "value": "hairdresser",
+      "count": 5,
+      "namedCount": 3
+    },
+    {
+      "key": "shop:laundry",
+      "tagKey": "shop",
+      "value": "laundry",
+      "count": 5,
+      "namedCount": 3
+    },
+    {
+      "key": "tourism:artwork",
+      "tagKey": "tourism",
+      "value": "artwork",
+      "count": 5,
+      "namedCount": 2
+    },
+    {
+      "key": "tourism:chalet",
+      "tagKey": "tourism",
+      "value": "chalet",
+      "count": 5,
+      "namedCount": 4
+    },
+    {
+      "key": "amenity:clinic",
+      "tagKey": "amenity",
+      "value": "clinic",
+      "count": 4,
+      "namedCount": 3
+    },
+    {
+      "key": "man_made:culvert",
+      "tagKey": "man_made",
+      "value": "culvert",
+      "count": 4,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:agrarian",
+      "tagKey": "shop",
+      "value": "agrarian",
+      "count": 4,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:clothes",
+      "tagKey": "shop",
+      "value": "clothes",
+      "count": 4,
+      "namedCount": 2
+    },
+    {
+      "key": "shop:kiosk",
+      "tagKey": "shop",
+      "value": "kiosk",
+      "count": 4,
+      "namedCount": 1
+    },
+    {
+      "key": "tourism:information",
+      "tagKey": "tourism",
+      "value": "information",
+      "count": 4,
+      "namedCount": 4
+    },
+    {
+      "key": "amenity:college",
+      "tagKey": "amenity",
+      "value": "college",
+      "count": 3,
+      "namedCount": 3
+    },
+    {
+      "key": "amenity:community_centre",
+      "tagKey": "amenity",
+      "value": "community_centre",
+      "count": 3,
+      "namedCount": 2
+    },
+    {
+      "key": "amenity:hospital",
+      "tagKey": "amenity",
+      "value": "hospital",
+      "count": 3,
+      "namedCount": 3
+    },
+    {
+      "key": "amenity:shelter",
+      "tagKey": "amenity",
+      "value": "shelter",
+      "count": 3,
+      "namedCount": 0
+    },
+    {
+      "key": "amenity:social_facility",
+      "tagKey": "amenity",
+      "value": "social_facility",
+      "count": 3,
+      "namedCount": 2
+    },
+    {
+      "key": "man_made:mast",
+      "tagKey": "man_made",
+      "value": "mast",
+      "count": 3,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:butcher",
+      "tagKey": "shop",
+      "value": "butcher",
+      "count": 3,
+      "namedCount": 3
+    },
+    {
+      "key": "shop:computer",
+      "tagKey": "shop",
+      "value": "computer",
+      "count": 3,
+      "namedCount": 2
+    },
+    {
+      "key": "shop:department_store",
+      "tagKey": "shop",
+      "value": "department_store",
+      "count": 3,
+      "namedCount": 3
+    },
+    {
+      "key": "shop:electronics",
+      "tagKey": "shop",
+      "value": "electronics",
+      "count": 3,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:supermarket",
+      "tagKey": "shop",
+      "value": "supermarket",
+      "count": 3,
+      "namedCount": 2
+    },
+    {
+      "key": "amenity:bench",
+      "tagKey": "amenity",
+      "value": "bench",
+      "count": 2,
+      "namedCount": 0
+    },
+    {
+      "key": "amenity:bureau_de_change",
+      "tagKey": "amenity",
+      "value": "bureau_de_change",
+      "count": 2,
+      "namedCount": 0
+    },
+    {
+      "key": "amenity:stage",
+      "tagKey": "amenity",
+      "value": "stage",
+      "count": 2,
+      "namedCount": 0
+    },
+    {
+      "key": "amenity:training",
+      "tagKey": "amenity",
+      "value": "training",
+      "count": 2,
+      "namedCount": 2
+    },
+    {
+      "key": "amenity:waste_transfer_station",
+      "tagKey": "amenity",
+      "value": "waste_transfer_station",
+      "count": 2,
+      "namedCount": 0
+    },
+    {
+      "key": "man_made:advertising",
+      "tagKey": "man_made",
+      "value": "advertising",
+      "count": 2,
+      "namedCount": 0
+    },
+    {
+      "key": "man_made:embankment",
+      "tagKey": "man_made",
+      "value": "embankment",
+      "count": 2,
+      "namedCount": 0
+    },
+    {
+      "key": "man_made:quay",
+      "tagKey": "man_made",
+      "value": "quay",
+      "count": 2,
+      "namedCount": 0
+    },
+    {
+      "key": "man_made:tunnel",
+      "tagKey": "man_made",
+      "value": "tunnel",
+      "count": 2,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:beauty",
+      "tagKey": "shop",
+      "value": "beauty",
+      "count": 2,
+      "namedCount": 2
+    },
+    {
+      "key": "shop:bicycle",
+      "tagKey": "shop",
+      "value": "bicycle",
+      "count": 2,
+      "namedCount": 0
+    },
+    {
+      "key": "tourism:museum",
+      "tagKey": "tourism",
+      "value": "museum",
+      "count": 2,
+      "namedCount": 2
+    },
+    {
+      "key": "amenity:arts_centre",
+      "tagKey": "amenity",
+      "value": "arts_centre",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:bicycle_rental",
+      "tagKey": "amenity",
+      "value": "bicycle_rental",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "amenity:dentist",
+      "tagKey": "amenity",
+      "value": "dentist",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:doctors",
+      "tagKey": "amenity",
+      "value": "doctors",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:drinking_water",
+      "tagKey": "amenity",
+      "value": "drinking_water",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "amenity:events_venue",
+      "tagKey": "amenity",
+      "value": "events_venue",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:fountain",
+      "tagKey": "amenity",
+      "value": "fountain",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "amenity:ice_cream",
+      "tagKey": "amenity",
+      "value": "ice_cream",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:library",
+      "tagKey": "amenity",
+      "value": "library",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:monastery",
+      "tagKey": "amenity",
+      "value": "monastery",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:motorcycle_parking",
+      "tagKey": "amenity",
+      "value": "motorcycle_parking",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "amenity:payment_centre",
+      "tagKey": "amenity",
+      "value": "payment_centre",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:post_office",
+      "tagKey": "amenity",
+      "value": "post_office",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:prison",
+      "tagKey": "amenity",
+      "value": "prison",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:waste_basket",
+      "tagKey": "amenity",
+      "value": "waste_basket",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "man_made:laundry washing platform",
+      "tagKey": "man_made",
+      "value": "laundry washing platform",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "man_made:storage_tank",
+      "tagKey": "man_made",
+      "value": "storage_tank",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "man_made:water_well",
+      "tagKey": "man_made",
+      "value": "water_well",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:cosmetics",
+      "tagKey": "shop",
+      "value": "cosmetics",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:dairy",
+      "tagKey": "shop",
+      "value": "dairy",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:doityourself",
+      "tagKey": "shop",
+      "value": "doityourself",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:farm",
+      "tagKey": "shop",
+      "value": "farm",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:fuel",
+      "tagKey": "shop",
+      "value": "fuel",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:funeral_directors",
+      "tagKey": "shop",
+      "value": "funeral_directors",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:greengrocer",
+      "tagKey": "shop",
+      "value": "greengrocer",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:houseware",
+      "tagKey": "shop",
+      "value": "houseware",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:massage",
+      "tagKey": "shop",
+      "value": "massage",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:mobile_phone",
+      "tagKey": "shop",
+      "value": "mobile_phone",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:photo",
+      "tagKey": "shop",
+      "value": "photo",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:scuba_diving",
+      "tagKey": "shop",
+      "value": "scuba_diving",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:seafood",
+      "tagKey": "shop",
+      "value": "seafood",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:tailor",
+      "tagKey": "shop",
+      "value": "tailor",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:trade",
+      "tagKey": "shop",
+      "value": "trade",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:travel_agency",
+      "tagKey": "shop",
+      "value": "travel_agency",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "shop:variety_store",
+      "tagKey": "shop",
+      "value": "variety_store",
+      "count": 1,
+      "namedCount": 0
+    },
+    {
+      "key": "shop:water",
+      "tagKey": "shop",
+      "value": "water",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "tourism:camp_site",
+      "tagKey": "tourism",
+      "value": "camp_site",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "tourism:zoo",
+      "tagKey": "tourism",
+      "value": "zoo",
+      "count": 1,
+      "namedCount": 1
+    }
+  ]
+}

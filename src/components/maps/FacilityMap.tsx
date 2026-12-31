@@ -100,6 +100,7 @@ export default function FacilityMap({
     if (!showMap || !mapContainerRef.current) return;
 
     const map = L.map(mapContainerRef.current, {
+      preferCanvas: true,
       scrollWheelZoom: false,
       zoomControl: true,
       minZoom: 10,

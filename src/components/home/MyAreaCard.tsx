@@ -293,6 +293,13 @@ export default function MyAreaCard() {
               {copy('Town NOAH hazard map', 'Mapa sa peligro (NOAH)')} →
             </Link>
             <Link
+              to={`/places?municipality=${encodeURIComponent(homeArea.municipality)}`}
+              className="inline-flex items-center gap-1.5 text-primary-700 hover:underline"
+            >
+              <MapPin className="w-4 h-4" aria-hidden="true" />
+              {copy('Places & POIs in town', 'Mga lugar sa lungsod')} →
+            </Link>
+            <Link
               to={`/services/education/find-school?municipality=${encodeURIComponent(homeArea.municipality)}`}
               className="inline-flex items-center gap-1.5 text-primary-700 hover:underline"
             >

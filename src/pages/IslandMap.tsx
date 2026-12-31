@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Layers, MapPin, Mountain, Route, ShieldAlert } from 'lucide-react';
 import facilitiesData from '../../data/records/facilities.json';
@@ -6,8 +6,15 @@ import facilityOsm from '../../data/records/facility-osm.json';
 import schoolData from '../../data/derived/schools.json';
 import educationOsm from '../../data/derived/education-osm.json';
 import waterwaysOsm from '../../data/derived/waterways-osm.json';
+import poiSummary from '../../data/derived/points-of-interest-osm.json';
 import { UPDATE_LOCATIONS } from '../lib/updateMaps';
 import { googleDirectionsUrl } from '../lib/geo';
+import {
+  formatPoiSubtype,
+  loadSiquijorPois,
+  POI_TAG_META,
+  type PoiTagKey,
+} from '../lib/poiOsm';
 import { useLanguage } from '../hooks/useLanguage';
 import { useHomeArea } from '../hooks/useHomeArea';
 import SEO from '../components/SEO';
@@ -33,7 +40,13 @@ type NoahOverlayPreset =
   | 'storm_surge_ssa4';
 
 type LayerId =
-  'advisories' | 'health' | 'safety' | 'gateways' | 'schools' | 'waterways';
+  | 'advisories'
+  | 'health'
+  | 'safety'
+  | 'gateways'
+  | 'schools'
+  | 'waterways'
+  | 'poi';
 
 type OsmCoord = {
   lat: number;
@@ -101,6 +114,13 @@ const LAYER_META: {
     ceb: 'Mga suba ug busay',
     color: '#0284c7',
     to: '/waterways',
+  },
+  {
+    id: 'poi',
+    en: 'Points of Interest (OSM)',
+    ceb: 'Mga Lugar ug POI (OSM)',
+    color: '#9333ea',
+    to: '/places',
   },
 ];
 
@@ -227,13 +247,13 @@ function buildAllLayerPins(): Record<LayerId, FacilityMapPin[]> {
     googleMapsUrl: w.googleMapsUrl,
   }));
 
-  return { advisories, health, safety, gateways, schools, waterways };
+  return { advisories, health, safety, gateways, schools, waterways, poi: [] };
 }
 
 const ALL_LAYERS = buildAllLayerPins();
 
 export default function IslandMap() {
-  const { copy } = useLanguage();
+  const { copy, bisaya } = useLanguage();
   const { homeArea } = useHomeArea();
   const [params, setParams] = useSearchParams();
   const municipality = params.get('municipality') || '';
@@ -244,8 +264,52 @@ export default function IslandMap() {
     gateways: true,
     schools: false,
     waterways: false,
+    poi: false,
   });
+  const [poiPins, setPoiPins] = useState<FacilityMapPin[] | null>(null);
+  const [poiLoading, setPoiLoading] = useState(false);
   const [noahPreset, setNoahPreset] = useState<NoahOverlayPreset>('off');
+
+  useEffect(() => {
+    if (!activeLayers.poi || poiPins !== null) return;
+    let cancelled = false;
+    setPoiLoading(true);
+    loadSiquijorPois()
+      .then(parsed => {
+        if (cancelled) return;
+        const pins: FacilityMapPin[] = parsed
+          .filter(p => Boolean(p.name))
+          .map(p => {
+            const [tagKey, value] = p.primarySubtypeKey.split(':') as [
+              PoiTagKey,
+              string,
+            ];
+            return {
+              id: `poi-${p.id}`,
+              targetId: p.id,
+              name: p.name!,
+              municipality: p.municipality || 'Siquijor',
+              badgeLabel: `${formatPoiSubtype(tagKey, value, bisaya)} · ${POI_TAG_META[p.primaryCategory].shortEn}`,
+              subtitle: `${p.barangay ? `Barangay ${p.barangay}, ` : ''}${p.municipality || 'Siquijor'}${p.openingHours ? ` · ${p.openingHours}` : ''}`,
+              color: '#9333ea',
+              lat: p.lat,
+              lon: p.lon,
+              osmId: p.osmId,
+              osmName: p.name!,
+              osmUrl: p.osmUrl,
+              googleMapsUrl: p.googleMapsUrl,
+            };
+          });
+        setPoiPins(pins);
+        setPoiLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) setPoiLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLayers.poi, poiPins, bisaya]);
 
   const noahOverlayConfig = useMemo<NoahCanvasRenderConfig | null>(() => {
     if (noahPreset === 'off') return null;
@@ -275,22 +339,24 @@ export default function IslandMap() {
     const out: FacilityMapPin[] = [];
     for (const meta of LAYER_META) {
       if (!activeLayers[meta.id]) continue;
-      for (const pin of ALL_LAYERS[meta.id]) {
+      const sourcePins =
+        meta.id === 'poi' ? poiPins || [] : ALL_LAYERS[meta.id];
+      for (const pin of sourcePins) {
         if (!municipality || pin.municipality === municipality) {
           out.push(pin);
         }
       }
     }
     return out;
-  }, [activeLayers, municipality]);
+  }, [activeLayers, municipality, poiPins]);
 
   return (
     <>
       <SEO
         title={copy('Siquijor island map', 'Hiniusa nga mapa sa Siquijor')}
         description={copy(
-          'Explore hospitals, Rural Health Units, police and fire stations, seaports, Siquijor Airport (IQR), schools, and waterways together on one interactive OpenStreetMap.',
-          'Tan-awa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan (IQR), eskwelahan, ug mga suba sa Siquijor.'
+          'Explore hospitals, Rural Health Units, police and fire stations, seaports, Siquijor Airport (IQR), schools, waterways, and Points of Interest together on one interactive OpenStreetMap.',
+          'Tan-awa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan (IQR), eskwelahan, mga suba, ug mga lugar sa Siquijor.'
         )}
       />
       <main>
@@ -302,7 +368,7 @@ export default function IslandMap() {
           <p className="text-gray-700 mb-6 max-w-3xl">
             {copy(
               'Choose a town and the places you want to see. “Find nearest to me” measures straight-line distance from your location.',
-              'Ihiusa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan, eskwelahan, ug mga suba/busay. Gamita ang “Pangitaa ang pinakaduol” aron makita ang pinakaduol kanimo.'
+              'Ihiusa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan, eskwelahan, mga suba/busay, ug mga lugar. Gamita ang “Pangitaa ang pinakaduol” aron makita ang pinakaduol kanimo.'
             )}
           </p>
 
@@ -354,9 +420,16 @@ export default function IslandMap() {
               aria-label={copy('Toggle map layers', 'Pilia ang mga layer')}
             >
               {LAYER_META.map(layer => {
-                const count = ALL_LAYERS[layer.id].filter(
-                  p => !municipality || p.municipality === municipality
-                ).length;
+                const count =
+                  layer.id === 'poi'
+                    ? municipality
+                      ? (poiSummary.municipalityCounts.find(
+                          m => m.municipality === municipality
+                        )?.named ?? 0)
+                      : poiSummary.metadata.namedFeatureCount
+                    : ALL_LAYERS[layer.id].filter(
+                        p => !municipality || p.municipality === municipality
+                      ).length;
                 const on = activeLayers[layer.id];
                 return (
                   <button
@@ -376,7 +449,9 @@ export default function IslandMap() {
                       aria-hidden="true"
                     />
                     <span>{copy(layer.en, layer.ceb)}</span>
-                    <span className="opacity-80 tabular-nums">({count})</span>
+                    <span className="opacity-80 tabular-nums">
+                      ({layer.id === 'poi' && poiLoading ? '…' : count})
+                    </span>
                   </button>
                 );
               })}

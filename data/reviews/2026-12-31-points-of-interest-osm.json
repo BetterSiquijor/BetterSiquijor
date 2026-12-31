@@ -1,0 +1,52 @@
+{
+  "reviewedAt": "2026-12-31",
+  "scope": "BetterGov.ph Dataset 31 — Points of Interest of Philippines (HOTOSM / OpenStreetMap) filtered to Siquijor Province (PH07061)",
+  "sourceArchive": {
+    "fileName": "hotosm_phl_points_of_interest_osm_geojson.zip",
+    "bytes": 35507943,
+    "sha256": "8abe50c598e47c879c979110e03517c8e99da0d6d3af4da5ea7ee357e1e6403d",
+    "bettergovDatasetUrl": "https://data.bettergov.ph/datasets/31",
+    "hdxDatasetUrl": "https://data.humdata.org/dataset/hotosm_phl_points_of_interest",
+    "downloadUrl": "https://production-raw-data-api.s3.amazonaws.com/ISO3/PHL/points_of_interest/hotosm_phl_points_of_interest_osm_geojson.zip",
+    "snapshotDate": "2026-12-01",
+    "exportedAt": "2026-12-03T07:07:52Z",
+    "oexVersion": "0.4.36",
+    "nationwideFeatureCount": 423346,
+    "publisher": "OpenStreetMap contributors via Humanitarian OpenStreetMap Team (HOT) / HDX & BetterGov.ph",
+    "license": "Open Data Commons Open Database License (ODC-ODbL 1.0)"
+  },
+  "siquijorExtract": {
+    "canonicalPath": "data/osm/siquijor_points_of_interest.geojson",
+    "publicGeojsonDownload": "/data/points-of-interest-osm.geojson",
+    "publicCsvDownload": "/data/points-of-interest-osm.csv",
+    "sha256": "df47012f2f6e477b34df0bb653cb05a2314bcae6e97320d3088e267050c737fe",
+    "filter": "adm2_pcode == PH07061",
+    "featureCount": 1056,
+    "namedFeatureCount": 823,
+    "unnamedFeatureCount": 233,
+    "multiTaggedFeatureCount": 7,
+    "distinctSubtypes": 117,
+    "mappedBarangays": 55,
+    "tagCounts": {
+      "amenity": 630,
+      "tourism": 188,
+      "shop": 148,
+      "man_made": 97
+    },
+    "municipalityTotals": {
+      "Enrique Villanueva": 132,
+      "Larena": 107,
+      "Lazi": 210,
+      "Maria": 94,
+      "San Juan": 256,
+      "Siquijor": 257
+    }
+  },
+  "findings": [
+    "Confirmed directly against the full 423,346-feature nationwide GeoJSON archive that exactly 1,056 features carry adm2_pcode == PH07061 (Siquijor), with 0 additional Siquijor references or null-ADM2 features inside the Siquijor island bounding box (123.44–123.75 E, 9.08–9.32 N).",
+    "All 1,056 features fall cleanly within Siquijor island coordinates (lat 9.096557–9.300178, lon 123.451953–123.695313) across all six municipalities (604 points, 419 polygons, 32 lines, 1 multipolygon).",
+    "Seven features carry two dataset-31 OSM tags simultaneously (e.g., Lazi Church with amenity=place_of_worship and tourism=yes; Larena Triad with amenity=restaurant and tourism=viewpoint; Julie's with amenity=cafe and shop=bakery). Tag-family filters match all present tags while summary tables use a deterministic primary category so municipality counts reconcile exactly to 1,056.",
+    "Fifty-five OCHA ADM4 barangay labels appear in the extract; five OCHA spelling variants (Olang in Enrique Villanueva, Helen (Datag) in Larena, Catamboan (Pob.) in Lazi, Simacolong in Maria, and Cangbagsa in Siquijor) differ slightly from PSA 2024 census spellings and are preserved verbatim as OSM area labels.",
+    "Coverage reflects volunteer OpenStreetMap activity: Siquijor (257) and San Juan (256) have denser commercial/tourism coverage than Maria (94) and Larena (107). Opening hours (present on 55 features) and commercial listings are not officially verified and should be checked locally."
+  ]
+}

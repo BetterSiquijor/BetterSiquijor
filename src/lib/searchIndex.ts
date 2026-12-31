@@ -738,6 +738,43 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   santander: ['liloan', 'cebu', 'larena', 'maayo', 'martin 8', 'ferry'],
   pcg: ['coast guard', 'sea travel advisory', 'cgs siquijor', 'ferry', 'port'],
   kanselar: ['cancelled', 'cancellation', 'gikanselar', 'canceled'],
+  poi: [
+    'places',
+    'points of interest',
+    'amenity',
+    'shop',
+    'tourism',
+    'man_made',
+    'dataset 31',
+    'osm',
+  ],
+  places: ['points of interest', 'poi', 'osm', 'map', 'essentials'],
+  lugar: ['places', 'points of interest', 'poi', 'map'],
+  tindahan: ['shop', 'store', 'convenience', 'bakery', 'places', 'poi'],
+  'kan-anan': ['restaurant', 'cafe', 'fast food', 'food', 'places', 'poi'],
+  restaurant: ['food', 'cafe', 'fast food', 'places', 'poi'],
+  cafe: ['coffee', 'wifi', 'restaurant', 'places', 'poi', 'essentials'],
+  hotel: [
+    'resort',
+    'guest house',
+    'hostel',
+    'stays',
+    'tourism',
+    'places',
+    'poi',
+  ],
+  resort: ['hotel', 'guest house', 'stays', 'tourism', 'places', 'poi'],
+  tulganan: ['hotel', 'guest house', 'hostel', 'stays', 'places', 'poi'],
+  suroyanan: ['attraction', 'viewpoint', 'tourism', 'places', 'poi'],
+  viewpoint: ['attraction', 'tourism', 'places', 'poi'],
+  bakery: ['bakeshop', 'panaderya', 'shop', 'places', 'poi'],
+  panaderya: ['bakery', 'bakeshop', 'shop', 'places', 'poi'],
+  gasolina: ['fuel', 'gas station', 'places', 'poi', 'essentials'],
+  fuel: ['gasolina', 'gas station', 'places', 'poi', 'essentials'],
+  bangko: ['bank', 'atm', 'places', 'poi', 'essentials'],
+  parola: ['lighthouse', 'man_made', 'landmarks', 'places', 'poi'],
+  lighthouse: ['parola', 'man_made', 'landmarks', 'places', 'poi'],
+  dive: ['dive centre', 'scuba', 'attractions', 'places', 'poi'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -796,7 +833,7 @@ const hubEntries: SearchEntry[] = [
       'Tan-awa ug i-download ang tanang gisusi nga dataset sa Siquijor (CSV, JSON, GeoJSON, PMTiles, PDF): barangay, opisyal, opisina, panalapi, sweldo, arkibo sa PROSIELCO, barko, hotline, Project NOAH, eskwelahan, kolehiyo, mapa sa OSM, ug tinubdan.',
     type: 'tools',
     content:
-      'open data catalog datasets local records download csv json geojson pmtiles pdf datos rekord barangays census officials offices finances procurement coa salaries prosielco power history ferries hotlines hospitals police facilities project noah hazards schools colleges waterways osm updates service guides source catalogue',
+      'open data catalog datasets local records download csv json geojson pmtiles pdf datos rekord barangays census officials offices finances procurement coa salaries prosielco power history ferries hotlines hospitals police facilities project noah hazards schools colleges waterways points of interest poi places dataset 31 osm updates service guides source catalogue',
   },
   {
     id: 'hub:/data?dataset=salaries',
@@ -830,12 +867,25 @@ const hubEntries: SearchEntry[] = [
     title: 'Unified Siquijor Island Map',
     cebTitle: 'Hiniusa nga mapa sa Siquijor',
     description:
-      'Combine hospitals, RHUs, police, fire stations, ports, Siquijor Airport (IQR), schools, waterways, and Project NOAH hazard overlays on one map with Find Nearest GPS.',
+      'Combine hospitals, RHUs, police, fire stations, ports, Siquijor Airport (IQR), schools, waterways, Points of Interest (OSM), and Project NOAH hazard overlays on one map with Find Nearest GPS.',
     cebDescription:
-      'Hiniusa nga mapa sa mga ospital, RHU, pulis, bombero, pantalan, tugpahanan, eskwelahan, mga suba, ug Project NOAH hazard overlay sa Siquijor.',
+      'Hiniusa nga mapa sa mga ospital, RHU, pulis, bombero, pantalan, tugpahanan, eskwelahan, mga suba, mga lugar (OSM POI), ug Project NOAH hazard overlay sa Siquijor.',
     type: 'tools',
     content:
-      'unified island map nearest gps hospital rhu police fire port airport school waterfall river waterway noah hazard overlay',
+      'unified island map nearest gps hospital rhu police fire port airport school waterfall river waterway poi places points of interest noah hazard overlay',
+  },
+  {
+    id: 'hub:/places',
+    url: '/places',
+    title: 'Siquijor Points of Interest & Places Map (OpenStreetMap)',
+    cebTitle: 'Mga Lugar ug Points of Interest sa Siquijor (OpenStreetMap)',
+    description:
+      'Explore 1,056 OpenStreetMap-mapped amenities, shops, tourist attractions, stays, ATMs, pharmacies, restaurants, and landmarks across Siquijor from BetterGov.ph Dataset 31 (ODbL 1.0), with Find Nearest GPS and GeoJSON/CSV downloads.',
+    cebDescription:
+      'Susiha ang 1,056 ka pasilidad, tindahan, suroyanan, tulganan, ATM, botika, kan-anan, ug landmark sa Siquijor gikan sa BetterGov.ph Dataset 31 / OpenStreetMap, uban sa Find Nearest GPS ug ma-download nga GeoJSON/CSV.',
+    type: 'tools',
+    content:
+      'points of interest poi places mga lugar bettergov dataset 31 hotosm openstreetmap osm amenity shop tourism man_made atm bank bangko pharmacy botika restaurant cafe fast food kan-anan hotel resort guest house hostel tulganan attraction viewpoint suroyanan dive centre bakery panaderya convenience tindahan fuel gas station gasolina pawnshop laundry hardware townhall barangay health station place of worship church bridge tulay pier lighthouse parola tower enrique villanueva larena lazi maria san juan siquijor geojson csv',
   },
   {
     id: 'hub:/hazards',
