@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { Layers, MapPin, Mountain, Route, ShieldAlert } from 'lucide-react';
+import {
+  Layers,
+  MapPin,
+  Mountain,
+  Route,
+  ShieldAlert,
+  Wind,
+} from 'lucide-react';
 import facilitiesData from '../../data/records/facilities.json';
 import facilityOsm from '../../data/records/facility-osm.json';
 import schoolData from '../../data/derived/schools.json';
@@ -23,6 +30,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
 import FacilityMap, {
   type FacilityMapPin,
+  type TyphoonOverlayPreset,
 } from '../components/maps/FacilityMap';
 import {
   NOAH_PALETTES,
@@ -269,6 +277,8 @@ export default function IslandMap() {
   const [poiPins, setPoiPins] = useState<FacilityMapPin[] | null>(null);
   const [poiLoading, setPoiLoading] = useState(false);
   const [noahPreset, setNoahPreset] = useState<NoahOverlayPreset>('off');
+  const [typhoonPreset, setTyphoonPreset] =
+    useState<TyphoonOverlayPreset>('off');
 
   useEffect(() => {
     if (!activeLayers.poi || poiPins !== null) return;
@@ -568,6 +578,69 @@ export default function IslandMap() {
                 →
               </Link>
             </div>
+
+            {/* Historical Typhoon Tracks Overlay Selector */}
+            <div className="pt-3 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+                <label
+                  htmlFor="island-map-typhoons"
+                  className="text-xs font-semibold text-gray-900 inline-flex items-center gap-1.5"
+                >
+                  <Wind
+                    className="w-3.5 h-3.5 text-primary-600"
+                    aria-hidden="true"
+                  />
+                  {copy(
+                    'Historical Typhoon Tracks (1884–2026):',
+                    'Kasaysayan sa mga Agi sa Bagyo (1884–2026):'
+                  )}
+                </label>
+                <select
+                  id="island-map-typhoons"
+                  value={typhoonPreset}
+                  onChange={e =>
+                    setTyphoonPreset(e.target.value as TyphoonOverlayPreset)
+                  }
+                  className="w-full min-w-0 rounded-md border border-gray-300 bg-surface px-2.5 py-1.5 text-sm font-medium sm:w-auto"
+                >
+                  <option value="off">
+                    {copy(
+                      'Off (hide typhoon tracks)',
+                      'Patay (walay agi sa bagyo)'
+                    )}
+                  </option>
+                  <option value="direct">
+                    {copy(
+                      '10 Direct Siquijor Island Crossings (1886–2018)',
+                      '10 ka Direktang Pagtabok sa Siquijor (1886–2018)'
+                    )}
+                  </option>
+                  <option value="within_25km">
+                    {copy(
+                      'Within 25 km of Siquijor (29 storms)',
+                      'Sulod sa 25 km sa Siquijor (29 ka bagyo)'
+                    )}
+                  </option>
+                  <option value="within_50km">
+                    {copy(
+                      'Within 50 km of Siquijor (48 storms)',
+                      'Sulod sa 50 km sa Siquijor (48 ka bagyo)'
+                    )}
+                  </option>
+                </select>
+              </div>
+              <Link
+                to="/typhoons"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary-700 underline"
+              >
+                <Wind className="w-3.5 h-3.5" aria-hidden="true" />
+                {copy(
+                  'Open 142-Year Historical Typhoon Explorer',
+                  'Ablihi ang Kasaysayan sa Bagyo (1884–2026)'
+                )}{' '}
+                →
+              </Link>
+            </div>
           </div>
 
           {/* Active Dumanhog Bridge detour map callout */}
@@ -607,6 +680,7 @@ export default function IslandMap() {
             pins={visiblePins}
             totalFilteredCount={visiblePins.length}
             noahOverlayConfig={noahOverlayConfig}
+            typhoonOverlayPreset={typhoonPreset}
           />
 
           {/* Links to detailed directories */}
@@ -636,6 +710,13 @@ export default function IslandMap() {
                 {copy(
                   'Project NOAH Hazard Maps',
                   'Mapa sa Peligro (Project NOAH)'
+                )}{' '}
+                →
+              </Link>
+              <Link to="/typhoons" className="text-primary-700 underline">
+                {copy(
+                  'Historical Typhoon Tracks (1884–2026)',
+                  'Kasaysayan sa mga Agi sa Bagyo (1884–2026)'
                 )}{' '}
                 →
               </Link>

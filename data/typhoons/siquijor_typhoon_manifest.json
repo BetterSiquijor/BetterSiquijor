@@ -1,0 +1,63 @@
+{
+  "importedAt": "2026-12-31",
+  "title": "Historical Tropical Cyclone Tracks of Siquijor Island & the Visayas, Philippines (1884–2026)",
+  "source": "NOAA National Centers for Environmental Information (NCEI) — IBTrACS v04r01 (WP basin)",
+  "sourceUrl": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.WP.list.v04r01.csv",
+  "boundariesSource": "GADM v4.1 (Philippines Level-1 Administrative Provinces)",
+  "ibtracsLastModifiedUtc": "2026-12-24T10:03:23Z",
+  "upstreamGeneratedUtc": "2026-12-27T08:16:39Z",
+  "coverageYears": [
+    1884,
+    2026
+  ],
+  "earliestStormTimeUtc": "1884-08-17 16:00:00",
+  "latestStormTimeUtc": "2026-02-07 00:00:00",
+  "stormCount": 519,
+  "within100KmCount": 77,
+  "pointCount": 33236,
+  "upstreamArchives": {
+    "siquijor_visayas_typhoon_tracks_1884_2026.json": {
+      "bytes": 6476005,
+      "sha256": "75a531b6cdf38e663bd9a4b7cb3ea7977efc55cc8b459e3d1e704da4e972f2aa"
+    },
+    "siquijor_within_100km_tracks_1884_2026.json": {
+      "bytes": 995482,
+      "sha256": "e0408ff65b61a3dced9805c663710efa258b9e03b951f032d3c2442a01703b82"
+    },
+    "siquijor_visayas_typhoon_tracks_1884_2026.geojson": {
+      "bytes": 826997,
+      "sha256": "2c0fc4657d693b1578a6aeafc7c71948442e3577faf0bd63e93a3739f318aa78"
+    },
+    "siquijor_visayas_typhoon_summary_1884_2026.csv": {
+      "bytes": 123108,
+      "sha256": "4d2d1e1584effd193decdb12334933d846dffd760fed745c00d4e6e85f5232bc"
+    }
+  },
+  "canonicalFiles": {
+    "storms": {
+      "path": "data/typhoons/siquijor_visayas_typhoon_storms_1884_2026.json",
+      "bytes": 501804,
+      "sha256": "978ce644969c8f1d7ef5cbc9d4d7090491e358766db596903df74561542e0766"
+    },
+    "points": {
+      "path": "data/typhoons/siquijor_visayas_typhoon_points_1884_2026.json",
+      "bytes": 1776979,
+      "sha256": "db4bab9a3ab449ef8ce6001236f852993681e9296326a9c523229ceba477c17b"
+    },
+    "within100Km": {
+      "path": "data/typhoons/siquijor_within_100km_tracks_1884_2026.json",
+      "bytes": 995482,
+      "sha256": "e0408ff65b61a3dced9805c663710efa258b9e03b951f032d3c2442a01703b82"
+    },
+    "geojson": {
+      "path": "data/typhoons/siquijor_visayas_typhoon_tracks_1884_2026.geojson",
+      "bytes": 826997,
+      "sha256": "2c0fc4657d693b1578a6aeafc7c71948442e3577faf0bd63e93a3739f318aa78"
+    },
+    "csv": {
+      "path": "data/typhoons/siquijor_visayas_typhoon_summary_1884_2026.csv",
+      "bytes": 123108,
+      "sha256": "4d2d1e1584effd193decdb12334933d846dffd760fed745c00d4e6e85f5232bc"
+    }
+  }
+}

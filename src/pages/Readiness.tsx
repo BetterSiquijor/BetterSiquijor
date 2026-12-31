@@ -212,37 +212,74 @@ export default function Readiness() {
           </a>
         </div>
 
-        {/* Project NOAH Hazard Maps Callout */}
-        <div className="no-print rounded-lg border border-indigo-200 bg-indigo-50/70 p-5 mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="max-w-2xl">
-            <p className="font-bold text-base text-indigo-950 flex items-center gap-2">
-              <Waves
-                className="w-5 h-5 text-indigo-700 shrink-0"
-                aria-hidden="true"
-              />
-              {copy(
-                'Check Project NOAH storm surge & rain-induced landslide zones',
-                'Susiha ang storm surge ug landslide zones sa Project NOAH'
-              )}
-            </p>
-            <p className="text-sm text-indigo-950/90 mt-1">
-              {copy(
-                'Inspect Storm Surge Advisories (SSA 1–4) along coastal barangays and ports alongside upland landslide susceptibility, or click your house on the map for a point hazard report.',
-                'Tan-awa ang Storm Surge Advisories (SSA 1–4) sa kabaybayonan ug pantalan uban sa peligro sa landslide, o pindota ang imong dapit sa mapa.'
-              )}
-            </p>
+        {/* Project NOAH & Historical Typhoon Maps Callouts */}
+        <div className="no-print grid gap-4 lg:grid-cols-2 mb-8">
+          <div className="rounded-lg border border-indigo-200 bg-indigo-50/70 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <p className="font-bold text-base text-indigo-950 flex items-center gap-2">
+                <Waves
+                  className="w-5 h-5 text-indigo-700 shrink-0"
+                  aria-hidden="true"
+                />
+                {copy(
+                  'Check Project NOAH storm surge & rain-induced landslide zones',
+                  'Susiha ang storm surge ug landslide zones sa Project NOAH'
+                )}
+              </p>
+              <p className="text-sm text-indigo-950/90 mt-1">
+                {copy(
+                  'Inspect Storm Surge Advisories (SSA 1–4) along coastal barangays and ports alongside upland landslide susceptibility, or click your house on the map for a point hazard report.',
+                  'Tan-awa ang Storm Surge Advisories (SSA 1–4) sa kabaybayonan ug pantalan uban sa peligro sa landslide, o pindota ang imong dapit sa mapa.'
+                )}
+              </p>
+            </div>
+            <div>
+              <Link
+                to={`/hazards?municipality=${encodeURIComponent(selectedTown)}`}
+                className="inline-flex max-w-full items-center gap-2 rounded-md bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800"
+              >
+                <Mountain className="w-4 h-4 shrink-0" aria-hidden="true" />
+                {copy(
+                  `Open ${selectedTown} NOAH Hazard Map`,
+                  `Ablihi ang NOAH Map sa ${selectedTown}`
+                )}{' '}
+                →
+              </Link>
+            </div>
           </div>
-          <Link
-            to={`/hazards?municipality=${encodeURIComponent(selectedTown)}`}
-            className="inline-flex max-w-full items-center gap-2 rounded-md bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800"
-          >
-            <Mountain className="w-4 h-4 shrink-0" aria-hidden="true" />
-            {copy(
-              `Open ${selectedTown} NOAH Hazard Map`,
-              `Ablihi ang NOAH Map sa ${selectedTown}`
-            )}{' '}
-            →
-          </Link>
+
+          <div className="rounded-lg border border-primary-200 bg-primary-50/70 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <p className="font-bold text-base text-primary-900 flex items-center gap-2">
+                <CloudRain
+                  className="w-5 h-5 text-primary-700 shrink-0"
+                  aria-hidden="true"
+                />
+                {copy(
+                  'Explore 142 years of Siquijor historical typhoon tracks (1884–2026)',
+                  'Susiha ang 142 ka tuig nga kasaysayan sa bagyo sa Siquijor (1884–2026)'
+                )}
+              </p>
+              <p className="text-sm text-primary-900/90 mt-1">
+                {copy(
+                  'Review all 77 cyclones within 100 km of Siquijor, all 10 direct island crossings, peak Nov–Feb Amihan seasonality, and landmark paths like Pablo (2012) and Odette (2021).',
+                  'Tan-awa ang tanang 77 ka bagyo sulod sa 100 km sa Siquijor, 10 ka direktang pagtabok sa isla, pattern sa Amihan (Nob–Peb), ug agi nila Pablo (2012) ug Odette (2021).'
+                )}
+              </p>
+            </div>
+            <div>
+              <Link
+                to="/typhoons"
+                className="inline-flex max-w-full items-center gap-2 rounded-md bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-700"
+              >
+                {copy(
+                  'Open Historical Typhoon Explorer',
+                  'Ablihi ang Kasaysayan sa Bagyo'
+                )}{' '}
+                →
+              </Link>
+            </div>
+          </div>
         </div>
 
         {/* Official Live Advisories */}
@@ -379,6 +416,17 @@ export default function Readiness() {
             >
               <Mountain className="w-4 h-4" aria-hidden="true" />
               {copy('Project NOAH hazard map', 'Mapa sa peligro (NOAH)')} →
+            </Link>
+            <Link
+              to="/typhoons"
+              className="inline-flex items-center gap-1 text-primary-700 underline"
+            >
+              <CloudRain className="w-4 h-4" aria-hidden="true" />
+              {copy(
+                'Historical typhoon tracks (1884–2026)',
+                'Kasaysayan sa bagyo (1884–2026)'
+              )}{' '}
+              →
             </Link>
             <Link
               to="/waterways"

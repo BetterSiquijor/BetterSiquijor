@@ -27,6 +27,7 @@ data/derived/
 data/schools/
 data/hotlines/
 data/hazards/*.pmtiles
+data/typhoons/
 *.geojson
 
 # Preserve published table spacing and verbatim guide exports

@@ -89,7 +89,14 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   negosyo: ['business', 'dti', 'bir', 'permit'],
   bagyo: [
     'typhoon',
+    'typhoons',
     'storm',
+    'cyclone',
+    'tracks',
+    'ibtracs',
+    'odette',
+    'pablo',
+    'sendong',
     'pagasa',
     'readiness',
     'drrmo',
@@ -100,6 +107,14 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'landslide',
   ],
   typhoon: [
+    'typhoons',
+    'tracks',
+    'historical',
+    'ibtracs',
+    'cyclone',
+    'odette',
+    'pablo',
+    'sendong',
     'readiness',
     'pagasa',
     'drrmo',
@@ -110,6 +125,11 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'surge',
   ],
   storm: [
+    'typhoon',
+    'typhoons',
+    'tracks',
+    'cyclone',
+    'ibtracs',
     'readiness',
     'pagasa',
     'drrmo',
@@ -801,6 +821,41 @@ export const QUERY_ALIASES: Record<string, string[]> = {
   parola: ['lighthouse', 'man_made', 'landmarks', 'places', 'poi'],
   lighthouse: ['parola', 'man_made', 'landmarks', 'places', 'poi'],
   dive: ['dive centre', 'scuba', 'attractions', 'places', 'poi'],
+  odette: ['rai', 'typhoon', 'typhoons', 'bagyo', 'tracks', 'ibtracs', '2021'],
+  pablo: ['bopha', 'typhoon', 'typhoons', 'bagyo', 'tracks', 'ibtracs', '2012'],
+  sendong: [
+    'washi',
+    'typhoon',
+    'typhoons',
+    'bagyo',
+    'tracks',
+    'ibtracs',
+    '2011',
+  ],
+  basyang: [
+    'sanba',
+    'penha',
+    'typhoon',
+    'typhoons',
+    'bagyo',
+    'tracks',
+    'ibtracs',
+    '2018',
+    '2026',
+  ],
+  agaton: ['bolaven', 'typhoon', 'typhoons', 'bagyo', 'tracks', 'ibtracs'],
+  ibtracs: ['noaa', 'typhoon', 'typhoons', 'tracks', 'cyclone', 'historical'],
+  cyclone: ['typhoon', 'typhoons', 'bagyo', 'tracks', 'ibtracs', 'storm'],
+  typhoons: [
+    'typhoon',
+    'bagyo',
+    'tracks',
+    'ibtracs',
+    'historical',
+    'odette',
+    'pablo',
+    'sendong',
+  ],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -925,6 +980,20 @@ const hubEntries: SearchEntry[] = [
     type: 'tools',
     content:
       'project noah hazard maps peligro katalagman landslide dahili debris flow storm surge daluyong ssa1 ssa2 ssa3 ssa4 flood baha up resilience institute dost pagasa nigs pmtiles port of lazi basac national high school enrique villanueva larena lazi maria san juan siquijor',
+  },
+  {
+    id: 'hub:/typhoons',
+    url: '/typhoons',
+    title: 'Historical Typhoon Tracks — Siquijor & the Visayas (1884–2026)',
+    cebTitle:
+      'Kasaysayan sa mga Agi sa Bagyo — Siquijor ug Visayas (1884–2026)',
+    description:
+      'Interactive 142-year NOAA IBTrACS v04r01 tropical cyclone archive for Siquijor and the Visayas: 519 corridor storms, 77 within 100 km, 10 direct Siquijor crossings, 6-hourly playback, seasonality charts, cartographic posters, and GeoJSON/CSV downloads.',
+    cebDescription:
+      'Interactive nga 142-ka-tuig nga arkibo sa mga agi sa bagyo gikan sa NOAA IBTrACS v04r01 para sa Siquijor ug Visayas: 519 ka bagyo, 77 sulod sa 100 km, 10 direktang pagtabok sa Siquijor, playback, tsart, ug GeoJSON/CSV.',
+    type: 'tools',
+    content:
+      'historical typhoon tracks tropical cyclone bagyo storm ibtracs noaa ncei gadm pagasa 1884 2026 visayas bohol sea direct crossing odette rai pablo bopha sendong washi basyang sanba penha agaton bolaven zoraida podul ambo neoguri atring susan nitang ike titang kate undang therese patsy mary vicky krovanh verbena koto amihan seasonality geojson csv',
   },
   {
     id: 'hub:/checklists',

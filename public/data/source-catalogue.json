@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-31",
-  "sourceCount": 218,
+  "sourceCount": 220,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1906,6 +1906,30 @@
       "coverage": "Siquijor Province (PH07061) extract of 1,056 OpenStreetMap points of interest (823 named, 233 unnamed; 604 points, 419 polygons, 32 lines, 1 multipolygon; 630 amenity, 188 tourism, 148 shop, and 97 man_made tags with 7 dual-tagged features across 117 tag subtypes and all 6 municipalities) filtered from the 423,346-feature nationwide hotosm_phl_points_of_interest_osm_geojson.zip archive (Geofabrik PHL 2026-12-01 snapshot, exported 2026-12-03T07:07:52Z via oex 0.4.36, SHA-256 8abe50c598e47c879c979110e03517c8e99da0d6d3af4da5ea7ee357e1e6403d) published on BetterGov.ph Dataset 31 and HDX under ODC-ODbL 1.0.",
       "sourceType": "community-mapped-geodata",
       "localPages": ["/places"],
+      "localDocument": null
+    },
+    {
+      "id": "noaa-ibtracs-v04r01-wp",
+      "name": "NOAA NCEI — International Best Track Archive for Climate Stewardship (IBTrACS) v04r01 (Western North Pacific Basin, 1884–2026 Siquijor & Visayas Extract)",
+      "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+      "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.WP.list.v04r01.csv",
+      "sourceDate": "2026-12-24",
+      "reviewed": "2026-12-31",
+      "coverage": "142-year Western North Pacific tropical cyclone best-track archive (last modified 2026-12-24T10:03:23Z) filtered for Siquijor Island and the Visayas corridor (519 cyclones, 33,236 track fixes from 1884-08-17 to 2026-02-07 UTC; 77 within 100 km of Siquijor, 48 within 50 km, 29 within 25 km, and 10 direct island crossings; 37 verified PAGASA local names). Winds normalized to 1-minute sustained SSHWS (JTWC USA_WIND primary; 10-min WMO/JMA/HKO fallback x1.136; CMA 2-min x1.05). Pre-1945 records are unrated archival position logs; 2025–2026 US-PROVISIONAL operational tracks remain subject to post-season reanalysis.",
+      "sourceType": "international-scientific-archive",
+      "localPages": ["/typhoons"],
+      "localDocument": null
+    },
+    {
+      "id": "gadm-v41-phl-boundaries",
+      "name": "GADM v4.1 — Database of Global Administrative Areas (Philippines Level-1 Provincial Boundaries)",
+      "publisher": "GADM (Global Administrative Areas)",
+      "url": "https://gadm.org/download_country.html",
+      "sourceDate": "v4.1",
+      "reviewed": "2026-12-31",
+      "coverage": "Philippine provincial boundary polygons (projected to UTM Zone 51N / EPSG:32651) used to compute coastline distances to Siquijor Island and direct-crossing intersections across all 16 Visayas provinces.",
+      "sourceType": "reference-geodata",
+      "localPages": ["/typhoons"],
       "localDocument": null
     },
     {

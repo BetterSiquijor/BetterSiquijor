@@ -722,17 +722,29 @@ export default function Hazards() {
                 )}
               </p>
             </div>
-            <Link
-              to="/readiness"
-              className="inline-flex items-center gap-2 rounded-md border border-primary-600 bg-surface px-3.5 py-2 text-xs sm:text-sm font-semibold text-primary-700 hover:bg-primary-50 shrink-0"
-            >
-              <ShieldAlert className="w-4 h-4" aria-hidden="true" />
-              {copy(
-                'Typhoon & Readiness Hub',
-                'Giya sa Pagpangandam sa Bagyo'
-              )}{' '}
-              →
-            </Link>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Link
+                to="/typhoons"
+                className="inline-flex items-center gap-2 rounded-md border border-primary-300 bg-primary-50 px-3.5 py-2 text-xs sm:text-sm font-semibold text-primary-800 hover:bg-primary-100"
+              >
+                {copy(
+                  'Historical Typhoon Tracks (1884–2026)',
+                  'Kasaysayan sa Bagyo (1884–2026)'
+                )}{' '}
+                →
+              </Link>
+              <Link
+                to="/readiness"
+                className="inline-flex items-center gap-2 rounded-md border border-primary-600 bg-surface px-3.5 py-2 text-xs sm:text-sm font-semibold text-primary-700 hover:bg-primary-50"
+              >
+                <ShieldAlert className="w-4 h-4" aria-hidden="true" />
+                {copy(
+                  'Typhoon & Readiness Hub',
+                  'Giya sa Pagpangandam sa Bagyo'
+                )}{' '}
+                →
+              </Link>
+            </div>
           </div>
 
           {/* Control Panel */}

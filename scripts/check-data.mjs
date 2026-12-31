@@ -487,5 +487,6 @@ await import('./check-education-osm.mjs');
 await import('./check-waterways-osm.mjs');
 await import('./check-points-of-interest-osm.mjs');
 await import('./check-noah-hazards.mjs');
+await import('./check-typhoon-tracks.mjs');
 await import('./check-community.mjs');
 await import('./check-prosielco-history.mjs');

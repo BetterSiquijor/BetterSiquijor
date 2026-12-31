@@ -26,6 +26,7 @@ const Barangays = lazy(() => import('./pages/Barangays'));
 const Waterways = lazy(() => import('./pages/Waterways'));
 const Places = lazy(() => import('./pages/Places'));
 const Hazards = lazy(() => import('./pages/Hazards'));
+const Typhoons = lazy(() => import('./pages/Typhoons'));
 const IslandMap = lazy(() => import('./pages/IslandMap'));
 const Checklists = lazy(() => import('./pages/Checklists'));
 const Readiness = lazy(() => import('./pages/Readiness'));
@@ -112,6 +113,7 @@ function App() {
                     <Route path={paths.waterways} element={<Waterways />} />
                     <Route path={paths.places} element={<Places />} />
                     <Route path={paths.hazards} element={<Hazards />} />
+                    <Route path={paths.typhoons} element={<Typhoons />} />
                     <Route path={paths.map} element={<IslandMap />} />
                     <Route path={paths.checklists} element={<Checklists />} />
                     <Route path={paths.readiness} element={<Readiness />} />

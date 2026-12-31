@@ -20,6 +20,48 @@ import {
   type NoahCanvasRenderConfig,
 } from '../../lib/noahPmTiles';
 
+export type TyphoonOverlayPreset =
+  'off' | 'direct' | 'within_25km' | 'within_50km';
+
+type Within100Storm = {
+  sid: string;
+  season: number;
+  name: string;
+  pagasa_name: string | null;
+  crossed_siquijor_island: boolean;
+  min_distance_siquijor_km: number;
+  siquijor_150km_peak: { category: string; max_wind_kt: number | null };
+  lifetime_peak: { category: string; max_wind_kt: number | null };
+  track: { lat: number; lon: number; cat: string }[];
+};
+
+let cachedWithin100Promise: Promise<Within100Storm[]> | null = null;
+function loadWithin100Storms(): Promise<Within100Storm[]> {
+  if (!cachedWithin100Promise) {
+    cachedWithin100Promise = fetch('/data/typhoon-tracks-siquijor-100km.json')
+      .then(r => {
+        if (!r.ok) {
+          cachedWithin100Promise = null;
+          throw new Error(`HTTP ${r.status}`);
+        }
+        return r.json() as Promise<{ storms: Within100Storm[] }>;
+      })
+      .then(d => d.storms || []);
+  }
+  return cachedWithin100Promise;
+}
+
+const TYPHOON_CAT_COLOR: Record<string, string> = {
+  Unrated: '#64748b',
+  TD: '#0284c7',
+  TS: '#0d9488',
+  'Cat 1': '#ca8a04',
+  'Cat 2': '#ea580c',
+  'Cat 3': '#dc2626',
+  'Cat 4': '#e11d48',
+  'Cat 5': '#c026d3',
+};
+
 export type FacilityMapPin = {
   id: string;
   targetId: string;
@@ -44,6 +86,7 @@ type FacilityMapProps = {
   initiallyOpen?: boolean;
   onJumpToItem?: (targetId: string) => void;
   noahOverlayConfig?: NoahCanvasRenderConfig | null;
+  typhoonOverlayPreset?: TyphoonOverlayPreset;
 };
 
 const SIQUIJOR_BOUNDS: L.LatLngBoundsExpression = [
@@ -64,6 +107,7 @@ export default function FacilityMap({
   initiallyOpen = true,
   onJumpToItem,
   noahOverlayConfig = null,
+  typhoonOverlayPreset = 'off',
 }: FacilityMapProps) {
   const { copy } = useLanguage();
   const [showMap, setShowMap] = useState(initiallyOpen);
@@ -79,6 +123,7 @@ export default function FacilityMap({
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const noahLayerRef = useRef<NoahCanvasGridLayer | null>(null);
+  const typhoonLayerRef = useRef<L.LayerGroup | null>(null);
   const lastFitKeyRef = useRef<string>('');
 
   const pinsWithDistance = useMemo(() => {
@@ -159,6 +204,7 @@ export default function FacilityMap({
       mapRef.current = null;
       layerGroupRef.current = null;
       noahLayerRef.current = null;
+      typhoonLayerRef.current = null;
     };
   }, [showMap]);
 
@@ -182,6 +228,72 @@ export default function FacilityMap({
       noahLayerRef.current.setRenderConfig(noahOverlayConfig);
     }
   }, [noahOverlayConfig, showMap]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !showMap) return;
+
+    if (typhoonOverlayPreset === 'off') {
+      if (typhoonLayerRef.current) {
+        map.removeLayer(typhoonLayerRef.current);
+        typhoonLayerRef.current = null;
+      }
+      return;
+    }
+
+    let cancelled = false;
+    loadWithin100Storms()
+      .then(storms => {
+        if (cancelled || mapRef.current !== map) return;
+        if (!typhoonLayerRef.current) {
+          typhoonLayerRef.current = L.layerGroup().addTo(map);
+        }
+        const layer = typhoonLayerRef.current;
+        layer.clearLayers();
+
+        const subset = storms.filter(s => {
+          if (typhoonOverlayPreset === 'direct')
+            return s.crossed_siquijor_island;
+          if (typhoonOverlayPreset === 'within_25km')
+            return s.min_distance_siquijor_km <= 25;
+          return s.min_distance_siquijor_km <= 50;
+        });
+
+        for (const s of subset) {
+          if (!s.track || s.track.length < 2) continue;
+          const coords = s.track.map(p => [p.lat, p.lon] as [number, number]);
+          const peakCat =
+            s.siquijor_150km_peak?.category ||
+            s.lifetime_peak?.category ||
+            'Unrated';
+          const color = TYPHOON_CAT_COLOR[peakCat] || '#64748b';
+          const label = `${s.season} ${s.name}${s.pagasa_name ? ` (${s.pagasa_name})` : ''}`;
+          const distText = s.crossed_siquijor_island
+            ? 'Direct Siquijor hit (0 km)'
+            : `${s.min_distance_siquijor_km.toFixed(1)} km from Siquijor`;
+          L.polyline(coords, {
+            color,
+            weight: s.crossed_siquijor_island ? 2.6 : 1.7,
+            opacity: s.crossed_siquijor_island ? 0.88 : 0.62,
+            dashArray: s.season < 1945 ? '5 4' : undefined,
+          })
+            .bindTooltip(`${label} · ${distText} · ${peakCat}`, {
+              sticky: true,
+            })
+            .bindPopup(
+              `<div class="text-xs space-y-1"><div class="font-bold">${label}</div><div>${distText} · ${peakCat}</div><a href="/typhoons?storm=${encodeURIComponent(s.sid)}" class="underline font-semibold">Inspect in Historical Typhoon Explorer →</a></div>`
+            )
+            .addTo(layer);
+        }
+      })
+      .catch(() => {
+        // Ignore network errors on optional overlay.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [typhoonOverlayPreset, showMap]);
 
   useEffect(() => {
     const map = mapRef.current;

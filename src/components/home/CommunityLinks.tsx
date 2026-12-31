@@ -46,6 +46,7 @@ export default function CommunityLinks() {
         ],
         [label('Typhoon & Sea Readiness'), '/readiness'],
         [label('NOAH Hazard Maps'), '/hazards'],
+        [label('Historical Typhoon Tracks'), '/typhoons'],
       ],
     ],
     [

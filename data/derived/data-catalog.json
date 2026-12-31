@@ -2,9 +2,9 @@
   "metadata": {
     "title": "BetterSiquijor Open Data & Local Records Catalog",
     "latestReviewedAt": "2026-12-31",
-    "datasetCount": 19,
-    "downloadFileCount": 52,
-    "sourceCount": 218,
+    "datasetCount": 20,
+    "downloadFileCount": 57,
+    "sourceCount": 220,
     "inlineCounts": {
       "barangays": 134,
       "officials": 71,
@@ -860,6 +860,111 @@
       ]
     },
     {
+      "id": "historical-typhoon-tracks",
+      "category": "safety-health",
+      "titleEn": "Historical Typhoon & Tropical Cyclone Tracks (1884–2026)",
+      "titleCeb": "Kasaysayan sa mga Agi sa Bagyo sa Siquijor ug Visayas (1884–2026)",
+      "summaryEn": "142-year historical tropical cyclone best-track archive for Siquijor Island, the Bohol Sea, and the Visayas corridor extracted from NOAA NCEI IBTrACS v04r01 (Western North Pacific) with GADM v4.1 distances, verified PAGASA local names, monthly seasonality, and 33,236 6-hourly fixes.",
+      "summaryCeb": "142 ka tuig nga arkibo sa mga agi sa bagyo sa Siquijor, Bohol Sea, ug Visayas gikan sa NOAA NCEI IBTrACS v04r01 uban sa gilay-on gikan sa isla, lokal nga ngalan sa PAGASA, binulan nga pattern, ug 33,236 ka punto sa track.",
+      "metricsEn": "519 Visayas corridor storms · 77 within 100 km · 10 direct Siquijor hits",
+      "metricsCeb": "519 ka bagyo sa Visayas · 77 sulod sa 100 km · 10 direktang miigo sa Siquijor",
+      "recordCount": 519,
+      "periodEn": "1884–2026 · IBTrACS v04r01 (updated 2026-12-24)",
+      "periodCeb": "1884–2026 · IBTrACS v04r01 (gi-update 2026-12-24)",
+      "reviewedAt": "2026-12-31",
+      "publisher": "NOAA NCEI (IBTrACS v04r01) & GADM v4.1",
+      "license": "Public Domain (NOAA NCEI)",
+      "viewer": {
+        "path": "/typhoons",
+        "labelEn": "Open Historical Typhoon Explorer",
+        "labelCeb": "Ablihi ang Mapa sa Kasaysayan sa Bagyo"
+      },
+      "relatedLinks": [
+        {
+          "path": "/readiness",
+          "labelEn": "Typhoon & Sea Readiness",
+          "labelCeb": "Pagpangandam sa bagyo"
+        },
+        {
+          "path": "/hazards",
+          "labelEn": "Project NOAH Hazard Maps",
+          "labelCeb": "Mapa sa Peligro (NOAH)"
+        },
+        {
+          "path": "/map",
+          "labelEn": "Unified Island Map",
+          "labelCeb": "Hiniusa nga mapa sa isla"
+        }
+      ],
+      "downloads": [
+        {
+          "href": "/data/typhoon-tracks-summary.csv",
+          "format": "CSV",
+          "labelEn": "519-storm summary CSV",
+          "labelCeb": "Sumada sa 519 ka bagyo (CSV)",
+          "sizeBytes": 123108,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/typhoon-tracks-visayas.geojson",
+          "format": "GeoJSON",
+          "labelEn": "All 519 Visayas tracks GeoJSON",
+          "labelCeb": "Tanang 519 ka track (GeoJSON)",
+          "sizeBytes": 826997,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/typhoon-tracks-siquijor-100km.json",
+          "format": "JSON",
+          "labelEn": "77 Siquijor ≤100 km tracks JSON",
+          "labelCeb": "77 ka bagyo sulod sa 100 km (JSON)",
+          "sizeBytes": 995482,
+          "kind": "primary"
+        },
+        {
+          "href": "/data/typhoon-tracks-summary.json",
+          "format": "JSON",
+          "labelEn": "Statistics & 519-storm catalog JSON",
+          "labelCeb": "Estadistika ug katalogo (JSON)",
+          "sizeBytes": 627452,
+          "kind": "extra"
+        },
+        {
+          "href": "/data/typhoon-tracks-points.json",
+          "format": "JSON",
+          "labelEn": "All 33,236 track fixes JSON",
+          "labelCeb": "Tanang 33,236 ka punto sa track (JSON)",
+          "sizeBytes": 1776979,
+          "kind": "raw"
+        }
+      ],
+      "keywords": [
+        "typhoon",
+        "typhoons",
+        "bagyo",
+        "cyclone",
+        "hurricane",
+        "storm",
+        "tracks",
+        "ibtracs",
+        "noaa",
+        "pagasa",
+        "odette",
+        "rai",
+        "pablo",
+        "bopha",
+        "sendong",
+        "washi",
+        "basyang",
+        "penha",
+        "bohol sea",
+        "visayas",
+        "historical",
+        "geojson",
+        "csv"
+      ]
+    },
+    {
       "id": "schools",
       "category": "education",
       "titleEn": "DepEd Elementary & Secondary Schools Directory",
@@ -1384,7 +1489,7 @@
           "format": "JSON",
           "labelEn": "Service sources JSON",
           "labelCeb": "Tinubdan sa serbisyo (JSON)",
-          "sizeBytes": 54786,
+          "sizeBytes": 56681,
           "kind": "source"
         },
         {
@@ -1430,9 +1535,9 @@
       "titleCeb": "Kinatibuk-ang Talaan sa Tinubdan ug Manifest sa Datos",
       "summaryEn": "Complete deduplicated register of every primary government publication, official agency URL, edition date, review date, and archived source document cited across BetterSiquijor, plus this machine-readable dataset catalog.",
       "summaryCeb": "Kompletong listahan sa matag opisyal nga publikasyon sa gobyerno, URL, petsa sa edisyon, ug petsa sa pagsusi nga gikutlo sa BetterSiquijor, lakip kining manifest sa tanang dataset.",
-      "metricsEn": "218 verified primary-source citations",
-      "metricsCeb": "218 ka gisusi nga tinubdan",
-      "recordCount": 218,
+      "metricsEn": "220 verified primary-source citations",
+      "metricsCeb": "220 ka gisusi nga tinubdan",
+      "recordCount": 220,
       "periodEn": "Catalogue reviewed 2026-12-31",
       "periodCeb": "Gisusi niadtong 2026-12-31",
       "reviewedAt": "2026-12-31",
@@ -1461,7 +1566,7 @@
           "format": "CSV",
           "labelEn": "Source catalogue CSV",
           "labelCeb": "Talaan sa tinubdan (CSV)",
-          "sizeBytes": 48589,
+          "sizeBytes": 49209,
           "kind": "primary"
         },
         {
@@ -1469,7 +1574,7 @@
           "format": "JSON",
           "labelEn": "Source catalogue JSON",
           "labelCeb": "Talaan sa tinubdan (JSON)",
-          "sizeBytes": 129088,
+          "sizeBytes": 131045,
           "kind": "primary"
         },
         {

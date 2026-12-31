@@ -11,6 +11,7 @@ export const paths = {
   waterways: '/waterways',
   places: '/places',
   hazards: '/hazards',
+  typhoons: '/typhoons',
   gateways: '/gateways',
   map: '/map',
   checklists: '/checklists',

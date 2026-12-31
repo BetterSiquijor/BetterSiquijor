@@ -61,6 +61,7 @@ export const footerNavigation = [
       { label: 'Island Map', href: paths.map },
       { label: 'Points of Interest', href: paths.places },
       { label: 'NOAH Hazard Maps', href: paths.hazards },
+      { label: 'Historical Typhoon Tracks', href: paths.typhoons },
       { label: 'Waterways & Waterfalls', href: paths.waterways },
       { label: 'Ports & airport', href: paths.gateways },
       { label: 'Search', href: paths.search },

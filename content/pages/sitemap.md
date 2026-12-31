@@ -8,6 +8,7 @@
 - [Island map](/map)
 - [Points of interest map](/places)
 - [Project NOAH hazard maps](/hazards)
+- [Historical typhoon tracks (1884–2026)](/typhoons)
 - [Barangay lookup hub](/barangays)
 - [Ports and airport map](/gateways)
 - [Waterways map](/waterways)
