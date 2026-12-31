@@ -158,8 +158,8 @@
         {
           "path": "content/services/tourism/ports-and-ferries.md",
           "title": "Ports and sea travel",
-          "scope": "PPA port profiles, shipping-line contacts, Port of Siquijor updated daily schedule (20 December 2026), and Port of Larena M/V Lite Ferry Ten schedule, Christmas Promo passage rates, and rolling cargo tariff",
-          "reviewed": "2026-12-29",
+          "scope": "PPA port profiles, shipping-line contacts, Port of Siquijor 1 January 2027 New Year's Day special schedule and 20 December 2026 updated daily schedule, and Port of Larena M/V Lite Ferry Ten schedule, Christmas Promo passage rates, and rolling cargo tariff",
+          "reviewed": "2026-12-31",
           "sources": [
             "ppa-pmo-nos",
             "ppa-tmo-larena",
@@ -171,7 +171,8 @@
             "sunlightair-airports",
             "dpwh-26rj0018-reib",
             "lite-ferry-ten-larena-2026",
-            "port-siquijor-daily-schedule-2026-12"
+            "port-siquijor-daily-schedule-2026-12",
+            "port-siquijor-schedule-2027-01-01"
           ]
         },
         {

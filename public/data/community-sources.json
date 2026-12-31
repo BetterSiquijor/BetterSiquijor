@@ -117,6 +117,17 @@
       "sourceType": "port-ticketing-social"
     },
     {
+      "id": "sq-port-siquijor-2027-01-01",
+      "publisher": "Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor)",
+      "title": "Port of Siquijor Schedule of Trips — January 01, 2027 (New Year's Day)",
+      "url": "https://www.facebook.com/100091515630723/posts/1119610987766079/",
+      "sourceDate": "2026-12-31",
+      "reviewedAt": "2026-12-31",
+      "coverage": "One-day New Year's Day (1 January 2027) reduced Schedule of Trips posted 31 December 2026 (~7:51 AM PHT; shared via https://www.facebook.com/share/1994LWFnDf/): 7 Siquijor → Dumaguete sailings (Montenegro 6:00 AM, 10:00 AM; OceanJet 6:00 AM, 10:00 AM, 12:00 PM; Anika Star 2:20 PM, 5:30 PM), 7 Dumaguete → Siquijor sailings (Montenegro 5:00 AM, 10:00 AM, 6:00 PM; OceanJet 7:20 AM, 1:00 PM; Anika Star 9:20 AM, 4:00 PM), and 2 OceanJet Siquijor → Tagbilaran–Cebu sailings (8:20 AM, 2:30 PM). No Aleson Shipping Lines trips, vessel hull numbers, ETAs, or fares are printed on the post. Note: Schedules can change without prior notice.",
+      "localPage": "/services/tourism/ferries",
+      "sourceType": "port-ticketing-social"
+    },
+    {
       "id": "sq-lite",
       "publisher": "Lite Ferries",
       "title": "Published sailings via Larena",

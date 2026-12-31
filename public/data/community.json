@@ -1637,6 +1637,109 @@
       "dates": []
     },
     {
+      "sourceIds": ["sq-port-siquijor-2027-01-01", "sq-mon-siq", "sq-ppa-siq"],
+      "from": "Siquijor",
+      "to": "Dumaguete",
+      "operator": "Montenegro",
+      "mode": "port-board-special",
+      "phone": "0926-207-7391",
+      "times": ["06:00", "10:00"],
+      "days": [],
+      "dates": ["2027-01-01"],
+      "fares": {
+        "Regular": 260,
+        "Student": 208,
+        "Senior/PWD": 185,
+        "Children 3–7": 130
+      }
+    },
+    {
+      "sourceIds": ["sq-port-siquijor-2027-01-01", "sq-mon-dgt", "sq-ppa-dgt"],
+      "from": "Dumaguete",
+      "to": "Siquijor",
+      "operator": "Montenegro",
+      "mode": "port-board-special",
+      "phone": "0926-207-7391",
+      "times": ["05:00", "10:00", "18:00"],
+      "days": [],
+      "dates": ["2027-01-01"],
+      "fares": {
+        "Regular": 260,
+        "Student": 208,
+        "Senior/PWD": 185,
+        "Children 3–7": 130
+      }
+    },
+    {
+      "sourceIds": ["sq-port-siquijor-2027-01-01", "sq-ppa-siq"],
+      "from": "Siquijor",
+      "to": "Dumaguete",
+      "operator": "OceanJet",
+      "mode": "port-board-special",
+      "phone": "0965-190-9972",
+      "times": ["06:00", "10:00", "12:00"],
+      "days": [],
+      "dates": ["2027-01-01"]
+    },
+    {
+      "sourceIds": ["sq-port-siquijor-2027-01-01", "sq-ppa-dgt"],
+      "from": "Dumaguete",
+      "to": "Siquijor",
+      "operator": "OceanJet",
+      "mode": "port-board-special",
+      "phone": "0965-190-9972",
+      "times": ["07:20", "13:00"],
+      "days": [],
+      "dates": ["2027-01-01"]
+    },
+    {
+      "sourceIds": ["sq-port-siquijor-2027-01-01", "sq-ppa-siq"],
+      "from": "Siquijor",
+      "to": "Dumaguete",
+      "operator": "HS Star Marine",
+      "vessel": "M/V Anika Star",
+      "mode": "port-board-special",
+      "phone": "0951-141-7376",
+      "times": ["14:20", "17:30"],
+      "days": [],
+      "dates": ["2027-01-01"]
+    },
+    {
+      "sourceIds": ["sq-port-siquijor-2027-01-01", "sq-ppa-dgt"],
+      "from": "Dumaguete",
+      "to": "Siquijor",
+      "operator": "HS Star Marine",
+      "vessel": "M/V Anika Star",
+      "mode": "port-board-special",
+      "phone": "0951-141-7376",
+      "times": ["09:20", "16:00"],
+      "days": [],
+      "dates": ["2027-01-01"]
+    },
+    {
+      "sourceIds": ["sq-port-siquijor-2027-01-01", "sq-ppa-siq"],
+      "from": "Siquijor",
+      "to": "Tagbilaran",
+      "operator": "OceanJet",
+      "mode": "port-board-special",
+      "phone": "0965-190-9972",
+      "times": ["08:20", "14:30"],
+      "days": [],
+      "dates": ["2027-01-01"]
+    },
+    {
+      "sourceIds": ["sq-port-siquijor-2027-01-01", "sq-ppa-siq"],
+      "from": "Siquijor",
+      "to": "Cebu City",
+      "via": "Tagbilaran",
+      "operator": "OceanJet",
+      "mode": "port-board-special",
+      "phone": "0965-190-9972",
+      "times": ["08:20", "14:30"],
+      "days": [],
+      "dates": ["2027-01-01"]
+    },
+    {
       "sourceIds": ["sq-ppa-lar"],
       "from": "Larena",
       "to": "Samboan",

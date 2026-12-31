@@ -1,0 +1,19 @@
+{
+  "reviewDate": "2026-12-31",
+  "scope": "Port of Siquijor one-day New Year's Day Schedule of Trips for January 01, 2027 (Siquijor ↔ Dumaguete and Siquijor → Tagbilaran–Cebu) posted 31 December 2026 (~7:51 AM PHT) by Siquijor Traveler's Lounge and Ticketing Office.",
+  "checks": [
+    {
+      "sources": [
+        "sq-port-siquijor-2027-01-01",
+        "port-siquijor-schedule-2027-01-01"
+      ],
+      "result": "Opened and verified the user-supplied Facebook share link (https://www.facebook.com/share/1994LWFnDf/) directly in the browser on 31 December 2026 PHT (30 December 2026 UTC). It resolved to https://www.facebook.com/100091515630723/posts/1119610987766079/ on the 'Siquijor Traveler's Lounge and Ticketing Office' page (Page ID 100091515630723 — the same Port of Siquijor ticketing office behind sq-port-siquijor-2026-12), posted at 2026-12-30 23:51 UTC (2026-12-31 07:51 AM Asia/Manila). The text-only post matched the user-supplied copy line-for-line with zero comments, no edited tag, and no newer superseding post on the publisher's page. Compared every listed sailing against the regular 20 December 2026 daily board (32 trips total): January 01, 2027 drops to 16 listed trips — 7 Siquijor → Dumaguete (Montenegro 6:00 AM, 10:00 AM; OceanJet 6:00 AM, 10:00 AM, 12:00 PM; HS Star Marine M/V Anika Star 2:20 PM, 5:30 PM — dropping 8 regular departures including Aleson 6:00 AM & 1:30 PM, Montenegro 7:30 AM, 2:00 PM, 4:30 PM & 7:30 PM, OceanJet 6:00 PM, and Anika Star 7:35 AM), 7 Dumaguete → Siquijor (Montenegro 5:00 AM, 10:00 AM, 6:00 PM; OceanJet 7:20 AM, 1:00 PM; HS Star Marine M/V Anika Star 9:20 AM, 4:00 PM — dropping 8 regular departures including Aleson 10:00 AM & 6:00 PM, Montenegro 7:00 AM, 12:00 PM & 2:00 PM, OceanJet 11:00 AM & 7:10 PM, and Anika Star 6:20 AM), and 2 OceanJet Siquijor → Tagbilaran–Cebu sailings (8:20 AM, 2:30 PM — unchanged from daily). Preserved the regular 20 December 2026 daily timetable intact for all other dates and added dated port-board-special records for 2027-01-01 so the Ferry Finder automatically supersedes regular Port of Siquijor cards only on 2027-01-01 without showing cancelled sailings."
+    }
+  ],
+  "limitations": [
+    "The post ends with 'Note: Schedules can change without prior notice.' It is published by Siquijor Traveler's Lounge and Ticketing Office (local port ticketing office), not an official PPA PMO-NOS circular or direct shipping-line notice.",
+    "The text-only post omits Aleson Shipping Lines without printing an explicit cancellation notice; BetterSiquijor reports accurately that no Aleson trips are listed for 1 January 2027 and advises confirming directly with the operator (0906-178-3152).",
+    "No vessel hull numbers (except 'Anika Star'), estimated arrival times (ETAs), passenger fares, or operator phone numbers are printed on the January 01, 2027 post; no ETAs or vessel numbers were invented on the dated records, while existing verified Montenegro fares (sq-mon-siq, sq-mon-dgt) and PPA-listed operator telephone numbers (sq-ppa-siq, sq-ppa-dgt) are retained with their original source IDs.",
+    "Scope is limited to Port of Siquijor outbound/inbound Dumaguete sailings and outbound Siquijor → Tagbilaran–Cebu trips for 1 January 2027 only. Return Cebu/Tagbilaran → Siquijor trips, Port of Larena (Lite Shipping, Maayo, Momovillage), Port of Lazi, and Ceres Liner bus + RoRo operations are not covered by this post and must be confirmed directly with operators."
+  ]
+}

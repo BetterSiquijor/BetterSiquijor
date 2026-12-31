@@ -26,6 +26,22 @@ Siquijor → Tagbilaran · OceanJet (OceanJet 888) · 0965-190-9972 · 8:20 AM, 
 
 Siquijor → Cebu City (via Tagbilaran) · OceanJet (OceanJet 888) · 0965-190-9972 · 8:20 AM (ETA 12:30 PM), 2:30 PM (ETA 7:00 PM) · Daily (sq-port-siquijor-2026-12)
 
+Siquijor → Dumaguete · Montenegro · 0926-207-7391 · 6:00 AM, 10:00 AM · Regular ₱260, Student ₱208, Senior/PWD ₱185, Children 3–7 ₱130 · Special holiday schedule 2027-01-01 (sq-port-siquijor-2027-01-01, sq-mon-siq, sq-ppa-siq)
+
+Dumaguete → Siquijor · Montenegro · 0926-207-7391 · 5:00 AM, 10:00 AM, 6:00 PM · Regular ₱260, Student ₱208, Senior/PWD ₱185, Children 3–7 ₱130 · Special holiday schedule 2027-01-01 (sq-port-siquijor-2027-01-01, sq-mon-dgt, sq-ppa-dgt)
+
+Siquijor → Dumaguete · OceanJet · 0965-190-9972 · 6:00 AM, 10:00 AM, 12:00 PM · Special holiday schedule 2027-01-01 (sq-port-siquijor-2027-01-01, sq-ppa-siq)
+
+Dumaguete → Siquijor · OceanJet · 0965-190-9972 · 7:20 AM, 1:00 PM · Special holiday schedule 2027-01-01 (sq-port-siquijor-2027-01-01, sq-ppa-dgt)
+
+Siquijor → Dumaguete · HS Star Marine (M/V Anika Star) · 0951-141-7376 · 2:20 PM, 5:30 PM · Special holiday schedule 2027-01-01 (sq-port-siquijor-2027-01-01, sq-ppa-siq)
+
+Dumaguete → Siquijor · HS Star Marine (M/V Anika Star) · 0951-141-7376 · 9:20 AM, 4:00 PM · Special holiday schedule 2027-01-01 (sq-port-siquijor-2027-01-01, sq-ppa-dgt)
+
+Siquijor → Tagbilaran · OceanJet · 0965-190-9972 · 8:20 AM, 2:30 PM · Special holiday schedule 2027-01-01 (sq-port-siquijor-2027-01-01, sq-ppa-siq)
+
+Siquijor → Cebu City (via Tagbilaran) · OceanJet · 0965-190-9972 · 8:20 AM, 2:30 PM · Special holiday schedule 2027-01-01 (sq-port-siquijor-2027-01-01, sq-ppa-siq)
+
 Larena → Samboan · Maayo · 0965-216-3960 · 1:00 PM · Tue, Wed, Thu, Fri, Sat (sq-ppa-lar)
 
 Larena → Samboan · Maayo · 0965-216-3960 · 4:00 PM · Sun (sq-ppa-lar)
@@ -111,6 +127,8 @@ sq-mon-siq · [Siquijor to Dumaguete City](https://montenegrolines.com.ph/search
 sq-mon-dgt · [Dumaguete City to Siquijor](https://montenegrolines.com.ph/search_fares.php?dest=32&orig=29) · Montenegro Shipping Lines · Undated · Reviewed 2026-12-12
 
 sq-ocean · [Daily schedule](https://www.oceanjet.net/news-and-updates/oceanjet-daily-schedule) · OceanJet · Undated · Reviewed 2026-12-12
+
+sq-port-siquijor-2027-01-01 · [Port of Siquijor Schedule of Trips — January 01, 2027 (New Year's Day)](https://www.facebook.com/100091515630723/posts/1119610987766079/) · Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor) · 2026-12-31 · Reviewed 2026-12-31
 
 sq-ppa-lar · [Port of Larena departures](https://ppapmo-nos.com/schedules/port-of-larena/) · PPA PMO Negros Oriental / Siquijor · Undated · Reviewed 2026-12-12
 

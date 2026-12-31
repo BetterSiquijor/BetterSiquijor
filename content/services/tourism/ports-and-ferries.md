@@ -26,6 +26,38 @@ Vessel schedules and rates are subject to change without prior notice. Confirm d
 | **Port of Siquijor** | Aleson Shipping Lines (`0906 178 3152`) · Montenegro Shipping Lines (`0926 207 7391`) · Ocean Fast Ferries (`0965 190 9972`) · HS Star Marine (`0951 141 7376` / `0968 501 8900`) [2]                           |
 | **Port of Larena**   | Lite Shipping ([`0997-170-2950`](tel:09971702950) Larena counter [10] · [`0955 978 7238`](tel:09559787238) PPA listing [3]) · Maayo Shipping (`0965 216 3960`) · Momovillage Panglao Adventure (`0906 939 6658`) [3] |
 
+## Port of Siquijor — New Year’s Day special schedule (1 January 2027)
+
+> **Holiday advisory (1 January 2027 only):** **Siquijor Traveler’s Lounge and Ticketing Office** posted a **reduced New Year’s Day schedule** on **31 December 2026** covering **16 trips** for Port of Siquijor (down from 32 regular daily sailings): **7 Siquijor → Dumaguete**, **7 Dumaguete → Siquijor**, and **2 OceanJet Siquijor → Tagbilaran–Cebu** departures. **No Aleson Shipping Lines trips are listed** on this notice (`0906 178 3152`), and **schedules can change without prior notice**. Filter this date directly in the [Ferry Finder (from Siquijor, Jan 1, 2027)](/services/tourism/ferries?from=Siquijor&date=2027-01-01) or [Ferry Finder (from Dumaguete, Jan 1, 2027)](/services/tourism/ferries?from=Dumaguete&date=2027-01-01). [12]
+
+### 1 January 2027 — Siquijor → Dumaguete (7 trips) & Tagbilaran–Cebu (2 trips)
+
+| Route                       | Departure time | Listed operator / vessel   |
+| --------------------------- | -------------- | -------------------------- |
+| **Siquijor → Dumaguete**    | **6:00 AM**    | Montenegro                 |
+| **Siquijor → Dumaguete**    | **6:00 AM**    | OceanJet                   |
+| **Siquijor → Dumaguete**    | **10:00 AM**   | OceanJet                   |
+| **Siquijor → Dumaguete**    | **10:00 AM**   | Montenegro                 |
+| **Siquijor → Dumaguete**    | **12:00 PM**   | OceanJet                   |
+| **Siquijor → Dumaguete**    | **2:20 PM**    | Anika Star (HS Star Marine) |
+| **Siquijor → Dumaguete**    | **5:30 PM**    | Anika Star (HS Star Marine) |
+| **Siquijor → Tagbilaran–Cebu** | **8:20 AM** | OceanJet                   |
+| **Siquijor → Tagbilaran–Cebu** | **2:30 PM** | OceanJet                   |
+
+### 1 January 2027 — Dumaguete → Siquijor (7 trips)
+
+| Route                    | Departure time | Listed operator / vessel   |
+| ------------------------ | -------------- | -------------------------- |
+| **Dumaguete → Siquijor** | **5:00 AM**    | Montenegro                 |
+| **Dumaguete → Siquijor** | **7:20 AM**    | OceanJet                   |
+| **Dumaguete → Siquijor** | **9:20 AM**    | Anika Star (HS Star Marine) |
+| **Dumaguete → Siquijor** | **10:00 AM**   | Montenegro                 |
+| **Dumaguete → Siquijor** | **1:00 PM**    | OceanJet                   |
+| **Dumaguete → Siquijor** | **4:00 PM**    | Anika Star (HS Star Marine) |
+| **Dumaguete → Siquijor** | **6:00 PM**    | Montenegro                 |
+
+_Scope note: The 1 January 2027 text notice does not print vessel hull numbers (other than `Anika Star`), estimated arrival times (ETAs), or fares, and does not cover Port of Larena, Port of Lazi, Ceres Liner bus + RoRo, or inbound Cebu/Tagbilaran → Siquijor trips. Confirm holiday operations directly with your shipping line before travel. Regular daily Port of Siquijor sailings for other dates remain below._ [12]
+
 ## Port of Siquijor — Updated daily schedule of trips (posted 20 December 2026)
 
 The tables below transcribe the **Updated Daily Schedule of Trips** for the **Municipality of Siquijor — Port of Siquijor** posted on **20 December 2026** by **Siquijor Traveler’s Lounge and Ticketing Office** (**17 outbound trips** from Port of Siquijor and **15 inbound trips** from Dumaguete, all marked `CONFIRMED` as of posting). All schedules are **subject to change without prior notice**; filter live next departures in the [Ferry Finder (from Siquijor)](/services/tourism/ferries?from=Siquijor) or [Ferry Finder (from Dumaguete)](/services/tourism/ferries?from=Dumaguete). [11]
@@ -128,7 +160,7 @@ Sunlight Air lists direct commercial turboprop service between **Mactan–Cebu (
 
 ## Sources and reference dates
 
-Telephone numbers have not been call-tested. Schedules and fares are subject to change without prior notice; undated PPA schedule pages are linked rather than copied in full, while the 20 December 2026 Port of Siquijor daily schedule board and 20 November 2026 Port of Larena counter notices for `M/V Lite Ferry Ten` are transcribed for reference and should be confirmed directly with the shipping line before travel.
+Telephone numbers have not been call-tested. Schedules and fares are subject to change without prior notice; undated PPA schedule pages are linked rather than copied in full, while the 1 January 2027 New Year’s Day special Port of Siquijor notice, the 20 December 2026 Port of Siquijor daily schedule board, and the 20 November 2026 Port of Larena counter notices for `M/V Lite Ferry Ten` are transcribed for reference and should be confirmed directly with the shipping line before travel.
 
 1. [PPA PMO-NOS — TMO-Larena / Siquijor Port Profiles](https://ppapmo-nos.com/sub-ports/539-2/), undated, checked 18 November 2026.
 2. [PPA PMO-NOS — Port of Siquijor schedule listing](https://ppapmo-nos.com/schedules/port-of-sqiuijor/), undated, checked 18 November 2026.
@@ -141,5 +173,6 @@ Telephone numbers have not been call-tested. Schedules and fares are subject to 
 9. [DPWH Siquijor District Engineering Office — `26RJ0018 (Re-IB)` Dumanhog Bridge (`B00012SJ`) Contract Agreement](https://www.dpwh.gov.ph/DPWH/sites/default/files/webform/civil_works/contract_of_agreement/26rj0018_re-ib_contract.pdf) and supplied English/Bisaya travel advisory & detour route posters (effective 1 December 2026), reviewed 22 December 2026.
 10. [Lite Shipping Corp. (Lite Ferries) — Official Website](https://liteferries.com.ph/) and user-supplied Port of Larena ticketing counter notices (`M/V Lite Ferry Ten` Tue/Thu/Sun departure schedule, Christmas Promo reduced passage rates effective 20 November 2026, rolling cargo rates as of 20 November 2026, and Larena contact `0997-170-2950`), reviewed 27 December 2026.
 11. [Siquijor Traveler’s Lounge and Ticketing Office — Port of Siquijor Updated Daily Schedule of Trips (Facebook post, 20 December 2026)](https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl), reviewed 29 December 2026.
+12. [Siquijor Traveler’s Lounge and Ticketing Office — Port of Siquijor Schedule of Trips for January 01, 2027 (Facebook post, 31 December 2026)](https://www.facebook.com/100091515630723/posts/1119610987766079/), reviewed 31 December 2026.
 
-Source review: **29 December 2026**.
+Source review: **31 December 2026**.

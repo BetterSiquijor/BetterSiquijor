@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-29",
-  "sourceCount": 214,
+  "reviewed": "2026-12-31",
+  "sourceCount": 215,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -1844,6 +1844,21 @@
       "sourceDate": "2026-12-20",
       "reviewed": "2026-12-29",
       "coverage": "Municipal Port of Siquijor Updated Daily Schedule of Trips posted 20 December 2026: 17 outbound trips from Port of Siquijor (15 to Dumaguete and 2 OceanJet 888 trips to Tagbilaran–Cebu) and 15 inbound trips from Dumaguete, with vessel names, ETD, ETA, and CONFIRMED status across Montenegro Lines, Aleson Shipping Lines, OceanJet Fast Ferries, and HS Star Marine Shipping.",
+      "sourceType": "port-ticketing-social",
+      "localPages": [
+        "/services/tourism/ports-and-ferries",
+        "/services/tourism/ferries"
+      ],
+      "localDocument": null
+    },
+    {
+      "id": "port-siquijor-schedule-2027-01-01",
+      "name": "Siquijor Traveler's Lounge and Ticketing Office — Port of Siquijor Schedule of Trips (January 01, 2027)",
+      "publisher": "Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor)",
+      "url": "https://www.facebook.com/100091515630723/posts/1119610987766079/",
+      "sourceDate": "2026-12-31",
+      "reviewed": "2026-12-31",
+      "coverage": "One-day New Year's Day (1 January 2027) reduced Schedule of Trips for Port of Siquijor posted 31 December 2026 (~7:51 AM PHT; shared via https://www.facebook.com/share/1994LWFnDf/): 7 Siquijor → Dumaguete trips, 7 Dumaguete → Siquijor trips, and 2 OceanJet Siquijor → Tagbilaran–Cebu trips across Montenegro, OceanJet, and Anika Star (HS Star Marine). No Aleson Shipping Lines trips, vessel hull numbers, ETAs, or fares are listed on the post; schedules can change without prior notice.",
       "sourceType": "port-ticketing-social",
       "localPages": [
         "/services/tourism/ports-and-ferries",

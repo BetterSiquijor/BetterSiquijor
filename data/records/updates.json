@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-29",
+  "reviewedAt": "2026-12-31",
   "autoSince": "2026-12-22",
   "autoBaselines": {
     "powerNoticeDate": "2026-12-23",
@@ -28,6 +28,44 @@
     }
   ],
   "updates": [
+    {
+      "id": "port-siquijor-new-years-day-schedule-2027-01-01",
+      "publishedAt": "2026-12-31",
+      "effectiveDate": "2027-01-01",
+      "category": "Transport & Ferries",
+      "urgency": "advisory",
+      "towns": ["Siquijor"],
+      "covers": [
+        "ferry-source:sq-port-siquijor-2027-01-01",
+        "guide:content/services/tourism/ports-and-ferries.md"
+      ],
+      "title": "Port of Siquijor reduced ferry schedule for New Year’s Day (Jan 1, 2027)",
+      "cebTitle": "Gipamubo nga iskedyul sa barko sa Port of Siquijor alang sa Bag-ong Tuig (Ene 1, 2027)",
+      "summary": "Siquijor Traveler’s Lounge and Ticketing Office posted a reduced New Year’s Day schedule for Port of Siquijor on 1 January 2027 with 16 listed sailings (down from 32 regular daily trips): 7 Siquijor → Dumaguete, 7 Dumaguete → Siquijor, and 2 OceanJet Siquijor → Tagbilaran–Cebu trips. No Aleson Shipping Lines trips are listed; schedules can change without prior notice.",
+      "cebSummary": "Nagpagawas ang Siquijor Traveler’s Lounge and Ticketing Office og gipamubo nga iskedyul sa Port of Siquijor alang sa Bag-ong Tuig, 1 Enero 2027 nga adunay 16 ka nalistang biyahe (gikan sa 32 ka regular nga biyahe matag adlaw): 7 Siquijor → Dumaguete, 7 Dumaguete → Siquijor, ug 2 ka OceanJet Siquijor → Tagbilaran–Cebu. Walay nalistang biyahe sa Aleson Shipping Lines; mahimong mausab ang iskedyul nga walay daang pahibalo.",
+      "highlights": [
+        {
+          "en": "Siquijor → Dumaguete (7 trips): Montenegro 6:00 AM & 10:00 AM (last listed Montenegro outbound) · OceanJet 6:00 AM, 10:00 AM & 12:00 PM · Anika Star (HS Star Marine) 2:20 PM & 5:30 PM.",
+          "ceb": "Siquijor → Dumaguete (7 ka biyahe): Montenegro 6:00 AM ug 10:00 AM (kataposang nalistang Montenegro) · OceanJet 6:00 AM, 10:00 AM ug 12:00 PM · Anika Star (HS Star Marine) 2:20 PM ug 5:30 PM."
+        },
+        {
+          "en": "Dumaguete → Siquijor (7 trips): Montenegro 5:00 AM, 10:00 AM & 6:00 PM · OceanJet 7:20 AM & 1:00 PM (no evening OceanJet listed) · Anika Star (HS Star Marine) 9:20 AM & 4:00 PM.",
+          "ceb": "Dumaguete → Siquijor (7 ka biyahe): Montenegro 5:00 AM, 10:00 AM ug 6:00 PM · OceanJet 7:20 AM ug 1:00 PM (walay nalistang gabii nga OceanJet) · Anika Star (HS Star Marine) 9:20 AM ug 4:00 PM."
+        },
+        {
+          "en": "Siquijor → Tagbilaran–Cebu (2 trips): OceanJet 8:20 AM & 2:30 PM. No Aleson Shipping Lines trips are listed; Port of Larena, Port of Lazi, and Ceres Liner are not covered—confirm directly with operators before travel.",
+          "ceb": "Siquijor → Tagbilaran–Cebu (2 ka biyahe): OceanJet 8:20 AM ug 2:30 PM. Walay nalistang biyahe sa Aleson Shipping Lines; wala dinhi ang Port of Larena, Port of Lazi, ug Ceres Liner—kumpirmaha direkta sa kompanya sa dili pa mobiyahe."
+        }
+      ],
+      "to": "/services/tourism/ferries?from=Siquijor&date=2027-01-01",
+      "ctaEn": "View Jan 1 Ferry Finder",
+      "ctaCeb": "Tan-awa sa Ferry Finder (Ene 1)",
+      "secondaryTo": "/services/tourism/ports-and-ferries",
+      "secondaryEn": "Full Jan 1 & daily tables",
+      "secondaryCeb": "Kompletong iskedyul (Ene 1 ug regular)",
+      "sourceName": "Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor)",
+      "sourceUrl": "https://www.facebook.com/100091515630723/posts/1119610987766079/"
+    },
     {
       "id": "port-siquijor-daily-schedule-2026-12",
       "publishedAt": "2026-12-29",

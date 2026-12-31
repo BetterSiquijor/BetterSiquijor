@@ -19,7 +19,7 @@ Find the government and institutional publications behind Siquijor’s service g
 - [Provincial financial records (JSON)](/data/financial-records.json) and [financial sources (JSON)](/data/financial-sources.json).
 - [Salaries and allowances](/data?dataset=salaries) ([province and municipalities](/data/local-government-pay.json), [individual CSV](/data/salaries.csv), [itemized JSON](/data/salaries.json), [sources](/data/salary-sources.json)).
 - [Community directories (JSON)](/data/community.json) and [their sources](/data/community-sources.json).
-- [19 verified updates & advisories (JSON)](/data/updates.json) and [mapped locations & detours (JSON)](/data/update-maps.json).
+- [20 verified updates & advisories (JSON)](/data/updates.json) and [mapped locations & detours (JSON)](/data/update-maps.json).
 - [Service guides (JSON)](/data/service-guides.json), [business guides (JSON)](/data/business-service-guides.json), and [citizen guides (JSON)](/data/citizen-service-guides.json).
 - [Source catalogue (JSON)](/data/source-catalogue.json) and [CSV](/data/source-catalogue.csv).
 
@@ -175,6 +175,7 @@ Find the government and institutional publications behind Siquijor’s service g
 | Lite Shipping Corp. (Lite Ferries) | [Lite Shipping Corp. (Lite Ferries) — M/V Lite Ferry Ten Port of Larena Schedule, Christmas Promo Passage Rates & Rolling Cargo Tariff](https://liteferries.com.ph/) | [View information](/services/tourism/ports-and-ferries) |
 | Provincial Health Office - Siquijor | [Provincial Health Office - Siquijor — Official Facebook Page & Office Listing Request](https://www.facebook.com/share/1Jy3Styzq4/) | [View information](/services/health/provincial-health-contacts) |
 | Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor) | [Siquijor Traveler's Lounge and Ticketing Office — Port of Siquijor Updated Daily Schedule of Trips](https://www.facebook.com/100091515630723/posts/1108751535518691/?app=fbl) | [View information](/services/tourism/ports-and-ferries) |
+| Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor) | [Siquijor Traveler's Lounge and Ticketing Office — Port of Siquijor Schedule of Trips (January 01, 2027)](https://www.facebook.com/100091515630723/posts/1119610987766079/) | [View information](/services/tourism/ports-and-ferries) |
 | Department of Trade and Industry | [BNRS Frequently Asked Questions](https://bnrs.dti.gov.ph/faq) | [View information](/services/business) |
 | Department of Trade and Industry | [BNRS Registration Guide](https://bnrs.dti.gov.ph/resources/registration-guide) | [View information](/services/business) |
 | Board of Investments / Department of Trade and Industry | [2026 Cost of Doing Business, 11 March 2026](https://boi.gov.ph/wp-content/uploads/2026/03/2026-Cost-of-Doing-Business_11March2026.pdf) | [View information](/services/business) |
@@ -244,4 +245,4 @@ Find the government and institutional publications behind Siquijor’s service g
 
 ## Dates and attribution
 
-Catalogue review: **December 29, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.
+Catalogue review: **December 31, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.

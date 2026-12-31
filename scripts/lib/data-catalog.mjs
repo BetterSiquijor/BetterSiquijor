@@ -587,8 +587,8 @@ export async function writeDataCatalog() {
         community.power.months.length +
         community.power.notices.length +
         community.ferries.length,
-      periodEn: `${powerYears.join(' & ')} rates · Dec 2026 schedules`,
-      periodCeb: `Taripa sa ${powerYears.join(' ug ')} · Iskedyul Dis 2026`,
+      periodEn: `${powerYears.join(' & ')} rates · Dec 2026–Jan 2027 schedules`,
+      periodCeb: `Taripa sa ${powerYears.join(' ug ')} · Iskedyul Dis 2026–Ene 2027`,
       reviewedAt: communityReviewed,
       publisher:
         'PROSIELCO, Port of Siquijor, Lite Shipping, OceanJet, Montenegro, Aleson, HS Star Marine & Ceres Liner',

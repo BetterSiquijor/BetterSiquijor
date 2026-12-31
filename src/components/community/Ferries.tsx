@@ -1,7 +1,14 @@
 import { useState } from 'react';
-import { ArrowLeftRight, Calculator, Clock, Truck } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Calculator,
+  Calendar,
+  Clock,
+  Truck,
+} from 'lucide-react';
 import { useClock } from '../../hooks/useClock';
 import { formatTime } from '../../lib/formatTime';
+import { formatIsoDate } from '../../lib/updates';
 import { useFilters } from '../../hooks/useFilters';
 import { Link } from 'react-router';
 import { ferries, rollingCargo } from '../../../data/records/community.json';
@@ -18,6 +25,13 @@ import {
 
 const origins = [...new Set(ferries.map(f => f.from))];
 const destinations = [...new Set(ferries.map(f => f.to))];
+const specialPortDates = [
+  ...new Set(
+    ferries
+      .filter(f => 'mode' in f && f.mode === 'port-board-special')
+      .flatMap(f => f.dates)
+  ),
+].sort();
 const weekday = [
   'Sunday',
   'Monday',
@@ -180,12 +194,16 @@ export default function Ferries() {
       : today;
   const isToday = date === today;
   const day = new Date(date + 'T00:00:00Z').getUTCDay();
+  const hasSpecialPortBoard = specialPortDates.includes(date);
+  const upcomingSpecialDate =
+    specialPortDates.find(d => d >= today && d !== date) || null;
 
   const rows = ferries
     .filter(
       f =>
         (!from || f.from === from) &&
         (!to || f.to === to) &&
+        (!hasSpecialPortBoard || !('mode' in f && f.mode === 'port-board')) &&
         (!f.days.length || f.days.some(d => d === day)) &&
         (!f.dates.length || f.dates.some(d => d === date))
     )
@@ -274,6 +292,90 @@ export default function Ferries() {
           />
         </label>
       </FilterBar>
+
+      {/* Active special holiday schedule banner */}
+      {hasSpecialPortBoard && (
+        <div
+          role="status"
+          className="mb-5 rounded-lg border border-warning-300 bg-warning-50 p-4 flex flex-wrap items-center justify-between gap-3 text-warning-900"
+        >
+          <div className="flex items-start gap-2.5 text-sm max-w-3xl">
+            <Calendar className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="font-semibold">
+                {copy(
+                  `Special Port of Siquijor schedule active for ${formatIsoDate(date, false)}`,
+                  `Espesyal nga iskedyul sa Port of Siquijor alang sa ${formatIsoDate(date, true)}`
+                )}
+              </p>
+              <p className="text-xs mt-1 leading-relaxed">
+                {date === '2027-01-01'
+                  ? copy(
+                      'Showing the reduced New Year’s Day schedule posted 31 December 2026 (16 sailings: 7 Siquijor → Dumaguete, 7 Dumaguete → Siquijor, and 2 OceanJet Siquijor → Tagbilaran–Cebu). Regular daily Port of Siquijor trips not on this notice—including Aleson Shipping Lines—are hidden for this date. Schedules can change without prior notice; confirm Port of Larena, Port of Lazi, and Ceres Liner trips directly with operators.',
+                      'Gipakita ang gipamubo nga iskedyul sa Bag-ong Tuig nga gipost niadtong 31 Disyembre 2026 (16 ka biyahe: 7 Siquijor → Dumaguete, 7 Dumaguete → Siquijor, ug 2 ka OceanJet Siquijor → Tagbilaran–Cebu). Gitago una ang regular nga biyahe nga wala malista—lakip ang Aleson Shipping Lines. Mahimong mausab ang iskedyul nga walay daang pahibalo; kumpirmaha direkta sa kompanya ang biyahe sa Larena, Lazi, ug Ceres Liner.'
+                    )
+                  : copy(
+                      'Showing the dated Port of Siquijor special schedule only. Regular daily Port of Siquijor trips not on this notice are hidden for this date; confirm all sailings with operators before travel.',
+                      'Gipakita lamang ang espesyal nga iskedyul sa Port of Siquijor alang niining petsaha. Gitago una ang regular nga biyahe; kumpirmaha ang tanang biyahe sa kompanya sa dili pa mobiyahe.'
+                    )}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => set('date', addOneDay(date))}
+            className="rounded-md border border-warning-400 bg-surface px-3 py-2 text-xs font-semibold text-warning-900 hover:bg-warning-100 cursor-pointer"
+          >
+            {copy(
+              `View regular schedule (${formatIsoDate(addOneDay(date), false)})`,
+              `Tan-awa ang regular nga iskedyul (${formatIsoDate(addOneDay(date), true)})`
+            )}{' '}
+            →
+          </button>
+        </div>
+      )}
+
+      {/* Heads-up notice when an upcoming Port of Siquijor special schedule exists */}
+      {!hasSpecialPortBoard && upcomingSpecialDate && (
+        <div
+          role="status"
+          className="mb-5 rounded-lg border border-warning-300 bg-warning-50 p-4 flex flex-wrap items-center justify-between gap-3 text-warning-900"
+        >
+          <div className="flex items-start gap-2.5 text-sm max-w-3xl">
+            <Calendar className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="font-semibold">
+                {copy(
+                  `Upcoming holiday schedule: ${formatIsoDate(upcomingSpecialDate, false)} (Port of Siquijor)`,
+                  `Umaabot nga holiday nga iskedyul: ${formatIsoDate(upcomingSpecialDate, true)} (Port of Siquijor)`
+                )}
+              </p>
+              <p className="text-xs mt-1 leading-relaxed">
+                {upcomingSpecialDate === '2027-01-01'
+                  ? copy(
+                      'Port of Siquijor posted a reduced New Year’s Day timetable (16 trips total; no Aleson sailings listed). Switch travel date to inspect exact Jan 1 departures.',
+                      'Gipagawas sa Port of Siquijor ang gipamubo nga iskedyul sa Bag-ong Tuig (16 ka biyahe tanan; walay nalista nga biyahe sa Aleson). Ilisi ang petsa aron makita ang eksaktong biyahe sa Ene 1.'
+                    )
+                  : copy(
+                      'A dated special schedule is posted for Port of Siquijor on this upcoming date. Switch travel date to inspect exact departures.',
+                      'Adunay espesyal nga iskedyul alang sa Port of Siquijor niining umaabot nga petsa. Ilisi ang petsa aron makita ang eksaktong biyahe.'
+                    )}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => set('date', upcomingSpecialDate)}
+            className="rounded-md bg-primary-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-primary-700 cursor-pointer"
+          >
+            {copy(
+              `View ${formatIsoDate(upcomingSpecialDate, false)} schedule`,
+              `Tan-awa ang iskedyul (${formatIsoDate(upcomingSpecialDate, true)})`
+            )}{' '}
+            →
+          </button>
+        </div>
+      )}
 
       {/* Next-departure live summary bar for today */}
       {isToday && rows.length > 0 && (
@@ -415,8 +517,9 @@ export default function Ferries() {
             'ppaTimes' in f && Array.isArray(f.ppaTimes)
               ? (f.ppaTimes as string[])
               : undefined;
+          const isSpecialBoard = 'mode' in f && f.mode === 'port-board-special';
           const frequency = dated
-            ? date
+            ? formatIsoDate(date, bisaya)
             : f.days.length
               ? f.days.map(day => label(weekday[day])).join(', ')
               : copy('Daily', 'Matag adlaw');
@@ -429,28 +532,37 @@ export default function Ferries() {
               className="p-5 border border-gray-200 bg-surface rounded-xl"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
-                <span className="text-primary-800 font-semibold">
+                <span
+                  className={`font-semibold ${
+                    isSpecialBoard ? 'text-warning-900' : 'text-primary-800'
+                  }`}
+                >
                   {'mode' in f && f.mode === 'bus-roro'
                     ? copy(
                         'Ceres Bus + RoRo · Recurring schedule',
                         'Ceres Bus + RoRo · Regular nga iskedyul'
                       )
-                    : 'mode' in f && f.mode === 'port-board'
+                    : isSpecialBoard
                       ? copy(
-                          'Port of Siquijor board (20 Dec 2026)',
-                          'Iskedyul sa Port of Siquijor (20 Dis 2026)'
+                          'Port of Siquijor special schedule',
+                          'Espesyal nga iskedyul sa Port of Siquijor'
                         )
-                      : 'mode' in f && f.mode === 'operator-counter'
+                      : 'mode' in f && f.mode === 'port-board'
                         ? copy(
-                            'Operator counter · Recurring schedule',
-                            'Ticketing counter · Regular nga iskedyul'
+                            'Port of Siquijor board (20 Dec 2026)',
+                            'Iskedyul sa Port of Siquijor (20 Dis 2026)'
                           )
-                        : dated
-                          ? copy('Operator listing', 'Iskedyul sa kompanya')
-                          : copy(
-                              'PPA · Recurring reference',
-                              'PPA · Regular nga iskedyul'
-                            )}{' '}
+                        : 'mode' in f && f.mode === 'operator-counter'
+                          ? copy(
+                              'Operator counter · Recurring schedule',
+                              'Ticketing counter · Regular nga iskedyul'
+                            )
+                          : dated
+                            ? copy('Operator listing', 'Iskedyul sa kompanya')
+                            : copy(
+                                'PPA · Recurring reference',
+                                'PPA · Regular nga iskedyul'
+                              )}{' '}
                   · {frequency}
                 </span>
                 {nextTime && (

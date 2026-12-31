@@ -937,6 +937,8 @@ const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => {
   const vessel = 'vessel' in f ? f.vessel : undefined;
   const via = 'via' in f ? f.via : undefined;
   const altPhone = 'altPhone' in f ? f.altPhone : undefined;
+  const isSpecialBoard = 'mode' in f && f.mode === 'port-board-special';
+  const singleDate = f.dates.length === 1 ? f.dates[0] : undefined;
   const sailingVessels =
     'sailings' in f && Array.isArray(f.sailings)
       ? (f.sailings as Array<{ vessel?: string }>)
@@ -950,16 +952,19 @@ const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => {
         ? 'Siquijor'
         : undefined;
   return {
-    id: `ferry:${i}:${f.from}-${f.to}-${f.operator}`,
-    url: `/services/tourism/ferries?from=${encodeURIComponent(f.from)}&to=${encodeURIComponent(f.to)}`,
-    title: `${f.from} → ${f.to}${via ? ` (via ${via})` : ''} · ${f.operator}${vessel ? ` (${vessel})` : ''}`,
-    cebTitle: `${f.from} → ${f.to}${via ? ` (agi sa ${via})` : ''} · ${f.operator}${vessel ? ` (${vessel})` : ''}`,
-    description: `Ferry schedule (${f.times.length} listed departure${f.times.length === 1 ? '' : 's'}): ${f.times.join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
-    cebDescription: `Iskedyul sa barko (${f.times.length} ka biyahe): ${f.times.join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
+    id: `ferry:${i}:${f.from}-${f.to}-${f.operator}${singleDate ? `-${singleDate}` : ''}`,
+    url: `/services/tourism/ferries?from=${encodeURIComponent(f.from)}&to=${encodeURIComponent(f.to)}${singleDate ? `&date=${encodeURIComponent(singleDate)}` : ''}`,
+    title: `${f.from} → ${f.to}${via ? ` (via ${via})` : ''} · ${f.operator}${vessel ? ` (${vessel})` : ''}${singleDate ? ` · ${singleDate}` : ''}`,
+    cebTitle: `${f.from} → ${f.to}${via ? ` (agi sa ${via})` : ''} · ${f.operator}${vessel ? ` (${vessel})` : ''}${singleDate ? ` · ${singleDate}` : ''}`,
+    description: `${isSpecialBoard ? 'Special holiday ferry schedule' : 'Ferry schedule'} (${f.times.length} listed departure${f.times.length === 1 ? '' : 's'}): ${f.times.join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
+    cebDescription: `${isSpecialBoard ? 'Espesyal nga holiday nga iskedyul sa barko' : 'Iskedyul sa barko'} (${f.times.length} ka biyahe): ${f.times.join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
     type: 'tools' as const,
     municipality,
     content: [
       'ferry barko port shipping',
+      isSpecialBoard
+        ? 'special holiday schedule new year bag-ong tuig january 1 2027'
+        : undefined,
       f.from,
       f.to,
       via,
@@ -970,6 +975,7 @@ const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => {
       f.phone?.replace(/\D/g, ''),
       altPhone,
       altPhone?.replace(/\D/g, ''),
+      ...f.dates,
       ...f.times,
     ]
       .filter(Boolean)

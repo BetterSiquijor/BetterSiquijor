@@ -93,13 +93,15 @@ export function communityMirrors() {
             'Operator schedule ' + row.operatorTimes.map(formatTime).join(', '),
           row.ppaTimes &&
             'Undated PPA listing ' + row.ppaTimes.map(formatTime).join(', '),
-          row.dates.join(', ') ||
-            row.days
-              .map(
-                day => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][day]
-              )
-              .join(', ') ||
-            'Daily',
+          row.dates.length
+            ? (row.mode === 'port-board-special'
+                ? 'Special holiday schedule '
+                : '') + row.dates.join(', ')
+            : row.days
+                .map(
+                  day => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][day]
+                )
+                .join(', ') || 'Daily',
         ]);
       }
       for (const tariff of rollingCargo || []) {
