@@ -21,7 +21,7 @@ Find the government and institutional publications behind Siquijor’s service g
 - [Provincial financial records (JSON)](/data/financial-records.json) and [financial sources (JSON)](/data/financial-sources.json).
 - [Salaries and allowances](/data?dataset=salaries) ([province and municipalities](/data/local-government-pay.json), [individual CSV](/data/salaries.csv), [itemized JSON](/data/salaries.json), [sources](/data/salary-sources.json)).
 - [Community directories (JSON)](/data/community.json) and [their sources](/data/community-sources.json).
-- [22 verified updates & advisories (JSON)](/data/updates.json) and [mapped locations & detours (JSON)](/data/update-maps.json).
+- [23 verified updates & advisories (JSON)](/data/updates.json) and [mapped locations & detours (JSON)](/data/update-maps.json).
 - [Service guides (JSON)](/data/service-guides.json), [business guides (JSON)](/data/business-service-guides.json), and [citizen guides (JSON)](/data/citizen-service-guides.json).
 - [Source catalogue (JSON)](/data/source-catalogue.json) and [CSV](/data/source-catalogue.csv).
 

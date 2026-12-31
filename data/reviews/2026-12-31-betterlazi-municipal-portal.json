@@ -1,0 +1,17 @@
+{
+  "reviewDate": "2026-12-31",
+  "scope": "Addition of BetterLazi (https://betterlazi.vercel.app · https://github.com/Yzquile/betterlazi), an independent, community-maintained Better Local Gov civic technology portal for the Municipality of Lazi, Siquijor.",
+  "checks": [
+    {
+      "sources": [
+        "https://github.com/Yzquile/betterlazi",
+        "https://betterlazi.vercel.app"
+      ],
+      "result": "Verified the Yzquile/betterlazi GitHub repository directly via GitHub API on 31 December 2026. Confirmed repository metadata (created 2026-12-11, latest commit 2026-12-31, homepageUrl https://betterlazi.vercel.app, description 'A community-driven, open-source civic technology portal for Lazi, Siquijor.'). Read README.md, index.html, src/data/site.ts, src/data/navigation.ts, src/App.tsx, src/pages/About.tsx, and commit 'docs: identify the BetterLazi developer' (src/pages/FAQs.tsx): confirmed site name BetterLazi, scope Municipality of Lazi, Siquijor, Philippines, maintainer Jonathan Alvarado (@Yzquile, https://github.com/Yzquile), CC0 1.0 starter-kit license, independent/unofficial status (not affiliated with, funded by, or endorsed by the Municipal Government of Lazi), and routes (/directory, /barangays, /services, /government, /schools, /statistics, /about, /faqs, /sitemap, /accessibility, /search). Added reusable src/data/municipalPortals.ts registry and surfaced BetterLazi on /government/municipalities/lazi (callout card and Markdown guide), /government/municipalities directory, homepage (ProvinceDataSection municipality table + Community municipal portals block, KnowSiquijorSection 6 Municipalities tab, MyAreaCard when Lazi is pinned), /barangays (Municipality Profile box for Lazi barangays), /government/municipalities/compare, site footer, About, Sitemap, local search index, and a bilingual Civic & Public Services update card in data/records/updates.json placed after the three active New Year's Day sea travel advisories."
+    }
+  ],
+  "limitations": [
+    "Direct automated browsing of https://betterlazi.vercel.app was unavailable from this remote environment's web-browse tool; live URL confirmation rests on the repository homepageUrl field and src/data/site.ts in Yzquile/betterlazi.",
+    "BetterLazi is maintained independently by @Yzquile. BetterSiquijor links to BetterLazi as a community municipal portal without auditing or certifying the accuracy or freshness of individual records hosted on betterlazi.vercel.app."
+  ]
+}

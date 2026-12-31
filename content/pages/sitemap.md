@@ -79,6 +79,11 @@
 - [Salaries and allowances](/data?dataset=salaries)
 - [Sources and updates](/government/sources)
 
+## Companion and municipal portals
+
+- [Budget BetterSiquijor](https://budget.bettersiquijor.org)
+- [BetterLazi — Municipality of Lazi portal](https://betterlazi.vercel.app) ([GitHub repository](https://github.com/Yzquile/betterlazi))
+
 ## Project information
 
 - [Verify Siquijor data](/verify)

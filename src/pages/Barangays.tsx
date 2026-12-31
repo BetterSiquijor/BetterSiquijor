@@ -13,12 +13,14 @@ import {
   Search as SearchIcon,
   Bookmark,
   BookmarkCheck,
+  ExternalLink,
 } from 'lucide-react';
 import census from '../../data/records/census.json';
 import schoolData from '../../data/derived/schools.json';
 import officesData from '../../data/records/offices.json';
 import facilitiesData from '../../data/records/facilities.json';
 import hotlinesData from '../../data/derived/hotlines.json';
+import { MUNICIPAL_PORTAL_BY_SLUG } from '../data/municipalPortals';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
@@ -393,16 +395,35 @@ export default function Barangays() {
                     {selected.municipalityBarangayCount}{' '}
                     {copy('barangays', 'ka barangay')})
                   </p>
-                  <Link
-                    to={`/government/municipalities/${selected.municipalitySlug}`}
-                    className="text-xs text-primary-700 underline inline-block mt-1"
-                  >
-                    {copy(
-                      'View full municipality page',
-                      'Tan-awa ang tibuok panid sa lungsod'
-                    )}{' '}
-                    →
-                  </Link>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                    <Link
+                      to={`/government/municipalities/${selected.municipalitySlug}`}
+                      className="text-primary-700 underline"
+                    >
+                      {copy(
+                        'View full municipality page',
+                        'Tan-awa ang tibuok panid sa lungsod'
+                      )}{' '}
+                      →
+                    </Link>
+                    {MUNICIPAL_PORTAL_BY_SLUG[selected.municipalitySlug] && (
+                      <a
+                        href={
+                          MUNICIPAL_PORTAL_BY_SLUG[selected.municipalitySlug]
+                            .url
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-primary-700 underline"
+                      >
+                        {
+                          MUNICIPAL_PORTAL_BY_SLUG[selected.municipalitySlug]
+                            .name
+                        }
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
 

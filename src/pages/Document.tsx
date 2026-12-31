@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router';
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { ExternalLink, FileSpreadsheet } from 'lucide-react';
+import { ExternalLink, FileSpreadsheet, Globe } from 'lucide-react';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Banner } from '@bettergov/kapwa/banner';
@@ -16,6 +16,7 @@ import { getTypographyTheme } from '../lib/typographyThemes';
 import { SERVICE_CHECKLISTS } from '../data/checklists';
 import ChecklistWidget from '../components/ChecklistWidget';
 import { UPDATE_LOCATION_BY_GUIDE_SLUG } from '../lib/updateMaps';
+import { MUNICIPAL_PORTAL_BY_SLUG } from '../data/municipalPortals';
 import { useLanguage } from '../hooks/useLanguage';
 import SEO from '../components/SEO';
 
@@ -137,6 +138,11 @@ export default function Document({
     category === 'municipalities' &&
     Boolean(documentSlug && MUNICIPALITY_SLUGS.has(documentSlug));
 
+  const matchingMunicipalPortal =
+    isMunicipalityPage && documentSlug
+      ? MUNICIPAL_PORTAL_BY_SLUG[documentSlug] || null
+      : null;
+
   return (
     <>
       <SEO title={loading ? 'Loading' : doc?.title || 'Page not found'} />
@@ -212,6 +218,94 @@ export default function Document({
                   </nav>
                 )}
                 <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+                  {matchingMunicipalPortal && (
+                    <aside
+                      id="municipal-portal"
+                      className="scroll-mt-24 mb-6 rounded-xl border border-primary-200 bg-primary-50/70 p-5"
+                    >
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide uppercase text-primary-700">
+                        <Globe className="size-3.5" aria-hidden="true" />
+                        {copy(
+                          'Community municipal portal',
+                          'Lokal nga civic portal sa lungsod'
+                        )}
+                      </p>
+                      <h2 className="mt-1 text-lg font-bold text-gray-900">
+                        {matchingMunicipalPortal.name} —{' '}
+                        {copy(
+                          `Municipality of ${matchingMunicipalPortal.municipality}`,
+                          `Lungsod sa ${matchingMunicipalPortal.municipality}`
+                        )}
+                      </h2>
+                      <p className="mt-1.5 text-sm leading-relaxed text-gray-700">
+                        {copy(
+                          matchingMunicipalPortal.summary.en,
+                          matchingMunicipalPortal.summary.ceb
+                        )}
+                      </p>
+                      <div className="mt-4 flex flex-wrap items-center gap-3 text-sm font-semibold">
+                        <a
+                          href={matchingMunicipalPortal.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-primary-600 px-4 py-2 text-white hover:bg-primary-700"
+                        >
+                          {copy(
+                            `Visit ${matchingMunicipalPortal.name}`,
+                            `Bisitaha ang ${matchingMunicipalPortal.name}`
+                          )}
+                          <ExternalLink className="size-4" aria-hidden="true" />
+                        </a>
+                        <a
+                          href={matchingMunicipalPortal.repositoryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-primary-300 bg-surface px-3.5 py-2 text-primary-700 hover:bg-primary-50"
+                        >
+                          {copy('GitHub repository', 'GitHub repository')}
+                          <ExternalLink
+                            className="size-3.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </div>
+                      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium">
+                        {matchingMunicipalPortal.sections.map(sec => (
+                          <li key={sec.path}>
+                            <a
+                              href={matchingMunicipalPortal.url + sec.path}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 py-1 text-primary-700 hover:underline"
+                            >
+                              {copy(sec.label.en, sec.label.ceb)}
+                              <ExternalLink
+                                className="size-3"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-2.5 border-t border-primary-200/80 pt-2.5 text-xs text-gray-700">
+                        {copy('Maintained by', 'Gidumala ni')}{' '}
+                        <a
+                          href={matchingMunicipalPortal.maintainerUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-primary-700 hover:underline"
+                        >
+                          {matchingMunicipalPortal.maintainer} (
+                          {matchingMunicipalPortal.maintainerHandle})
+                        </a>
+                        .{' '}
+                        {copy(
+                          matchingMunicipalPortal.disclaimer.en,
+                          matchingMunicipalPortal.disclaimer.ceb
+                        )}
+                      </p>
+                    </aside>
+                  )}
                   {isDumanhogDetourPage && (
                     <Suspense
                       fallback={

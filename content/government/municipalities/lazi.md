@@ -52,9 +52,17 @@ The barangay population figures sum to the municipality total. Classifications a
 
 - **Paleng-QR Ph Plus & BSP Piso Caravan:** Lazi adopted QR Ph digital payments for public markets and local transport and signed a Pledge of Commitment as a **BSP Piso Caravan Currency Exchange Partner** for exchanging unfit and mutilated banknotes — see [Paleng-QR Ph Plus & BSP Piso Caravan in Siquijor](/services/business/paleng-qr-and-piso-caravan).
 
+## Community municipal portal: BetterLazi
+
+- **Website:** [BetterLazi (`betterlazi.vercel.app`)](https://betterlazi.vercel.app) — an independent, volunteer-run open-source civic technology portal dedicated to the Municipality of Lazi, Siquijor.
+- **What it covers:** Lazi-specific service guides, municipal office and facility directory, barangay maps, local schools, and municipal statistics, built on the Better Local Gov starter kit and maintained by [Jonathan Alvarado (`@Yzquile`)](https://github.com/Yzquile).
+- **Source code:** [github.com/Yzquile/betterlazi](https://github.com/Yzquile/betterlazi) (CC0 1.0).
+- **Scope note:** BetterLazi is an independent, unofficial community project and is not affiliated with, funded by, or endorsed by the Municipal Government of Lazi. Confirm schedules, fees, and requirements directly with the responsible municipal office.
+
 ## Source and dates
 
 - Philippine Statistics Authority: [Lazi barangay listing](https://psa.gov.ph/classification/psgc/barangays/1806103000).
 - [Province listing](https://psa.gov.ph/classification/psgc/citimuni/1806100000).
 - Retrieved and checked: **17 November 2026**. Population reference: **1 July 2024**. The source page dates the geographic list **31 July 2025**.
 - PSA website data license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reformatted into local tables, JSON, and CSV; numeric values and published names are retained.
+- Community municipal portal listing: [BetterLazi](https://betterlazi.vercel.app) and [Yzquile/betterlazi](https://github.com/Yzquile/betterlazi), reviewed **31 December 2026**.

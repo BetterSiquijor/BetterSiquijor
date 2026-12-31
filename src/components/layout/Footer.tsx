@@ -2,6 +2,7 @@ import Brand from './Brand';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { footerNavigation, socialLinks } from '../../data/navigation';
+import { MUNICIPAL_PORTALS } from '../../data/municipalPortals';
 import { useLanguage } from '../../hooks/useLanguage';
 
 export default function Footer() {
@@ -47,6 +48,24 @@ export default function Footer() {
                 {copy('Join us', 'Apil kanamo')}
               </a>
             </div>
+            {MUNICIPAL_PORTALS.length > 0 && (
+              <p className="mt-3 text-xs text-primary-200">
+                {copy('Municipal portals:', 'Mga portal sa lungsod:')}{' '}
+                {MUNICIPAL_PORTALS.map((portal, idx) => (
+                  <span key={portal.slug}>
+                    {idx > 0 && ' · '}
+                    <a
+                      href={portal.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-white hover:underline"
+                    >
+                      {portal.name}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
           {footerNavigation.map(({ title, links }) => (
             <div key={title}>

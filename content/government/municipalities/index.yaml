@@ -11,7 +11,9 @@ pages:
     description: Official PSA profile and 2024 census information for Larena, Siquijor.
   - name: Lazi
     slug: lazi
-    description: Official PSA profile and 2024 census information for Lazi, Siquijor.
+    description: >-
+      Official PSA profile and 2024 census information for Lazi, Siquijor, plus
+      link to the BetterLazi community municipal portal.
   - name: Maria
     slug: maria
     description: Official PSA profile and 2024 census information for Maria, Siquijor.

@@ -41,6 +41,7 @@ import {
   type IslandFact,
   type VisitorReminder,
 } from '../../data/knowSiquijor';
+import { MUNICIPAL_PORTAL_BY_SLUG } from '../../data/municipalPortals';
 import { useLanguage } from '../../hooks/useLanguage';
 import Section from '../ui/Section';
 
@@ -420,16 +421,29 @@ export default function KnowSiquijorSection() {
                       </dd>
                     </div>
                   </dl>
-                  <Link
-                    to={`/government/municipalities/${town.slug}`}
-                    className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary-700 hover:underline sm:text-sm"
-                  >
-                    {copy(
-                      `View ${town.name} barangays & profile`,
-                      `Tan-awa ang mga barangay sa ${town.name}`
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    <Link
+                      to={`/government/municipalities/${town.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-primary-700 hover:underline sm:text-sm"
+                    >
+                      {copy(
+                        `View ${town.name} barangays & profile`,
+                        `Tan-awa ang mga barangay sa ${town.name}`
+                      )}
+                      <ArrowRight aria-hidden="true" className="size-3.5" />
+                    </Link>
+                    {MUNICIPAL_PORTAL_BY_SLUG[town.slug] && (
+                      <a
+                        href={MUNICIPAL_PORTAL_BY_SLUG[town.slug].url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-primary-700 hover:underline sm:text-sm"
+                      >
+                        {MUNICIPAL_PORTAL_BY_SLUG[town.slug].name}
+                        <ExternalLink aria-hidden="true" className="size-3.5" />
+                      </a>
                     )}
-                    <ArrowRight aria-hidden="true" className="size-3.5" />
-                  </Link>
+                  </div>
                 </div>
               </article>
             ))}

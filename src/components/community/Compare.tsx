@@ -1,9 +1,11 @@
+import { ExternalLink } from 'lucide-react';
 import { useFilters } from '../../hooks/useFilters';
 import { Link } from 'react-router';
 import { municipalities, province } from '../../../data/records/census.json';
 import { schools } from '../../../data/derived/schools.json';
 import { facilities } from '../../../data/records/facilities.json';
 import { comparison } from '../../../data/records/community.json';
+import { MUNICIPAL_PORTAL_BY_SLUG } from '../../data/municipalPortals';
 import { useLanguage } from '../../hooks/useLanguage';
 import { Evidence, linkStyle, Select } from './Controls';
 import Report from '../Report';
@@ -197,9 +199,22 @@ export default function Compare() {
                   'Walay ospital nga nalista sa direktoryo.'
                 )}
             </div>
-            <a className={linkStyle + ' text-sm'} href={m.sourceUrl}>
-              PSA · {m.name}
-            </a>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+              <a className={linkStyle} href={m.sourceUrl}>
+                PSA · {m.name}
+              </a>
+              {MUNICIPAL_PORTAL_BY_SLUG[m.slug] && (
+                <a
+                  className={linkStyle + ' inline-flex items-center gap-1'}
+                  href={MUNICIPAL_PORTAL_BY_SLUG[m.slug].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {MUNICIPAL_PORTAL_BY_SLUG[m.slug].name}
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+              )}
+            </div>
             <Report
               record={m.name + ' · Municipality comparison'}
               source={m.sourceUrl}

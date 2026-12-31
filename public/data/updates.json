@@ -127,6 +127,40 @@
       "sourceUrl": "https://www.facebook.com/100091515630723/posts/1119610987766079/"
     },
     {
+      "id": "betterlazi-municipal-portal-2026-12",
+      "publishedAt": "2026-12-31",
+      "effectiveDate": null,
+      "category": "Civic & Public Services",
+      "urgency": "update",
+      "towns": ["Lazi"],
+      "title": "BetterLazi community municipal portal added for the Municipality of Lazi",
+      "cebTitle": "Gidugang ang BetterLazi nga lokal nga civic portal alang sa Lungsod sa Lazi",
+      "summary": "Linked BetterLazi (betterlazi.vercel.app), an independent, open-source civic technology portal built on Better Local Gov for the Municipality of Lazi, Siquijor by Jonathan Alvarado (@Yzquile), featuring Lazi service guides, office and facility directories, barangay maps, schools, and local statistics.",
+      "cebSummary": "Gi-link ang BetterLazi (betterlazi.vercel.app), usa ka independente ug open-source nga civic portal nga gitukod gamit ang Better Local Gov alang sa Lungsod sa Lazi, Siquijor ni Jonathan Alvarado (@Yzquile), nga adunay giya sa serbisyo sa Lazi, direktoryo sa mga opisina ug pasilidad, mapa sa mga barangay, eskwelahan, ug lokal nga estadistika.",
+      "highlights": [
+        {
+          "en": "Live portal: https://betterlazi.vercel.app — includes Lazi Directory (/directory), Barangays (/barangays), Services (/services), Government (/government), Schools (/schools), and Statistics (/statistics).",
+          "ceb": "Live nga portal: https://betterlazi.vercel.app — naglakip sa Lazi Directory (/directory), Barangays (/barangays), Services (/services), Government (/government), Schools (/schools), ug Statistics (/statistics)."
+        },
+        {
+          "en": "Open-source repository: https://github.com/Yzquile/betterlazi (CC0 1.0), maintained by Jonathan Alvarado (@Yzquile).",
+          "ceb": "Open-source repository: https://github.com/Yzquile/betterlazi (CC0 1.0), gidumala ni Jonathan Alvarado (@Yzquile)."
+        },
+        {
+          "en": "Scope note: Like BetterSiquijor, BetterLazi is an independent, unofficial community project and is not affiliated with or endorsed by the Municipal Government of Lazi.",
+          "ceb": "Pahinumdom: Sama sa BetterSiquijor, ang BetterLazi usa ka independente ug dili opisyal nga proyekto sa komunidad ug dili konektado sa Munisipyo sa Lazi."
+        }
+      ],
+      "to": "/government/municipalities/lazi#municipal-portal",
+      "ctaEn": "Open Lazi profile & BetterLazi link",
+      "ctaCeb": "Tan-awa ang profile sa Lazi ug BetterLazi",
+      "secondaryTo": "/barangays?municipality=Lazi",
+      "secondaryEn": "Lazi barangays",
+      "secondaryCeb": "Mga barangay sa Lazi",
+      "sourceName": "BetterLazi (GitHub · Yzquile/betterlazi)",
+      "sourceUrl": "https://betterlazi.vercel.app"
+    },
+    {
       "id": "port-siquijor-daily-schedule-2026-12",
       "publishedAt": "2026-12-29",
       "effectiveDate": "2026-12-20",

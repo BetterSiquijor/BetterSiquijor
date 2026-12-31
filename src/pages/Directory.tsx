@@ -1,5 +1,12 @@
 import { useMemo } from 'react';
-import { ArrowRight, ChevronRight, Search, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronRight,
+  ExternalLink,
+  Globe,
+  Search,
+  X,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import SEO from '../components/SEO';
@@ -7,6 +14,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import CategoryIcon from '../components/ui/CategoryIcon';
 import Section from '../components/ui/Section';
 import community from '../data/community.json';
+import { MUNICIPAL_PORTALS } from '../data/municipalPortals';
 import { directories, categoryIndex, type Group } from '../data/yamlLoader';
 import { useFilters } from '../hooks/useFilters';
 import { useLanguage } from '../hooks/useLanguage';
@@ -220,6 +228,62 @@ export default function Directory({ group }: { group: Group }) {
                     </li>
                   ))}
                 </ul>
+                {group === 'government' &&
+                  item.slug === 'municipalities' &&
+                  MUNICIPAL_PORTALS.length > 0 && (
+                    <aside className="mt-5 rounded-xl border border-primary-200 bg-primary-50/70 p-4 sm:p-5">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide uppercase text-primary-700">
+                        <Globe className="size-3.5" aria-hidden="true" />
+                        {copy(
+                          'Community municipal portals',
+                          'Mga lokal nga civic portal sa lungsod'
+                        )}
+                      </p>
+                      <ul className="mt-2.5 space-y-3">
+                        {MUNICIPAL_PORTALS.map(portal => (
+                          <li
+                            key={portal.slug}
+                            className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"
+                          >
+                            <div className="min-w-0 sm:flex-1">
+                              <p className="text-sm font-bold text-gray-900">
+                                {portal.name} ({portal.municipality})
+                              </p>
+                              <p className="mt-0.5 text-xs leading-relaxed text-gray-700">
+                                {copy(portal.summary.en, portal.summary.ceb)}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold shrink-0">
+                              <a
+                                href={portal.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-md bg-primary-600 px-3 py-1.5 text-white hover:bg-primary-700"
+                              >
+                                {portal.displayHost}
+                                <ExternalLink
+                                  className="size-3.5"
+                                  aria-hidden="true"
+                                />
+                              </a>
+                              <a
+                                href={portal.repositoryUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-md border border-primary-300 bg-surface px-3 py-1.5 text-primary-700 hover:bg-primary-50"
+                              >
+                                GitHub
+                                <ExternalLink
+                                  className="size-3"
+                                  aria-hidden="true"
+                                />
+                              </a>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </aside>
+                  )}
               </section>
             ))}
           </div>

@@ -6,6 +6,7 @@ import communityData from '../../data/records/community.json';
 import facilitiesData from '../../data/records/facilities.json';
 import collegesData from '../../data/records/colleges.json';
 import officesData from '../../data/records/offices.json';
+import { MUNICIPAL_PORTALS } from '../data/municipalPortals';
 import { ALL_UPDATES } from './updates';
 
 export type SearchEntryType =
@@ -856,6 +857,14 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'pablo',
     'sendong',
   ],
+  betterlazi: [
+    'lazi',
+    'betterlazi',
+    'municipal portal',
+    'civic portal',
+    'yzquile',
+  ],
+  portal: ['betterlazi', 'lazi', 'budget', 'municipality', 'civic'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -1364,8 +1373,31 @@ const updateRecordEntries: SearchEntry[] = ALL_UPDATES.map(u => ({
     .join(' '),
 }));
 
+const municipalPortalEntries: SearchEntry[] = MUNICIPAL_PORTALS.map(portal => ({
+  id: `municipal-portal:${portal.slug}`,
+  url: `/government/municipalities/${portal.slug}#municipal-portal`,
+  title: `${portal.name} — ${portal.municipality} Community Municipal Portal`,
+  cebTitle: `${portal.name} — Lokal nga Civic Portal sa ${portal.municipality}`,
+  description: portal.summary.en,
+  cebDescription: portal.summary.ceb,
+  type: 'government' as const,
+  municipality: portal.municipality,
+  content: [
+    portal.name,
+    portal.municipality,
+    portal.displayHost,
+    portal.url,
+    portal.repositoryUrl,
+    portal.maintainer,
+    portal.maintainerHandle,
+    'municipal portal civic portal better local gov community open source',
+    ...portal.sections.flatMap(s => [s.label.en, s.label.ceb]),
+  ].join(' '),
+}));
+
 export const ALL_SEARCH_ENTRIES: SearchEntry[] = [
   ...hubEntries,
+  ...municipalPortalEntries,
   ...updateRecordEntries,
   ...documentEntries,
   ...hotlineEntries,

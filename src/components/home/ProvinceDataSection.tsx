@@ -1,8 +1,12 @@
-import { ArrowRight, Database } from 'lucide-react';
+import { ArrowRight, Database, ExternalLink, Globe } from 'lucide-react';
 import { Link } from 'react-router';
 import { useLanguage } from '../../hooks/useLanguage';
 import census from '../../../data/records/census.json';
 import catalog from '../../../data/derived/data-catalog.json';
+import {
+  MUNICIPAL_PORTAL_BY_SLUG,
+  MUNICIPAL_PORTALS,
+} from '../../data/municipalPortals';
 import Section from '../ui/Section';
 import { recordLinks } from '../../data/navigation';
 import BudgetPortalSection from './BudgetPortalSection';
@@ -45,24 +49,44 @@ export default function ProvinceDataSection() {
                 </tr>
               </thead>
               <tbody>
-                {census.municipalities.map(m => (
-                  <tr key={m.psgc} className="border-t border-gray-200">
-                    <th scope="row" className="px-2 py-3 sm:px-4 font-medium">
-                      <Link
-                        className="text-primary-600 hover:underline"
-                        to={'/government/municipalities/' + m.slug}
-                      >
-                        {m.name}
-                      </Link>
-                    </th>
-                    <td className="px-2 py-3 sm:px-4 text-right">
-                      {m.barangayCount}
-                    </td>
-                    <td className="px-2 py-3 sm:px-4 text-right">
-                      {m.population.toLocaleString('en-PH')}
-                    </td>
-                  </tr>
-                ))}
+                {census.municipalities.map(m => {
+                  const portal = MUNICIPAL_PORTAL_BY_SLUG[m.slug];
+                  return (
+                    <tr key={m.psgc} className="border-t border-gray-200">
+                      <th scope="row" className="px-2 py-3 sm:px-4 font-medium">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <Link
+                            className="text-primary-600 hover:underline"
+                            to={'/government/municipalities/' + m.slug}
+                          >
+                            {m.name}
+                          </Link>
+                          {portal && (
+                            <a
+                              href={portal.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-full border border-primary-200 bg-primary-50 px-2 py-0.5 text-[11px] font-semibold text-primary-700 hover:bg-primary-100"
+                              title={`${portal.name} (${portal.displayHost})`}
+                            >
+                              {portal.name}
+                              <ExternalLink
+                                className="size-3"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          )}
+                        </div>
+                      </th>
+                      <td className="px-2 py-3 sm:px-4 text-right">
+                        {m.barangayCount}
+                      </td>
+                      <td className="px-2 py-3 sm:px-4 text-right">
+                        {m.population.toLocaleString('en-PH')}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -72,6 +96,92 @@ export default function ProvinceDataSection() {
               'Populasyon sumala sa sensus sa PSA sa 1 Hulyo 2024. Lista sa mga lugar niadtong 31 Hulyo 2025.'
             )}
           </p>
+          {MUNICIPAL_PORTALS.length > 0 && (
+            <section
+              id="municipal-portals"
+              className="mt-7 border-t border-gray-200 pt-6"
+            >
+              <h3 className="flex items-center gap-2 text-lg font-bold text-gray-900">
+                <Globe
+                  className="size-5 shrink-0 text-primary-600"
+                  aria-hidden="true"
+                />
+                {copy(
+                  'Community municipal portals',
+                  'Mga lokal nga civic portal sa lungsod'
+                )}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                {copy(
+                  'Independent, open-source town portals built by community volunteers for municipalities in Siquijor.',
+                  'Mga independente ug open-source nga portal nga gibuhat sa mga boluntaryo alang sa mga lungsod sa Siquijor.'
+                )}
+              </p>
+              <ul className="mt-3 space-y-3">
+                {MUNICIPAL_PORTALS.map(portal => (
+                  <li
+                    key={portal.slug}
+                    className="rounded-lg border border-primary-200 bg-primary-50/60 p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-bold text-gray-900">
+                        {portal.name} ·{' '}
+                        {copy(
+                          `Municipality of ${portal.municipality}`,
+                          `Lungsod sa ${portal.municipality}`
+                        )}
+                      </span>
+                      <a
+                        href={portal.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-primary-700 hover:underline"
+                      >
+                        {portal.displayHost}
+                        <ExternalLink className="size-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-gray-700 sm:text-sm">
+                      {copy(portal.summary.en, portal.summary.ceb)}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold">
+                      <a
+                        href={portal.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-primary-700 hover:underline"
+                      >
+                        {copy(
+                          `Open ${portal.name}`,
+                          `Ablihi ang ${portal.name}`
+                        )}
+                        <ExternalLink className="size-3" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={portal.repositoryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-primary-700 hover:underline"
+                      >
+                        GitHub ({portal.maintainerHandle})
+                        <ExternalLink className="size-3" aria-hidden="true" />
+                      </a>
+                      <Link
+                        to={`/government/municipalities/${portal.slug}`}
+                        className="text-primary-700 hover:underline"
+                      >
+                        {copy(
+                          `${portal.municipality} profile`,
+                          `Profile sa ${portal.municipality}`
+                        )}{' '}
+                        →
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
         <div id="government">
           <div className="rounded-xl border border-primary-200 bg-primary-50/70 p-5">

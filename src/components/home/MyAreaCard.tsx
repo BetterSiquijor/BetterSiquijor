@@ -11,10 +11,13 @@ import {
   ShieldAlert,
   Pencil,
   X,
+  ExternalLink,
+  Globe,
 } from 'lucide-react';
 import census from '../../../data/records/census.json';
 import hotlinesData from '../../../data/derived/hotlines.json';
 import { power } from '../../../data/records/community.json';
+import { MUNICIPAL_PORTAL_BY_NAME } from '../../data/municipalPortals';
 import { useHomeArea } from '../../hooks/useHomeArea';
 import { useLanguage } from '../../hooks/useLanguage';
 
@@ -306,6 +309,21 @@ export default function MyAreaCard() {
               <GraduationCap className="w-4 h-4" aria-hidden="true" />
               {copy('Schools in town', 'Mga eskwelahan')} →
             </Link>
+            {MUNICIPAL_PORTAL_BY_NAME[homeArea.municipality] && (
+              <a
+                href={MUNICIPAL_PORTAL_BY_NAME[homeArea.municipality].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-primary-700 hover:underline"
+              >
+                <Globe className="w-4 h-4" aria-hidden="true" />
+                {copy(
+                  `${MUNICIPAL_PORTAL_BY_NAME[homeArea.municipality].name} municipal portal`,
+                  `${MUNICIPAL_PORTAL_BY_NAME[homeArea.municipality].name} portal sa lungsod`
+                )}
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
       )}

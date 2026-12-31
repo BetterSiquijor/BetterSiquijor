@@ -52,9 +52,10 @@ Browse all seven [service categories](https://bettersiquijor.org/services) and f
 | [Transparency](https://bettersiquijor.org/government/transparency)       | Provincial receipts, expenditures, procurement notices and audit catalogue entries                        |
 | [Sources](https://bettersiquijor.org/government/sources)                 | Source catalogue, downloads, review methods, province profile and corrections                             |
 
-### Companion budget portal
+### Companion and municipal portals
 
-[Budget BetterSiquijor](https://budget.bettersiquijor.org/) compares Siquijor’s FY 2027 National Expenditure Program and House Bill 10858 project lines side by side. It also covers [enacted appropriations for FY 2020–2026](https://budget.bettersiquijor.org/gaa). The portal uses the [BetterGov.ph Budget API](https://budget.bettergov.ph/docs) and has a [separate repository](https://github.com/BetterSiquijor/transparency-portal).
+- [Budget BetterSiquijor](https://budget.bettersiquijor.org/) compares Siquijor’s FY 2027 National Expenditure Program and House Bill 10858 project lines side by side. It also covers [enacted appropriations for FY 2020–2026](https://budget.bettersiquijor.org/gaa). The portal uses the [BetterGov.ph Budget API](https://budget.bettergov.ph/docs) and has a [separate repository](https://github.com/BetterSiquijor/transparency-portal).
+- [BetterLazi](https://betterlazi.vercel.app/) is an independent, open-source community portal for the Municipality of Lazi built on Better Local Gov and maintained by [@Yzquile](https://github.com/Yzquile) ([repository](https://github.com/Yzquile/betterlazi)), covering Lazi service guides, office and facility directories, barangay maps, schools, and local statistics.
 
 ## Open data and sources
 

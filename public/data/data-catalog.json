@@ -561,9 +561,9 @@
       "titleCeb": "Mga Balita, Pahibalo ug Datos sa Mapa sa Detour",
       "summaryEn": "Bilingual feed of verified Siquijor advisories—road and bridge closures (including Dumanhog Bridge detour routes), PROSIELCO notices, ferry schedules, rice redemption, holidays, and local ordinances—plus mapped coordinates.",
       "summaryCeb": "Pinakabag-ong mga balita ug pahibalo sa Siquijor—sirado nga dalan ug tulay (lakip ang detour sa Dumanhog Bridge), brownout, barko, ₱20/kilo nga bugas, holiday, ug ordinansa—uban sa mga koordinate sa mapa.",
-      "metricsEn": "22 verified updates · 12 mapped locations · 3 Dumanhog detour routes",
-      "metricsCeb": "22 ka gisusi nga balita · 12 ka dapit sa mapa · 3 ka ruta sa detour sa Dumanhog",
-      "recordCount": 22,
+      "metricsEn": "23 verified updates · 12 mapped locations · 3 Dumanhog detour routes",
+      "metricsCeb": "23 ka gisusi nga balita · 12 ka dapit sa mapa · 3 ka ruta sa detour sa Dumanhog",
+      "recordCount": 23,
       "periodEn": "Latest update: 2026-12-31",
       "periodCeb": "Pinakabag-o: 2026-12-31",
       "reviewedAt": "2026-12-31",
@@ -587,7 +587,7 @@
           "format": "JSON",
           "labelEn": "Updates feed JSON",
           "labelCeb": "Feed sa mga balita (JSON)",
-          "sizeBytes": 64005,
+          "sizeBytes": 66721,
           "kind": "primary"
         },
         {
