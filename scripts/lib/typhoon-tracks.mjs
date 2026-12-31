@@ -13,6 +13,8 @@ const STORMS_FILE =
   'data/typhoons/siquijor_visayas_typhoon_storms_1884_2026.json';
 const POINTS_FILE =
   'data/typhoons/siquijor_visayas_typhoon_points_1884_2026.json';
+const PHILIPPINES_FILE =
+  'data/typhoons/philippines_typhoon_tracks_1884_2026.json';
 const WITHIN_100_FILE =
   'data/typhoons/siquijor_within_100km_tracks_1884_2026.json';
 const GEOJSON_FILE =
@@ -350,12 +352,14 @@ export function buildTyphoonTracks() {
       stormCount: compactStorms.length,
       within100KmCount: stats.siquijor_within_100km,
       pointCount: pointsDoc.pointCount,
+      philippinesPointCount: manifest.philippinesPointCount ?? 147173,
       pagasaNamedCount,
       hashes: {
         geojson: sha256(GEOJSON_FILE),
         csv: sha256(CSV_FILE),
         within100Km: sha256(WITHIN_100_FILE),
         points: sha256(POINTS_FILE),
+        philippines: sha256(PHILIPPINES_FILE),
       },
       publicDownloads: {
         summaryCsv: '/data/typhoon-tracks-summary.csv',
@@ -363,6 +367,7 @@ export function buildTyphoonTracks() {
         siquijor100KmJson: '/data/typhoon-tracks-siquijor-100km.json',
         summaryJson: '/data/typhoon-tracks-summary.json',
         pointsJson: '/data/typhoon-tracks-points.json',
+        philippinesJson: '/data/typhoon-tracks-philippines.json',
       },
     },
     stats: {
@@ -410,6 +415,7 @@ export async function writeTyphoonTracks() {
     'public/data/typhoon-tracks-siquijor-100km.json'
   );
   copyFileSync(POINTS_FILE, 'public/data/typhoon-tracks-points.json');
+  copyFileSync(PHILIPPINES_FILE, 'public/data/typhoon-tracks-philippines.json');
 
   return derived;
 }

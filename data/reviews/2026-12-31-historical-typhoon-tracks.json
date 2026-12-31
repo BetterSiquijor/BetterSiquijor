@@ -39,12 +39,14 @@
     "siquijorWithin150Km": 107,
     "siquijorWithin200Km": 158,
     "totalBestTrackPoints": 33236,
+    "philippinesTotalBestTrackPoints": 147173,
     "verifiedPagasaLocalNames": 37,
     "novToFebWithin100Km": 46
   },
   "findings": [
     "Reconciled all four tabular/geospatial data files in the supplied bundle: 519 Visayas & Siquijor corridor storms (1884-08-17 to 2026-02-07 UTC), 77 storms passing within 100 km of Siquijor Island, 48 within 50 km, 29 within 25 km, and 10 direct island crossings (0 km in UTM Zone 51N / EPSG:32651 against GADM v4.1 Siquijor boundaries).",
     "Losslessly split the 6.48 MB full JSON archive into canonical storm metadata (502 KB) and compact tuple-encoded per-point track fixes (1.78 MB raw / ~378 KB gzipped) covering all 33,236 fixes across all 519 storms, while preserving the verbatim GeoJSON (827 KB), CSV (123 KB), and within-100km JSON (995 KB) downloads.",
+    "Added the complete Philippines-wide historical cyclone archive (data/typhoons/philippines_typhoon_tracks_1884_2026.json, 4.42 MB raw / ~1.05 MB gzipped, sha256 7cfd12c32b12cbbacdf48743ac46f11540d16e9ddd947f4d754cdb35dcb4a908) extracted directly from NOAA NCEI IBTrACS v04r01 using the exact same Philippines inclusion box (4.0°N–22.0°N, 114.0°E–130.0°E): 2,478 storms and 147,173 full genesis-to-dissipation Western North Pacific track fixes (including all 519 Visayas corridor storms), enabling nationwide & full-track interactive exploration on /typhoons and /map.",
     "Converted all three 300-DPI cartographic PNG posters (regional 142-year atlas, 50 km Siquijor Island close-up, and 14 landmark cyclones) to crisp 2400px-wide WebP graphics under public/maps/typhoons/ (1.32 MB combined vs 17.8 MB original PNGs) for fast viewing and lightbox inspection.",
     "Preserved upstream scientific caveats prominently in the UI and metadata: (1) Saffir-Simpson 1-minute sustained wind speeds use JTWC USA_WIND primarily, falling back to 10-minute WMO/JMA/HKO winds scaled by x1.136 or CMA 2-minute winds scaled by x1.05; (2) pre-1945 archival logs (1884–1944) lack standardized instrumental wind ratings ('Unrated'); (3) 2025–2026 operational tracks marked US-PROVISIONAL (2026 Nokaen/Ada and 2026 Penha/Basyang) are subject to post-season reanalysis; (4) historical best tracks are climatological records, not live storm warnings."
   ]

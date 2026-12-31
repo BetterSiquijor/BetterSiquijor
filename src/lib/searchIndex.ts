@@ -984,16 +984,17 @@ const hubEntries: SearchEntry[] = [
   {
     id: 'hub:/typhoons',
     url: '/typhoons',
-    title: 'Historical Typhoon Tracks — Siquijor & the Visayas (1884–2026)',
+    title:
+      'Historical Typhoon Tracks — Siquijor, Visayas & Philippines (1884–2026)',
     cebTitle:
-      'Kasaysayan sa mga Agi sa Bagyo — Siquijor ug Visayas (1884–2026)',
+      'Kasaysayan sa mga Agi sa Bagyo — Siquijor, Visayas ug Pilipinas (1884–2026)',
     description:
-      'Interactive 142-year NOAA IBTrACS v04r01 tropical cyclone archive for Siquijor and the Visayas: 519 corridor storms, 77 within 100 km, 10 direct Siquijor crossings, 6-hourly playback, seasonality charts, cartographic posters, and GeoJSON/CSV downloads.',
+      'Interactive 142-year NOAA IBTrACS v04r01 tropical cyclone archive: 2,478 Philippines full tracks (147,173 fixes), 519 Visayas corridor storms, 77 within 100 km of Siquijor, 10 direct island crossings, 6-hourly playback, seasonality charts, cartographic posters, and GeoJSON/JSON/CSV downloads.',
     cebDescription:
-      'Interactive nga 142-ka-tuig nga arkibo sa mga agi sa bagyo gikan sa NOAA IBTrACS v04r01 para sa Siquijor ug Visayas: 519 ka bagyo, 77 sulod sa 100 km, 10 direktang pagtabok sa Siquijor, playback, tsart, ug GeoJSON/CSV.',
+      'Interactive nga 142-ka-tuig nga arkibo sa mga agi sa bagyo gikan sa NOAA IBTrACS v04r01: 2,478 ka track sa Pilipinas, 519 sa Visayas, 77 sulod sa 100 km sa Siquijor, 10 direktang pagtabok, playback, tsart, ug GeoJSON/JSON/CSV.',
     type: 'tools',
     content:
-      'historical typhoon tracks tropical cyclone bagyo storm ibtracs noaa ncei gadm pagasa 1884 2026 visayas bohol sea direct crossing odette rai pablo bopha sendong washi basyang sanba penha agaton bolaven zoraida podul ambo neoguri atring susan nitang ike titang kate undang therese patsy mary vicky krovanh verbena koto amihan seasonality geojson csv',
+      'historical typhoon tracks tropical cyclone bagyo storm ibtracs noaa ncei gadm pagasa 1884 2026 philippines pilipinas pacific whole track visayas bohol sea direct crossing odette rai pablo bopha sendong washi basyang sanba penha agaton bolaven zoraida podul ambo neoguri atring susan nitang ike titang kate undang therese patsy mary vicky krovanh verbena koto yolanda haiyan ondoy ketsana amihan seasonality geojson csv',
   },
   {
     id: 'hub:/checklists',

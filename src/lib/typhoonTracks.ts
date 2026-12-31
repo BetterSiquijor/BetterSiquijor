@@ -1,4 +1,5 @@
 import typhoonSummary from '../../data/derived/typhoon-tracks.json';
+import { haversineKm } from './geo';
 
 export type TyphoonCategory =
   'Unrated' | 'TD' | 'TS' | 'Cat 1' | 'Cat 2' | 'Cat 3' | 'Cat 4' | 'Cat 5';
@@ -8,9 +9,55 @@ export type TyphoonProximityTier =
   | 'within_50km'
   | 'within_100km'
   | 'within_150km'
-  | 'visayas_broader';
+  | 'visayas_broader'
+  | 'philippines_other';
 
-export type TyphoonStormRecord = (typeof typhoonSummary.storms)[number];
+export type TyphoonStormRecord = {
+  sid: string;
+  season: number;
+  month: number;
+  name: string;
+  pagasaName: string | null;
+  trackType: string;
+  startUtc: string;
+  endUtc: string;
+  tier: string;
+  crossedSiquijor: boolean;
+  minDistKm: number;
+  minDistCenterKm: number;
+  crossedVisayas: boolean;
+  minDistVisayasKm: number;
+  provinces: string[];
+  pointCount: number;
+  approach: {
+    timeUtc: string;
+    lat: number;
+    lon: number;
+    windKt: number | null;
+    windKph: number | null;
+    presHpa: number | null;
+    cat: string;
+  };
+  localPeak: {
+    maxWindKt: number | null;
+    maxWindKph: number | null;
+    minPresHpa: number | null;
+    cat: string;
+  };
+  visayasPeak: {
+    maxWindKt: number | null;
+    maxWindKph: number | null;
+    minPresHpa: number | null;
+    cat: string;
+  };
+  lifetimePeak: {
+    maxWindKt: number | null;
+    maxWindKph: number | null;
+    minPresHpa: number | null;
+    cat: string;
+    windSource: string;
+  };
+};
 export type LandmarkStormMeta =
   (typeof typhoonSummary.curated.landmarks)[number];
 export type AtlasPosterMeta =
@@ -314,6 +361,289 @@ export function loadTyphoonPoints(): Promise<TyphoonPointsPayload> {
     );
   }
   return cachedPointsPromise;
+}
+
+export type PhilippinesPointTuple = [
+  lat: number,
+  lon: number,
+  windKt: number | null,
+  presHpa: number | null,
+  hoursFromStart: number,
+];
+
+export type PhilippinesStormTuple = [
+  sid: string,
+  season: number,
+  month: number,
+  name: string,
+  pagasaName: string | null,
+  trackType: string,
+  startUtc: string,
+  endUtc: string,
+  minDistSiquijorKm: number,
+  approachLat: number,
+  approachLon: number,
+  approachTimeUtc: string,
+  approachWindKt: number | null,
+  approachPresHpa: number | null,
+  peakWindKt: number | null,
+  peakPresHpa: number | null,
+  windSource: string,
+  inVisayasCorridor: 0 | 1,
+  points: PhilippinesPointTuple[],
+];
+
+export type PhilippinesTyphoonsPayload = {
+  metadata: {
+    stormCount: number;
+    visayasCorridorCount: number;
+    pointCount: number;
+  };
+  storms: PhilippinesStormTuple[];
+};
+
+export type DecodedPhilippinesTyphoons = {
+  storms: TyphoonStormRecord[];
+  stormBySid: Map<string, TyphoonStormRecord>;
+  pointsBySid: Record<string, RawTrackTuple[]>;
+  pointCount: number;
+};
+
+function addHoursUtc(startUtc: string, hours: number): string {
+  const iso =
+    startUtc.length === 16
+      ? startUtc.replace(' ', 'T') + ':00Z'
+      : startUtc.replace(' ', 'T') + 'Z';
+  const baseMs = Date.parse(iso);
+  if (Number.isNaN(baseMs)) return startUtc;
+  const d = new Date(baseMs + hours * 3600 * 1000);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const mm = String(d.getUTCMinutes()).padStart(2, '0');
+  return `${y}-${m}-${day} ${hh}:${mm}`;
+}
+
+let cachedPhilippinesPromise: Promise<DecodedPhilippinesTyphoons> | null = null;
+
+/**
+ * Lazily fetches and decodes all 2,478 Philippines-area historical cyclones
+ * (147,173 full genesis-to-dissipation Western North Pacific fixes, 1884–2026)
+ * from `/data/typhoon-tracks-philippines.json` (~1.05 MB gzip).
+ */
+export function loadPhilippinesTyphoons(): Promise<DecodedPhilippinesTyphoons> {
+  if (!cachedPhilippinesPromise) {
+    cachedPhilippinesPromise = fetch('/data/typhoon-tracks-philippines.json')
+      .then(res => {
+        if (!res.ok) {
+          cachedPhilippinesPromise = null;
+          throw new Error(
+            `HTTP ${res.status} loading Philippines historical typhoon tracks`
+          );
+        }
+        return res.json() as Promise<PhilippinesTyphoonsPayload>;
+      })
+      .then(payload => {
+        const visayasBySid = new Map(
+          typhoonSummary.storms.map(s => [s.sid, s])
+        );
+        const storms: TyphoonStormRecord[] = [];
+        const stormBySid = new Map<string, TyphoonStormRecord>();
+        const pointsBySid: Record<string, RawTrackTuple[]> = {};
+
+        for (const row of payload.storms) {
+          const [
+            sid,
+            season,
+            month,
+            name,
+            pagasaName,
+            trackType,
+            startUtc,
+            endUtc,
+            minDistKm,
+            approachLat,
+            approachLon,
+            approachTimeUtc,
+            approachWindKt,
+            approachPresHpa,
+            peakWindKt,
+            peakPresHpa,
+            windSource,
+            inVisayas,
+            rawPts,
+          ] = row;
+
+          const decodedPts: RawTrackTuple[] = rawPts.map(
+            ([lat, lon, windKt, presHpa, dtHours]) => {
+              const distKm =
+                Math.round(
+                  haversineKm(
+                    lat,
+                    lon,
+                    SIQUIJOR_CENTER.lat,
+                    SIQUIJOR_CENTER.lon
+                  ) * 10
+                ) / 10;
+              return [
+                lat,
+                lon,
+                windKt,
+                presHpa,
+                addHoursUtc(startUtc, dtHours),
+                distKm,
+                inVisayas,
+                null,
+              ];
+            }
+          );
+          pointsBySid[sid] = decodedPts;
+
+          const existing = visayasBySid.get(sid);
+          if (existing) {
+            storms.push(existing);
+            stormBySid.set(sid, existing);
+            continue;
+          }
+
+          const lifeCat = windKtToCategory(peakWindKt);
+          const approachCat = windKtToCategory(approachWindKt);
+          const rec: TyphoonStormRecord = {
+            sid,
+            season,
+            month,
+            name,
+            pagasaName: pagasaName ?? null,
+            trackType,
+            startUtc: `${startUtc}:00`,
+            endUtc: `${endUtc}:00`,
+            tier: 'philippines_other',
+            crossedSiquijor: false,
+            minDistKm,
+            minDistCenterKm: minDistKm,
+            crossedVisayas: false,
+            minDistVisayasKm: minDistKm,
+            provinces: [],
+            pointCount: decodedPts.length,
+            approach: {
+              timeUtc: `${approachTimeUtc}:00`,
+              lat: approachLat,
+              lon: approachLon,
+              windKt: approachWindKt,
+              windKph: ktToKph(approachWindKt),
+              presHpa: approachPresHpa,
+              cat: approachCat,
+            },
+            localPeak: {
+              maxWindKt: null,
+              maxWindKph: null,
+              minPresHpa: null,
+              cat: 'Unrated',
+            },
+            visayasPeak: {
+              maxWindKt: null,
+              maxWindKph: null,
+              minPresHpa: null,
+              cat: 'Unrated',
+            },
+            lifetimePeak: {
+              maxWindKt: peakWindKt,
+              maxWindKph: ktToKph(peakWindKt),
+              minPresHpa: peakPresHpa,
+              cat: lifeCat,
+              windSource,
+            },
+          };
+          storms.push(rec);
+          stormBySid.set(sid, rec);
+        }
+
+        return {
+          storms,
+          stormBySid,
+          pointsBySid,
+          pointCount: payload.metadata.pointCount,
+        };
+      });
+  }
+  return cachedPhilippinesPromise;
+}
+
+/**
+ * Distance squared from point (px, py) to segment (ax, ay)-(bx, by) in degrees.
+ */
+function pointToSegmentDistSq(
+  px: number,
+  py: number,
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number
+): number {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq === 0) {
+    const rx = px - ax;
+    const ry = py - ay;
+    return rx * rx + ry * ry;
+  }
+  let t = ((px - ax) * dx + (py - ay) * dy) / lenSq;
+  if (t < 0) t = 0;
+  else if (t > 1) t = 1;
+  const projX = ax + t * dx;
+  const projY = ay + t * dy;
+  const rx = px - projX;
+  const ry = py - projY;
+  return rx * rx + ry * ry;
+}
+
+/**
+ * Finds the nearest cyclone track to a clicked map coordinate, preferring stronger
+ * storms when multiple dense tracks overlap within tolerance.
+ */
+export function findNearestStormAtLatLng(
+  clickLat: number,
+  clickLon: number,
+  storms: TyphoonStormRecord[],
+  pointsBySid: Record<string, RawTrackTuple[]>,
+  toleranceDeg: number
+): TyphoonStormRecord | null {
+  const maxSq = toleranceDeg * toleranceDeg;
+  let bestStorm: TyphoonStormRecord | null = null;
+  let bestScore = Infinity;
+
+  for (const storm of storms) {
+    const pts = pointsBySid[storm.sid];
+    if (!pts || pts.length < 2) continue;
+    let minSq = Infinity;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      if (Math.abs(b[1] - a[1]) > 10) continue;
+      const dSq = pointToSegmentDistSq(
+        clickLon,
+        clickLat,
+        a[1],
+        a[0],
+        b[1],
+        b[0]
+      );
+      if (dSq < minSq) minSq = dSq;
+    }
+    if (minSq <= maxSq) {
+      // Slight tie-breaker favoring stronger / closer storms when tracks overlap
+      const rank =
+        CATEGORY_RANK[storm.lifetimePeak.cat as TyphoonCategory] ?? 0;
+      const score = minSq * (1 - rank * 0.03);
+      if (score < bestScore) {
+        bestScore = score;
+        bestStorm = storm;
+      }
+    }
+  }
+  return bestStorm;
 }
 
 /**

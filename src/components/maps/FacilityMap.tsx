@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import {
   Crosshair,
   ExternalLink,
+  Globe,
   LocateFixed,
   MapPin,
   Navigation,
@@ -19,9 +20,27 @@ import {
   NoahCanvasGridLayer,
   type NoahCanvasRenderConfig,
 } from '../../lib/noahPmTiles';
+import {
+  CATEGORY_ORDER,
+  CATEGORY_STYLE,
+  findNearestStormAtLatLng,
+  formatStormName,
+  loadPhilippinesTyphoons,
+  loadTyphoonPoints,
+  typhoonSummary,
+  windKtToCategory,
+  type TyphoonCategory,
+  type TyphoonStormRecord,
+} from '../../lib/typhoonTracks';
 
 export type TyphoonOverlayPreset =
-  'off' | 'direct' | 'within_25km' | 'within_50km';
+  | 'off'
+  | 'direct'
+  | 'within_25km'
+  | 'within_50km'
+  | 'within_100km'
+  | 'visayas_all'
+  | 'philippines_all';
 
 type Within100Storm = {
   sid: string;
@@ -118,13 +137,19 @@ export default function FacilityMap({
   } | null>(null);
   const [locating, setLocating] = useState(false);
   const [geoMessage, setGeoMessage] = useState<string | null>(null);
+  const [typhoonLoadedPreset, setTyphoonLoadedPreset] = useState<string>('');
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const noahLayerRef = useRef<NoahCanvasGridLayer | null>(null);
   const typhoonLayerRef = useRef<L.LayerGroup | null>(null);
+  const typhoonCanvasRef = useRef<L.Canvas | null>(null);
   const lastFitKeyRef = useRef<string>('');
+
+  const typhoonLoading =
+    typhoonOverlayPreset !== 'off' &&
+    typhoonLoadedPreset !== typhoonOverlayPreset;
 
   const pinsWithDistance = useMemo(() => {
     if (!userCoords) return pins.map(p => ({ ...p, distanceKm: null }));
@@ -144,11 +169,15 @@ export default function FacilityMap({
   useEffect(() => {
     if (!showMap || !mapContainerRef.current) return;
 
+    const canvasRenderer = L.canvas({ padding: 0.5 });
+    typhoonCanvasRef.current = canvasRenderer;
+
     const map = L.map(mapContainerRef.current, {
       preferCanvas: true,
+      renderer: canvasRenderer,
       scrollWheelZoom: false,
       zoomControl: true,
-      minZoom: 10,
+      minZoom: 3,
       maxZoom: 19,
     });
 
@@ -205,6 +234,7 @@ export default function FacilityMap({
       layerGroupRef.current = null;
       noahLayerRef.current = null;
       typhoonLayerRef.current = null;
+      typhoonCanvasRef.current = null;
     };
   }, [showMap]);
 
@@ -231,7 +261,8 @@ export default function FacilityMap({
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !showMap) return;
+    const renderer = typhoonCanvasRef.current;
+    if (!map || !renderer || !showMap) return;
 
     if (typhoonOverlayPreset === 'off') {
       if (typhoonLayerRef.current) {
@@ -242,56 +273,240 @@ export default function FacilityMap({
     }
 
     let cancelled = false;
-    loadWithin100Storms()
-      .then(storms => {
-        if (cancelled || mapRef.current !== map) return;
-        if (!typhoonLayerRef.current) {
-          typhoonLayerRef.current = L.layerGroup().addTo(map);
+    let mapClickHandler: ((ev: L.LeafletMouseEvent) => void) | null = null;
+
+    const ensureLayer = () => {
+      if (!typhoonLayerRef.current) {
+        typhoonLayerRef.current = L.layerGroup().addTo(map);
+      }
+      typhoonLayerRef.current.clearLayers();
+      return typhoonLayerRef.current;
+    };
+
+    const drawBatchedTracks = (
+      storms: TyphoonStormRecord[],
+      pointsBySid: Record<
+        string,
+        [number, number, number | null, ...unknown[]][]
+      >,
+      scopeParam: string,
+      isNational: boolean
+    ) => {
+      const layer = ensureLayer();
+      const segmentsByCat: Record<TyphoonCategory, [number, number][][]> = {
+        Unrated: [],
+        TD: [],
+        TS: [],
+        'Cat 1': [],
+        'Cat 2': [],
+        'Cat 3': [],
+        'Cat 4': [],
+        'Cat 5': [],
+      };
+
+      for (const s of storms) {
+        const rawPts = pointsBySid[s.sid];
+        if (!rawPts || rawPts.length < 2) continue;
+        let runCat: TyphoonCategory | null = null;
+        let runCoords: [number, number][] = [];
+
+        const flush = () => {
+          if (runCat && runCoords.length >= 2) {
+            segmentsByCat[runCat].push(runCoords);
+          }
+        };
+
+        for (let i = 0; i < rawPts.length - 1; i++) {
+          const p0 = rawPts[i];
+          const p1 = rawPts[i + 1];
+          if (Math.abs(p1[1] - p0[1]) > 10) {
+            flush();
+            runCat = null;
+            runCoords = [];
+            continue;
+          }
+          const w0 = p0[2];
+          const w1 = p1[2];
+          const avgW =
+            w0 !== null && w1 !== null ? (w0 + w1) * 0.5 : (w0 ?? w1 ?? null);
+          const segCat = windKtToCategory(avgW);
+          if (segCat === runCat) {
+            runCoords.push([p1[0], p1[1]]);
+          } else {
+            flush();
+            runCat = segCat;
+            runCoords = [
+              [p0[0], p0[1]],
+              [p1[0], p1[1]],
+            ];
+          }
         }
-        const layer = typhoonLayerRef.current;
-        layer.clearLayers();
+        flush();
+      }
 
-        const subset = storms.filter(s => {
-          if (typhoonOverlayPreset === 'direct')
-            return s.crossed_siquijor_island;
-          if (typhoonOverlayPreset === 'within_25km')
-            return s.min_distance_siquijor_km <= 25;
-          return s.min_distance_siquijor_km <= 50;
-        });
+      for (const cat of CATEGORY_ORDER) {
+        const lines = segmentsByCat[cat];
+        if (lines.length === 0) continue;
+        const color = TYPHOON_CAT_COLOR[cat] || CATEGORY_STYLE[cat].color;
+        const opacity = isNational
+          ? cat === 'Cat 5'
+            ? 0.58
+            : cat === 'Cat 4'
+              ? 0.48
+              : cat === 'Cat 3'
+                ? 0.38
+                : cat === 'Unrated'
+                  ? 0.16
+                  : 0.28
+          : cat === 'Unrated'
+            ? 0.32
+            : 0.55;
+        const weight = isNational
+          ? cat === 'Cat 5'
+            ? 1.5
+            : cat === 'Cat 4'
+              ? 1.2
+              : 0.9
+          : cat === 'Cat 5'
+            ? 2.0
+            : 1.3;
+        L.polyline(lines, {
+          renderer,
+          color,
+          weight,
+          opacity,
+          interactive: false,
+        }).addTo(layer);
+      }
 
-        for (const s of subset) {
-          if (!s.track || s.track.length < 2) continue;
-          const coords = s.track.map(p => [p.lat, p.lon] as [number, number]);
-          const peakCat =
-            s.siquijor_150km_peak?.category ||
-            s.lifetime_peak?.category ||
-            'Unrated';
-          const color = TYPHOON_CAT_COLOR[peakCat] || '#64748b';
-          const label = `${s.season} ${s.name}${s.pagasa_name ? ` (${s.pagasa_name})` : ''}`;
-          const distText = s.crossed_siquijor_island
+      mapClickHandler = (ev: L.LeafletMouseEvent) => {
+        const zoom = map.getZoom();
+        const toleranceDeg = Math.max(
+          0.05,
+          Math.min(1.8, 1.8 / Math.pow(2, zoom - 4))
+        );
+        const hit = findNearestStormAtLatLng(
+          ev.latlng.lat,
+          ev.latlng.lng,
+          storms,
+          pointsBySid as Parameters<typeof findNearestStormAtLatLng>[3],
+          toleranceDeg
+        );
+        if (!hit) return;
+        const label = formatStormName(hit);
+        const distText =
+          hit.crossedSiquijor || hit.minDistKm === 0
             ? 'Direct Siquijor hit (0 km)'
-            : `${s.min_distance_siquijor_km.toFixed(1)} km from Siquijor`;
-          L.polyline(coords, {
-            color,
-            weight: s.crossed_siquijor_island ? 2.6 : 1.7,
-            opacity: s.crossed_siquijor_island ? 0.88 : 0.62,
-            dashArray: s.season < 1945 ? '5 4' : undefined,
-          })
-            .bindTooltip(`${label} · ${distText} · ${peakCat}`, {
-              sticky: true,
+            : `${hit.minDistKm < 10 ? hit.minDistKm.toFixed(1) : Math.round(hit.minDistKm)} km from Siquijor`;
+        L.popup()
+          .setLatLng(ev.latlng)
+          .setContent(
+            `<div class="text-xs space-y-1"><div class="font-bold">${label}</div><div>${distText} · ${hit.lifetimePeak.cat} peak</div><a href="/typhoons?scope=${encodeURIComponent(scopeParam)}&storm=${encodeURIComponent(hit.sid)}" class="underline font-semibold">Inspect full track in Historical Typhoon Explorer →</a></div>`
+          )
+          .openOn(map);
+      };
+      map.on('click', mapClickHandler);
+    };
+
+    if (typhoonOverlayPreset === 'philippines_all') {
+      loadPhilippinesTyphoons()
+        .then(data => {
+          if (cancelled || mapRef.current !== map) return;
+          drawBatchedTracks(data.storms, data.pointsBySid, 'philippines', true);
+          map.setView([12.6, 122.6], 5, { animate: true });
+          setTyphoonLoadedPreset('philippines_all');
+        })
+        .catch(() => {
+          if (!cancelled) setTyphoonLoadedPreset('philippines_all');
+        });
+    } else if (typhoonOverlayPreset === 'visayas_all') {
+      loadTyphoonPoints()
+        .then(payload => {
+          if (cancelled || mapRef.current !== map) return;
+          drawBatchedTracks(
+            typhoonSummary.storms,
+            payload.pointsBySid,
+            'all',
+            false
+          );
+          map.setView([10.0, 123.7], 7, { animate: true });
+          setTyphoonLoadedPreset('visayas_all');
+        })
+        .catch(() => {
+          if (!cancelled) setTyphoonLoadedPreset('visayas_all');
+        });
+    } else {
+      loadWithin100Storms()
+        .then(storms => {
+          if (cancelled || mapRef.current !== map) return;
+          const layer = ensureLayer();
+
+          const subset = storms.filter(s => {
+            if (typhoonOverlayPreset === 'direct')
+              return s.crossed_siquijor_island;
+            if (typhoonOverlayPreset === 'within_25km')
+              return s.min_distance_siquijor_km <= 25;
+            if (typhoonOverlayPreset === 'within_50km')
+              return s.min_distance_siquijor_km <= 50;
+            return true; // within_100km (all 77)
+          });
+
+          for (const s of subset) {
+            if (!s.track || s.track.length < 2) continue;
+            const segments: [number, number][][] = [];
+            let cur: [number, number][] = [];
+            for (const p of s.track) {
+              if (
+                cur.length > 0 &&
+                Math.abs(p.lon - cur[cur.length - 1][1]) > 10
+              ) {
+                if (cur.length >= 2) segments.push(cur);
+                cur = [];
+              }
+              cur.push([p.lat, p.lon]);
+            }
+            if (cur.length >= 2) segments.push(cur);
+            if (segments.length === 0) continue;
+
+            const peakCat =
+              s.siquijor_150km_peak?.category ||
+              s.lifetime_peak?.category ||
+              'Unrated';
+            const color = TYPHOON_CAT_COLOR[peakCat] || '#64748b';
+            const label = `${s.season} ${s.name}${s.pagasa_name ? ` (${s.pagasa_name})` : ''}`;
+            const distText = s.crossed_siquijor_island
+              ? 'Direct Siquijor hit (0 km)'
+              : `${s.min_distance_siquijor_km.toFixed(1)} km from Siquijor`;
+            L.polyline(segments, {
+              renderer,
+              color,
+              weight: s.crossed_siquijor_island ? 2.6 : 1.7,
+              opacity: s.crossed_siquijor_island ? 0.88 : 0.62,
+              dashArray: s.season < 1945 ? '5 4' : undefined,
             })
-            .bindPopup(
-              `<div class="text-xs space-y-1"><div class="font-bold">${label}</div><div>${distText} · ${peakCat}</div><a href="/typhoons?storm=${encodeURIComponent(s.sid)}" class="underline font-semibold">Inspect in Historical Typhoon Explorer →</a></div>`
-            )
-            .addTo(layer);
-        }
-      })
-      .catch(() => {
-        // Ignore network errors on optional overlay.
-      });
+              .bindTooltip(`${label} · ${distText} · ${peakCat}`, {
+                sticky: true,
+              })
+              .bindPopup(
+                `<div class="text-xs space-y-1"><div class="font-bold">${label}</div><div>${distText} · ${peakCat}</div><a href="/typhoons?storm=${encodeURIComponent(s.sid)}" class="underline font-semibold">Inspect full track in Historical Typhoon Explorer →</a></div>`
+              )
+              .addTo(layer);
+          }
+          if (typhoonOverlayPreset === 'within_100km') {
+            map.setView([9.3, 123.59], 8, { animate: true });
+          }
+          setTyphoonLoadedPreset(typhoonOverlayPreset);
+        })
+        .catch(() => {
+          if (!cancelled) setTyphoonLoadedPreset(typhoonOverlayPreset);
+        });
+    }
 
     return () => {
       cancelled = true;
+      if (mapClickHandler) {
+        map.off('click', mapClickHandler);
+      }
     };
   }, [typhoonOverlayPreset, showMap]);
 
@@ -531,10 +746,72 @@ export default function FacilityMap({
                 )}
               />
             </div>
-            <div className="px-4 py-2 bg-gray-50 border-t border-gray-200 text-xs text-gray-600">
-              {copy(
-                'Click any marker to inspect · Drag to pan, use +/− to zoom',
-                'Pindota ang bisan unsang marka aron tan-awon · I-drag aron ibalhin, gamita ang +/− aron i-zoom'
+            <div className="px-4 py-2 bg-gray-50 border-t border-gray-200 text-xs text-gray-600 flex flex-wrap items-center justify-between gap-2">
+              <span>
+                {typhoonLoading
+                  ? copy(
+                      'Loading historical typhoon tracks…',
+                      'Gikarga ang mga agi sa bagyo…'
+                    )
+                  : copy(
+                      'Click any marker or storm track to inspect · Drag to pan, use +/− to zoom',
+                      'Pindota ang bisan unsang marka o agi sa bagyo · I-drag aron ibalhin, gamita ang +/− aron i-zoom'
+                    )}
+              </span>
+              {typhoonOverlayPreset !== 'off' && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 font-semibold text-gray-700">
+                    <Globe
+                      className="w-3.5 h-3.5 text-primary-600"
+                      aria-hidden="true"
+                    />
+                    {copy('Extent:', 'Tan-aw:')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      mapRef.current?.fitBounds(SIQUIJOR_BOUNDS, {
+                        padding: [16, 16],
+                      })
+                    }
+                    className="rounded border border-gray-300 bg-surface px-2 py-0.5 text-[11px] font-semibold text-gray-800 hover:bg-primary-50"
+                  >
+                    Siquijor
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      mapRef.current?.setView([10.0, 123.7], 7, {
+                        animate: true,
+                      })
+                    }
+                    className="rounded border border-gray-300 bg-surface px-2 py-0.5 text-[11px] font-semibold text-gray-800 hover:bg-primary-50"
+                  >
+                    Visayas
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      mapRef.current?.setView([12.6, 122.6], 5, {
+                        animate: true,
+                      })
+                    }
+                    className="rounded border border-gray-300 bg-surface px-2 py-0.5 text-[11px] font-semibold text-gray-800 hover:bg-primary-50"
+                  >
+                    {copy('Philippines', 'Pilipinas')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      mapRef.current?.setView([16.5, 130.0], 4, {
+                        animate: true,
+                      })
+                    }
+                    className="rounded border border-primary-300 bg-primary-50 px-2 py-0.5 text-[11px] font-semibold text-primary-800 hover:bg-primary-100"
+                  >
+                    {copy('Full Pacific Tracks', 'Tibuok Pasipiko')}
+                  </button>
+                </div>
               )}
             </div>
           </div>

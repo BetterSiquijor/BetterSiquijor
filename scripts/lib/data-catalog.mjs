@@ -951,12 +951,12 @@ export async function writeDataCatalog() {
       titleCeb:
         'Kasaysayan sa mga Agi sa Bagyo sa Siquijor ug Visayas (1884–2026)',
       summaryEn:
-        '142-year historical tropical cyclone best-track archive for Siquijor Island, the Bohol Sea, and the Visayas corridor extracted from NOAA NCEI IBTrACS v04r01 (Western North Pacific) with GADM v4.1 distances, verified PAGASA local names, monthly seasonality, and 33,236 6-hourly fixes.',
+        '142-year historical tropical cyclone best-track archive for Siquijor Island, the Visayas corridor (519 storms / 33,236 fixes), and all 2,478 Philippines-area cyclones (147,173 full Western North Pacific fixes) extracted from NOAA NCEI IBTrACS v04r01 with GADM v4.1 distances, verified PAGASA local names, and monthly seasonality.',
       summaryCeb:
-        '142 ka tuig nga arkibo sa mga agi sa bagyo sa Siquijor, Bohol Sea, ug Visayas gikan sa NOAA NCEI IBTrACS v04r01 uban sa gilay-on gikan sa isla, lokal nga ngalan sa PAGASA, binulan nga pattern, ug 33,236 ka punto sa track.',
-      metricsEn: `${fmt(typhoons.stats.totalVisayasCorridor)} Visayas corridor storms · ${typhoons.stats.within100km} within 100 km · ${typhoons.stats.directCrossings} direct Siquijor hits`,
-      metricsCeb: `${fmt(typhoons.stats.totalVisayasCorridor)} ka bagyo sa Visayas · ${typhoons.stats.within100km} sulod sa 100 km · ${typhoons.stats.directCrossings} direktang miigo sa Siquijor`,
-      recordCount: typhoons.stats.totalVisayasCorridor,
+        '142 ka tuig nga arkibo sa mga agi sa bagyo sa Siquijor, Visayas (519 ka bagyo / 33,236 ka punto), ug tanang 2,478 ka bagyo sa tibuok Pilipinas (147,173 ka punto sa Western Pacific) gikan sa NOAA NCEI IBTrACS v04r01 uban sa gilay-on gikan sa isla, lokal nga ngalan sa PAGASA, ug binulan nga pattern.',
+      metricsEn: `${fmt(typhoons.stats.totalPhilippines)} Philippines full tracks · ${fmt(typhoons.stats.totalVisayasCorridor)} Visayas corridor · ${typhoons.stats.within100km} within 100 km · ${typhoons.stats.directCrossings} direct Siquijor hits`,
+      metricsCeb: `${fmt(typhoons.stats.totalPhilippines)} ka bagyo sa Pilipinas · ${fmt(typhoons.stats.totalVisayasCorridor)} sa Visayas · ${typhoons.stats.within100km} sulod sa 100 km · ${typhoons.stats.directCrossings} direktang miigo sa Siquijor`,
+      recordCount: typhoons.stats.totalPhilippines,
       periodEn: `1884–2026 · IBTrACS v04r01 (updated ${typhoons.metadata.ibtracsLastModifiedUtc.slice(0, 10)})`,
       periodCeb: `1884–2026 · IBTrACS v04r01 (gi-update ${typhoons.metadata.ibtracsLastModifiedUtc.slice(0, 10)})`,
       reviewedAt: typhoons.metadata.importedAt,
@@ -988,14 +988,14 @@ export async function writeDataCatalog() {
         download(
           '/data/typhoon-tracks-summary.csv',
           'CSV',
-          '519-storm summary CSV',
-          'Sumada sa 519 ka bagyo (CSV)'
+          '519-storm Visayas summary CSV',
+          'Sumada sa 519 ka bagyo sa Visayas (CSV)'
         ),
         download(
           '/data/typhoon-tracks-visayas.geojson',
           'GeoJSON',
           'All 519 Visayas tracks GeoJSON',
-          'Tanang 519 ka track (GeoJSON)'
+          'Tanang 519 ka track sa Visayas (GeoJSON)'
         ),
         download(
           '/data/typhoon-tracks-siquijor-100km.json',
@@ -1013,8 +1013,15 @@ export async function writeDataCatalog() {
         download(
           '/data/typhoon-tracks-points.json',
           'JSON',
-          'All 33,236 track fixes JSON',
-          'Tanang 33,236 ka punto sa track (JSON)',
+          'All 33,236 Visayas track fixes JSON',
+          'Tanang 33,236 ka punto sa Visayas (JSON)',
+          'raw'
+        ),
+        download(
+          '/data/typhoon-tracks-philippines.json',
+          'JSON',
+          'All 2,478 Philippines full tracks JSON',
+          'Tanang 2,478 ka track sa Pilipinas (JSON)',
           'raw'
         ),
       ],

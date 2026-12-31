@@ -51,19 +51,22 @@
     "stormCount": 519,
     "within100KmCount": 77,
     "pointCount": 33236,
+    "philippinesPointCount": 147173,
     "pagasaNamedCount": 37,
     "hashes": {
       "geojson": "2c0fc4657d693b1578a6aeafc7c71948442e3577faf0bd63e93a3739f318aa78",
       "csv": "4d2d1e1584effd193decdb12334933d846dffd760fed745c00d4e6e85f5232bc",
       "within100Km": "e0408ff65b61a3dced9805c663710efa258b9e03b951f032d3c2442a01703b82",
-      "points": "db4bab9a3ab449ef8ce6001236f852993681e9296326a9c523229ceba477c17b"
+      "points": "db4bab9a3ab449ef8ce6001236f852993681e9296326a9c523229ceba477c17b",
+      "philippines": "7cfd12c32b12cbbacdf48743ac46f11540d16e9ddd947f4d754cdb35dcb4a908"
     },
     "publicDownloads": {
       "summaryCsv": "/data/typhoon-tracks-summary.csv",
       "visayasGeojson": "/data/typhoon-tracks-visayas.geojson",
       "siquijor100KmJson": "/data/typhoon-tracks-siquijor-100km.json",
       "summaryJson": "/data/typhoon-tracks-summary.json",
-      "pointsJson": "/data/typhoon-tracks-points.json"
+      "pointsJson": "/data/typhoon-tracks-points.json",
+      "philippinesJson": "/data/typhoon-tracks-philippines.json"
     }
   },
   "stats": {

@@ -3,7 +3,7 @@
     "title": "BetterSiquijor Open Data & Local Records Catalog",
     "latestReviewedAt": "2026-12-31",
     "datasetCount": 20,
-    "downloadFileCount": 57,
+    "downloadFileCount": 58,
     "sourceCount": 220,
     "inlineCounts": {
       "barangays": 134,
@@ -864,11 +864,11 @@
       "category": "safety-health",
       "titleEn": "Historical Typhoon & Tropical Cyclone Tracks (1884–2026)",
       "titleCeb": "Kasaysayan sa mga Agi sa Bagyo sa Siquijor ug Visayas (1884–2026)",
-      "summaryEn": "142-year historical tropical cyclone best-track archive for Siquijor Island, the Bohol Sea, and the Visayas corridor extracted from NOAA NCEI IBTrACS v04r01 (Western North Pacific) with GADM v4.1 distances, verified PAGASA local names, monthly seasonality, and 33,236 6-hourly fixes.",
-      "summaryCeb": "142 ka tuig nga arkibo sa mga agi sa bagyo sa Siquijor, Bohol Sea, ug Visayas gikan sa NOAA NCEI IBTrACS v04r01 uban sa gilay-on gikan sa isla, lokal nga ngalan sa PAGASA, binulan nga pattern, ug 33,236 ka punto sa track.",
-      "metricsEn": "519 Visayas corridor storms · 77 within 100 km · 10 direct Siquijor hits",
-      "metricsCeb": "519 ka bagyo sa Visayas · 77 sulod sa 100 km · 10 direktang miigo sa Siquijor",
-      "recordCount": 519,
+      "summaryEn": "142-year historical tropical cyclone best-track archive for Siquijor Island, the Visayas corridor (519 storms / 33,236 fixes), and all 2,478 Philippines-area cyclones (147,173 full Western North Pacific fixes) extracted from NOAA NCEI IBTrACS v04r01 with GADM v4.1 distances, verified PAGASA local names, and monthly seasonality.",
+      "summaryCeb": "142 ka tuig nga arkibo sa mga agi sa bagyo sa Siquijor, Visayas (519 ka bagyo / 33,236 ka punto), ug tanang 2,478 ka bagyo sa tibuok Pilipinas (147,173 ka punto sa Western Pacific) gikan sa NOAA NCEI IBTrACS v04r01 uban sa gilay-on gikan sa isla, lokal nga ngalan sa PAGASA, ug binulan nga pattern.",
+      "metricsEn": "2,478 Philippines full tracks · 519 Visayas corridor · 77 within 100 km · 10 direct Siquijor hits",
+      "metricsCeb": "2,478 ka bagyo sa Pilipinas · 519 sa Visayas · 77 sulod sa 100 km · 10 direktang miigo sa Siquijor",
+      "recordCount": 2478,
       "periodEn": "1884–2026 · IBTrACS v04r01 (updated 2026-12-24)",
       "periodCeb": "1884–2026 · IBTrACS v04r01 (gi-update 2026-12-24)",
       "reviewedAt": "2026-12-31",
@@ -900,8 +900,8 @@
         {
           "href": "/data/typhoon-tracks-summary.csv",
           "format": "CSV",
-          "labelEn": "519-storm summary CSV",
-          "labelCeb": "Sumada sa 519 ka bagyo (CSV)",
+          "labelEn": "519-storm Visayas summary CSV",
+          "labelCeb": "Sumada sa 519 ka bagyo sa Visayas (CSV)",
           "sizeBytes": 123108,
           "kind": "primary"
         },
@@ -909,7 +909,7 @@
           "href": "/data/typhoon-tracks-visayas.geojson",
           "format": "GeoJSON",
           "labelEn": "All 519 Visayas tracks GeoJSON",
-          "labelCeb": "Tanang 519 ka track (GeoJSON)",
+          "labelCeb": "Tanang 519 ka track sa Visayas (GeoJSON)",
           "sizeBytes": 826997,
           "kind": "primary"
         },
@@ -926,15 +926,23 @@
           "format": "JSON",
           "labelEn": "Statistics & 519-storm catalog JSON",
           "labelCeb": "Estadistika ug katalogo (JSON)",
-          "sizeBytes": 627452,
+          "sizeBytes": 627644,
           "kind": "extra"
         },
         {
           "href": "/data/typhoon-tracks-points.json",
           "format": "JSON",
-          "labelEn": "All 33,236 track fixes JSON",
-          "labelCeb": "Tanang 33,236 ka punto sa track (JSON)",
+          "labelEn": "All 33,236 Visayas track fixes JSON",
+          "labelCeb": "Tanang 33,236 ka punto sa Visayas (JSON)",
           "sizeBytes": 1776979,
+          "kind": "raw"
+        },
+        {
+          "href": "/data/typhoon-tracks-philippines.json",
+          "format": "JSON",
+          "labelEn": "All 2,478 Philippines full tracks JSON",
+          "labelCeb": "Tanang 2,478 ka track sa Pilipinas (JSON)",
+          "sizeBytes": 4416595,
           "kind": "raw"
         }
       ],

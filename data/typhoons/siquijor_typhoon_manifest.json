@@ -15,6 +15,8 @@
   "stormCount": 519,
   "within100KmCount": 77,
   "pointCount": 33236,
+  "philippinesStormCount": 2478,
+  "philippinesPointCount": 147173,
   "upstreamArchives": {
     "siquijor_visayas_typhoon_tracks_1884_2026.json": {
       "bytes": 6476005,
@@ -43,6 +45,11 @@
       "path": "data/typhoons/siquijor_visayas_typhoon_points_1884_2026.json",
       "bytes": 1776979,
       "sha256": "db4bab9a3ab449ef8ce6001236f852993681e9296326a9c523229ceba477c17b"
+    },
+    "philippines": {
+      "path": "data/typhoons/philippines_typhoon_tracks_1884_2026.json",
+      "bytes": 4416595,
+      "sha256": "7cfd12c32b12cbbacdf48743ac46f11540d16e9ddd947f4d754cdb35dcb4a908"
     },
     "within100Km": {
       "path": "data/typhoons/siquijor_within_100km_tracks_1884_2026.json",

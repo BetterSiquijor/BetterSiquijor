@@ -627,10 +627,34 @@ export default function IslandMap() {
                       'Sulod sa 50 km sa Siquijor (48 ka bagyo)'
                     )}
                   </option>
+                  <option value="within_100km">
+                    {copy(
+                      'Within 100 km of Siquijor (77 storms · full tracks)',
+                      'Sulod sa 100 km sa Siquijor (77 ka bagyo · tibuok agi)'
+                    )}
+                  </option>
+                  <option value="visayas_all">
+                    {copy(
+                      'All Visayas Corridor (519 storms · full tracks)',
+                      'Tibuok Visayas Corridor (519 ka bagyo · tibuok agi)'
+                    )}
+                  </option>
+                  <option value="philippines_all">
+                    {copy(
+                      'All Philippines Historical Tracks (2,478 storms · full tracks)',
+                      'Tibuok Pilipinas (2,478 ka bagyo · tibuok agi)'
+                    )}
+                  </option>
                 </select>
               </div>
               <Link
-                to="/typhoons"
+                to={
+                  typhoonPreset === 'philippines_all'
+                    ? '/typhoons?scope=philippines'
+                    : typhoonPreset === 'visayas_all'
+                      ? '/typhoons?scope=all'
+                      : '/typhoons'
+                }
                 className="inline-flex items-center gap-1 text-xs font-semibold text-primary-700 underline"
               >
                 <Wind className="w-3.5 h-3.5" aria-hidden="true" />

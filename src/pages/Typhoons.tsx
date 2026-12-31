@@ -8,9 +8,11 @@ import {
   Download,
   ExternalLink,
   Filter,
+  Globe,
   Info,
   Layers,
   MapPin,
+  Maximize2,
   Mountain,
   RotateCcw,
   Search as SearchIcon,
@@ -26,14 +28,17 @@ import {
   CATEGORY_RANK,
   CATEGORY_STYLE,
   decodeTrackTuples,
+  findNearestStormAtLatLng,
   formatProximityLabel,
   formatShortDate,
   formatStormName,
+  loadPhilippinesTyphoons,
   loadTyphoonPoints,
   SIQUIJOR_CENTER,
   SIQUIJOR_TOWNS,
   typhoonSummary,
   windKtToCategory,
+  type DecodedPhilippinesTyphoons,
   type RawTrackTuple,
   type TrackPoint,
   type TyphoonCategory,
@@ -48,7 +53,12 @@ import TyphoonCharts from '../components/typhoons/TyphoonCharts';
 import TyphoonAtlasGallery from '../components/typhoons/TyphoonAtlasGallery';
 
 type ScopePreset =
-  'within_100km' | 'direct' | 'within_50km' | 'landmarks' | 'all';
+  | 'within_100km'
+  | 'direct'
+  | 'within_50km'
+  | 'landmarks'
+  | 'all'
+  | 'philippines';
 
 type IntensityFilter =
   'all' | 'ts_plus' | 'cat1_plus' | 'cat3_plus' | 'cat4_plus' | 'unrated';
@@ -63,7 +73,9 @@ const fmt = (n: number) => n.toLocaleString('en-PH');
 const LANDMARK_BY_SID = new Map(
   typhoonSummary.curated.landmarks.map(item => [item.sid, item])
 );
-const STORM_BY_SID = new Map(typhoonSummary.storms.map(s => [s.sid, s]));
+const STORM_BY_SID = new Map<string, TyphoonStormRecord>(
+  typhoonSummary.storms.map(s => [s.sid, s])
+);
 const DIRECT_CROSSINGS = typhoonSummary.curated.directCrossingSids
   .map(sid => STORM_BY_SID.get(sid))
   .filter((s): s is TyphoonStormRecord => Boolean(s));
@@ -74,6 +86,7 @@ const VALID_SCOPES = new Set<ScopePreset>([
   'within_50km',
   'landmarks',
   'all',
+  'philippines',
 ]);
 
 function escapeHtml(text: string): string {
@@ -111,12 +124,10 @@ export default function Typhoons() {
   const province = params.get('province') || '';
   const sortBy = (params.get('sort') || 'date_desc') as SortKey;
   const selectedSidParam = params.get('storm') || '';
-  const selectedStorm = selectedSidParam
-    ? (STORM_BY_SID.get(selectedSidParam) ?? null)
-    : null;
 
   const [showRings, setShowRings] = useState(true);
   const [showTowns, setShowTowns] = useState(true);
+  const [mapZoom, setMapZoom] = useState(8);
   const [spotlightTab, setSpotlightTab] = useState<'landmarks' | 'direct'>(
     'landmarks'
   );
@@ -126,6 +137,12 @@ export default function Typhoons() {
     RawTrackTuple[]
   > | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [phData, setPhData] = useState<DecodedPhilippinesTyphoons | null>(null);
+  const [phError, setPhError] = useState<string | null>(null);
+
+  const needsPhilippinesData =
+    scope === 'philippines' ||
+    (Boolean(selectedSidParam) && !STORM_BY_SID.has(selectedSidParam));
 
   // Playback state keyed to storm SID so switching storms resets cleanly without effect cascades
   const [playback, setPlayback] = useState<{
@@ -144,9 +161,11 @@ export default function Typhoons() {
   const highlightGroupRef = useRef<L.LayerGroup | null>(null);
   const eyeMarkerRef = useRef<L.CircleMarker | null>(null);
 
-  const pointsLoading = pointsBySid === null && loadError === null;
+  const pointsLoading = needsPhilippinesData
+    ? phData === null && phError === null
+    : pointsBySid === null && loadError === null;
 
-  // Lazy-fetch compact track points (33,236 fixes across all 519 storms, ~378 KB gzip)
+  // Lazy-fetch compact Visayas track points (33,236 fixes across 519 storms, ~378 KB gzip)
   useEffect(() => {
     let cancelled = false;
     loadTyphoonPoints()
@@ -165,6 +184,44 @@ export default function Typhoons() {
     };
   }, []);
 
+  // Lazy-fetch all 2,478 Philippines full-track cyclones (147,173 fixes, ~1.05 MB gzip) on demand
+  useEffect(() => {
+    if (!needsPhilippinesData || phData) return;
+    let cancelled = false;
+    loadPhilippinesTyphoons()
+      .then(data => {
+        if (!cancelled) {
+          setPhData(data);
+          setPhError(null);
+        }
+      })
+      .catch(err => {
+        if (!cancelled) {
+          setPhError(
+            err instanceof Error
+              ? err.message
+              : 'Failed to load Philippines typhoon archive'
+          );
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [needsPhilippinesData, phData]);
+
+  const activePointsBySid = useMemo(() => {
+    if (phData && (scope === 'philippines' || needsPhilippinesData)) {
+      return phData.pointsBySid;
+    }
+    return pointsBySid;
+  }, [phData, scope, needsPhilippinesData, pointsBySid]);
+
+  const selectedStorm = selectedSidParam
+    ? (STORM_BY_SID.get(selectedSidParam) ??
+      phData?.stormBySid.get(selectedSidParam) ??
+      null)
+    : null;
+
   const updateParam = useCallback(
     (key: string, value: string | null) => {
       setParams(
@@ -178,7 +235,7 @@ export default function Typhoons() {
       );
       setVisibleLimit(PAGE_SIZE);
     },
-    [setParams]
+    [setParams, setVisibleLimit]
   );
 
   const handleSelectStorm = useCallback(
@@ -213,7 +270,7 @@ export default function Typhoons() {
       { replace: true }
     );
     setVisibleLimit(PAGE_SIZE);
-  }, [setParams]);
+  }, [setParams, setVisibleLimit]);
 
   const activeMonthNumber = useMemo(() => {
     if (!monthParam || monthParam === 'peak') return null;
@@ -223,15 +280,19 @@ export default function Typhoons() {
 
   const filteredStorms = useMemo(() => {
     const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const sourceList =
+      scope === 'philippines'
+        ? (phData?.storms ?? typhoonSummary.storms)
+        : typhoonSummary.storms;
 
-    const list = typhoonSummary.storms.filter(s => {
+    const list = sourceList.filter(s => {
       // Scope preset
       if (scope === 'direct' && !s.crossedSiquijor) return false;
       if (scope === 'within_50km' && s.minDistKm > 50) return false;
       if (scope === 'within_100km' && s.minDistKm > 100) return false;
       if (scope === 'landmarks' && !LANDMARK_BY_SID.has(s.sid)) return false;
 
-      // Intensity filter (checks lifetime peak or local peak depending on category)
+      // Intensity filter (checks lifetime peak category)
       const peakRank =
         CATEGORY_RANK[s.lifetimePeak.cat as TyphoonCategory] ?? 0;
       if (intensity === 'ts_plus' && peakRank < CATEGORY_RANK.TS) return false;
@@ -293,6 +354,7 @@ export default function Typhoons() {
     return list;
   }, [
     scope,
+    phData,
     intensity,
     monthParam,
     activeMonthNumber,
@@ -303,10 +365,13 @@ export default function Typhoons() {
   ]);
 
   const selectedTrackPoints = useMemo<TrackPoint[] | null>(() => {
-    if (!selectedStorm || !pointsBySid) return null;
-    const raw = pointsBySid[selectedStorm.sid];
+    if (!selectedStorm || !activePointsBySid) return null;
+    const raw =
+      activePointsBySid[selectedStorm.sid] ??
+      pointsBySid?.[selectedStorm.sid] ??
+      phData?.pointsBySid[selectedStorm.sid];
     return raw ? decodeTrackTuples(raw) : null;
-  }, [selectedStorm, pointsBySid]);
+  }, [selectedStorm, activePointsBySid, pointsBySid, phData]);
 
   const defaultSelectedIdx = useMemo(() => {
     if (!selectedTrackPoints) return 0;
@@ -354,7 +419,7 @@ export default function Typhoons() {
       renderer: canvasRenderer,
       center: [SIQUIJOR_CENTER.lat + 0.15, SIQUIJOR_CENTER.lon],
       zoom: 8,
-      minZoom: 5,
+      minZoom: 3,
       maxZoom: 15,
       scrollWheelZoom: false,
     });
@@ -426,7 +491,13 @@ export default function Typhoons() {
     highlightGroupRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
 
+    const handleZoomEnd = () => {
+      setMapZoom(map.getZoom());
+    };
+    map.on('zoomend', handleZoomEnd);
+
     return () => {
+      map.off('zoomend', handleZoomEnd);
       map.remove();
       mapRef.current = null;
       canvasRendererRef.current = null;
@@ -468,23 +539,38 @@ export default function Typhoons() {
         interactive: false,
       }).addTo(group);
 
-      // Ring radius label at SW azimuth (~225 deg)
-      const rad = (225 * Math.PI) / 180;
-      const dLat = (r.km * Math.sin(rad)) / 111.32;
-      const dLon =
-        (r.km * Math.cos(rad)) /
-        (111.32 * Math.cos((SIQUIJOR_CENTER.lat * Math.PI) / 180));
-      L.marker([SIQUIJOR_CENTER.lat + dLat, SIQUIJOR_CENTER.lon + dLon], {
+      // Avoid stacking 4 ring labels at national/Pacific zoom levels (<=6)
+      if (mapZoom >= 7 || (mapZoom === 6 && r.km === 150)) {
+        const rad = (225 * Math.PI) / 180;
+        const dLat = (r.km * Math.sin(rad)) / 111.32;
+        const dLon =
+          (r.km * Math.cos(rad)) /
+          (111.32 * Math.cos((SIQUIJOR_CENTER.lat * Math.PI) / 180));
+        L.marker([SIQUIJOR_CENTER.lat + dLat, SIQUIJOR_CENTER.lon + dLon], {
+          interactive: false,
+          icon: L.divIcon({
+            className: '',
+            html: `<span style="display:inline-block;padding:1px 5px;border-radius:4px;background:rgba(6,17,30,0.85);color:${r.color};font-size:10px;font-weight:700;border:1px solid rgba(148,163,184,0.35);white-space:nowrap;">${r.km} km</span>`,
+            iconSize: [44, 16],
+            iconAnchor: [22, 8],
+          }),
+        }).addTo(group);
+      }
+    }
+
+    // At Philippines / Western Pacific zoom (<=5), display a single crisp Siquijor locator badge
+    if (mapZoom <= 5) {
+      L.marker([SIQUIJOR_CENTER.lat, SIQUIJOR_CENTER.lon], {
         interactive: false,
         icon: L.divIcon({
           className: '',
-          html: `<span style="display:inline-block;padding:1px 5px;border-radius:4px;background:rgba(6,17,30,0.85);color:${r.color};font-size:10px;font-weight:700;border:1px solid rgba(148,163,184,0.35);white-space:nowrap;">${r.km} km</span>`,
-          iconSize: [44, 16],
-          iconAnchor: [22, 8],
+          html: `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;background:rgba(6,17,30,0.92);color:#fde047;font-size:10px;font-weight:800;letter-spacing:0.03em;border:1.5px solid #fde047;box-shadow:0 2px 8px rgba(0,0,0,0.55);white-space:nowrap;">★ SIQUIJOR</span>`,
+          iconSize: [78, 20],
+          iconAnchor: [39, -6],
         }),
       }).addTo(group);
     }
-  }, [showRings]);
+  }, [showRings, mapZoom]);
 
   // Draw Siquijor's 6 coastal municipalities
   useEffect(() => {
@@ -527,6 +613,8 @@ export default function Typhoons() {
       map.setView([SIQUIJOR_CENTER.lat + 0.12, SIQUIJOR_CENTER.lon], 8, {
         animate: true,
       });
+    } else if (scope === 'philippines') {
+      map.setView([12.6, 122.6], 5, { animate: true });
     } else {
       map.setView([9.85, 123.7], 7, { animate: true });
     }
@@ -536,13 +624,123 @@ export default function Typhoons() {
   useEffect(() => {
     const group = tracksGroupRef.current;
     const renderer = canvasRendererRef.current;
-    if (!group || !renderer) return;
+    const map = mapRef.current;
+    if (!group || !renderer || !map) return;
     group.clearLayers();
-    if (!pointsBySid) return;
+    if (!activePointsBySid) return;
 
     const hasSelection = Boolean(selectedStorm);
     const isDense = filteredStorms.length > 120;
+    const isUltraDense = filteredStorms.length > 600;
     const useLandmarkColors = scope === 'landmarks' && !hasSelection;
+
+    // For >600 storms (e.g., all 2,478 Philippines tracks), batch segments into 8 Canvas
+    // multi-polylines (one per SSHWS category) for smooth 60 FPS pan/zoom + map click hit-test.
+    if (isUltraDense) {
+      const segmentsByCat: Record<TyphoonCategory, [number, number][][]> = {
+        Unrated: [],
+        TD: [],
+        TS: [],
+        'Cat 1': [],
+        'Cat 2': [],
+        'Cat 3': [],
+        'Cat 4': [],
+        'Cat 5': [],
+      };
+
+      for (const storm of filteredStorms) {
+        if (selectedStorm && storm.sid === selectedStorm.sid) continue;
+        const rawPts = activePointsBySid[storm.sid];
+        if (!rawPts || rawPts.length < 2) continue;
+
+        let runCat: TyphoonCategory | null = null;
+        let runCoords: [number, number][] = [];
+
+        const flushBatch = () => {
+          if (runCat && runCoords.length >= 2) {
+            segmentsByCat[runCat].push(runCoords);
+          }
+        };
+
+        for (let i = 0; i < rawPts.length - 1; i++) {
+          const p0 = rawPts[i];
+          const p1 = rawPts[i + 1];
+          if (Math.abs(p1[1] - p0[1]) > 10) {
+            flushBatch();
+            runCat = null;
+            runCoords = [];
+            continue;
+          }
+          const w0 = p0[2];
+          const w1 = p1[2];
+          const avgW =
+            w0 !== null && w1 !== null ? (w0 + w1) * 0.5 : (w0 ?? w1 ?? null);
+          const segCat = windKtToCategory(avgW);
+          if (segCat === runCat) {
+            runCoords.push([p1[0], p1[1]]);
+          } else {
+            flushBatch();
+            runCat = segCat;
+            runCoords = [
+              [p0[0], p0[1]],
+              [p1[0], p1[1]],
+            ];
+          }
+        }
+        flushBatch();
+      }
+
+      for (const cat of CATEGORY_ORDER) {
+        const lines = segmentsByCat[cat];
+        if (lines.length === 0) continue;
+        const st = CATEGORY_STYLE[cat];
+        const opacity = hasSelection
+          ? Math.min(0.14, st.opacity * 0.16)
+          : cat === 'Cat 5'
+            ? 0.58
+            : cat === 'Cat 4'
+              ? 0.48
+              : cat === 'Cat 3'
+                ? 0.4
+                : cat === 'Unrated'
+                  ? 0.16
+                  : 0.28;
+        const weight = hasSelection
+          ? 0.75
+          : cat === 'Cat 5'
+            ? 1.5
+            : cat === 'Cat 4'
+              ? 1.25
+              : 0.9;
+        L.polyline(lines, {
+          renderer,
+          color: st.color,
+          weight,
+          opacity,
+          interactive: false,
+        }).addTo(group);
+      }
+
+      const onMapClick = (ev: L.LeafletMouseEvent) => {
+        const zoom = map.getZoom();
+        const toleranceDeg = Math.max(
+          0.08,
+          Math.min(1.8, 1.8 / Math.pow(2, zoom - 4))
+        );
+        const hit = findNearestStormAtLatLng(
+          ev.latlng.lat,
+          ev.latlng.lng,
+          filteredStorms,
+          activePointsBySid,
+          toleranceDeg
+        );
+        if (hit) handleSelectStorm(hit.sid);
+      };
+      map.on('click', onMapClick);
+      return () => {
+        map.off('click', onMapClick);
+      };
+    }
 
     // Sort weaker storms beneath stronger storms so Cat 4–5 tracks shine on top
     const ordered = [...filteredStorms].sort(
@@ -553,7 +751,7 @@ export default function Typhoons() {
 
     for (const storm of ordered) {
       if (selectedStorm && storm.sid === selectedStorm.sid) continue;
-      const rawPts = pointsBySid[storm.sid];
+      const rawPts = activePointsBySid[storm.sid];
       if (!rawPts || rawPts.length < 2) continue;
 
       const lm = LANDMARK_BY_SID.get(storm.sid);
@@ -610,7 +808,7 @@ export default function Typhoons() {
       for (let i = 0; i < rawPts.length - 1; i++) {
         const p0 = rawPts[i];
         const p1 = rawPts[i + 1];
-        if (Math.abs(p1[1] - p0[1]) > 5) {
+        if (Math.abs(p1[1] - p0[1]) > 10) {
           flushRun();
           runCat = null;
           runCoords = [];
@@ -636,7 +834,7 @@ export default function Typhoons() {
     }
   }, [
     filteredStorms,
-    pointsBySid,
+    activePointsBySid,
     selectedStorm,
     scope,
     bisaya,
@@ -678,7 +876,7 @@ export default function Typhoons() {
       for (let i = 0; i < selectedTrackPoints.length - 1; i++) {
         const p0 = selectedTrackPoints[i];
         const p1 = selectedTrackPoints[i + 1];
-        if (Math.abs(p1.lon - p0.lon) > 5) continue;
+        if (Math.abs(p1.lon - p0.lon) > 10) continue;
         const avgW =
           p0.windKt !== null && p1.windKt !== null
             ? (p0.windKt + p1.windKt) * 0.5
@@ -742,15 +940,12 @@ export default function Typhoons() {
       )
       .addTo(group);
 
-    // Center smoothly around Siquijor + closest approach point
-    const bounds = L.latLngBounds([
-      [SIQUIJOR_CENTER.lat, SIQUIJOR_CENTER.lon],
-      [ca.lat, ca.lon],
-    ]);
-    for (const pt of selectedTrackPoints) {
-      if (pt.distKm <= 350) bounds.extend([pt.lat, pt.lon]);
+    // Fit full genesis-to-dissipation track cleanly so users immediately see the whole storm path
+    const fullBounds = L.latLngBounds(allCoords);
+    if (selectedStorm.minDistKm <= 250) {
+      fullBounds.extend([SIQUIJOR_CENTER.lat, SIQUIJOR_CENTER.lon]);
     }
-    map.fitBounds(bounds.pad(0.28), { maxZoom: 10, animate: true });
+    map.fitBounds(fullBounds.pad(0.14), { maxZoom: 9, animate: true });
   }, [selectedStorm, selectedTrackPoints, bisaya]);
 
   // Move live playback eye indicator whenever activePlaybackIdx updates
@@ -800,6 +995,24 @@ export default function Typhoons() {
     });
   }, []);
 
+  const handleViewVisayas = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.setView([10.0, 123.7], 7, { animate: true });
+  }, []);
+
+  const handleViewPhilippines = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.setView([12.6, 122.6], 5, { animate: true });
+  }, []);
+
+  const handleViewPacific = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.setView([16.5, 130.0], 4, { animate: true });
+  }, []);
+
   const hasActiveFilters =
     scope !== 'within_100km' ||
     Boolean(query) ||
@@ -847,18 +1060,24 @@ export default function Typhoons() {
       ceb: 'Tibuok Visayas',
       count: stats.totalVisayasCorridor,
     },
+    {
+      id: 'philippines',
+      en: 'All Philippines Tracks',
+      ceb: 'Tibuok Pilipinas',
+      count: stats.totalPhilippines,
+    },
   ];
 
   return (
     <>
       <SEO
         title={copy(
-          'Historical Typhoon Tracks of Siquijor & the Visayas (1884–2026)',
-          'Kasaysayan sa mga Agi sa Bagyo sa Siquijor ug Visayas (1884–2026)'
+          'Historical Typhoon Tracks of Siquijor, Visayas & the Philippines (1884–2026)',
+          'Kasaysayan sa mga Agi sa Bagyo sa Siquijor, Visayas ug Pilipinas (1884–2026)'
         )}
         description={copy(
-          'Explore 142 years (1884–2026) of NOAA IBTrACS v04r01 tropical cyclone tracks around Siquijor Island and the Visayas: 519 corridor storms, 77 within 100 km, 10 direct Siquijor crossings, interactive track playback, seasonality charts, and open GeoJSON/CSV downloads.',
-          'Susiha ang 142 ka tuig (1884–2026) nga kasaysayan sa mga agi sa bagyo sa Siquijor ug Visayas gikan sa NOAA IBTrACS v04r01: 519 ka bagyo sa Visayas, 77 sulod sa 100 km, 10 ka direktang pagtabok sa Siquijor, interactive nga mapa, tsart, ug GeoJSON/CSV.'
+          'Explore 142 years (1884–2026) of NOAA IBTrACS v04r01 tropical cyclone tracks across Siquijor Island, the Visayas, and the entire Philippines: 2,478 Philippines full tracks (147,173 fixes), 519 Visayas corridor storms, 77 within 100 km, 10 direct Siquijor crossings, 6-hourly playback, seasonality charts, and open GeoJSON/JSON/CSV downloads.',
+          'Susiha ang 142 ka tuig (1884–2026) nga kasaysayan sa mga agi sa bagyo sa Siquijor, Visayas ug tibuok Pilipinas gikan sa NOAA IBTrACS v04r01: 2,478 ka bagyo sa Pilipinas, 519 sa Visayas, 77 sulod sa 100 km, 10 ka direktang pagtabok sa Siquijor, interactive nga mapa, tsart, ug GeoJSON/JSON/CSV.'
         )}
       />
 
@@ -871,14 +1090,14 @@ export default function Typhoons() {
             <div className="max-w-3xl">
               <Heading>
                 {copy(
-                  'Historical typhoon tracks of Siquijor & the Visayas (1884–2026)',
-                  'Kasaysayan sa mga agi sa bagyo sa Siquijor ug Visayas (1884–2026)'
+                  'Historical typhoon tracks of Siquijor, Visayas & the Philippines (1884–2026)',
+                  'Kasaysayan sa mga agi sa bagyo sa Siquijor, Visayas ug Pilipinas (1884–2026)'
                 )}
               </Heading>
               <p className="text-gray-700 mt-2 leading-relaxed">
                 {copy(
-                  'Complete 142-year best-track archive from NOAA NCEI IBTrACS v04r01 (Western North Pacific basin, updated 24 Dec 2026) covering 519 Visayas and Bohol Sea tropical cyclones — including 77 passing within 100 km of Siquijor Island and all 10 direct island crossings.',
-                  'Kompletong 142-ka-tuig nga arkibo gikan sa NOAA NCEI IBTrACS v04r01 (gi-update 24 Dis 2026) nga naglangkob sa 519 ka bagyo sa Visayas ug Bohol Sea — lakip ang 77 ka bagyo sulod sa 100 km sa Siquijor ug tanang 10 ka direktang pagtabok sa isla.'
+                  'Complete 142-year best-track archive from NOAA NCEI IBTrACS v04r01 (Western North Pacific basin, 1884–2026) covering all 2,478 Philippines-area tropical cyclones with full Pacific-to-Asia tracks — including 519 Visayas and Bohol Sea storms, 77 within 100 km of Siquijor Island, and all 10 direct island crossings.',
+                  'Kompletong 142-ka-tuig nga arkibo gikan sa NOAA NCEI IBTrACS v04r01 (1884–2026) nga naglangkob sa tanang 2,478 ka bagyo sa tibuok Pilipinas lakip ang tibuok nilang agi sa Pasipiko — 519 sa Visayas ug Bohol Sea, 77 sulod sa 100 km sa Siquijor, ug tanang 10 ka direktang pagtabok sa isla.'
                 )}
               </p>
             </div>
@@ -936,6 +1155,28 @@ export default function Typhoons() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
             <button
               type="button"
+              onClick={() => updateParam('scope', 'philippines')}
+              className="rounded-xl border border-gray-200 border-t-4 border-t-primary-600 bg-surface p-4 text-left hover:border-primary-300 transition-colors"
+            >
+              <p className="text-2xl sm:text-3xl font-bold text-gray-900 font-mono">
+                {fmt(stats.totalPhilippines)}
+              </p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-700 mt-1">
+                {copy(
+                  'Philippines tracks (1884–2026)',
+                  'Mga bagyo sa Pilipinas (1884–2026)'
+                )}
+              </p>
+              <p className="text-[11px] text-gray-600 mt-0.5">
+                {copy(
+                  `${fmt(metadata.philippinesPointCount)} full Pacific fixes`,
+                  `${fmt(metadata.philippinesPointCount)} ka punto sa track`
+                )}
+              </p>
+            </button>
+
+            <button
+              type="button"
               onClick={() => updateParam('scope', 'all')}
               className="rounded-xl border border-gray-200 border-t-4 border-t-sky-500 bg-surface p-4 text-left hover:border-primary-300 transition-colors"
             >
@@ -943,22 +1184,19 @@ export default function Typhoons() {
                 {fmt(stats.totalVisayasCorridor)}
               </p>
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-700 mt-1">
-                {copy(
-                  'Visayas corridor (1884–2026)',
-                  'Visayas corridor (1884–2026)'
-                )}
+                {copy('Visayas corridor', 'Visayas corridor')}
               </p>
               <p className="text-[11px] text-gray-600 mt-0.5">
                 {copy(
-                  `Of ${fmt(stats.totalPhilippines)} Philippines tracks`,
-                  `Gikan sa ${fmt(stats.totalPhilippines)} sa Pilipinas`
+                  `${fmt(metadata.pointCount)} fixes · 16 provinces`,
+                  `${fmt(metadata.pointCount)} ka punto · 16 probinsya`
                 )}
               </p>
             </button>
 
             <button
               type="button"
-              onClick={() => updateParam('scope', 'within_100km')}
+              onClick={() => updateParam('scope', null)}
               className="rounded-xl border border-gray-200 border-t-4 border-t-amber-500 bg-surface p-4 text-left hover:border-primary-300 transition-colors"
             >
               <p className="text-2xl sm:text-3xl font-bold text-gray-900 font-mono">
@@ -972,27 +1210,8 @@ export default function Typhoons() {
               </p>
               <p className="text-[11px] text-gray-600 mt-0.5">
                 {copy(
-                  `${stats.novToFebWithin100km} (60%) struck Nov–Feb`,
-                  `${stats.novToFebWithin100km} (60%) miigo sa Nob–Peb`
-                )}
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => updateParam('scope', 'within_50km')}
-              className="rounded-xl border border-gray-200 border-t-4 border-t-rose-500 bg-surface p-4 text-left hover:border-primary-300 transition-colors"
-            >
-              <p className="text-2xl sm:text-3xl font-bold text-gray-900 font-mono">
-                {stats.within50km}
-              </p>
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-700 mt-1">
-                {copy('Within 50 km of Siquijor', 'Sulod sa 50 km sa Siquijor')}
-              </p>
-              <p className="text-[11px] text-gray-600 mt-0.5">
-                {copy(
-                  `${stats.within25km} passed within 25 km`,
-                  `${stats.within25km} miagi sulod sa 25 km`
+                  `${stats.within50km} within 50 km · ${stats.novToFebWithin100km} (60%) Nov–Feb`,
+                  `${stats.within50km} sulod 50 km · ${stats.novToFebWithin100km} (60%) Nob–Peb`
                 )}
               </p>
             </button>
@@ -1010,8 +1229,8 @@ export default function Typhoons() {
               </p>
               <p className="text-[11px] text-gray-600 mt-0.5">
                 {copy(
-                  '1886–2018 (0 km from coastline)',
-                  '1886–2018 (0 km sa baybayon)'
+                  `1886–2018 · ${stats.within25km} passed within 25 km`,
+                  `1886–2018 · ${stats.within25km} sulod sa 25 km`
                 )}
               </p>
             </button>
@@ -1247,22 +1466,32 @@ export default function Typhoons() {
                       className="w-3.5 h-3.5 text-primary-600"
                       aria-hidden="true"
                     />
-                    {copy(
-                      `Showing ${fmt(filteredStorms.length)} of ${fmt(stats.totalVisayasCorridor)} storms`,
-                      `Nagpakita og ${fmt(filteredStorms.length)} sa ${fmt(stats.totalVisayasCorridor)} ka bagyo`
-                    )}
+                    {scope === 'philippines'
+                      ? copy(
+                          `Showing ${fmt(filteredStorms.length)} of ${fmt(stats.totalPhilippines)} Philippines storms`,
+                          `Nagpakita og ${fmt(filteredStorms.length)} sa ${fmt(stats.totalPhilippines)} ka bagyo sa Pilipinas`
+                        )
+                      : copy(
+                          `Showing ${fmt(filteredStorms.length)} of ${fmt(stats.totalVisayasCorridor)} Visayas corridor storms`,
+                          `Nagpakita og ${fmt(filteredStorms.length)} sa ${fmt(stats.totalVisayasCorridor)} ka bagyo sa Visayas`
+                        )}
                   </span>
                   {pointsLoading && (
                     <span className="text-primary-700 font-medium">
-                      {copy(
-                        'Loading 33,236 best-track coordinates…',
-                        'Gikarga ang 33,236 ka punto sa track…'
-                      )}
+                      {needsPhilippinesData
+                        ? copy(
+                            'Loading all 2,478 Philippines full tracks (147,173 fixes)…',
+                            'Gikarga ang tanang 2,478 ka track sa Pilipinas (147,173 ka punto)…'
+                          )
+                        : copy(
+                            'Loading 33,236 best-track coordinates…',
+                            'Gikarga ang 33,236 ka punto sa track…'
+                          )}
                     </span>
                   )}
-                  {loadError && (
+                  {(loadError || phError) && (
                     <span className="text-error-700 font-medium">
-                      {loadError}
+                      {phError || loadError}
                     </span>
                   )}
                 </div>
@@ -1296,12 +1525,63 @@ export default function Typhoons() {
             {/* Map + Storm Inspector Grid */}
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(320px,1fr)] items-start">
               <div className="min-w-0 rounded-xl border border-gray-200 overflow-hidden bg-[#081728]">
+                {/* Quick Map Camera / Whole-Track Extent Bar */}
+                <div className="bg-[#0a1a2d] border-b border-slate-700 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-bold text-slate-300 uppercase tracking-wide inline-flex items-center gap-1 mr-1">
+                      <Globe
+                        className="w-3.5 h-3.5 text-sky-400"
+                        aria-hidden="true"
+                      />
+                      {copy('Map view:', 'Tan-aw sa mapa:')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleZoomSiquijor}
+                      className="rounded-md border border-slate-600 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-100 hover:bg-slate-700"
+                    >
+                      Siquijor
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleViewVisayas}
+                      className="rounded-md border border-slate-600 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-100 hover:bg-slate-700"
+                    >
+                      Visayas
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleViewPhilippines}
+                      className="rounded-md border border-slate-600 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-100 hover:bg-slate-700"
+                    >
+                      {copy('Philippines', 'Pilipinas')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleViewPacific}
+                      className="rounded-md border border-sky-500/60 bg-sky-900/50 px-2.5 py-1 font-semibold text-sky-200 hover:bg-sky-800/70"
+                    >
+                      {copy('Full Pacific Tracks', 'Tibuok Pasipiko')}
+                    </button>
+                  </div>
+                  {selectedStorm && (
+                    <button
+                      type="button"
+                      onClick={handleFitFullTrack}
+                      className="inline-flex items-center gap-1 rounded-md bg-primary-600 px-2.5 py-1 font-semibold text-white hover:bg-primary-500"
+                    >
+                      <Maximize2 className="w-3 h-3" aria-hidden="true" />
+                      {copy('Fit whole track', 'Tibuok agi')}
+                    </button>
+                  )}
+                </div>
+
                 <div
                   ref={mapContainerRef}
                   className="w-full h-[460px] sm:h-[560px]"
                   aria-label={copy(
-                    'Interactive map of historical tropical cyclone tracks around Siquijor Island and the Visayas',
-                    'Interactive nga mapa sa kasaysayan sa mga agi sa bagyo sa Siquijor ug Visayas'
+                    'Interactive map of historical tropical cyclone tracks across Siquijor Island, the Visayas, and the Philippines',
+                    'Interactive nga mapa sa kasaysayan sa mga agi sa bagyo sa Siquijor, Visayas ug Pilipinas'
                   )}
                 />
                 {/* Intensity Legend Strip */}
@@ -1763,18 +2043,22 @@ export default function Typhoons() {
                               : `${s.minDistKm < 10 ? s.minDistKm.toFixed(1) : Math.round(s.minDistKm)} km`}
                           </td>
                           <td className="p-3 whitespace-nowrap">
-                            <span
-                              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold ${localSt.badgeClass}`}
-                            >
+                            {s.tier === 'philippines_other' ? (
+                              <span className="text-xs text-gray-500">—</span>
+                            ) : (
                               <span
-                                className="w-1.5 h-1.5 rounded-full"
-                                style={{ backgroundColor: localSt.color }}
-                              />
-                              {s.localPeak.cat}
-                              {s.localPeak.maxWindKt !== null
-                                ? ` · ${s.localPeak.maxWindKt} kt`
-                                : ''}
-                            </span>
+                                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold ${localSt.badgeClass}`}
+                              >
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full"
+                                  style={{ backgroundColor: localSt.color }}
+                                />
+                                {s.localPeak.cat}
+                                {s.localPeak.maxWindKt !== null
+                                  ? ` · ${s.localPeak.maxWindKt} kt`
+                                  : ''}
+                              </span>
+                            )}
                           </td>
                           <td className="p-3 whitespace-nowrap">
                             <span
@@ -1793,7 +2077,12 @@ export default function Typhoons() {
                           <td className="p-3 text-xs text-gray-700 max-w-xs">
                             {s.provinces.length > 0
                               ? s.provinces.join(', ')
-                              : copy('Offshore / Bohol Sea', 'Sa dagat lang')}
+                              : s.tier === 'philippines_other'
+                                ? copy(
+                                    'Outside Visayas (PH area)',
+                                    'Gawas sa Visayas (Pilipinas)'
+                                  )
+                                : copy('Offshore / Bohol Sea', 'Sa dagat lang')}
                           </td>
                         </tr>
                       );
@@ -1883,7 +2172,11 @@ export default function Typhoons() {
                 <strong>
                   {copy('Geographic inclusion rule: ', 'Lagda sa lugar: ')}
                 </strong>
-                {metadata.inclusionRule}
+                {metadata.inclusionRule}{' '}
+                {copy(
+                  'The nationwide “All Philippines Tracks” view expands to all 2,478 non-spur Western North Pacific cyclones passing inside 4.0°N–22.0°N, 114.0°E–130.0°E (147,173 full genesis-to-dissipation fixes).',
+                  'Ang “Tibuok Pilipinas” naglakip sa tanang 2,478 ka bagyo sa Western North Pacific nga misulod sa 4.0°N–22.0°N, 114.0°E–130.0°E (147,173 ka punto gikan sa sinugdanan hangtod sa pagkawala).'
+                )}
               </p>
               <p>
                 <strong>
@@ -1983,8 +2276,19 @@ export default function Typhoons() {
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   {copy(
-                    'Download all 33,236 6-hourly track fixes (JSON · 1.7 MB)',
-                    'I-download ang tanang 33,236 ka punto sa track (JSON · 1.7 MB)'
+                    'Download 33,236 Visayas track fixes (JSON · 1.7 MB)',
+                    'I-download ang 33,236 ka punto sa Visayas (JSON · 1.7 MB)'
+                  )}
+                </a>
+                <a
+                  href={metadata.publicDownloads.philippinesJson}
+                  download
+                  className="inline-flex items-center gap-1.5 text-primary-700 underline font-medium"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  {copy(
+                    'Download all 2,478 Philippines full tracks (JSON · 4.2 MB)',
+                    'I-download ang tanang 2,478 ka track sa Pilipinas (JSON · 4.2 MB)'
                   )}
                 </a>
               </div>

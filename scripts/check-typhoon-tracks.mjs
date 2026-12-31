@@ -42,6 +42,11 @@ assert.equal(
   derived.metadata.hashes.points,
   'Public compact track points JSON matches canonical extract'
 );
+assert.equal(
+  sha256('public/data/typhoon-tracks-philippines.json'),
+  derived.metadata.hashes.philippines,
+  'Public Philippines 2,478-storm full-track JSON matches canonical extract'
+);
 
 assert.deepEqual(
   derived.metadata.coverageYears,
@@ -171,6 +176,29 @@ assert.equal(
   within100.storms.length,
   77,
   'Within-100km JSON contains all 77 Siquijor storms'
+);
+
+const philippines = readJson('public/data/typhoon-tracks-philippines.json');
+assert.equal(
+  philippines.storms.length,
+  2478,
+  'Philippines full-track JSON contains all 2,478 storms'
+);
+let phPoints = 0;
+let phVisayasOverlap = 0;
+for (const row of philippines.storms) {
+  if (row[17] === 1) phVisayasOverlap += 1;
+  phPoints += Array.isArray(row[18]) ? row[18].length : 0;
+}
+assert.equal(
+  phVisayasOverlap,
+  519,
+  'Philippines archive includes all 519 Visayas corridor storms'
+);
+assert.equal(
+  phPoints,
+  147173,
+  'Philippines archive preserves all 147,173 best-track fixes'
 );
 
 // Verify cartographic WebP posters exist
