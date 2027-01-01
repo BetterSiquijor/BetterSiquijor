@@ -111,7 +111,35 @@ async function journeys(width, lang, theme) {
   const tag = width + '-' + lang + '-' + theme;
   await page.clock.setFixedTime(fixed);
   await page.goto('/');
+  await page.locator('#government-hub-heading').waitFor();
   await page.locator('#today-heading').waitFor();
+  const govAboveToday = await page.evaluate(() => {
+    const gov = document
+      .querySelector('#government-hub-heading')
+      ?.getBoundingClientRect().top;
+    const today = document
+      .querySelector('#today-heading')
+      ?.getBoundingClientRect().top;
+    return typeof gov === 'number' && typeof today === 'number' && gov < today;
+  });
+  assert(govAboveToday, 'Government hub must appear above Today section');
+  for (const href of [
+    '/government',
+    '/audits',
+    '/projects',
+    '/procurement',
+    '/zonal-values',
+    '/elections',
+    '/waterways',
+    '/verify',
+    '/government/sources',
+    '/about',
+  ]) {
+    assert(
+      (await page.locator(`main a[href="${href}"]`).count()) > 0,
+      'Home main missing direct link to ' + href
+    );
+  }
   assert.equal(await page.locator('html').getAttribute('lang'), lang);
   assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
   assert(

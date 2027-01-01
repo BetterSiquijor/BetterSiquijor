@@ -23,12 +23,21 @@ export const recordLinks = [
 
 export const mainNavigation: NavLink[] = [
   { label: 'Home', href: paths.home },
-  { label: 'Services', href: paths.services, children: categories('services') },
   {
     label: 'Government',
     href: paths.government,
-    children: categories('government'),
+    children: [
+      { label: 'Government overview', href: paths.government },
+      ...categories('government'),
+      { label: 'COA Audits & Financials', href: paths.audits },
+      { label: 'DPWH Projects', href: paths.projects },
+      { label: 'PhilGEPS Procurement', href: paths.procurement },
+      { label: 'BIR Zonal Values', href: paths.zonalValues },
+      { label: 'Elections & Congress', href: paths.elections },
+      { label: 'Verify Siquijor Data', href: paths.verify },
+    ],
   },
+  { label: 'Services', href: paths.services, children: categories('services') },
   {
     label: 'Open Data',
     href: paths.data,

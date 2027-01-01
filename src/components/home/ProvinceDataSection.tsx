@@ -183,7 +183,7 @@ export default function ProvinceDataSection() {
             </section>
           )}
         </div>
-        <div id="government">
+        <div id="open-data">
           <div className="rounded-xl border border-primary-200 bg-primary-50/70 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-gray-900">
@@ -202,11 +202,11 @@ export default function ProvinceDataSection() {
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-gray-700">
               {copy(
-                `Find local records on population, public spending, transport, schools, and more. The catalog includes ${catalog.metadata.sourceCount} sources.`,
-                `Pangita og mga rekord sa populasyon, gasto, biyahe, eskwelahan ug uban pa. Adunay ${catalog.metadata.sourceCount} ka tinubdan sa katalogo.`
+                `Find local records on audits, projects, procurement, zonal values, elections, population, and services across ${catalog.metadata.sourceCount} sources.`,
+                `Pangita og mga rekord sa audit, proyekto, subasta, zonal value, piniliay, populasyon ug serbisyo gikan sa ${catalog.metadata.sourceCount} ka tinubdan.`
               )}
             </p>
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <Link
                 to="/data"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
@@ -217,10 +217,24 @@ export default function ProvinceDataSection() {
                 )}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
+              <Link
+                to="/verify"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:underline py-1"
+              >
+                {label('Verify Siquijor Data')}{' '}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
           <ul className="mt-4 divide-y divide-gray-200">
-            {inlineRecordLinks.map(link => (
+            {[
+              { label: 'COA Audits & Financials', href: '/audits' },
+              { label: 'DPWH Projects', href: '/projects' },
+              { label: 'PhilGEPS Procurement', href: '/procurement' },
+              { label: 'BIR Zonal Values', href: '/zonal-values' },
+              { label: 'Elections & Congress', href: '/elections' },
+              ...inlineRecordLinks,
+            ].map(link => (
               <li key={link.href}>
                 <Link
                   to={link.href}

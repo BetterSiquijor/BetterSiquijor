@@ -77,8 +77,8 @@ export default function Hero() {
           </h1>
           <p className="welcome-intro">
             {copy(
-              'Your local guide to services, updates, and life in Siquijor.',
-              'Imong giya sa mga serbisyo, balita ug kinabuhi sa Siquijor.'
+              'Your local guide to government, public records, services, and life in Siquijor.',
+              'Imong giya sa gobyerno, publikong rekord, serbisyo ug kinabuhi sa Siquijor.'
             )}
           </p>
           <form
@@ -144,8 +144,8 @@ export default function Hero() {
                 'Pangita sa BetterSiquijor'
               )}
               placeholder={copy(
-                'Search services, places, and more…',
-                'Pangita og serbisyo, lugar ug uban pa…'
+                'Search government, services, places…',
+                'Pangita og gobyerno, serbisyo, lugar…'
               )}
               className="min-w-0 flex-1 py-2.5 text-base placeholder:text-[var(--hint,#586677)] focus:outline-none"
             />
@@ -163,6 +163,12 @@ export default function Hero() {
           </form>
           <div className="popular">
             <span>{copy('Popular', 'Kasagaran')}</span>
+            <Link to="/government">{label('Government')}</Link>
+            <Link to="/audits">{copy('COA Audits', 'Audit sa COA')}</Link>
+            <Link to="/projects">{copy('DPWH Projects', 'DPWH')}</Link>
+            <Link to="/zonal-values">
+              {copy('Zonal Values', 'Zonal Value')}
+            </Link>
             <Link to="/services/tourism/ferries">
               {copy('Ferry schedules', 'Iskedyul sa barko')}
             </Link>

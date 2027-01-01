@@ -1,4 +1,5 @@
 import CommunityLinks from '../components/home/CommunityLinks';
+import GovernmentHubSection from '../components/home/GovernmentHubSection';
 import Hero from '../components/home/Hero';
 import KnowSiquijorSection from '../components/home/KnowSiquijorSection';
 import Today from '../components/home/Today';
@@ -13,11 +14,12 @@ export default function Home() {
     <>
       <SEO
         title="Home"
-        description="Independent community portal for Siquijor Province. Know Siquijor’s history, six municipalities, island facts, and zero-waste visitor reminders, plus latest advisories, emergency hotlines, all 134 barangays, national budget projects, interactive maps, service guides, and open data."
-        keywords="Siquijor, Know Siquijor, About Siquijor, Isla de Fuego, updates, public advisories, news, government services, national budget, emergency hotlines, barangays, ports, Siquijor Airport, schools, hospitals, public records"
+        description="Independent civic portal for Siquijor Province. Browse Siquijor government records, COA audits, DPWH projects, PhilGEPS procurement, BIR zonal values, elections and Congress bills, latest advisories, emergency hotlines, all 134 barangays, interactive maps, service guides, and open data."
+        keywords="Siquijor, BetterSiquijor, Siquijor government, COA audits, DPWH projects, PhilGEPS procurement, BIR zonal values, elections, Congress bills, updates, public advisories, emergency hotlines, barangays, ports, schools, hospitals, public records, open data"
       />
       <main className="home">
         <Hero />
+        <GovernmentHubSection />
         <Today />
         <QuickHubsSection />
         <div className="container mx-auto grid items-start gap-7 pb-12 lg:grid-cols-[minmax(0,1.85fr)_minmax(340px,1fr)] lg:gap-14">
@@ -27,8 +29,8 @@ export default function Home() {
           </aside>
         </div>
         <CommunityLinks />
-        <KnowSiquijorSection />
         <ProvinceDataSection />
+        <KnowSiquijorSection />
       </main>
     </>
   );

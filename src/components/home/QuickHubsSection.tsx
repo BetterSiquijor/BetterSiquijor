@@ -5,6 +5,20 @@ import { useLanguage } from '../../hooks/useLanguage';
 // Hand-drawn shortcuts using the island logo’s blue and gold.
 const shortcuts = [
   {
+    title: 'Government',
+    to: '/government',
+    art: (
+      <>
+        <path d="M7 22 28 9l21 13Z" fill="#ffb900" />
+        <path d="M10 22h36v5H10Z" fill="#e6f0fd" />
+        <path d="M13 27v16M23 27v16M33 27v16M43 27v16" strokeWidth="3.2" />
+        <path d="M10 43h36v5H10Z" fill="#99c2f7" />
+        <path d="M5 48h46" />
+        <circle cx="28" cy="17" r="2.2" fill="#00295e" stroke="none" />
+      </>
+    ),
+  },
+  {
     title: 'Ferries',
     to: '/services/tourism/ferries',
     art: (
@@ -127,20 +141,6 @@ const shortcuts = [
       </>
     ),
   },
-  {
-    title: 'Open Data',
-    to: '/data',
-    art: (
-      <>
-        <path d="M10 5h26l10 10v36H10Z" fill="#e6f0fd" />
-        <path d="M36 5v11h10" fill="#99c2f7" />
-        <path d="M17 14h9M17 20h6" />
-        <path d="M17 42v-9h5v9Z" fill="#ffb900" />
-        <path d="M26 42V28h5v14Z" fill="#ffca64" />
-        <path d="M35 42V22h5v20Z" fill="#66a3f3" />
-      </>
-    ),
-  },
 ];
 
 export default function QuickHubsSection() {
@@ -150,14 +150,20 @@ export default function QuickHubsSection() {
       aria-labelledby="shortcuts-heading"
       className="container mx-auto pt-7 pb-9 sm:pt-9 sm:pb-12"
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-2">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <h2 id="shortcuts-heading">
           {copy('Quick access', 'Mga dali nga link')}
         </h2>
-        <Link className="home-action" to="/services">
-          {copy('All services', 'Tanang serbisyo')}{' '}
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-5">
+          <Link className="home-action" to="/data">
+            {label('Open Data')}{' '}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <Link className="home-action" to="/services">
+            {copy('All services', 'Tanang serbisyo')}{' '}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
       <div className="grid grid-cols-2 min-[370px]:grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-8">
         {shortcuts.map(({ to, title, art }) => (
