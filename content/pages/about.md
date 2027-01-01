@@ -29,7 +29,7 @@ This site uses the [Better Local Gov starter by iyanski](https://github.com/iyan
 ## Companion and municipal portals
 
 - **[Budget BetterSiquijor](https://budget.bettersiquijor.org)** ([GitHub](https://github.com/BetterSiquijor/transparency-portal)): Compares Siquijor’s proposed FY 2027 national budget lines and FY 2020–2026 enacted GAA allocations.
-- **[BetterLazi (`betterlazi.vercel.app`)](https://betterlazi.vercel.app)** ([GitHub](https://github.com/Yzquile/betterlazi)): An independent, open-source community portal for the **Municipality of Lazi**, built on Better Local Gov and maintained by [Jonathan Alvarado (`@Yzquile`)](https://github.com/Yzquile), with Lazi service guides, office and facility directories, barangay maps, schools, and local statistics. Like BetterSiquijor, it is not an official municipal government website.
+- **[BetterLazi (`lazi.bettersiquijor.org`)](https://lazi.bettersiquijor.org)** ([GitHub](https://github.com/Yzquile/betterlazi)): An independent, open-source community portal for the **Municipality of Lazi**, built on Better Local Gov and maintained by [Jonathan Alvarado (`@Yzquile`)](https://github.com/Yzquile), with Lazi service guides, office and facility directories, barangay maps, schools, and local statistics. Like BetterSiquijor, it is not an official municipal government website.
 
 ## Contribute or suggest a correction
 

@@ -145,12 +145,12 @@
       "towns": ["Lazi"],
       "title": "BetterLazi community municipal portal added for the Municipality of Lazi",
       "cebTitle": "Gidugang ang BetterLazi nga lokal nga civic portal alang sa Lungsod sa Lazi",
-      "summary": "Linked BetterLazi (betterlazi.vercel.app), an independent, open-source civic technology portal built on Better Local Gov for the Municipality of Lazi, Siquijor by Jonathan Alvarado (@Yzquile), featuring Lazi service guides, office and facility directories, barangay maps, schools, and local statistics.",
-      "cebSummary": "Gi-link ang BetterLazi (betterlazi.vercel.app), usa ka independente ug open-source nga civic portal nga gitukod gamit ang Better Local Gov alang sa Lungsod sa Lazi, Siquijor ni Jonathan Alvarado (@Yzquile), nga adunay giya sa serbisyo sa Lazi, direktoryo sa mga opisina ug pasilidad, mapa sa mga barangay, eskwelahan, ug lokal nga estadistika.",
+      "summary": "Linked BetterLazi (lazi.bettersiquijor.org), an independent, open-source civic technology portal built on Better Local Gov for the Municipality of Lazi, Siquijor by Jonathan Alvarado (@Yzquile), featuring Lazi service guides, office and facility directories, barangay maps, schools, and local statistics.",
+      "cebSummary": "Gi-link ang BetterLazi (lazi.bettersiquijor.org), usa ka independente ug open-source nga civic portal nga gitukod gamit ang Better Local Gov alang sa Lungsod sa Lazi, Siquijor ni Jonathan Alvarado (@Yzquile), nga adunay giya sa serbisyo sa Lazi, direktoryo sa mga opisina ug pasilidad, mapa sa mga barangay, eskwelahan, ug lokal nga estadistika.",
       "highlights": [
         {
-          "en": "Live portal: https://betterlazi.vercel.app — includes Lazi Directory (/directory), Barangays (/barangays), Services (/services), Government (/government), Schools (/schools), and Statistics (/statistics).",
-          "ceb": "Live nga portal: https://betterlazi.vercel.app — naglakip sa Lazi Directory (/directory), Barangays (/barangays), Services (/services), Government (/government), Schools (/schools), ug Statistics (/statistics)."
+          "en": "Live portal: https://lazi.bettersiquijor.org — includes Lazi Directory (/directory), Barangays (/barangays), Services (/services), Government (/government), Schools (/schools), and Statistics (/statistics).",
+          "ceb": "Live nga portal: https://lazi.bettersiquijor.org — naglakip sa Lazi Directory (/directory), Barangays (/barangays), Services (/services), Government (/government), Schools (/schools), ug Statistics (/statistics)."
         },
         {
           "en": "Open-source repository: https://github.com/Yzquile/betterlazi (CC0 1.0), maintained by Jonathan Alvarado (@Yzquile).",
@@ -168,7 +168,7 @@
       "secondaryEn": "Lazi barangays",
       "secondaryCeb": "Mga barangay sa Lazi",
       "sourceName": "BetterLazi (GitHub · Yzquile/betterlazi)",
-      "sourceUrl": "https://betterlazi.vercel.app"
+      "sourceUrl": "https://lazi.bettersiquijor.org"
     },
     {
       "id": "port-siquijor-daily-schedule-2026-12",
