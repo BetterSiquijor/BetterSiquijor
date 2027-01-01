@@ -10,6 +10,7 @@ import {
   LocateFixed,
   MapPin,
   Navigation,
+  Phone,
   RotateCcw,
   Search as SearchIcon,
   X,
@@ -71,6 +72,11 @@ function renderPoiPopupHtml(
     })
     .join(' · ');
 
+  const originBadge =
+    item.origin === 'local'
+      ? `<span style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:9999px;padding:1px 6px;font-size:10px;font-weight:600;">${escapeHtml(bisaya ? 'Lokal nga dugang' : 'Local overlay')}</span>`
+      : '';
+
   const extraLines: string[] = [];
   if (item.nameEn) {
     extraLines.push(
@@ -81,6 +87,23 @@ function renderPoiPopupHtml(
     extraLines.push(
       `<div class="text-gray-600">${escapeHtml(item.address)}</div>`
     );
+  }
+  for (const detail of item.details) {
+    extraLines.push(
+      `<div class="text-gray-800"><span class="font-semibold">${escapeHtml(bisaya ? detail.labelCeb : detail.labelEn)}:</span> ${escapeHtml(detail.value)}</div>`
+    );
+  }
+  if (item.details.length === 0) {
+    if (item.frequency) {
+      extraLines.push(
+        `<div class="text-gray-800"><span class="font-semibold">Frequency:</span> ${escapeHtml(item.frequency)}</div>`
+      );
+    }
+    if (item.landmark) {
+      extraLines.push(
+        `<div class="text-gray-800"><span class="font-semibold">${escapeHtml(bisaya ? 'Ilhanan' : 'Landmark')}:</span> ${escapeHtml(item.landmark)}</div>`
+      );
+    }
   }
   if (item.openingHours) {
     extraLines.push(
@@ -93,14 +116,21 @@ function renderPoiPopupHtml(
     );
   }
 
-  return `<div class="text-xs leading-snug space-y-1 min-w-[190px] max-w-[260px]">
-    <div class="flex flex-wrap items-center gap-1">${tagBadges}</div>
+  const secondaryFooter =
+    item.osmUrl && item.osmId
+      ? `<a href="${escapeHtml(item.osmUrl)}" target="_blank" rel="noopener noreferrer" class="text-gray-600 underline">OSM (${escapeHtml(item.osmId)})</a>`
+      : item.plusCode
+        ? `<span class="text-gray-600 font-mono">${escapeHtml(item.plusCode)}</span>`
+        : `<span class="text-gray-600">${escapeHtml(bisaya ? 'Gidugang sa komunidad' : 'Community-submitted')}</span>`;
+
+  return `<div class="text-xs leading-snug space-y-1 min-w-[200px] max-w-[270px]">
+    <div class="flex flex-wrap items-center gap-1.5">${tagBadges}${originBadge}</div>
     <div class="font-bold text-gray-900 text-sm">${title}</div>
     <div class="text-gray-600">${townArea}</div>
     ${extraLines.join('')}
-    <div class="flex flex-wrap gap-3 pt-1.5 mt-1 border-t border-gray-200">
+    <div class="flex flex-wrap items-center gap-3 pt-1.5 mt-1 border-t border-gray-200">
       <a href="${escapeHtml(item.googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="text-primary-700 underline font-semibold">Google Maps</a>
-      <a href="${escapeHtml(item.osmUrl)}" target="_blank" rel="noopener noreferrer" class="text-gray-600 underline">OSM (${escapeHtml(item.osmId)})</a>
+      ${secondaryFooter}
     </div>
   </div>`;
 }
@@ -117,6 +147,7 @@ export default function Places() {
     PoiPresetId | '';
   const subtype = params.get('subtype') || '';
   const namedOnly = params.get('named') === '1';
+  const localOnly = params.get('source') === 'local';
 
   const [enabledTags, setEnabledTags] = useState<Record<PoiTagKey, boolean>>({
     amenity: true,
@@ -127,7 +158,7 @@ export default function Places() {
   const [pois, setPois] = useState<ParsedPoiFeature[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
-  const [selectedOsmId, setSelectedOsmId] = useState<string | null>(null);
+  const [selectedPoiId, setSelectedPoiId] = useState<string | null>(null);
   const [userCoords, setUserCoords] = useState<{
     lat: number;
     lon: number;
@@ -138,7 +169,7 @@ export default function Places() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
-  const layerByOsmIdRef = useRef<Map<string, L.Layer>>(new Map());
+  const layerByIdRef = useRef<Map<string, L.Layer>>(new Map());
   const pendingOpenPopupIdRef = useRef<string | null>(null);
   const lastFitKeyRef = useRef<string>('');
 
@@ -169,15 +200,21 @@ export default function Places() {
     });
     setParams(new URLSearchParams(), { replace: true });
     setVisibleLimit(PAGE_SIZE);
-    setSelectedOsmId(null);
+    setSelectedPoiId(null);
   }
 
   const allTagsEnabled = POI_TAG_ORDER.every(tag => enabledTags[tag]);
   const hasActiveFilters = Boolean(
-    municipality || query || preset || subtype || namedOnly || !allTagsEnabled
+    municipality ||
+    query ||
+    preset ||
+    subtype ||
+    namedOnly ||
+    localOnly ||
+    !allTagsEnabled
   );
 
-  // Load the 771 KB Siquijor Points of Interest GeoJSON on demand.
+  // Load the Siquijor Points of Interest OSM GeoJSON + local overlay on demand.
   useEffect(() => {
     let cancelled = false;
     loadSiquijorPois()
@@ -192,7 +229,7 @@ export default function Places() {
     };
   }, []);
 
-  // Initialize Leaflet map with canvas renderer for smooth 1,056-feature rendering.
+  // Initialize Leaflet map with canvas renderer for smooth 1,000+-feature rendering.
   useEffect(() => {
     if (!mapContainerRef.current) return;
     const map = L.map(mapContainerRef.current, {
@@ -215,7 +252,7 @@ export default function Places() {
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;
-      layerByOsmIdRef.current.clear();
+      layerByIdRef.current.clear();
     };
   }, []);
 
@@ -225,6 +262,7 @@ export default function Places() {
     const list = pois.filter(item => {
       if (municipality && item.municipality !== municipality) return false;
       if (namedOnly && !item.name) return false;
+      if (localOnly && item.origin !== 'local') return false;
       if (!item.tags.some(tag => enabledTags[tag])) return false;
       if (preset && !matchesPoiPreset(item, preset)) return false;
       if (subtype && !item.subtypeKeys.includes(subtype)) return false;
@@ -256,6 +294,7 @@ export default function Places() {
     preset,
     subtype,
     namedOnly,
+    localOnly,
     enabledTags,
     userCoords,
   ]);
@@ -267,7 +306,7 @@ export default function Places() {
     if (!map || !group || !pois) return;
 
     group.clearLayers();
-    layerByOsmIdRef.current.clear();
+    layerByIdRef.current.clear();
 
     if (userCoords) {
       L.circleMarker([userCoords.lat, userCoords.lon], {
@@ -292,8 +331,8 @@ export default function Places() {
         .addTo(group);
     }
 
-    const byOsmId = new Map(
-      filteredPois.map(entry => [entry.item.osmId, entry])
+    const byFeaturePropId = new Map(
+      filteredPois.map(entry => [entry.item.feature.properties.id, entry])
     );
 
     const geoLayer = L.geoJSON(
@@ -303,11 +342,11 @@ export default function Places() {
       } as GeoJSON.FeatureCollection,
       {
         style: feature => {
-          const id = feature?.properties?.id as string | undefined;
-          const entry = id ? byOsmId.get(id) : undefined;
+          const propId = feature?.properties?.id as string | undefined;
+          const entry = propId ? byFeaturePropId.get(propId) : undefined;
           const cat = entry?.item.primaryCategory || 'amenity';
           const color = POI_TAG_META[cat].color;
-          const isSelected = Boolean(id && id === selectedOsmId);
+          const isSelected = Boolean(entry && entry.item.id === selectedPoiId);
           return {
             color,
             weight: isSelected ? 3.5 : 2,
@@ -317,30 +356,31 @@ export default function Places() {
           };
         },
         pointToLayer: (feature, latlng) => {
-          const id = feature.properties?.id as string | undefined;
-          const entry = id ? byOsmId.get(id) : undefined;
+          const propId = feature.properties?.id as string | undefined;
+          const entry = propId ? byFeaturePropId.get(propId) : undefined;
           const cat = entry?.item.primaryCategory || 'amenity';
           const color = POI_TAG_META[cat].color;
-          const isSelected = Boolean(id && id === selectedOsmId);
+          const isLocal = entry?.item.origin === 'local';
+          const isSelected = Boolean(entry && entry.item.id === selectedPoiId);
           return L.circleMarker(latlng, {
-            radius: isSelected ? 8 : 5.5,
-            color: '#ffffff',
-            weight: isSelected ? 2.5 : 1.5,
+            radius: isSelected ? (isLocal ? 9 : 8) : isLocal ? 7 : 5.5,
+            color: isLocal ? '#f59e0b' : '#ffffff',
+            weight: isSelected ? 3 : isLocal ? 2.5 : 1.5,
             fillColor: color,
-            fillOpacity: 0.92,
+            fillOpacity: 0.94,
           });
         },
         onEachFeature: (feature, layer) => {
-          const id = feature.properties?.id as string | undefined;
-          const entry = id ? byOsmId.get(id) : undefined;
+          const propId = feature.properties?.id as string | undefined;
+          const entry = propId ? byFeaturePropId.get(propId) : undefined;
           if (!entry) return;
-          layerByOsmIdRef.current.set(entry.item.osmId, layer);
+          layerByIdRef.current.set(entry.item.id, layer);
           layer.bindPopup(
             renderPoiPopupHtml(entry.item, bisaya, entry.distanceKm)
           );
           layer.on('click', () => {
-            pendingOpenPopupIdRef.current = entry.item.osmId;
-            setSelectedOsmId(entry.item.osmId);
+            pendingOpenPopupIdRef.current = entry.item.id;
+            setSelectedPoiId(entry.item.id);
           });
         },
       }
@@ -349,7 +389,7 @@ export default function Places() {
     geoLayer.addTo(group);
 
     if (pendingOpenPopupIdRef.current) {
-      const targetLayer = layerByOsmIdRef.current.get(
+      const targetLayer = layerByIdRef.current.get(
         pendingOpenPopupIdRef.current
       );
       pendingOpenPopupIdRef.current = null;
@@ -368,6 +408,7 @@ export default function Places() {
       subtype,
       query,
       namedOnly ? '1' : '0',
+      localOnly ? '1' : '0',
       POI_TAG_ORDER.filter(t => enabledTags[t]).join(','),
       filteredPois.length,
     ].join('|');
@@ -386,7 +427,7 @@ export default function Places() {
   }, [
     pois,
     filteredPois,
-    selectedOsmId,
+    selectedPoiId,
     userCoords,
     bisaya,
     copy,
@@ -395,6 +436,7 @@ export default function Places() {
     subtype,
     query,
     namedOnly,
+    localOnly,
     enabledTags,
     hasActiveFilters,
   ]);
@@ -404,8 +446,8 @@ export default function Places() {
     if (map) {
       map.setView([item.lat, item.lon], 17, { animate: true });
     }
-    if (selectedOsmId === item.osmId) {
-      const layer = layerByOsmIdRef.current.get(item.osmId);
+    if (selectedPoiId === item.id) {
+      const layer = layerByIdRef.current.get(item.id);
       if (
         layer &&
         'openPopup' in layer &&
@@ -414,8 +456,8 @@ export default function Places() {
         layer.openPopup();
       }
     } else {
-      pendingOpenPopupIdRef.current = item.osmId;
-      setSelectedOsmId(item.osmId);
+      pendingOpenPopupIdRef.current = item.id;
+      setSelectedPoiId(item.id);
     }
     mapContainerRef.current?.scrollIntoView({
       behavior: 'smooth',
@@ -454,7 +496,7 @@ export default function Places() {
               km: haversineKm(coords.lat, coords.lon, e.item.lat, e.item.lon),
             }))
             .sort((a, b) => a.km - b.km)[0];
-          setSelectedOsmId(nearest.item.osmId);
+          setSelectedPoiId(nearest.item.id);
           if (mapRef.current) {
             const bounds = L.latLngBounds([
               [coords.lat, coords.lon],
@@ -518,8 +560,8 @@ export default function Places() {
           'Mga Lugar ug Points of Interest sa Siquijor'
         )}
         description={copy(
-          `Explore ${fmt(poiSummary.metadata.featureCount)} OpenStreetMap-mapped amenities, shops, tourist attractions, stays, and landmarks across Siquijor Province from BetterGov.ph Dataset 31 (ODbL 1.0).`,
-          `Susiha ang ${fmt(poiSummary.metadata.featureCount)} ka lugar, tindahan, suroyanan, tulganan, ug landmark sa Probinsya sa Siquijor gikan sa BetterGov.ph Dataset 31 / OpenStreetMap.`
+          `Explore ${fmt(poiSummary.metadata.featureCount)} mapped places across Siquijor Province (${fmt(poiSummary.metadata.osmFeatureCount)} OpenStreetMap features from BetterGov.ph Dataset 31 plus ${fmt(poiSummary.metadata.localFeatureCount)} community-submitted local overlay).`,
+          `Susiha ang ${fmt(poiSummary.metadata.featureCount)} ka lugar sa Probinsya sa Siquijor (${fmt(poiSummary.metadata.osmFeatureCount)} gikan sa BetterGov.ph Dataset 31 / OpenStreetMap ug ${fmt(poiSummary.metadata.localFeatureCount)} lokal nga dugang sa komunidad).`
         )}
       />
       <main>
@@ -533,8 +575,8 @@ export default function Places() {
           </Heading>
           <p className="text-gray-700 mb-5 max-w-3xl">
             {copy(
-              `Explore ${fmt(poiSummary.metadata.featureCount)} public-facing amenities, shops, tourist attractions, stays, and landmarks across Siquijor’s six municipalities (${fmt(poiSummary.metadata.namedFeatureCount)} named across ${poiSummary.metadata.distinctSubtypes} OSM tag types), extracted from `,
-              `Susiha ang ${fmt(poiSummary.metadata.featureCount)} ka pasilidad, tindahan, suroyanan, tulganan, ug landmark sa unom ka lungsod sa Siquijor (${fmt(poiSummary.metadata.namedFeatureCount)} may ngalan sa ${poiSummary.metadata.distinctSubtypes} ka klase sa tag sa OSM), gikan sa `
+              `Explore ${fmt(poiSummary.metadata.featureCount)} public-facing amenities, shops, tourist attractions, stays, radio stations, and landmarks across Siquijor’s six municipalities (${fmt(poiSummary.metadata.osmFeatureCount)} from `,
+              `Susiha ang ${fmt(poiSummary.metadata.featureCount)} ka pasilidad, tindahan, suroyanan, tulganan, estasyon sa radyo, ug landmark sa unom ka lungsod sa Siquijor (${fmt(poiSummary.metadata.osmFeatureCount)} gikan sa `
             )}
             <a
               href={poiSummary.metadata.bettergovDatasetUrl}
@@ -545,8 +587,8 @@ export default function Places() {
               BetterGov.ph Dataset 31
             </a>
             {copy(
-              ' (HOTOSM / OpenStreetMap, 1 Dec 2026 snapshot). Need verified government hotlines or utilities? Check ',
-              ' (HOTOSM / OpenStreetMap, 1 Dis 2026 snapshot). Nangita og opisyal nga hotline o utility? Tan-awa ang '
+              ` / OpenStreetMap 1 Dec 2026 snapshot${poiSummary.metadata.localFeatureCount > 0 ? ` plus ${fmt(poiSummary.metadata.localFeatureCount)} community-submitted local overlay` : ''}, ${fmt(poiSummary.metadata.namedFeatureCount)} named across ${poiSummary.metadata.distinctSubtypes} subtypes). Need verified government hotlines or utilities? Check `,
+              ` / OpenStreetMap 1 Dis 2026 snapshot${poiSummary.metadata.localFeatureCount > 0 ? ` ug ${fmt(poiSummary.metadata.localFeatureCount)} lokal nga dugang sa komunidad` : ''}, ${fmt(poiSummary.metadata.namedFeatureCount)} may ngalan sa ${poiSummary.metadata.distinctSubtypes} ka klase). Nangita og opisyal nga hotline o utility? Tan-awa ang `
             )}
             <Link
               to="/essentials"
@@ -659,7 +701,7 @@ export default function Places() {
                   htmlFor="poi-subtype"
                   className="block text-xs font-semibold text-gray-800 mb-1.5"
                 >
-                  {copy('OSM tag / subtype', 'Klase sa tag sa OSM')}
+                  {copy('Category / subtype', 'Klase sa lugar / subtype')}
                 </label>
                 <select
                   id="poi-subtype"
@@ -674,7 +716,7 @@ export default function Places() {
                 >
                   <option value="">
                     {copy(
-                      `All ${poiSummary.metadata.distinctSubtypes} OSM tag subtypes`,
+                      `All ${poiSummary.metadata.distinctSubtypes} tag subtypes`,
                       `Tanang ${poiSummary.metadata.distinctSubtypes} ka klase sa tag`
                     )}
                   </option>
@@ -718,8 +760,8 @@ export default function Places() {
                     maxLength={120}
                     onChange={e => updateParam({ q: e.target.value || null })}
                     placeholder={copy(
-                      'e.g. Balete, pharmacy, Lazi Church, bakery, ATM',
-                      'pananglitan: Balete, botika, Lazi Church, panaderya, ATM'
+                      'e.g. Radyo Sincero, Balete, pharmacy, Lazi Church, ATM',
+                      'pananglitan: Radyo Sincero, Balete, botika, Lazi Church, ATM'
                     )}
                     className="w-full rounded-md border border-gray-300 bg-surface pl-9 pr-3 py-2.5 text-sm"
                   />
@@ -772,6 +814,24 @@ export default function Places() {
                     <MapPin className="w-3 h-3" aria-hidden="true" />
                     {homeArea.municipality}
                   </button>
+                )}
+                {poiSummary.metadata.localFeatureCount > 0 && (
+                  <label className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-800 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={localOnly}
+                      onChange={e =>
+                        updateParam({
+                          source: e.target.checked ? 'local' : null,
+                        })
+                      }
+                      className="rounded border-gray-300 text-primary-600"
+                    />
+                    {copy(
+                      `Local overlay only (${fmt(poiSummary.metadata.localFeatureCount)})`,
+                      `Lokal nga dugang ra (${fmt(poiSummary.metadata.localFeatureCount)})`
+                    )}
+                  </label>
                 )}
                 <label className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-800 cursor-pointer">
                   <input
@@ -931,14 +991,16 @@ export default function Places() {
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {visibleEntries.map(({ item, distanceKm }) => {
                     const primaryMeta = POI_TAG_META[item.primaryCategory];
-                    const isSelected = selectedOsmId === item.osmId;
+                    const isSelected = selectedPoiId === item.id;
                     return (
                       <article
                         key={item.id}
                         className={`rounded-lg border bg-surface p-4 flex flex-col justify-between gap-3 transition-colors ${
                           isSelected
                             ? 'border-primary-600 ring-1 ring-primary-600'
-                            : 'border-gray-300'
+                            : item.origin === 'local'
+                              ? 'border-amber-300'
+                              : 'border-gray-300'
                         }`}
                       >
                         <div>
@@ -964,6 +1026,11 @@ export default function Places() {
                                   </span>
                                 );
                               })}
+                              {item.origin === 'local' && (
+                                <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
+                                  {copy('Local overlay', 'Lokal nga dugang')}
+                                </span>
+                              )}
                             </div>
                             {distanceKm !== null && (
                               <span className="text-[11px] font-semibold text-primary-700 bg-primary-50 border border-primary-200 rounded-full px-2 py-0.5 tabular-nums">
@@ -990,8 +1057,39 @@ export default function Places() {
                           </p>
 
                           {item.address && (
-                            <p className="text-xs text-gray-600 mt-0.5">
+                            <p className="text-xs text-gray-700 mt-1">
                               {item.address}
+                            </p>
+                          )}
+
+                          {item.details.length > 0 && (
+                            <dl className="mt-2 space-y-1 text-xs text-gray-800">
+                              {item.details.map(detail => (
+                                <div
+                                  key={`${detail.labelEn}-${detail.value}`}
+                                  className="flex flex-wrap gap-1"
+                                >
+                                  <dt className="font-semibold text-gray-700">
+                                    {copy(detail.labelEn, detail.labelCeb)}:
+                                  </dt>
+                                  <dd>{detail.value}</dd>
+                                </div>
+                              ))}
+                            </dl>
+                          )}
+
+                          {item.phone && (
+                            <p className="mt-1.5 text-xs">
+                              <a
+                                href={`tel:${item.phone.replace(/[^+\d]/g, '')}`}
+                                className="inline-flex items-center gap-1 font-medium text-primary-700 underline"
+                              >
+                                <Phone
+                                  className="w-3 h-3 shrink-0"
+                                  aria-hidden="true"
+                                />
+                                {item.phone}
+                              </a>
                             </p>
                           )}
 
@@ -1002,6 +1100,15 @@ export default function Places() {
                                 aria-hidden="true"
                               />
                               {item.openingHours}
+                            </p>
+                          )}
+
+                          {item.origin === 'local' && item.sourceLabel && (
+                            <p className="text-[11px] text-gray-600 mt-2">
+                              {copy(
+                                item.sourceLabel,
+                                item.sourceLabelCeb || item.sourceLabel
+                              )}
                             </p>
                           )}
                         </div>
@@ -1030,14 +1137,34 @@ export default function Places() {
                               aria-hidden="true"
                             />
                           </a>
-                          <a
-                            href={item.osmUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-gray-600 underline"
-                          >
-                            OSM ({item.osmId})
-                          </a>
+                          {item.website && (
+                            <a
+                              href={item.website}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-primary-700 underline"
+                            >
+                              {copy('Website', 'Website')}
+                              <ExternalLink
+                                className="w-3 h-3"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          )}
+                          {item.osmUrl && item.osmId ? (
+                            <a
+                              href={item.osmUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-gray-600 underline"
+                            >
+                              OSM ({item.osmId})
+                            </a>
+                          ) : item.plusCode ? (
+                            <span className="text-gray-600 font-mono">
+                              {item.plusCode}
+                            </span>
+                          ) : null}
                         </div>
                       </article>
                     );
@@ -1084,13 +1211,13 @@ export default function Places() {
           <section className="mb-10">
             <Heading level={2} className="mb-2">
               {copy(
-                'Browse by OpenStreetMap tag category',
-                'Susiha matag kategorya sa OpenStreetMap'
+                'Browse by tag category',
+                'Susiha matag kategorya sa lugar'
               )}
             </Heading>
             <p className="text-sm text-gray-700 mb-4 max-w-3xl">
               {copy(
-                'Click any tag subtype below to filter both the map and directory to that exact OpenStreetMap tag.',
+                'Click any tag subtype below to filter both the map and directory to that category.',
                 'I-klik ang bisan unsang klase sa ubos aron ma-filter dayon ang mapa ug listahan.'
               )}
             </p>
@@ -1265,8 +1392,8 @@ export default function Places() {
             </div>
             <p className="text-xs text-gray-600 mt-2">
               {copy(
-                `Note: ${poiSummary.metadata.multiTaggedFeatureCount} features carry two OSM tags simultaneously (e.g., Lazi Church is tagged both amenity=place_of_worship and tourism=yes). The table assigns each feature a single primary category so row totals reconcile to ${fmt(poiSummary.metadata.featureCount)}, while the tag checkboxes above match all tags present on each feature.`,
-                `Pahinumdom: ${poiSummary.metadata.multiTaggedFeatureCount} ka lugar ang adunay duha ka tag sa OSM sa samang higayon. Gigamit sa talaan ang usa ka pangunang kategorya aron motakdo sa ${fmt(poiSummary.metadata.featureCount)}, samtang ang mga checkbox sa ibabaw mopakita sa tanang tag sa matag lugar.`
+                `Note: Totals include ${fmt(poiSummary.metadata.osmFeatureCount)} OpenStreetMap features plus ${fmt(poiSummary.metadata.localFeatureCount)} local overlay ${poiSummary.metadata.localFeatureCount === 1 ? 'entry' : 'entries'} (${fmt(poiSummary.metadata.featureCount)} total). ${poiSummary.metadata.multiTaggedFeatureCount} OSM features carry two tags simultaneously; the table assigns each feature a single primary category so rows reconcile cleanly.`,
+                `Pahinumdom: Lakip sa kinatibuk-an ang ${fmt(poiSummary.metadata.osmFeatureCount)} ka lugar sa OpenStreetMap ug ${fmt(poiSummary.metadata.localFeatureCount)} ka lokal nga dugang (${fmt(poiSummary.metadata.featureCount)} tanan). ${poiSummary.metadata.multiTaggedFeatureCount} ka lugar sa OSM ang adunay duha ka tag; usa ka pangunang kategorya ang gigamit sa talaan aron motakdo ang ihap.`
               )}
             </p>
           </section>
@@ -1282,7 +1409,7 @@ export default function Places() {
             <div className="mt-4 space-y-3 text-sm text-gray-700">
               <p>{poiSummary.metadata.caveat}</p>
               <p>
-                {copy('Source: ', 'Tinubdan: ')}
+                {copy('Base OpenStreetMap layer: ', 'Base nga datos sa OSM: ')}
                 <strong>OpenStreetMap contributors</strong>{' '}
                 {copy('via ', 'gikan sa ')}
                 <a
@@ -1308,8 +1435,8 @@ export default function Places() {
                 )}
                 <code>adm2_pcode == PH07061</code>
                 {copy(
-                  ` from ${fmt(poiSummary.metadata.nationwideFeatureCount)} nationwide features), licensed under `,
-                  ` gikan sa ${fmt(poiSummary.metadata.nationwideFeatureCount)} ka lugar sa Pilipinas), ubos sa lisensya nga `
+                  ` — ${fmt(poiSummary.metadata.osmFeatureCount)} of ${fmt(poiSummary.metadata.nationwideFeatureCount)} nationwide features), licensed under `,
+                  ` — ${fmt(poiSummary.metadata.osmFeatureCount)} sa ${fmt(poiSummary.metadata.nationwideFeatureCount)} ka lugar sa Pilipinas), ubos sa lisensya nga `
                 )}
                 <a
                   href={poiSummary.metadata.licenseUrl}
@@ -1321,6 +1448,19 @@ export default function Places() {
                 </a>
                 .
               </p>
+              {poiSummary.metadata.localFeatureCount > 0 && (
+                <p>
+                  {copy(
+                    `Local overlay (${fmt(poiSummary.metadata.localFeatureCount)} ${poiSummary.metadata.localFeatureCount === 1 ? 'place' : 'places'}, reviewed ${poiSummary.metadata.localOverlayReviewedAt}): Community- or operator-submitted Siquijor places kept in a separate file (`,
+                    `Lokal nga dugang (${fmt(poiSummary.metadata.localFeatureCount)} ka lugar, gisusi ${poiSummary.metadata.localOverlayReviewedAt}): Mga lugar sa Siquijor nga gisumiter sa komunidad o operator nga gibutang sa bulag nga file (`
+                  )}
+                  <code>data/records/points-of-interest-local.json</code>
+                  {copy(
+                    ') so upstream OpenStreetMap refreshes remain unmodified. Local entries are badged “Local overlay” and should be confirmed directly with the listed place or station.',
+                    ') aron dili mausab ang opisyal nga OpenStreetMap extract. Gimarkahan kini og “Lokal nga dugang” ug angay kumpirmahon direkta sa lugar o estasyon.'
+                  )}
+                </p>
+              )}
               <div className="flex flex-wrap gap-5 pt-2">
                 <a
                   href={poiSummary.metadata.publicGeojsonDownload}
@@ -1329,8 +1469,8 @@ export default function Places() {
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   {copy(
-                    `Download Siquijor Points of Interest (GeoJSON · ${fmt(poiSummary.metadata.featureCount)} features)`,
-                    `I-download ang mga lugar sa Siquijor (GeoJSON · ${fmt(poiSummary.metadata.featureCount)} ka feature)`
+                    `Download OSM Points of Interest (GeoJSON · ${fmt(poiSummary.metadata.osmFeatureCount)} features)`,
+                    `I-download ang mga lugar sa OSM (GeoJSON · ${fmt(poiSummary.metadata.osmFeatureCount)} ka feature)`
                   )}
                 </a>
                 <a
@@ -1340,10 +1480,23 @@ export default function Places() {
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   {copy(
-                    'Download Points of Interest table (CSV)',
-                    'I-download ang talaan sa mga lugar (CSV)'
+                    'Download OSM Points of Interest table (CSV)',
+                    'I-download ang talaan sa OSM (CSV)'
                   )}
                 </a>
+                {poiSummary.metadata.localOverlayDownload && (
+                  <a
+                    href={poiSummary.metadata.localOverlayDownload}
+                    download
+                    className="inline-flex items-center gap-1.5 text-primary-700 underline font-medium"
+                  >
+                    <Download className="w-4 h-4" aria-hidden="true" />
+                    {copy(
+                      `Download Local POI Overlay (JSON · ${fmt(poiSummary.metadata.localFeatureCount)} ${poiSummary.metadata.localFeatureCount === 1 ? 'place' : 'places'})`,
+                      `I-download ang Lokal nga Dugang (JSON · ${fmt(poiSummary.metadata.localFeatureCount)} ka lugar)`
+                    )}
+                  </a>
+                )}
                 <Link
                   to="/data"
                   className="inline-flex items-center gap-1.5 text-primary-700 underline font-medium"

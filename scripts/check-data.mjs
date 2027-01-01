@@ -167,6 +167,7 @@ for (const name of [
   'local-government-pay',
   'community',
   'update-maps',
+  'points-of-interest-local',
 ]) {
   assert.deepEqual(
     readJSON(`public/data/${name}.json`),

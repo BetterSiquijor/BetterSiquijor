@@ -1,0 +1,32 @@
+{
+  "reviewedAt": "2027-01-01",
+  "scope": "Reusable local Points of Interest overlay (`data/records/points-of-interest-local.json`) merged into `/places` and `/map` separately from the verbatim BetterGov.ph Dataset 31 / HOTOSM OpenStreetMap extract (`data/osm/siquijor_points_of_interest.geojson`).",
+  "entriesReviewed": [
+    {
+      "id": "radyo-sincero-siquijor",
+      "name": "Radyo Sincero Siquijor",
+      "frequency": "105.9 MHz",
+      "submittedAddress": "3rd floor Samyz Space Rental Building, Mabini Street Poblacion, Siquijor",
+      "submittedLandmark": "JM Poultry",
+      "submittedMapUrl": "https://maps.app.goo.gl/KssQGpWiqg7rZoC27?g_st=afm",
+      "resolvedMapPlace": "6G77+7M4 Radyo Sincero 105.9 Siquijor, Poblacion, Siquijor, 6225 Siquijor",
+      "plusCode": "6QX56G77+7M4",
+      "coordinates": {
+        "lat": 9.213137,
+        "lon": 123.514203,
+        "method": "Decoded directly from Google Maps HTTP 302 redirect Plus Code `6G77+7M4` in Siquijor (`6QX5` global prefix) and cross-checked within 54–74 m of existing OpenStreetMap Mabini Street features (Metrobank, Jayvee Marketing, M Lhuillier) in Poblacion / Polangyuta, Siquijor."
+      },
+      "sourceType": "community-submitted",
+      "limitations": [
+        "Studio address, floor, landmark, and frequency come from a community/station submission and Google Maps pin rather than an NTC Region 7 broadcast registry PDF.",
+        "NTC call sign, licensee corporate name, broadcast power, and studio operating hours are omitted rather than inferred from secondary wikis."
+      ]
+    }
+  ],
+  "architecture": {
+    "canonicalFile": "data/records/points-of-interest-local.json",
+    "publicDownload": "/data/points-of-interest-local.json",
+    "upstreamOsmExtractUnchanged": "data/osm/siquijor_points_of_interest.geojson",
+    "rationale": "Keeping community-submitted places in a dedicated JSON overlay preserves SHA-256 parity and ODbL 1.0 provenance of the BetterGov.ph Dataset 31 / HOTOSM extract so future `npm run data:import:poi` refreshes never overwrite local additions."
+  }
+}

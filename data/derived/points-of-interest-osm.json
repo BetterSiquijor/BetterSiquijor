@@ -17,33 +17,40 @@
     "sourceArchiveSha256": "8abe50c598e47c879c979110e03517c8e99da0d6d3af4da5ea7ee357e1e6403d",
     "nationwideFeatureCount": 423346,
     "filter": "adm2_pcode == PH07061 (adm2_name == Siquijor)",
-    "featureCount": 1056,
-    "namedFeatureCount": 823,
+    "featureCount": 1057,
+    "namedFeatureCount": 824,
     "unnamedFeatureCount": 233,
     "multiTaggedFeatureCount": 7,
     "caveat": "OpenStreetMap data is crowd-sourced and reflects where volunteer mappers have been active; urban and tourist areas are usually better represented than remote barangays. Business hours, availability, and OCHA ADM3/ADM4 boundary assignments should be cross-checked locally.",
     "file": "data/osm/siquijor_points_of_interest.geojson",
     "sha256": "df47012f2f6e477b34df0bb653cb05a2314bcae6e97320d3088e267050c737fe",
-    "distinctSubtypes": 117,
-    "mappedBarangays": 55,
+    "osmFeatureCount": 1056,
+    "osmNamedFeatureCount": 823,
+    "osmUnnamedFeatureCount": 233,
+    "localFeatureCount": 1,
+    "localOverlayFile": "data/records/points-of-interest-local.json",
+    "localOverlayReviewedAt": "2027-01-01",
+    "localOverlayDownload": "/data/points-of-interest-local.json",
+    "distinctSubtypes": 118,
+    "mappedBarangays": 56,
     "publicGeojsonDownload": "/data/points-of-interest-osm.geojson",
     "publicCsvDownload": "/data/points-of-interest-osm.csv"
   },
   "tagCounts": {
-    "amenity": 630,
+    "amenity": 631,
     "tourism": 188,
     "shop": 148,
     "man_made": 97
   },
   "primaryCategoryCounts": {
-    "amenity": 625,
+    "amenity": 626,
     "tourism": 186,
     "shop": 148,
     "man_made": 97
   },
   "geometryCounts": {
     "Polygon": 419,
-    "Point": 604,
+    "Point": 605,
     "LineString": 32,
     "MultiPolygon": 1
   },
@@ -80,6 +87,10 @@
       "total": 327,
       "named": 314
     },
+    "radio-media": {
+      "total": 1,
+      "named": 1
+    },
     "landmarks-structures": {
       "total": 97,
       "named": 23
@@ -89,6 +100,8 @@
     {
       "municipality": "Enrique Villanueva",
       "total": 132,
+      "osm": 132,
+      "local": 0,
       "named": 114,
       "unnamed": 18,
       "amenity": 107,
@@ -100,6 +113,8 @@
     {
       "municipality": "Larena",
       "total": 107,
+      "osm": 107,
+      "local": 0,
       "named": 75,
       "unnamed": 32,
       "amenity": 57,
@@ -111,6 +126,8 @@
     {
       "municipality": "Lazi",
       "total": 210,
+      "osm": 210,
+      "local": 0,
       "named": 157,
       "unnamed": 53,
       "amenity": 116,
@@ -122,6 +139,8 @@
     {
       "municipality": "Maria",
       "total": 94,
+      "osm": 94,
+      "local": 0,
       "named": 60,
       "unnamed": 34,
       "amenity": 61,
@@ -133,6 +152,8 @@
     {
       "municipality": "San Juan",
       "total": 256,
+      "osm": 256,
+      "local": 0,
       "named": 204,
       "unnamed": 52,
       "amenity": 133,
@@ -143,14 +164,16 @@
     },
     {
       "municipality": "Siquijor",
-      "total": 257,
-      "named": 213,
+      "total": 258,
+      "osm": 257,
+      "local": 1,
+      "named": 214,
       "unnamed": 44,
-      "amenity": 151,
+      "amenity": 152,
       "tourism": 41,
       "shop": 47,
       "man_made": 18,
-      "barangayCount": 16
+      "barangayCount": 17
     }
   ],
   "subtypes": [
@@ -802,6 +825,13 @@
       "key": "amenity:prison",
       "tagKey": "amenity",
       "value": "prison",
+      "count": 1,
+      "namedCount": 1
+    },
+    {
+      "key": "amenity:radio_station",
+      "tagKey": "amenity",
+      "value": "radio_station",
       "count": 1,
       "namedCount": 1
     },

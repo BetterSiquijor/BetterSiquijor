@@ -125,8 +125,8 @@ const LAYER_META: {
   },
   {
     id: 'poi',
-    en: 'Points of Interest (OSM)',
-    ceb: 'Mga Lugar ug POI (OSM)',
+    en: 'Points of Interest (OSM + Local)',
+    ceb: 'Mga Lugar ug POI (OSM + Lokal)',
     color: '#9333ea',
     to: '/places',
   },
@@ -294,19 +294,42 @@ export default function IslandMap() {
               PoiTagKey,
               string,
             ];
+            const subtitleParts = [
+              `${p.barangay ? `Barangay ${p.barangay}, ` : ''}${p.municipality || 'Siquijor'}`,
+              p.frequency,
+              p.landmark
+                ? `${bisaya ? 'Ilhanan' : 'Landmark'}: ${p.landmark}`
+                : null,
+              p.openingHours,
+            ].filter(Boolean);
             return {
               id: `poi-${p.id}`,
               targetId: p.id,
               name: p.name!,
               municipality: p.municipality || 'Siquijor',
-              badgeLabel: `${formatPoiSubtype(tagKey, value, bisaya)} · ${POI_TAG_META[p.primaryCategory].shortEn}`,
-              subtitle: `${p.barangay ? `Barangay ${p.barangay}, ` : ''}${p.municipality || 'Siquijor'}${p.openingHours ? ` · ${p.openingHours}` : ''}`,
+              badgeLabel: `${formatPoiSubtype(tagKey, value, bisaya)} · ${
+                p.origin === 'local'
+                  ? bisaya
+                    ? 'Lokal nga dugang'
+                    : 'Local overlay'
+                  : bisaya
+                    ? POI_TAG_META[p.primaryCategory].shortCeb
+                    : POI_TAG_META[p.primaryCategory].shortEn
+              }`,
+              subtitle: subtitleParts.join(' · '),
               color: '#9333ea',
               lat: p.lat,
               lon: p.lon,
               osmId: p.osmId,
               osmName: p.name!,
               osmUrl: p.osmUrl,
+              sourceLabel:
+                p.origin === 'local'
+                  ? (bisaya
+                      ? p.sourceLabelCeb || p.sourceLabel
+                      : p.sourceLabel) ||
+                    (bisaya ? 'Lokal nga dugang' : 'Local POI overlay')
+                  : null,
               googleMapsUrl: p.googleMapsUrl,
             };
           });

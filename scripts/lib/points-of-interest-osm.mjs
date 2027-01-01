@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const POI_GEOJSON_FILE = 'data/osm/siquijor_points_of_interest.geojson';
+const LOCAL_POI_FILE = 'data/records/points-of-interest-local.json';
 
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const sha256 = path =>
@@ -166,6 +167,10 @@ const PRESET_MATCHERS = {
       'social_facility',
       'prison',
     ].includes(p.amenity),
+  'radio-media': p =>
+    ['radio_station', 'studio', 'television', 'broadcast_station'].includes(
+      p.amenity
+    ),
   'landmarks-structures': p => Boolean(p.man_made),
 };
 
@@ -177,10 +182,18 @@ export function matchingPresets(props) {
 
 /**
  * Builds summary statistics, subtype catalogues, named POI directory records,
- * and CSV rows from the canonical Siquijor OpenStreetMap POI GeoJSON extract.
+ * and CSV rows from the canonical Siquijor OpenStreetMap POI GeoJSON extract
+ * combined with the separate local Points of Interest overlay.
  */
 export function buildPointsOfInterestOsm() {
   const geojson = readJson(POI_GEOJSON_FILE);
+  const localOverlay = existsSync(LOCAL_POI_FILE)
+    ? readJson(LOCAL_POI_FILE)
+    : { metadata: { reviewedAt: null }, places: [] };
+  const localPlaces = Array.isArray(localOverlay.places)
+    ? localOverlay.places
+    : [];
+
   const tagCounts = { amenity: 0, tourism: 0, shop: 0, man_made: 0 };
   const primaryCategoryCounts = {
     amenity: 0,
@@ -196,6 +209,34 @@ export function buildPointsOfInterestOsm() {
   );
   const namedFeatures = [];
   const csvRows = [];
+  const distinctBarangaySet = new Set();
+
+  let osmNamedCount = 0;
+  let osmUnnamedCount = 0;
+  let localNamedCount = 0;
+  let localUnnamedCount = 0;
+
+  const ensureMunicipality = municipality => {
+    const existing = byMunicipality.get(municipality);
+    if (existing) return existing;
+    const created = {
+      municipality,
+      total: 0,
+      osm: 0,
+      local: 0,
+      named: 0,
+      unnamed: 0,
+      amenity: 0,
+      tourism: 0,
+      shop: 0,
+      man_made: 0,
+      barangays: new Set(),
+    };
+    byMunicipality.set(municipality, created);
+    return created;
+  };
+
+  const osmIdSet = new Set();
 
   for (const feature of geojson.features) {
     const props = feature.properties || {};
@@ -233,31 +274,31 @@ export function buildPointsOfInterestOsm() {
       if (props.name) presetCounts[presetId].named += 1;
     }
 
-    const mStat = byMunicipality.get(municipality) || {
-      municipality,
-      total: 0,
-      named: 0,
-      unnamed: 0,
-      amenity: 0,
-      tourism: 0,
-      shop: 0,
-      man_made: 0,
-      barangays: new Set(),
-    };
+    const mStat = ensureMunicipality(municipality);
     mStat.total += 1;
-    if (props.name) mStat.named += 1;
-    else mStat.unnamed += 1;
+    mStat.osm += 1;
+    if (props.name) {
+      mStat.named += 1;
+      osmNamedCount += 1;
+    } else {
+      mStat.unnamed += 1;
+      osmUnnamedCount += 1;
+    }
     mStat[primaryCategory] += 1;
-    if (barangay) mStat.barangays.add(barangay);
-    byMunicipality.set(municipality, mStat);
+    if (barangay) {
+      mStat.barangays.add(barangay);
+      distinctBarangaySet.add(`${municipality}::${barangay}`);
+    }
 
     const osmId = props.id;
+    osmIdSet.add(osmId);
     const osmUrl = `https://www.openstreetmap.org/${osmId}`;
     const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
 
     if (props.name) {
       const entry = {
         id: osmId.replace('/', '-'),
+        origin: 'osm',
         osmId,
         name: props.name,
         primaryCategory,
@@ -309,11 +350,104 @@ export function buildPointsOfInterestOsm() {
     });
   }
 
+  let activeLocalCount = 0;
+  for (const place of localPlaces) {
+    if (place.osmId && osmIdSet.has(place.osmId)) continue;
+    activeLocalCount += 1;
+
+    const tagProps = {
+      amenity: cleanString(place.tags?.amenity),
+      tourism: cleanString(place.tags?.tourism),
+      shop: cleanString(place.tags?.shop),
+      man_made: cleanString(place.tags?.man_made),
+    };
+    const municipality = cleanMunicipality(place.municipality);
+    const barangay = cleanString(place.barangay);
+    const tags = featureTagGroups(tagProps);
+    const primaryCategory = primaryPoiCategory(tagProps);
+    const presets = matchingPresets(tagProps);
+    const name = cleanString(place.name);
+    const lat = Number(Number(place.lat).toFixed(6));
+    const lon = Number(Number(place.lon).toFixed(6));
+
+    geometryCounts.Point = (geometryCounts.Point || 0) + 1;
+    primaryCategoryCounts[primaryCategory] =
+      (primaryCategoryCounts[primaryCategory] || 0) + 1;
+
+    for (const tagKey of tags) {
+      tagCounts[tagKey] = (tagCounts[tagKey] || 0) + 1;
+      const val = tagProps[tagKey];
+      const subKey = `${tagKey}:${val}`;
+      const existing = subtypeMap.get(subKey) || {
+        key: subKey,
+        tagKey,
+        value: val,
+        count: 0,
+        namedCount: 0,
+      };
+      existing.count += 1;
+      if (name) existing.namedCount += 1;
+      subtypeMap.set(subKey, existing);
+    }
+
+    for (const presetId of presets) {
+      presetCounts[presetId].total += 1;
+      if (name) presetCounts[presetId].named += 1;
+    }
+
+    const mStat = ensureMunicipality(municipality);
+    mStat.total += 1;
+    mStat.local += 1;
+    if (name) {
+      mStat.named += 1;
+      localNamedCount += 1;
+    } else {
+      mStat.unnamed += 1;
+      localUnnamedCount += 1;
+    }
+    mStat[primaryCategory] += 1;
+    if (barangay) {
+      mStat.barangays.add(barangay);
+      distinctBarangaySet.add(`${municipality}::${barangay}`);
+    }
+
+    if (name) {
+      const entry = {
+        id: `local-${place.id}`,
+        origin: 'local',
+        osmId: place.osmId || null,
+        name,
+        primaryCategory,
+        tags,
+        geometryType: 'Point',
+        municipality,
+        barangay,
+        lat,
+        lon,
+        osmUrl: place.osmId
+          ? `https://www.openstreetmap.org/${place.osmId}`
+          : null,
+        googleMapsUrl:
+          cleanString(place.googleMapsUrl) ||
+          `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`,
+      };
+      if (tagProps.amenity) entry.amenity = tagProps.amenity;
+      if (tagProps.tourism) entry.tourism = tagProps.tourism;
+      if (tagProps.shop) entry.shop = tagProps.shop;
+      if (tagProps.man_made) entry.manMade = tagProps.man_made;
+      if (place.address) entry.address = place.address;
+      if (place.landmark) entry.landmark = place.landmark;
+      if (place.frequency) entry.frequency = place.frequency;
+      if (place.openingHours) entry.openingHours = place.openingHours;
+      namedFeatures.push(entry);
+    }
+  }
+
   namedFeatures.sort(
     (a, b) =>
       a.municipality.localeCompare(b.municipality) ||
       a.name.localeCompare(b.name) ||
-      a.osmId.localeCompare(b.osmId)
+      a.id.localeCompare(b.id)
   );
 
   const subtypes = [...subtypeMap.values()].sort(
@@ -330,15 +464,8 @@ export function buildPointsOfInterestOsm() {
     }))
     .sort((a, b) => a.municipality.localeCompare(b.municipality));
 
-  const distinctBarangays = new Set(
-    geojson.features
-      .map(f => {
-        const m = cleanMunicipality(f.properties?.adm3_name);
-        const b = cleanString(f.properties?.adm4_name);
-        return b ? `${m}::${b}` : null;
-      })
-      .filter(Boolean)
-  ).size;
+  const osmFeatureCount = geojson.features.length;
+  const totalFeatureCount = osmFeatureCount + activeLocalCount;
 
   return {
     derived: {
@@ -346,8 +473,18 @@ export function buildPointsOfInterestOsm() {
         ...geojson.metadata,
         file: POI_GEOJSON_FILE,
         sha256: sha256(POI_GEOJSON_FILE),
+        osmFeatureCount,
+        osmNamedFeatureCount: osmNamedCount,
+        osmUnnamedFeatureCount: osmUnnamedCount,
+        localFeatureCount: activeLocalCount,
+        localOverlayFile: LOCAL_POI_FILE,
+        localOverlayReviewedAt: localOverlay.metadata?.reviewedAt || null,
+        localOverlayDownload: '/data/points-of-interest-local.json',
+        featureCount: totalFeatureCount,
+        namedFeatureCount: osmNamedCount + localNamedCount,
+        unnamedFeatureCount: osmUnnamedCount + localUnnamedCount,
         distinctSubtypes: subtypes.length,
-        mappedBarangays: distinctBarangays,
+        mappedBarangays: distinctBarangaySet.size,
         publicGeojsonDownload: '/data/points-of-interest-osm.geojson',
         publicCsvDownload: '/data/points-of-interest-osm.csv',
       },
@@ -360,6 +497,7 @@ export function buildPointsOfInterestOsm() {
     },
     namedFeatures,
     csvRows,
+    localPlaces,
   };
 }
 
@@ -407,6 +545,6 @@ export function writePointsOfInterestOsm() {
   );
 
   console.log(
-    `Points of Interest OSM extract: ${derived.metadata.featureCount} Siquijor features (${derived.metadata.namedFeatureCount} named across ${derived.metadata.distinctSubtypes} OSM tag subtypes) exported.`
+    `Points of Interest extract: ${derived.metadata.osmFeatureCount} OSM + ${derived.metadata.localFeatureCount} local overlay = ${derived.metadata.featureCount} total Siquijor features (${derived.metadata.namedFeatureCount} named across ${derived.metadata.distinctSubtypes} subtypes) exported.`
   );
 }

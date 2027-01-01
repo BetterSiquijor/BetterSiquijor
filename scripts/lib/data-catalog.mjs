@@ -1314,21 +1314,25 @@ export async function writeDataCatalog() {
       id: 'points-of-interest-osm',
       category: 'maps-geo',
       titleEn:
-        'Points of Interest — Amenities, Shops, Tourism & Landmarks (OpenStreetMap)',
+        'Points of Interest — Amenities, Shops, Tourism & Landmarks (OpenStreetMap + Local Overlay)',
       titleCeb:
-        'Mga Lugar ug Points of Interest — Pasilidad, Tindahan, Turismo ug Landmark (OpenStreetMap)',
+        'Mga Lugar ug Points of Interest — Pasilidad, Tindahan, Turismo ug Landmark (OpenStreetMap + Lokal nga Dugang)',
       summaryEn:
-        'Siquijor Province extract (PH07061) of public-facing amenities, shops, tourist attractions, stays, and man-made landmarks from BetterGov.ph Dataset 31 / HOTOSM OpenStreetMap exports (amenity, shop, tourism, man_made tags).',
+        'Siquijor Province extract (PH07061) of public-facing amenities, shops, tourist attractions, stays, and man-made landmarks from BetterGov.ph Dataset 31 / HOTOSM OpenStreetMap exports, paired with a separate reusable local overlay for community-submitted Siquijor places missing from OSM.',
       summaryCeb:
-        'Datos sa OpenStreetMap para sa Siquijor (PH07061) sa mga publikong pasilidad, tindahan, suroyanan, tulganan, ug landmark gikan sa BetterGov.ph Dataset 31 / HOTOSM.',
-      metricsEn: `${fmt(poiOsm.metadata.featureCount)} OSM features · ${fmt(poiOsm.metadata.namedFeatureCount)} named · ${poiOsm.metadata.distinctSubtypes} tag subtypes`,
-      metricsCeb: `${fmt(poiOsm.metadata.featureCount)} ka feature sa OSM · ${fmt(poiOsm.metadata.namedFeatureCount)} may ngalan · ${poiOsm.metadata.distinctSubtypes} ka klase sa tag`,
+        'Datos sa OpenStreetMap para sa Siquijor (PH07061) sa mga publikong pasilidad, tindahan, suroyanan, tulganan, ug landmark gikan sa BetterGov.ph Dataset 31 / HOTOSM, uban ang bulag nga lokal nga dugang para sa mga lugar nga wala pa sa OSM.',
+      metricsEn: `${fmt(poiOsm.metadata.osmFeatureCount ?? poiOsm.metadata.featureCount)} OSM features${poiOsm.metadata.localFeatureCount ? ` + ${fmt(poiOsm.metadata.localFeatureCount)} local overlay` : ''} · ${fmt(poiOsm.metadata.namedFeatureCount)} named · ${poiOsm.metadata.distinctSubtypes} tag subtypes`,
+      metricsCeb: `${fmt(poiOsm.metadata.osmFeatureCount ?? poiOsm.metadata.featureCount)} ka feature sa OSM${poiOsm.metadata.localFeatureCount ? ` + ${fmt(poiOsm.metadata.localFeatureCount)} lokal nga dugang` : ''} · ${fmt(poiOsm.metadata.namedFeatureCount)} may ngalan · ${poiOsm.metadata.distinctSubtypes} ka klase sa tag`,
       recordCount: poiOsm.metadata.featureCount,
-      periodEn: `BetterGov.ph Dataset 31 · OSM snapshot ${poiOsm.metadata.snapshotDate}`,
-      periodCeb: `BetterGov.ph Dataset 31 · OSM snapshot ${poiOsm.metadata.snapshotDate}`,
-      reviewedAt: '2026-12-31',
-      publisher: 'OpenStreetMap contributors via HOTOSM / HDX & BetterGov.ph',
-      license: 'ODC-ODbL 1.0',
+      periodEn: `BetterGov.ph Dataset 31 · OSM snapshot ${poiOsm.metadata.snapshotDate}${poiOsm.metadata.localOverlayReviewedAt ? ` · Local overlay ${poiOsm.metadata.localOverlayReviewedAt}` : ''}`,
+      periodCeb: `BetterGov.ph Dataset 31 · OSM snapshot ${poiOsm.metadata.snapshotDate}${poiOsm.metadata.localOverlayReviewedAt ? ` · Lokal nga dugang ${poiOsm.metadata.localOverlayReviewedAt}` : ''}`,
+      reviewedAt: maxDate([
+        '2026-12-31',
+        poiOsm.metadata.localOverlayReviewedAt,
+      ]),
+      publisher:
+        'OpenStreetMap contributors via HOTOSM / HDX & BetterGov.ph + BetterSiquijor local overlay',
+      license: 'ODC-ODbL 1.0 (OSM extract)',
       viewer: {
         path: '/places',
         labelEn: 'Open Points of Interest Map',
@@ -1350,14 +1354,20 @@ export async function writeDataCatalog() {
         download(
           '/data/points-of-interest-osm.geojson',
           'GeoJSON',
-          'Points of Interest GeoJSON',
-          'Mga lugar (GeoJSON)'
+          'Points of Interest GeoJSON (OSM)',
+          'Mga lugar sa OSM (GeoJSON)'
         ),
         download(
           '/data/points-of-interest-osm.csv',
           'CSV',
-          'Points of Interest CSV',
-          'Mga lugar (CSV)'
+          'Points of Interest CSV (OSM)',
+          'Mga lugar sa OSM (CSV)'
+        ),
+        download(
+          '/data/points-of-interest-local.json',
+          'JSON',
+          'Local POI Overlay JSON',
+          'Lokal nga dugang nga lugar (JSON)'
         ),
       ],
       keywords: [
@@ -1365,6 +1375,7 @@ export async function writeDataCatalog() {
         'points of interest',
         'places',
         'mga lugar',
+        'local overlay',
         'amenity',
         'shop',
         'tindahan',
@@ -1372,6 +1383,12 @@ export async function writeDataCatalog() {
         'turismo',
         'man_made',
         'landmarks',
+        'radio',
+        'radyo',
+        'radio station',
+        'fm',
+        '105.9',
+        'sincero',
         'atm',
         'bank',
         'pharmacy',

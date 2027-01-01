@@ -91,9 +91,10 @@ export type FacilityMapPin = {
   color: string;
   lat: number;
   lon: number;
-  osmId: string;
+  osmId?: string | null;
   osmName: string;
-  osmUrl: string;
+  osmUrl?: string | null;
+  sourceLabel?: string | null;
   googleMapsUrl: string;
 };
 
@@ -840,8 +841,11 @@ export default function FacilityMap({
                     aria-hidden="true"
                   />
                   <span>
-                    {selected.lat.toFixed(5)}, {selected.lon.toFixed(5)} ·
-                    OpenStreetMap ({selected.osmId})
+                    {selected.lat.toFixed(5)}, {selected.lon.toFixed(5)} ·{' '}
+                    {selected.osmId
+                      ? `OpenStreetMap (${selected.osmId})`
+                      : selected.sourceLabel ||
+                        copy('Local overlay', 'Lokal nga dugang')}
                   </span>
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
@@ -862,15 +866,33 @@ export default function FacilityMap({
                     <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                     {copy('Directions', 'Direksyon')}
                   </a>
-                  <a
-                    href={selected.osmUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-primary-600 px-3 py-2 text-xs font-medium text-primary-700 hover:bg-primary-50"
-                  >
-                    OpenStreetMap
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
+                  {selected.osmUrl ? (
+                    <a
+                      href={selected.osmUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-primary-600 px-3 py-2 text-xs font-medium text-primary-700 hover:bg-primary-50"
+                    >
+                      OpenStreetMap
+                      <ExternalLink
+                        className="w-3.5 h-3.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ) : (
+                    <a
+                      href={selected.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-primary-600 px-3 py-2 text-xs font-medium text-primary-700 hover:bg-primary-50"
+                    >
+                      Google Maps
+                      <ExternalLink
+                        className="w-3.5 h-3.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )}
                 </div>
                 {onJumpToItem ? (
                   <div className="pt-1">

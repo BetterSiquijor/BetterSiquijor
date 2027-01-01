@@ -6,6 +6,8 @@ import communityData from '../../data/records/community.json';
 import facilitiesData from '../../data/records/facilities.json';
 import collegesData from '../../data/records/colleges.json';
 import officesData from '../../data/records/offices.json';
+import localPoiData from '../../data/records/points-of-interest-local.json';
+import poiSummary from '../../data/derived/points-of-interest-osm.json';
 import { MUNICIPAL_PORTALS } from '../data/municipalPortals';
 import { ALL_UPDATES } from './updates';
 
@@ -794,9 +796,28 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'man_made',
     'dataset 31',
     'osm',
+    'local overlay',
   ],
   places: ['points of interest', 'poi', 'osm', 'map', 'essentials'],
   lugar: ['places', 'points of interest', 'poi', 'map'],
+  radio: [
+    'radyo',
+    'radio station',
+    'fm',
+    'mhz',
+    'broadcast',
+    'points of interest',
+  ],
+  radyo: [
+    'radio',
+    'radio station',
+    'fm',
+    'mhz',
+    'broadcast',
+    'points of interest',
+  ],
+  fm: ['radio', 'radyo', 'radio station', 'mhz', 'points of interest'],
+  sincero: ['radyo sincero', '105.9', 'radio', 'radyo', 'points of interest'],
   tindahan: ['shop', 'store', 'convenience', 'bakery', 'places', 'poi'],
   'kan-anan': ['restaurant', 'cafe', 'fast food', 'food', 'places', 'poi'],
   restaurant: ['food', 'cafe', 'fast food', 'places', 'poi'],
@@ -967,15 +988,13 @@ const hubEntries: SearchEntry[] = [
   {
     id: 'hub:/places',
     url: '/places',
-    title: 'Siquijor Points of Interest & Places Map (OpenStreetMap)',
-    cebTitle: 'Mga Lugar ug Points of Interest sa Siquijor (OpenStreetMap)',
-    description:
-      'Explore 1,056 OpenStreetMap-mapped amenities, shops, tourist attractions, stays, ATMs, pharmacies, restaurants, and landmarks across Siquijor from BetterGov.ph Dataset 31 (ODbL 1.0), with Find Nearest GPS and GeoJSON/CSV downloads.',
-    cebDescription:
-      'Susiha ang 1,056 ka pasilidad, tindahan, suroyanan, tulganan, ATM, botika, kan-anan, ug landmark sa Siquijor gikan sa BetterGov.ph Dataset 31 / OpenStreetMap, uban sa Find Nearest GPS ug ma-download nga GeoJSON/CSV.',
+    title: 'Siquijor Points of Interest & Places Map',
+    cebTitle: 'Mga Lugar ug Points of Interest sa Siquijor',
+    description: `Explore ${poiSummary.metadata.featureCount.toLocaleString('en-PH')} mapped places across Siquijor (${poiSummary.metadata.osmFeatureCount.toLocaleString('en-PH')} OpenStreetMap amenities, shops, attractions, stays, and landmarks from BetterGov.ph Dataset 31 + ${poiSummary.metadata.localFeatureCount} community-submitted local overlay), with Find Nearest GPS and GeoJSON/CSV/JSON downloads.`,
+    cebDescription: `Susiha ang ${poiSummary.metadata.featureCount.toLocaleString('en-PH')} ka lugar sa Siquijor (${poiSummary.metadata.osmFeatureCount.toLocaleString('en-PH')} gikan sa BetterGov.ph Dataset 31 / OpenStreetMap + ${poiSummary.metadata.localFeatureCount} lokal nga dugang sa komunidad), uban sa Find Nearest GPS ug ma-download nga datos.`,
     type: 'tools',
     content:
-      'points of interest poi places mga lugar bettergov dataset 31 hotosm openstreetmap osm amenity shop tourism man_made atm bank bangko pharmacy botika restaurant cafe fast food kan-anan hotel resort guest house hostel tulganan attraction viewpoint suroyanan dive centre bakery panaderya convenience tindahan fuel gas station gasolina pawnshop laundry hardware townhall barangay health station place of worship church bridge tulay pier lighthouse parola tower enrique villanueva larena lazi maria san juan siquijor geojson csv',
+      'points of interest poi places mga lugar local overlay bettergov dataset 31 hotosm openstreetmap osm amenity shop tourism man_made radio radyo radio station fm broadcast media atm bank bangko pharmacy botika restaurant cafe fast food kan-anan hotel resort guest house hostel tulganan attraction viewpoint suroyanan dive centre bakery panaderya convenience tindahan fuel gas station gasolina pawnshop laundry hardware townhall barangay health station place of worship church bridge tulay pier lighthouse parola tower enrique villanueva larena lazi maria san juan siquijor geojson csv json',
   },
   {
     id: 'hub:/hazards',
@@ -1395,6 +1414,76 @@ const municipalPortalEntries: SearchEntry[] = MUNICIPAL_PORTALS.map(portal => ({
   ].join(' '),
 }));
 
+const localPoiEntries: SearchEntry[] = (localPoiData.places || []).map(
+  place => {
+    const tagEntries = Object.entries(place.tags || {}).filter(([, v]) =>
+      Boolean(v)
+    ) as Array<[string, string]>;
+    const tagValues = tagEntries.map(([, v]) => v);
+    const primaryTag = tagEntries[0];
+    const subtypeLabelEn = primaryTag
+      ? primaryTag[1] === 'radio_station'
+        ? 'Radio Station'
+        : primaryTag[1]
+            .replaceAll('_', ' ')
+            .replace(/\b\w/g, c => c.toUpperCase())
+      : null;
+    const subtypeLabelCeb = primaryTag
+      ? primaryTag[1] === 'radio_station'
+        ? 'Estasyon sa Radyo'
+        : subtypeLabelEn
+      : null;
+    const titleSuffixEn = [place.frequency, subtypeLabelEn]
+      .filter(Boolean)
+      .join(' · ');
+    const titleSuffixCeb = [place.frequency, subtypeLabelCeb]
+      .filter(Boolean)
+      .join(' · ');
+    const detailSummaryEn = [
+      place.frequency,
+      place.address,
+      place.landmark ? `Landmark: ${place.landmark}` : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    const detailSummaryCeb = [
+      place.frequency,
+      place.address,
+      place.landmark ? `Ilhanan: ${place.landmark}` : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    return {
+      id: `poi-local:${place.id}`,
+      url: `/places?q=${encodeURIComponent(place.name)}`,
+      title: titleSuffixEn ? `${place.name} (${titleSuffixEn})` : place.name,
+      cebTitle: titleSuffixCeb
+        ? `${place.name} (${titleSuffixCeb})`
+        : place.name,
+      description: `${detailSummaryEn || `${place.barangay ? `${place.barangay}, ` : ''}${place.municipality}`} · Local Points of Interest overlay`,
+      cebDescription: `${detailSummaryCeb || `${place.barangay ? `${place.barangay}, ` : ''}${place.municipality}`} · Lokal nga dugang sa Points of Interest`,
+      type: 'facilities' as const,
+      municipality: place.municipality,
+      content: [
+        place.name,
+        place.municipality,
+        place.barangay,
+        place.address,
+        place.landmark,
+        place.frequency,
+        place.plusCode,
+        place.sourceLabel,
+        place.note,
+        'points of interest poi places mga lugar local overlay community submitted radio radyo fm mhz',
+        ...tagValues,
+        ...(place.details || []).flatMap(d => [d.labelEn, d.labelCeb, d.value]),
+      ]
+        .filter(Boolean)
+        .join(' '),
+    };
+  }
+);
+
 export const ALL_SEARCH_ENTRIES: SearchEntry[] = [
   ...hubEntries,
   ...municipalPortalEntries,
@@ -1402,6 +1491,7 @@ export const ALL_SEARCH_ENTRIES: SearchEntry[] = [
   ...documentEntries,
   ...hotlineEntries,
   ...facilityEntries,
+  ...localPoiEntries,
   ...collegeEntries,
   ...ferryAdvisoryEntries,
   ...rollingCargoEntries,

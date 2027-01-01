@@ -15,7 +15,7 @@ Find the government and institutional publications behind Siquijor’s service g
 - [Emergency and disaster hotlines (JSON)](/data/emergency-hotlines.json) and [CSV](/data/emergency-hotlines.csv).
 - [Project NOAH Siquijor hazard vector tiles (PMTiles)](/data/siquijor-noah-hazards.pmtiles), [hazard area summary (JSON)](/data/noah-hazards-summary.json), and [facility & school screening table (CSV)](/data/noah-facility-exposure.csv).
 - [Historical typhoon tracks, 1884–2026 (519 Visayas corridor / 77 within 100 km of Siquijor): GeoJSON](/data/typhoon-tracks-visayas.geojson), [summary CSV](/data/typhoon-tracks-summary.csv), [Siquijor ≤100 km JSON](/data/typhoon-tracks-siquijor-100km.json), [summary JSON](/data/typhoon-tracks-summary.json), and [compact track fixes JSON](/data/typhoon-tracks-points.json).
-- [Points of interest (1,056 OSM features, GeoJSON)](/data/points-of-interest-osm.geojson) and [CSV](/data/points-of-interest-osm.csv).
+- [Points of interest (1,056 OSM features, GeoJSON)](/data/points-of-interest-osm.geojson), [OSM CSV](/data/points-of-interest-osm.csv), and [local community overlay (1 place, JSON)](/data/points-of-interest-local.json).
 - [Waterways & water bodies (1,058 OSM features, GeoJSON)](/data/waterways-osm.geojson) and [CSV](/data/waterways-osm.csv).
 - [PROSIELCO 2023–2026 power outage & advisory history (JSON)](/data/prosielco-history.json), [spreadsheet (CSV)](/data/prosielco-history.csv), and [monthly summary (JSON)](/data/prosielco-history-summary.json).
 - [Provincial financial records (JSON)](/data/financial-records.json) and [financial sources (JSON)](/data/financial-sources.json).

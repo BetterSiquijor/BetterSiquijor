@@ -40,6 +40,7 @@ for (const name of [
   'local-government-pay',
   'community',
   'update-maps',
+  'points-of-interest-local',
 ]) {
   copyFileSync(`data/records/${name}.json`, `public/data/${name}.json`);
 }

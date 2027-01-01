@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "title": "Siquijor Local Points of Interest Overlay (Community-Submitted)",
+    "description": "Supplemental local points of interest maintained separately from the upstream BetterGov.ph Dataset 31 / HOTOSM OpenStreetMap extract so community-submitted places persist across OpenStreetMap refreshes.",
+    "reviewedAt": "2027-01-01",
+    "policy": "Entries are community- or operator-submitted and stored separately from the unmodified ODbL 1.0 OpenStreetMap extract. Each record keeps its coordinates, address, landmark, custom details, map link, and review date. Inclusion does not constitute government licensing or live operational verification."
+  },
+  "places": [
+    {
+      "id": "radyo-sincero-siquijor",
+      "name": "Radyo Sincero Siquijor",
+      "tags": {
+        "amenity": "radio_station"
+      },
+      "municipality": "Siquijor",
+      "barangay": "Poblacion",
+      "address": "3rd Floor, Samyz Space Rental Building, Mabini Street, Poblacion, Siquijor",
+      "landmark": "JM Poultry",
+      "frequency": "105.9 MHz",
+      "details": [
+        {
+          "labelEn": "Frequency",
+          "labelCeb": "Frequency",
+          "value": "105.9 MHz FM"
+        },
+        {
+          "labelEn": "Landmark",
+          "labelCeb": "Ilhanan (Landmark)",
+          "value": "JM Poultry"
+        }
+      ],
+      "lat": 9.213137,
+      "lon": 123.514203,
+      "plusCode": "6QX56G77+7M4",
+      "googleMapsUrl": "https://maps.app.goo.gl/KssQGpWiqg7rZoC27?g_st=afm",
+      "sourceLabel": "Community / station submission (reviewed 1 January 2027)",
+      "sourceLabelCeb": "Gisumiter sa komunidad / estasyon (gisusi 1 Enero 2027)",
+      "sourceType": "community-submitted",
+      "addedAt": "2027-01-01",
+      "reviewedAt": "2027-01-01",
+      "note": "Coordinates decoded from the submitted Google Maps pin (Plus Code 6QX56G77+7M4 along Mabini Street, Poblacion, Siquijor). Confirm broadcast schedule and studio hours directly with the station."
+    }
+  ]
+}

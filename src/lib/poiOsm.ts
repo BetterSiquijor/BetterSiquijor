@@ -1,4 +1,8 @@
+import localPoiData from '../../data/records/points-of-interest-local.json';
+
 export type PoiTagKey = 'amenity' | 'tourism' | 'shop' | 'man_made';
+
+export type PoiOrigin = 'osm' | 'local';
 
 export type PoiPresetId =
   | 'atm-bank'
@@ -9,7 +13,42 @@ export type PoiPresetId =
   | 'attractions'
   | 'shops-markets'
   | 'civic-worship'
+  | 'radio-media'
   | 'landmarks-structures';
+
+export type LocalPoiDetail = {
+  labelEn: string;
+  labelCeb: string;
+  value: string;
+};
+
+export type LocalPoiRecord = {
+  id: string;
+  name: string;
+  nameEn?: string | null;
+  nameFil?: string | null;
+  tags: Partial<Record<PoiTagKey, string | null>>;
+  municipality: string;
+  barangay?: string | null;
+  address?: string | null;
+  landmark?: string | null;
+  frequency?: string | null;
+  details?: LocalPoiDetail[];
+  openingHours?: string | null;
+  phone?: string | null;
+  website?: string | null;
+  lat: number;
+  lon: number;
+  plusCode?: string | null;
+  googleMapsUrl?: string | null;
+  osmId?: string | null;
+  sourceLabel: string;
+  sourceLabelCeb?: string | null;
+  sourceType?: string | null;
+  addedAt: string;
+  reviewedAt: string;
+  note?: string | null;
+};
 
 export type PoiGeoJsonProperties = {
   id: string;
@@ -45,7 +84,8 @@ export type PoiGeoJsonCollection = {
 
 export type ParsedPoiFeature = {
   id: string;
-  osmId: string;
+  origin: PoiOrigin;
+  osmId: string | null;
   name: string | null;
   nameEn: string | null;
   nameFil: string | null;
@@ -59,15 +99,26 @@ export type ParsedPoiFeature = {
   primarySubtypeKey: string;
   openingHours: string | null;
   address: string | null;
+  landmark: string | null;
+  frequency: string | null;
+  details: LocalPoiDetail[];
+  phone: string | null;
+  website: string | null;
+  plusCode: string | null;
   rooms: string | null;
   beds: string | null;
   source: string | null;
+  sourceLabel: string | null;
+  sourceLabelCeb: string | null;
+  addedAt: string | null;
+  reviewedAt: string | null;
+  note: string | null;
   geometryType: GeoJSON.Geometry['type'];
   municipality: string;
   barangay: string | null;
   lat: number;
   lon: number;
-  osmUrl: string;
+  osmUrl: string | null;
   googleMapsUrl: string;
   searchText: string;
   feature: PoiGeoJsonFeature;
@@ -148,6 +199,11 @@ export const POI_PRESETS: Array<{
     ceb: 'Gobyerno, Eskwelahan ug Simbahan',
   },
   {
+    id: 'radio-media',
+    en: 'Radio & Media',
+    ceb: 'Radyo ug Media',
+  },
+  {
     id: 'landmarks-structures',
     en: 'Bridges, Piers & Landmarks',
     ceb: 'Tulay, Pier ug Parola',
@@ -218,6 +274,15 @@ const SUBTYPE_LABELS: Record<string, { en: string; ceb: string }> = {
   'amenity:payment_centre': { en: 'Payment Centre', ceb: 'Bayad Center' },
   'amenity:drinking_water': { en: 'Drinking Water', ceb: 'Inumong Tubig' },
   'amenity:library': { en: 'Library', ceb: 'Librarya' },
+  'amenity:radio_station': { en: 'Radio Station', ceb: 'Estasyon sa Radyo' },
+  'amenity:studio': {
+    en: 'Radio / Media Studio',
+    ceb: 'Estasyon sa Radyo / Studio',
+  },
+  'amenity:broadcast_station': {
+    en: 'Broadcast Station',
+    ceb: 'Estasyon sa Broadcast',
+  },
   'tourism:hotel': { en: 'Hotel / Resort', ceb: 'Hotel / Resort' },
   'tourism:guest_house': { en: 'Guest House', ceb: 'Guest House / Homestay' },
   'tourism:attraction': { en: 'Tourist Attraction', ceb: 'Suroyanan' },
@@ -344,7 +409,9 @@ export function geometryCenter(geometry: GeoJSON.Geometry): {
   return { lat: Number(lat.toFixed(6)), lon: Number(lon.toFixed(6)) };
 }
 
-export function featureTagGroups(props: PoiGeoJsonProperties): PoiTagKey[] {
+export function featureTagGroups(
+  props: Partial<Record<PoiTagKey, string | null>>
+): PoiTagKey[] {
   const groups: PoiTagKey[] = [];
   if (props.amenity) groups.push('amenity');
   if (props.tourism) groups.push('tourism');
@@ -353,7 +420,9 @@ export function featureTagGroups(props: PoiGeoJsonProperties): PoiTagKey[] {
   return groups;
 }
 
-export function primaryPoiCategory(props: PoiGeoJsonProperties): PoiTagKey {
+export function primaryPoiCategory(
+  props: Partial<Record<PoiTagKey, string | null>>
+): PoiTagKey {
   if (props.tourism && props.tourism !== 'yes') return 'tourism';
   if (props.shop) return 'shop';
   if (props.amenity) return 'amenity';
@@ -464,6 +533,13 @@ export function matchesPoiPreset(
           'prison',
         ].includes(item.amenity)
       );
+    case 'radio-media':
+      return Boolean(
+        item.amenity &&
+        ['radio_station', 'studio', 'television', 'broadcast_station'].includes(
+          item.amenity
+        )
+      );
     case 'landmarks-structures':
       return Boolean(item.manMade);
     default:
@@ -542,6 +618,7 @@ function parsePoiFeature(feature: PoiGeoJsonFeature): ParsedPoiFeature {
 
   return {
     id: osmId.replace('/', '-'),
+    origin: 'osm',
     osmId,
     name,
     nameEn: nameEn && nameEn !== name ? nameEn : null,
@@ -556,9 +633,20 @@ function parsePoiFeature(feature: PoiGeoJsonFeature): ParsedPoiFeature {
     primarySubtypeKey,
     openingHours,
     address,
+    landmark: null,
+    frequency: null,
+    details: [],
+    phone: null,
+    website: null,
+    plusCode: null,
     rooms,
     beds,
     source,
+    sourceLabel: null,
+    sourceLabelCeb: null,
+    addedAt: null,
+    reviewedAt: null,
+    note: null,
     geometryType: feature.geometry.type,
     municipality,
     barangay,
@@ -571,11 +659,155 @@ function parsePoiFeature(feature: PoiGeoJsonFeature): ParsedPoiFeature {
   };
 }
 
+function parseLocalPoiRecord(record: LocalPoiRecord): ParsedPoiFeature {
+  const amenity = cleanString(record.tags?.amenity);
+  const tourism = cleanString(record.tags?.tourism);
+  const shop = cleanString(record.tags?.shop);
+  const manMade = cleanString(record.tags?.man_made);
+  const tagProps = { amenity, tourism, shop, man_made: manMade };
+  const tags = featureTagGroups(tagProps);
+  const primaryCategory = primaryPoiCategory(tagProps);
+  const subtypeKeys: string[] = [];
+  if (amenity) subtypeKeys.push(`amenity:${amenity}`);
+  if (tourism) subtypeKeys.push(`tourism:${tourism}`);
+  if (shop) subtypeKeys.push(`shop:${shop}`);
+  if (manMade) subtypeKeys.push(`man_made:${manMade}`);
+
+  const primaryValue =
+    primaryCategory === 'amenity'
+      ? amenity
+      : primaryCategory === 'tourism'
+        ? tourism
+        : primaryCategory === 'shop'
+          ? shop
+          : manMade;
+  const primarySubtypeKey = primaryValue
+    ? `${primaryCategory}:${primaryValue}`
+    : subtypeKeys[0] || 'amenity:yes';
+
+  const id = `local-${record.id}`;
+  const name = cleanString(record.name);
+  const nameEn = cleanString(record.nameEn);
+  const nameFil = cleanString(record.nameFil);
+  const municipality = cleanMunicipality(record.municipality);
+  const barangay = cleanString(record.barangay);
+  const address = cleanString(record.address);
+  const landmark = cleanString(record.landmark);
+  const frequency = cleanString(record.frequency);
+  const openingHours = cleanString(record.openingHours);
+  const phone = cleanString(record.phone);
+  const website = cleanString(record.website);
+  const plusCode = cleanString(record.plusCode);
+  const osmId = cleanString(record.osmId);
+  const sourceLabel = cleanString(record.sourceLabel);
+  const note = cleanString(record.note);
+  const lat = Number(record.lat.toFixed(6));
+  const lon = Number(record.lon.toFixed(6));
+  const details = Array.isArray(record.details) ? record.details : [];
+
+  const subtypeLabels = subtypeKeys.flatMap(key => {
+    const [k, v] = key.split(':');
+    return [v, formatPoiSubtype(k, v, false), formatPoiSubtype(k, v, true)];
+  });
+
+  const searchText = [
+    name,
+    nameEn,
+    nameFil,
+    municipality,
+    barangay,
+    address,
+    landmark,
+    frequency,
+    openingHours,
+    phone,
+    plusCode,
+    osmId,
+    sourceLabel,
+    note,
+    'local overlay community submitted lokal dugang',
+    ...details.flatMap(d => [d.labelEn, d.labelCeb, d.value]),
+    ...tags,
+    ...subtypeLabels,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  const feature: PoiGeoJsonFeature = {
+    type: 'Feature',
+    properties: {
+      id,
+      name,
+      name_en: nameEn,
+      name_fil: nameFil,
+      amenity,
+      tourism,
+      shop,
+      man_made: manMade,
+      opening_hours: openingHours,
+      addr_full: address,
+      source: sourceLabel,
+      adm3_name: municipality,
+      adm4_name: barangay,
+    },
+    geometry: {
+      type: 'Point',
+      coordinates: [lon, lat],
+    },
+  };
+
+  return {
+    id,
+    origin: 'local',
+    osmId,
+    name,
+    nameEn: nameEn && nameEn !== name ? nameEn : null,
+    nameFil: nameFil && nameFil !== name ? nameFil : null,
+    primaryCategory,
+    tags,
+    amenity,
+    tourism,
+    shop,
+    manMade,
+    subtypeKeys,
+    primarySubtypeKey,
+    openingHours,
+    address,
+    landmark,
+    frequency,
+    details,
+    phone,
+    website,
+    plusCode,
+    rooms: null,
+    beds: null,
+    source: sourceLabel,
+    sourceLabel,
+    sourceLabelCeb: cleanString(record.sourceLabelCeb),
+    addedAt: cleanString(record.addedAt),
+    reviewedAt: cleanString(record.reviewedAt),
+    note,
+    geometryType: 'Point',
+    municipality,
+    barangay,
+    lat,
+    lon,
+    osmUrl: osmId ? `https://www.openstreetmap.org/${osmId}` : null,
+    googleMapsUrl:
+      cleanString(record.googleMapsUrl) ||
+      `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`,
+    searchText,
+    feature,
+  };
+}
+
 let cachedPoiPromise: Promise<ParsedPoiFeature[]> | null = null;
 
 /**
  * Fetches and parses the Siquijor Points of Interest GeoJSON extract once per
- * session, sharing the cached promise across /places and /map.
+ * session and merges the separate local POI overlay, sharing the cached promise
+ * across /places and /map.
  */
 export function loadSiquijorPois(): Promise<ParsedPoiFeature[]> {
   if (!cachedPoiPromise) {
@@ -586,8 +818,17 @@ export function loadSiquijorPois(): Promise<ParsedPoiFeature[]> {
         }
         return res.json() as Promise<PoiGeoJsonCollection>;
       })
-      .then(collection =>
-        collection.features.map(parsePoiFeature).sort((a, b) => {
+      .then(collection => {
+        const osmParsed = collection.features.map(parsePoiFeature);
+        const osmIds = new Set(
+          osmParsed.map(item => item.osmId).filter(Boolean) as string[]
+        );
+        const localRecords = (localPoiData.places || []) as LocalPoiRecord[];
+        const localParsed = localRecords
+          .filter(record => !record.osmId || !osmIds.has(record.osmId))
+          .map(parseLocalPoiRecord);
+
+        return [...osmParsed, ...localParsed].sort((a, b) => {
           const aNamed = a.name ? 0 : 1;
           const bNamed = b.name ? 0 : 1;
           if (aNamed !== bNamed) return aNamed - bNamed;
@@ -596,10 +837,10 @@ export function loadSiquijorPois(): Promise<ParsedPoiFeature[]> {
             (a.name || a.primarySubtypeKey).localeCompare(
               b.name || b.primarySubtypeKey
             ) ||
-            a.osmId.localeCompare(b.osmId)
+            a.id.localeCompare(b.id)
           );
-        })
-      )
+        });
+      })
       .catch(err => {
         cachedPoiPromise = null;
         throw err;
