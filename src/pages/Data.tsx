@@ -79,8 +79,8 @@ export default function Data() {
         'Open Data ug Mga Lokal nga Rekord sa Siquijor'
       ),
       description: copy(
-        `Browse and download all ${catalog.metadata.datasetCount} verified Siquijor datasets (${catalog.metadata.downloadFileCount} files): census barangays, officials, offices, finances, salaries, PROSIELCO outage archives, ferries, hotlines, Project NOAH hazards, schools, colleges, OSM maps, and source registers.`,
-        `Tan-awa ug i-download ang tanang ${catalog.metadata.datasetCount} ka gisusi nga dataset sa Siquijor (${catalog.metadata.downloadFileCount} ka file): barangay, opisyal, opisina, panalapi, sweldo, arkibo sa PROSIELCO, barko, hotline, Project NOAH, eskwelahan, kolehiyo, mapa sa OSM, ug tinubdan.`
+        `Browse and download all ${catalog.metadata.datasetCount} verified Siquijor datasets (${catalog.metadata.downloadFileCount} files): barangay boundaries, census, COA audits, DPWH projects, PhilGEPS procurement, BIR zonal values, elections and Congress bills, officials, offices, salaries, PROSIELCO outages, ferries, hotlines, Project NOAH hazards, schools, colleges, OSM maps, and source registers.`,
+        `Tan-awa ug i-download ang tanang ${catalog.metadata.datasetCount} ka gisusi nga dataset sa Siquijor (${catalog.metadata.downloadFileCount} ka file): utlanan sa barangay, sensus, audit sa COA, proyekto sa DPWH, PhilGEPS, BIR zonal values, piniliay ug balaudnon, opisyal, opisina, sweldo, PROSIELCO, barko, hotline, Project NOAH, eskwelahan, kolehiyo, mapa sa OSM, ug tinubdan.`
       ),
     },
     barangays: {
@@ -150,6 +150,33 @@ export default function Data() {
           )}
         </Heading>
         <div className="flex flex-wrap gap-x-5 gap-y-2 mb-5 text-sm">
+          <Link className="text-primary-700 underline font-medium" to="/audits">
+            {copy('COA Audits & Financials', 'Audit sa COA ug Panalapi')} →
+          </Link>
+          <Link
+            className="text-primary-700 underline font-medium"
+            to="/projects"
+          >
+            {copy('DPWH Projects & Flood Control', 'Mga Proyekto sa DPWH')} →
+          </Link>
+          <Link
+            className="text-primary-700 underline font-medium"
+            to="/procurement"
+          >
+            {copy('PhilGEPS Procurement', 'PhilGEPS ug Subasta')} →
+          </Link>
+          <Link
+            className="text-primary-700 underline font-medium"
+            to="/zonal-values"
+          >
+            {copy('BIR Zonal Values', 'Zonal Value sa BIR')} →
+          </Link>
+          <Link
+            className="text-primary-700 underline font-medium"
+            to="/elections"
+          >
+            {copy('Elections & Congress', 'Piniliay ug Kongreso')} →
+          </Link>
           <Link
             className="text-primary-700 underline font-medium"
             to="/government/municipalities/compare"

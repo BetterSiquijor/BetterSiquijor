@@ -1,0 +1,334 @@
+{
+  "metadata": {
+    "bettergovDatasetIds": [19, 2],
+    "bettergovDatasetUrls": [
+      "https://data.bettergov.ph/datasets/19",
+      "https://data.bettergov.ph/datasets/2"
+    ],
+    "title": "DPWH Infrastructure & Flood Control Projects — Siquijor Province",
+    "publisher": "Department of Public Works and Highways via BetterGov.ph (Datasets 19 & 2)",
+    "license": "CC0 1.0 Universal",
+    "extractedAt": "2027-01-01",
+    "nationwideDpwhCount": 248220,
+    "projectCount": 762,
+    "mappedProjectCount": 745,
+    "floodControlCount": 81,
+    "floodControlDashboardCount": 4,
+    "excludedNonSiquijorDeo": 8,
+    "totalBudgetPhp": 13165566726.6,
+    "totalAmountPaidPhp": 0,
+    "yearRange": [2016, 2025],
+    "sources": {
+      "dpwhTransparency": {
+        "url": "https://huggingface.co/datasets/bettergovph/dpwh-transparency-data/resolve/main/dpwh_transparency_data.parquet?download=true",
+        "bytes": 24330129,
+        "sha256": "5b411cf3f112fabd1913c70681791e5e2b78b43a8393f489f48bd882f154e123"
+      },
+      "floodControlDashboard": {
+        "url": "https://raw.githubusercontent.com/bettergovph/bettergov/refs/heads/main/src/data/flood_control/flood_control.json",
+        "bytes": 17236216,
+        "sha256": "ddaec37bff1b925f0bcab1fdcc3e99f06cf6018a4b0b9b477b520df88d55dec8"
+      }
+    },
+    "caveat": "Budgets represent DPWH contract/allocated amounts reported in the DPWH Transparency Portal snapshot (Dataset 19); amountPaid is often reported as 0 in upstream records even for completed projects and should not be read as unpaid balances. Four Siquijor projects from BetterGov Dataset 2 (Flood Control Projects Dashboard) are cross-referenced by contractId rather than double-counted."
+  },
+  "summary": {
+    "byYear": [
+      {
+        "year": 2016,
+        "count": 82,
+        "budgetPhp": 710274946.83,
+        "floodControlCount": 9
+      },
+      {
+        "year": 2017,
+        "count": 61,
+        "budgetPhp": 868802484.63,
+        "floodControlCount": 10
+      },
+      {
+        "year": 2018,
+        "count": 63,
+        "budgetPhp": 1393424033.42,
+        "floodControlCount": 4
+      },
+      {
+        "year": 2019,
+        "count": 61,
+        "budgetPhp": 451687501.97,
+        "floodControlCount": 2
+      },
+      {
+        "year": 2020,
+        "count": 77,
+        "budgetPhp": 948352943.62,
+        "floodControlCount": 8
+      },
+      {
+        "year": 2021,
+        "count": 62,
+        "budgetPhp": 1350845284.81,
+        "floodControlCount": 3
+      },
+      {
+        "year": 2022,
+        "count": 75,
+        "budgetPhp": 1419999905.48,
+        "floodControlCount": 8
+      },
+      {
+        "year": 2023,
+        "count": 112,
+        "budgetPhp": 1746857506.3,
+        "floodControlCount": 9
+      },
+      {
+        "year": 2024,
+        "count": 105,
+        "budgetPhp": 2696770351.13,
+        "floodControlCount": 20
+      },
+      {
+        "year": 2025,
+        "count": 64,
+        "budgetPhp": 1578551768.41,
+        "floodControlCount": 8
+      }
+    ],
+    "byCategory": [
+      {
+        "category": "Roads",
+        "count": 339,
+        "budgetPhp": 7107491464.29
+      },
+      {
+        "category": "Flood Control and Drainage",
+        "count": 76,
+        "budgetPhp": 3360738392.67
+      },
+      {
+        "category": "Buildings and Facilities",
+        "count": 279,
+        "budgetPhp": 2205471687.99
+      },
+      {
+        "category": "GAA 2025 LFP",
+        "count": 1,
+        "budgetPhp": 187431268.74
+      },
+      {
+        "category": "Bridges",
+        "count": 12,
+        "budgetPhp": 124870175.19
+      },
+      {
+        "category": "Water Provision and Storage",
+        "count": 42,
+        "budgetPhp": 103237342.98
+      },
+      {
+        "category": "GAA 2021 LP",
+        "count": 9,
+        "budgetPhp": 46175121.38
+      },
+      {
+        "category": "GAA 2018 LP",
+        "count": 3,
+        "budgetPhp": 15598273.36
+      },
+      {
+        "category": "GAA 2025 OO-2",
+        "count": 1,
+        "budgetPhp": 14553000
+      }
+    ],
+    "byMunicipality": [
+      {
+        "municipality": "Siquijor",
+        "count": 187,
+        "budgetPhp": 3532473288.58,
+        "floodControlCount": 8
+      },
+      {
+        "municipality": "Lazi",
+        "count": 149,
+        "budgetPhp": 3385392269.98,
+        "floodControlCount": 14
+      },
+      {
+        "municipality": "Larena",
+        "count": 107,
+        "budgetPhp": 1777710253.19,
+        "floodControlCount": 19
+      },
+      {
+        "municipality": "San Juan",
+        "count": 106,
+        "budgetPhp": 1716648703.17,
+        "floodControlCount": 11
+      },
+      {
+        "municipality": "Maria",
+        "count": 131,
+        "budgetPhp": 1484027470.47,
+        "floodControlCount": 10
+      },
+      {
+        "municipality": "Enrique Villanueva",
+        "count": 81,
+        "budgetPhp": 1255349304.54,
+        "floodControlCount": 18
+      },
+      {
+        "municipality": "Province-wide / Unspecified",
+        "count": 1,
+        "budgetPhp": 13965436.67,
+        "floodControlCount": 1
+      }
+    ],
+    "byStatus": [
+      {
+        "status": "Completed",
+        "count": 458,
+        "budgetPhp": 6356391266.2
+      },
+      {
+        "status": "On-Going",
+        "count": 301,
+        "budgetPhp": 6809175460.4
+      },
+      {
+        "status": "For Procurement",
+        "count": 3,
+        "budgetPhp": 0
+      }
+    ],
+    "topContractors": [
+      {
+        "contractor": "WTG CONSTRUCTION & DEVELOPMENT CORPORATION (7494)",
+        "count": 43,
+        "budgetPhp": 1440118539.63
+      },
+      {
+        "contractor": "MUANA CONSTRUCTION AND DEVELOPMENT CORP. (FORMERLY (9354)",
+        "count": 47,
+        "budgetPhp": 1035622553.76
+      },
+      {
+        "contractor": "VICENTE T. LAO CONSTRUCTION (7040)",
+        "count": 16,
+        "budgetPhp": 957878556.52
+      },
+      {
+        "contractor": "VIKING CONSTRUCTION & SUPPLIES (18129)",
+        "count": 31,
+        "budgetPhp": 693469743.57
+      },
+      {
+        "contractor": "KENNETH CONSTRUCTION AND GENERAL MERCHANDISE (33441)",
+        "count": 66,
+        "budgetPhp": 633087554.09
+      },
+      {
+        "contractor": "QUIRANTE CONSTRUCTION CORPORATION (FORMERLY: QUIRANTE CONSTRUCTION) (32827)",
+        "count": 13,
+        "budgetPhp": 588201203.73
+      },
+      {
+        "contractor": "GONZALODO ENTERPRISES (30681)",
+        "count": 35,
+        "budgetPhp": 454402923.09
+      },
+      {
+        "contractor": "JASA GD 2000 CONSTRUCTION CORPORATION (FORMERLY:JASA BUILDER'S) (31330) / INFRAHUB CONSTRUCTION AND DEVELOPMENT CORP. (FORMERLY: OSCAR R. SARMIENTO CONSTRUCTION, INC.) (1411)",
+        "count": 1,
+        "budgetPhp": 435029445.55
+      },
+      {
+        "contractor": "JJ &J CONSTRUCTION & GENERAL SUPPLY (30231) / PREMIUM MEGASTRUCTURES INC. (36079) / ML_BUILDERS INC. (38401)",
+        "count": 1,
+        "budgetPhp": 424704955.99
+      },
+      {
+        "contractor": "NALE CONSTRUCTION (18552)",
+        "count": 45,
+        "budgetPhp": 369598841.36
+      },
+      {
+        "contractor": "A.C. RIVERO DEVELOPMENT CORPORATION (5122)",
+        "count": 12,
+        "budgetPhp": 305765011.4
+      },
+      {
+        "contractor": "E.D. ANGAS CONSTRUCTION (32106)",
+        "count": 71,
+        "budgetPhp": 266494519.39
+      },
+      {
+        "contractor": "PJMEPP CONSTRUCTIONS INC. (41322)",
+        "count": 29,
+        "budgetPhp": 249241933.06
+      },
+      {
+        "contractor": "GONZALODO ENTERPRISES (30681) / EC SOLICON BUILDERS & SUPPLY, INC. (37545)",
+        "count": 3,
+        "budgetPhp": 240069997.7
+      },
+      {
+        "contractor": "FIRST GRANDEUR BUILDERS INC. (FORMERLY: FIRST GRANDEUR BUILDERS) (35388) / FROY J BUILDERS & SUPPLIES (43675)",
+        "count": 3,
+        "budgetPhp": 233509694
+      },
+      {
+        "contractor": "RJIR ENTERPRISES CORPORATION (34843)",
+        "count": 6,
+        "budgetPhp": 228689997.46
+      },
+      {
+        "contractor": "VNCO CONSTRUCTION (48929)",
+        "count": 36,
+        "budgetPhp": 206174949.5
+      },
+      {
+        "contractor": "QUICKSILVER CONSTRUCTION SERVICES (33212)",
+        "count": 60,
+        "budgetPhp": 193917869.14
+      },
+      {
+        "contractor": "UY CONDEV CORPORATION (FORMERLY:UY CONSTRUCTION & (12336)",
+        "count": 4,
+        "budgetPhp": 192570000
+      },
+      {
+        "contractor": "AMETHYST HORIZON BUILDERS AND GEN. CONTRACTOR AND DEVELOPMENT CORP. ([REVOKED] 49129)",
+        "count": 2,
+        "budgetPhp": 191069965.04
+      },
+      {
+        "contractor": "INFRAHUB CONSTRUCTION AND DEVELOPMENT CORP. (FORMERLY: OSCAR R. SARMIENTO CONSTRUCTION, INC.) (1411)",
+        "count": 1,
+        "budgetPhp": 187431268.74
+      },
+      {
+        "contractor": "JASA GD 2000 CONSTRUCTION CORPORATION (FORMERLY:JASA BUILDER'S) (31330)",
+        "count": 2,
+        "budgetPhp": 183162734.19
+      },
+      {
+        "contractor": "TESAR BUILDERS (34970)",
+        "count": 52,
+        "budgetPhp": 182086736.5
+      },
+      {
+        "contractor": "ALOJA BUILDERS AND REALTY (39144)",
+        "count": 35,
+        "budgetPhp": 167376409.77
+      },
+      {
+        "contractor": "RKVT CONSTRUCTION (54400) / WTG CONSTRUCTION & DEVELOPMENT CORPORATION (7494)",
+        "count": 1,
+        "budgetPhp": 164049999.58
+      }
+    ]
+  }
+}

@@ -20,13 +20,38 @@ import schoolData from '../../data/derived/schools.json';
 import officesData from '../../data/records/offices.json';
 import facilitiesData from '../../data/records/facilities.json';
 import hotlinesData from '../../data/derived/hotlines.json';
+import boundariesSummary from '../../data/derived/boundaries-summary.json';
+import zonalSummary from '../../data/derived/zonal-summary.json';
+import buildingExposure from '../../data/hazards/siquijor_building_exposure.json';
 import { MUNICIPAL_PORTAL_BY_SLUG } from '../data/municipalPortals';
+import BarangayBoundaryMap from '../components/maps/BarangayBoundaryMap';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
 
 const fmt = (n: number) => n.toLocaleString('en-PH');
+const fmtSqm = (n: number | null | undefined) =>
+  n == null
+    ? '—'
+    : `₱${n.toLocaleString('en-PH', { maximumFractionDigits: 2 })}`;
+const brgyBoundaryByPsgc = boundariesSummary.barangaysByPsgc as Record<
+  string,
+  { areaSqKm: number; densityPerSqKm: number | null }
+>;
+const brgyZonalByPsgc = zonalSummary.byBarangayByPsgc as Record<
+  string,
+  {
+    entryCount: number;
+    overall: { min: number; median: number | null; max: number } | null;
+    residential: { min: number; median: number | null; max: number } | null;
+    commercial: { min: number; median: number | null; max: number } | null;
+    agricultural: { min: number; median: number | null; max: number } | null;
+  }
+>;
+const brgyBuildingByPsgc = new Map(
+  buildingExposure.byBarangay.map(b => [b.psgc, b])
+);
 
 const allBarangays = census.municipalities.flatMap(m =>
   m.barangays.map(b => ({
@@ -371,69 +396,223 @@ export default function Barangays() {
                   )}
                 </p>
               )}
-              {/* Population card */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-md bg-primary-50 border border-primary-200 p-4">
-                  <p className="text-xs font-medium text-primary-800 flex items-center gap-1.5">
-                    <Users className="w-4 h-4" aria-hidden="true" />
-                    {copy('2024 Census Population', 'Populasyon sa 2024')}
-                  </p>
-                  <p className="text-2xl font-bold text-primary-900 mt-1">
-                    {fmt(selected.population)}
-                  </p>
-                  <p className="text-xs text-primary-800 mt-1">
-                    {(
-                      (selected.population / selected.municipalityPopulation) *
-                      100
-                    ).toFixed(1)}
-                    % {copy('of', 'sa')} {selected.municipality} (
-                    {fmt(selected.municipalityPopulation)})
-                  </p>
-                </div>
-                <div className="rounded-md bg-gray-50 border border-gray-200 p-4">
-                  <p className="text-xs font-medium text-gray-700 flex items-center gap-1.5">
-                    <MapPin
-                      className="w-4 h-4 text-primary-600"
-                      aria-hidden="true"
+              {/* Interactive Barangay Boundary Map (Dataset 23) */}
+              {(() => {
+                const bGeo = brgyBoundaryByPsgc[selected.psgc];
+                const bZonal = brgyZonalByPsgc[selected.psgc];
+                const bExp = brgyBuildingByPsgc.get(selected.psgc);
+                return (
+                  <>
+                    <BarangayBoundaryMap
+                      selectedPsgc={selected.psgc}
+                      onSelectPsgc={(psgc, muni) => {
+                        const next = new URLSearchParams(params);
+                        next.set('municipality', muni);
+                        next.set('barangay', psgc);
+                        next.delete('q');
+                        setParams(next, { replace: true });
+                      }}
                     />
-                    {copy('Municipality Profile', 'Detalye sa Lungsod')}
-                  </p>
-                  <p className="text-base font-semibold text-gray-900 mt-1">
-                    {selected.municipality} (
-                    {selected.municipalityBarangayCount}{' '}
-                    {copy('barangays', 'ka barangay')})
-                  </p>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                    <Link
-                      to={`/government/municipalities/${selected.municipalitySlug}`}
-                      className="text-primary-700 underline"
-                    >
-                      {copy(
-                        'View full municipality page',
-                        'Tan-awa ang tibuok panid sa lungsod'
-                      )}{' '}
-                      →
-                    </Link>
-                    {MUNICIPAL_PORTAL_BY_SLUG[selected.municipalitySlug] && (
-                      <a
-                        href={
-                          MUNICIPAL_PORTAL_BY_SLUG[selected.municipalitySlug]
-                            .url
-                        }
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-primary-700 underline"
-                      >
-                        {
-                          MUNICIPAL_PORTAL_BY_SLUG[selected.municipalitySlug]
-                            .name
-                        }
-                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
+
+                    {/* Population, Geography, Zonal Values & Hazard Summary */}
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="rounded-md bg-primary-50 border border-primary-200 p-4">
+                        <p className="text-xs font-medium text-primary-800 flex items-center gap-1.5">
+                          <Users className="w-4 h-4" aria-hidden="true" />
+                          {copy(
+                            '2024 Census & Land Area',
+                            'Populasyon (2024) ug Gidak-on'
+                          )}
+                        </p>
+                        <p className="text-2xl font-bold text-primary-900 mt-1">
+                          {fmt(selected.population)}
+                        </p>
+                        <p className="text-xs text-primary-800 mt-1">
+                          {(
+                            (selected.population /
+                              selected.municipalityPopulation) *
+                            100
+                          ).toFixed(1)}
+                          % {copy('of', 'sa')} {selected.municipality} (
+                          {fmt(selected.municipalityPopulation)})
+                        </p>
+                        {bGeo && (
+                          <p className="text-xs text-primary-900 mt-1.5 font-mono">
+                            {bGeo.areaSqKm.toFixed(2)} km²
+                            {bGeo.densityPerSqKm !== null
+                              ? ` · ${fmt(Math.round(bGeo.densityPerSqKm))}/km²`
+                              : ''}
+                          </p>
+                        )}
+                      </div>
+                      <div className="rounded-md bg-gray-50 border border-gray-200 p-4">
+                        <p className="text-xs font-medium text-gray-700 flex items-center gap-1.5">
+                          <MapPin
+                            className="w-4 h-4 text-primary-600"
+                            aria-hidden="true"
+                          />
+                          {copy('Municipality Profile', 'Detalye sa Lungsod')}
+                        </p>
+                        <p className="text-base font-semibold text-gray-900 mt-1">
+                          {selected.municipality} (
+                          {selected.municipalityBarangayCount}{' '}
+                          {copy('barangays', 'ka barangay')})
+                        </p>
+                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                          <Link
+                            to={`/government/municipalities/${selected.municipalitySlug}`}
+                            className="text-primary-700 underline"
+                          >
+                            {copy(
+                              'View full municipality page',
+                              'Tan-awa ang tibuok panid sa lungsod'
+                            )}{' '}
+                            →
+                          </Link>
+                          {MUNICIPAL_PORTAL_BY_SLUG[
+                            selected.municipalitySlug
+                          ] && (
+                            <a
+                              href={
+                                MUNICIPAL_PORTAL_BY_SLUG[
+                                  selected.municipalitySlug
+                                ].url
+                              }
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-medium text-primary-700 underline"
+                            >
+                              {
+                                MUNICIPAL_PORTAL_BY_SLUG[
+                                  selected.municipalitySlug
+                                ].name
+                              }
+                              <ExternalLink
+                                className="w-3 h-3"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* BIR Land Zonal Values Card (Dataset 17) */}
+                      <div className="rounded-md border border-gray-200 bg-surface p-4 text-xs">
+                        <p className="font-semibold text-gray-900">
+                          {copy(
+                            'BIR Land Zonal Values (RDO 79)',
+                            'BIR Zonal Values sa Yuta (RDO 79)'
+                          )}
+                        </p>
+                        {bZonal ? (
+                          <dl className="mt-2 grid grid-cols-3 gap-2">
+                            <div>
+                              <dt className="text-gray-600">
+                                {copy('Residential', 'Balay')}
+                              </dt>
+                              <dd className="font-mono font-bold text-gray-900">
+                                {fmtSqm(bZonal.residential?.median)}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="text-gray-600">
+                                {copy('Commercial', 'Komersyal')}
+                              </dt>
+                              <dd className="font-mono font-bold text-gray-900">
+                                {fmtSqm(bZonal.commercial?.median)}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="text-gray-600">
+                                {copy('Agricultural', 'Uma')}
+                              </dt>
+                              <dd className="font-mono font-bold text-gray-900">
+                                {fmtSqm(bZonal.agricultural?.median)}
+                              </dd>
+                            </div>
+                          </dl>
+                        ) : (
+                          <p className="mt-1.5 text-gray-600">
+                            {copy(
+                              'Listed under a combined poblacion or general municipal BIR zone.',
+                              'Nakalista ubos sa hiniusang poblacion o kinatibuk-ang sona sa BIR.'
+                            )}
+                          </p>
+                        )}
+                        <p className="mt-2">
+                          <Link
+                            to={`/zonal-values?municipality=${encodeURIComponent(selected.municipality)}&barangay=${encodeURIComponent(selected.psgc)}`}
+                            className="text-primary-700 underline font-medium"
+                          >
+                            {bZonal
+                              ? copy(
+                                  `View all ${fmt(bZonal.entryCount)} street valuations`,
+                                  `Tan-awa tanang ${fmt(bZonal.entryCount)} ka rekord`
+                                )
+                              : copy(
+                                  `Browse ${selected.municipality} BIR zones`,
+                                  `Tan-awa ang mga sona sa ${selected.municipality}`
+                                )}{' '}
+                            →
+                          </Link>
+                        </p>
+                      </div>
+
+                      {/* Project NOAH Building Exposure Card (Dataset 40 x 22) */}
+                      <div className="rounded-md border border-gray-200 bg-surface p-4 text-xs">
+                        <p className="font-semibold text-gray-900">
+                          {copy(
+                            'Mapped Building Hazard Exposure (NOAH × OSM)',
+                            'Exposure sa Bilding sa Peligro (NOAH × OSM)'
+                          )}
+                        </p>
+                        {bExp && bExp.totalBuildings > 0 ? (
+                          <p className="mt-1.5 text-gray-700 leading-relaxed">
+                            <strong className="font-mono text-gray-900">
+                              {fmt(bExp.anyHazard)} / {fmt(bExp.totalBuildings)}
+                            </strong>{' '}
+                            ({bExp.pctAnyHazard}%){' '}
+                            {copy(
+                              'OSM-mapped buildings sit in NOAH zones',
+                              'ka namapa nga bilding anaa sa NOAH zone'
+                            )}{' '}
+                            ·{' '}
+                            <span className="font-mono">
+                              {fmt(bExp.landslideHigh)}{' '}
+                              {copy('high landslide', 'taas dahili')}
+                            </span>{' '}
+                            ·{' '}
+                            <span className="font-mono">
+                              {fmt(bExp.ssa4)}{' '}
+                              {copy('SSA 4 storm surge', 'SSA 4 daluyong')}
+                            </span>
+                            .
+                          </p>
+                        ) : (
+                          <p className="mt-1.5 text-gray-600">
+                            {copy(
+                              'No OSM building footprints mapped in this barangay snapshot yet.',
+                              'Wala pay namapa nga bilding sa OpenStreetMap niining barangay.'
+                            )}
+                          </p>
+                        )}
+                        <p className="mt-2">
+                          <Link
+                            to="/hazards"
+                            className="text-primary-700 underline font-medium"
+                          >
+                            {copy(
+                              'Open Project NOAH Hazard Maps',
+                              'Ablihi ang Project NOAH Hazard Maps'
+                            )}{' '}
+                            →
+                          </Link>
+                        </p>
+                      </div>
+                    </div>
+                  </>
+                );
+              })()}
 
               <div>
                 <Link

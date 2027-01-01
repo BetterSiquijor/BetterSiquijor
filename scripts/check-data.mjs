@@ -194,6 +194,7 @@ const sourceRegisters = [
   'business-service-sources',
   'citizen-service-sources',
   'community-sources',
+  'bettergov-sources',
 ];
 const sourceIds = new Set();
 for (const name of sourceRegisters) {
@@ -507,3 +508,4 @@ await import('./check-noah-hazards.mjs');
 await import('./check-typhoon-tracks.mjs');
 await import('./check-community.mjs');
 await import('./check-prosielco-history.mjs');
+await import('./check-bettergov-extracts.mjs');

@@ -1,0 +1,4015 @@
+{
+  "metadata": {
+    "bettergovDatasetId": 17,
+    "bettergovDatasetUrl": "https://data.bettergov.ph/datasets/17",
+    "title": "BIR Zonal Values — Siquijor Province (Linked to PSGC)",
+    "publisher": "Bureau of Internal Revenue via BetterGov.ph (Dataset 17)",
+    "license": "CC0 1.0 Universal",
+    "snapshotDate": "2026-12-07",
+    "extractedAt": "2027-01-01",
+    "sourceUrl": "https://huggingface.co/datasets/bettergovph/bir-zonal-values/resolve/main/data/entries_in_force.parquet?download=true",
+    "sourceSha256": "e93ec42480772d6f1878608eadbd5c360996996824b6341d5a577bdc331f9187",
+    "sourceBytes": 4761403,
+    "entryCount": 4584,
+    "matchedBarangayCount": 127,
+    "unmatchedZoneEntryCount": 189,
+    "departmentOrders": ["DO 078-2018"],
+    "landGroupCounts": {
+      "agricultural": 3905,
+      "residential": 344,
+      "commercial": 314,
+      "other": 15,
+      "industrial": 6
+    },
+    "caveat": "Values are BIR zonal valuations in PHP per square meter from the in-force Department Order schedule (RDO 79 — Dumaguete City covering Negros Oriental and Siquijor). Combined barangay zone rows (such as \"NORTH AND SOUTH POBLACION\" or \"ALL OTHER BARANGAYS\") preserve their original BIR zoneLabel with null barangayCode. Always confirm current applicability with BIR RDO 79 before tax filing."
+  },
+  "byMunicipality": [
+    {
+      "municipality": "Enrique Villanueva",
+      "municipalityCode": "1806101000",
+      "entryCount": 447,
+      "matchedBarangayCount": 14,
+      "overall": {
+        "count": 447,
+        "min": 8,
+        "median": 12,
+        "max": 650
+      },
+      "residential": {
+        "count": 32,
+        "min": 130,
+        "median": 180,
+        "max": 450
+      },
+      "commercial": {
+        "count": 28,
+        "min": 230,
+        "median": 300,
+        "max": 650
+      },
+      "agricultural": {
+        "count": 384,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    {
+      "municipality": "Larena",
+      "municipalityCode": "1806102000",
+      "entryCount": 767,
+      "matchedBarangayCount": 21,
+      "overall": {
+        "count": 767,
+        "min": 7,
+        "median": 14,
+        "max": 1800
+      },
+      "residential": {
+        "count": 62,
+        "min": 110,
+        "median": 214,
+        "max": 800
+      },
+      "commercial": {
+        "count": 54,
+        "min": 480,
+        "median": 700,
+        "max": 1800
+      },
+      "agricultural": {
+        "count": 648,
+        "min": 7,
+        "median": 12,
+        "max": 850
+      }
+    },
+    {
+      "municipality": "Lazi",
+      "municipalityCode": "1806103000",
+      "entryCount": 673,
+      "matchedBarangayCount": 16,
+      "overall": {
+        "count": 673,
+        "min": 8,
+        "median": 13,
+        "max": 950
+      },
+      "residential": {
+        "count": 60,
+        "min": 150,
+        "median": 230,
+        "max": 450
+      },
+      "commercial": {
+        "count": 52,
+        "min": 400,
+        "median": 660,
+        "max": 950
+      },
+      "agricultural": {
+        "count": 557,
+        "min": 8,
+        "median": 13,
+        "max": 650
+      }
+    },
+    {
+      "municipality": "Maria",
+      "municipalityCode": "1806104000",
+      "entryCount": 703,
+      "matchedBarangayCount": 19,
+      "overall": {
+        "count": 703,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      },
+      "residential": {
+        "count": 47,
+        "min": 185,
+        "median": 250,
+        "max": 285
+      },
+      "commercial": {
+        "count": 49,
+        "min": 350,
+        "median": 500,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 604,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      }
+    },
+    {
+      "municipality": "San Juan",
+      "municipalityCode": "1806105000",
+      "entryCount": 564,
+      "matchedBarangayCount": 15,
+      "overall": {
+        "count": 564,
+        "min": 8,
+        "median": 12,
+        "max": 1405
+      },
+      "residential": {
+        "count": 59,
+        "min": 160,
+        "median": 250,
+        "max": 875
+      },
+      "commercial": {
+        "count": 56,
+        "min": 230,
+        "median": 475,
+        "max": 1405
+      },
+      "agricultural": {
+        "count": 444,
+        "min": 8,
+        "median": 10,
+        "max": 1405
+      }
+    },
+    {
+      "municipality": "Siquijor",
+      "municipalityCode": "1806106000",
+      "entryCount": 1430,
+      "matchedBarangayCount": 42,
+      "overall": {
+        "count": 1430,
+        "min": 8,
+        "median": 10,
+        "max": 1275
+      },
+      "residential": {
+        "count": 84,
+        "min": 150,
+        "median": 180,
+        "max": 425
+      },
+      "commercial": {
+        "count": 75,
+        "min": 200,
+        "median": 250,
+        "max": 1275
+      },
+      "agricultural": {
+        "count": 1268,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    }
+  ],
+  "byBarangayByPsgc": {
+    "1806101001": {
+      "psgc": "1806101001",
+      "barangay": "Balolong",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 11,
+        "max": 300
+      },
+      "residential": {
+        "count": 3,
+        "min": 130,
+        "median": 165,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 230,
+        "median": 250,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 28,
+        "min": 8,
+        "median": 10,
+        "max": 125
+      }
+    },
+    "1806101002": {
+      "psgc": "1806101002",
+      "barangay": "Bino-ongan",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      },
+      "residential": {
+        "count": 1,
+        "min": 175,
+        "median": 175,
+        "max": 175
+      },
+      "commercial": {
+        "count": 1,
+        "min": 325,
+        "median": 325,
+        "max": 325
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806101003": {
+      "psgc": "1806101003",
+      "barangay": "Bitaug",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 36,
+      "overall": {
+        "count": 36,
+        "min": 8,
+        "median": 12,
+        "max": 650
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 260,
+        "median": 300,
+        "max": 350
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806101004": {
+      "psgc": "1806101004",
+      "barangay": "Bolot",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 30,
+      "overall": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 275
+      },
+      "residential": {
+        "count": 1,
+        "min": 175,
+        "median": 175,
+        "max": 175
+      },
+      "commercial": {
+        "count": 1,
+        "min": 275,
+        "median": 275,
+        "max": 275
+      },
+      "agricultural": {
+        "count": 28,
+        "min": 8,
+        "median": 10,
+        "max": 90
+      }
+    },
+    "1806101005": {
+      "psgc": "1806101005",
+      "barangay": "Camogao",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806101006": {
+      "psgc": "1806101006",
+      "barangay": "Cangmangki",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806101007": {
+      "psgc": "1806101007",
+      "barangay": "Libo",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 36,
+      "overall": {
+        "count": 36,
+        "min": 8,
+        "median": 12,
+        "max": 650
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 260,
+        "median": 300,
+        "max": 350
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806101008": {
+      "psgc": "1806101008",
+      "barangay": "Lomangcapan",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806101009": {
+      "psgc": "1806101009",
+      "barangay": "Lotloton",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806101010": {
+      "psgc": "1806101010",
+      "barangay": "Manan-ao",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 30,
+      "overall": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 250
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "agricultural": {
+        "count": 28,
+        "min": 8,
+        "median": 10,
+        "max": 95
+      }
+    },
+    "1806101011": {
+      "psgc": "1806101011",
+      "barangay": "Olave",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 30,
+      "overall": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 250
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "agricultural": {
+        "count": 28,
+        "min": 8,
+        "median": 10,
+        "max": 95
+      }
+    },
+    "1806101012": {
+      "psgc": "1806101012",
+      "barangay": "Parian",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 11,
+        "max": 350
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 260,
+        "median": 300,
+        "max": 350
+      },
+      "agricultural": {
+        "count": 28,
+        "min": 8,
+        "median": 10,
+        "max": 120
+      }
+    },
+    "1806101013": {
+      "psgc": "1806101013",
+      "barangay": "Poblacion",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 21,
+      "overall": {
+        "count": 21,
+        "min": 100,
+        "median": 400,
+        "max": 650
+      },
+      "residential": {
+        "count": 9,
+        "min": 215,
+        "median": 400,
+        "max": 450
+      },
+      "commercial": {
+        "count": 5,
+        "min": 500,
+        "median": 650,
+        "max": 650
+      },
+      "agricultural": {
+        "count": 4,
+        "min": 100,
+        "median": 290,
+        "max": 650
+      }
+    },
+    "1806101014": {
+      "psgc": "1806101014",
+      "barangay": "Tulapos",
+      "municipality": "Enrique Villanueva",
+      "entryCount": 36,
+      "overall": {
+        "count": 36,
+        "min": 8,
+        "median": 12,
+        "max": 650
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 260,
+        "median": 300,
+        "max": 350
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806102001": {
+      "psgc": "1806102001",
+      "barangay": "Bagacay",
+      "municipality": "Larena",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 7,
+        "median": 12,
+        "max": 850
+      },
+      "residential": {
+        "count": 3,
+        "min": 135,
+        "median": 150,
+        "max": 250
+      },
+      "commercial": {
+        "count": 3,
+        "min": 530,
+        "median": 600,
+        "max": 800
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 7,
+        "median": 12,
+        "max": 850
+      }
+    },
+    "1806102002": {
+      "psgc": "1806102002",
+      "barangay": "Balolang",
+      "municipality": "Larena",
+      "entryCount": 36,
+      "overall": {
+        "count": 36,
+        "min": 10,
+        "median": 14,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 110,
+        "median": 150,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 560,
+        "median": 700,
+        "max": 800
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 150
+      }
+    },
+    "1806102003": {
+      "psgc": "1806102003",
+      "barangay": "Basac",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 550
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102004": {
+      "psgc": "1806102004",
+      "barangay": "Bintangan",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 700
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 700,
+        "median": 700,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102005": {
+      "psgc": "1806102005",
+      "barangay": "Bontod",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 550
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102006": {
+      "psgc": "1806102006",
+      "barangay": "Cabulihan",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 550
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102007": {
+      "psgc": "1806102007",
+      "barangay": "Calunasan",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 550
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102008": {
+      "psgc": "1806102008",
+      "barangay": "Candigum",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 550
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102009": {
+      "psgc": "1806102009",
+      "barangay": "Cang-allas",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 550
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102010": {
+      "psgc": "1806102010",
+      "barangay": "Cang-apa",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 7,
+        "median": 12,
+        "max": 550
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 7,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102011": {
+      "psgc": "1806102011",
+      "barangay": "Cangbagsa",
+      "municipality": "Larena",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 10,
+        "median": 14,
+        "max": 850
+      },
+      "residential": {
+        "count": 3,
+        "min": 169,
+        "median": 182,
+        "max": 264
+      },
+      "commercial": {
+        "count": 3,
+        "min": 530,
+        "median": 675,
+        "max": 800
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 850
+      }
+    },
+    "1806102012": {
+      "psgc": "1806102012",
+      "barangay": "Cangmalalag",
+      "municipality": "Larena",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 10,
+        "median": 13,
+        "max": 850
+      },
+      "residential": {
+        "count": 1,
+        "min": 189,
+        "median": 189,
+        "max": 189
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 850
+      }
+    },
+    "1806102013": {
+      "psgc": "1806102013",
+      "barangay": "Canlambo",
+      "municipality": "Larena",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 10,
+        "median": 14,
+        "max": 850
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 10,
+        "median": 14,
+        "max": 850
+      }
+    },
+    "1806102014": {
+      "psgc": "1806102014",
+      "barangay": "Canlasog",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 550
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102015": {
+      "psgc": "1806102015",
+      "barangay": "Catamboan",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 550
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102016": {
+      "psgc": "1806102016",
+      "barangay": "Helen",
+      "municipality": "Larena",
+      "entryCount": 36,
+      "overall": {
+        "count": 36,
+        "min": 10,
+        "median": 14,
+        "max": 750
+      },
+      "residential": {
+        "count": 3,
+        "min": 165,
+        "median": 175,
+        "max": 239
+      },
+      "commercial": {
+        "count": 3,
+        "min": 530,
+        "median": 675,
+        "max": 750
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 150
+      }
+    },
+    "1806102017": {
+      "psgc": "1806102017",
+      "barangay": "Nonoc",
+      "municipality": "Larena",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 10,
+        "median": 14,
+        "max": 900
+      },
+      "residential": {
+        "count": 3,
+        "min": 165,
+        "median": 175,
+        "max": 239
+      },
+      "commercial": {
+        "count": 3,
+        "min": 480,
+        "median": 700,
+        "max": 900
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 850
+      }
+    },
+    "1806102020": {
+      "psgc": "1806102020",
+      "barangay": "Ponong",
+      "municipality": "Larena",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 550
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 550,
+        "median": 550,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 100
+      }
+    },
+    "1806102021": {
+      "psgc": "1806102021",
+      "barangay": "Sabang",
+      "municipality": "Larena",
+      "entryCount": 36,
+      "overall": {
+        "count": 36,
+        "min": 10,
+        "median": 14,
+        "max": 700
+      },
+      "residential": {
+        "count": 3,
+        "min": 155,
+        "median": 175,
+        "max": 225
+      },
+      "commercial": {
+        "count": 3,
+        "min": 480,
+        "median": 625,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 10,
+        "median": 12,
+        "max": 150
+      }
+    },
+    "1806102022": {
+      "psgc": "1806102022",
+      "barangay": "Sandugan",
+      "municipality": "Larena",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 10,
+        "median": 14,
+        "max": 850
+      },
+      "residential": {
+        "count": 3,
+        "min": 165,
+        "median": 182,
+        "max": 214
+      },
+      "commercial": {
+        "count": 3,
+        "min": 530,
+        "median": 625,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 850
+      }
+    },
+    "1806102023": {
+      "psgc": "1806102023",
+      "barangay": "Taculing",
+      "municipality": "Larena",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 10,
+        "median": 14,
+        "max": 850
+      },
+      "residential": {
+        "count": 3,
+        "min": 165,
+        "median": 182,
+        "max": 214
+      },
+      "commercial": {
+        "count": 3,
+        "min": 530,
+        "median": 625,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 10,
+        "median": 12,
+        "max": 850
+      }
+    },
+    "1806103001": {
+      "psgc": "1806103001",
+      "barangay": "Campalanas",
+      "municipality": "Lazi",
+      "entryCount": 39,
+      "overall": {
+        "count": 39,
+        "min": 8,
+        "median": 13,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 205,
+        "median": 230,
+        "max": 250
+      },
+      "commercial": {
+        "count": 3,
+        "min": 550,
+        "median": 660,
+        "max": 800
+      },
+      "agricultural": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 650
+      }
+    },
+    "1806103002": {
+      "psgc": "1806103002",
+      "barangay": "Cangclaran",
+      "municipality": "Lazi",
+      "entryCount": 33,
+      "overall": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 500
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 105
+      }
+    },
+    "1806103003": {
+      "psgc": "1806103003",
+      "barangay": "Cangomantong",
+      "municipality": "Lazi",
+      "entryCount": 33,
+      "overall": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 500
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 105
+      }
+    },
+    "1806103004": {
+      "psgc": "1806103004",
+      "barangay": "Capalasanan",
+      "municipality": "Lazi",
+      "entryCount": 33,
+      "overall": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 500
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 105
+      }
+    },
+    "1806103006": {
+      "psgc": "1806103006",
+      "barangay": "Gabayan",
+      "municipality": "Lazi",
+      "entryCount": 39,
+      "overall": {
+        "count": 39,
+        "min": 8,
+        "median": 13,
+        "max": 950
+      },
+      "residential": {
+        "count": 3,
+        "min": 205,
+        "median": 230,
+        "max": 250
+      },
+      "commercial": {
+        "count": 3,
+        "min": 660,
+        "median": 800,
+        "max": 950
+      },
+      "agricultural": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 650
+      }
+    },
+    "1806103007": {
+      "psgc": "1806103007",
+      "barangay": "Kimba",
+      "municipality": "Lazi",
+      "entryCount": 33,
+      "overall": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 500
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 105
+      }
+    },
+    "1806103008": {
+      "psgc": "1806103008",
+      "barangay": "Kinamandagan",
+      "municipality": "Lazi",
+      "entryCount": 33,
+      "overall": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 500
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 105
+      }
+    },
+    "1806103009": {
+      "psgc": "1806103009",
+      "barangay": "Lower Cabangcalan",
+      "municipality": "Lazi",
+      "entryCount": 39,
+      "overall": {
+        "count": 39,
+        "min": 8,
+        "median": 13,
+        "max": 950
+      },
+      "residential": {
+        "count": 3,
+        "min": 205,
+        "median": 230,
+        "max": 250
+      },
+      "commercial": {
+        "count": 3,
+        "min": 660,
+        "median": 800,
+        "max": 950
+      },
+      "agricultural": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 650
+      }
+    },
+    "1806103010": {
+      "psgc": "1806103010",
+      "barangay": "Nagerong",
+      "municipality": "Lazi",
+      "entryCount": 37,
+      "overall": {
+        "count": 37,
+        "min": 8,
+        "median": 13,
+        "max": 950
+      },
+      "residential": {
+        "count": 3,
+        "min": 205,
+        "median": 230,
+        "max": 250
+      },
+      "commercial": {
+        "count": 3,
+        "min": 660,
+        "median": 800,
+        "max": 950
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 105
+      }
+    },
+    "1806103011": {
+      "psgc": "1806103011",
+      "barangay": "Po-o",
+      "municipality": "Lazi",
+      "entryCount": 33,
+      "overall": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 500
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 105
+      }
+    },
+    "1806103012": {
+      "psgc": "1806103012",
+      "barangay": "Simacolong",
+      "municipality": "Lazi",
+      "entryCount": 39,
+      "overall": {
+        "count": 39,
+        "min": 8,
+        "median": 13,
+        "max": 950
+      },
+      "residential": {
+        "count": 3,
+        "min": 205,
+        "median": 230,
+        "max": 250
+      },
+      "commercial": {
+        "count": 3,
+        "min": 660,
+        "median": 800,
+        "max": 950
+      },
+      "agricultural": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 650
+      }
+    },
+    "1806103013": {
+      "psgc": "1806103013",
+      "barangay": "Tagmanocan",
+      "municipality": "Lazi",
+      "entryCount": 33,
+      "overall": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 500
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 75
+      }
+    },
+    "1806103014": {
+      "psgc": "1806103014",
+      "barangay": "Talayong",
+      "municipality": "Lazi",
+      "entryCount": 39,
+      "overall": {
+        "count": 39,
+        "min": 8,
+        "median": 13,
+        "max": 950
+      },
+      "residential": {
+        "count": 3,
+        "min": 205,
+        "median": 230,
+        "max": 250
+      },
+      "commercial": {
+        "count": 3,
+        "min": 660,
+        "median": 800,
+        "max": 950
+      },
+      "agricultural": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 650
+      }
+    },
+    "1806103016": {
+      "psgc": "1806103016",
+      "barangay": "Tignao",
+      "municipality": "Lazi",
+      "entryCount": 33,
+      "overall": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 500
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 75
+      }
+    },
+    "1806103017": {
+      "psgc": "1806103017",
+      "barangay": "Upper Cabangcalan",
+      "municipality": "Lazi",
+      "entryCount": 33,
+      "overall": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 500
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 75
+      }
+    },
+    "1806103018": {
+      "psgc": "1806103018",
+      "barangay": "Ytaya",
+      "municipality": "Lazi",
+      "entryCount": 33,
+      "overall": {
+        "count": 33,
+        "min": 8,
+        "median": 13,
+        "max": 500
+      },
+      "residential": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 31,
+        "min": 8,
+        "median": 13,
+        "max": 75
+      }
+    },
+    "1806104001": {
+      "psgc": "1806104001",
+      "barangay": "Bogo",
+      "municipality": "Maria",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      },
+      "residential": {
+        "count": 3,
+        "min": 185,
+        "median": 230,
+        "max": 235
+      },
+      "commercial": {
+        "count": 3,
+        "min": 400,
+        "median": 450,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806104002": {
+      "psgc": "1806104002",
+      "barangay": "Bonga",
+      "municipality": "Maria",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 350
+      },
+      "residential": {
+        "count": 1,
+        "min": 225,
+        "median": 225,
+        "max": 225
+      },
+      "commercial": {
+        "count": 1,
+        "min": 350,
+        "median": 350,
+        "max": 350
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806104003": {
+      "psgc": "1806104003",
+      "barangay": "Cabal-asan",
+      "municipality": "Maria",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 400
+      },
+      "residential": {
+        "count": 1,
+        "min": 225,
+        "median": 225,
+        "max": 225
+      },
+      "commercial": {
+        "count": 1,
+        "min": 400,
+        "median": 400,
+        "max": 400
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806104004": {
+      "psgc": "1806104004",
+      "barangay": "Calunasan",
+      "municipality": "Maria",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 350
+      },
+      "residential": {
+        "count": 1,
+        "min": 225,
+        "median": 225,
+        "max": 225
+      },
+      "commercial": {
+        "count": 1,
+        "min": 350,
+        "median": 350,
+        "max": 350
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806104005": {
+      "psgc": "1806104005",
+      "barangay": "Candaping A",
+      "municipality": "Maria",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      },
+      "residential": {
+        "count": 3,
+        "min": 210,
+        "median": 210,
+        "max": 230
+      },
+      "commercial": {
+        "count": 3,
+        "min": 400,
+        "median": 450,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806104006": {
+      "psgc": "1806104006",
+      "barangay": "Candaping B",
+      "municipality": "Maria",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      },
+      "residential": {
+        "count": 3,
+        "min": 210,
+        "median": 210,
+        "max": 230
+      },
+      "commercial": {
+        "count": 3,
+        "min": 400,
+        "median": 450,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806104007": {
+      "psgc": "1806104007",
+      "barangay": "Cantaroc A",
+      "municipality": "Maria",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 700
+      },
+      "residential": {
+        "count": 3,
+        "min": 235,
+        "median": 280,
+        "max": 285
+      },
+      "commercial": {
+        "count": 3,
+        "min": 500,
+        "median": 600,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806104008": {
+      "psgc": "1806104008",
+      "barangay": "Cantaroc B",
+      "municipality": "Maria",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 700
+      },
+      "residential": {
+        "count": 3,
+        "min": 235,
+        "median": 280,
+        "max": 285
+      },
+      "commercial": {
+        "count": 3,
+        "min": 500,
+        "median": 600,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806104009": {
+      "psgc": "1806104009",
+      "barangay": "Cantugbas",
+      "municipality": "Maria",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 400
+      },
+      "residential": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "commercial": {
+        "count": 1,
+        "min": 400,
+        "median": 400,
+        "max": 400
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806104010": {
+      "psgc": "1806104010",
+      "barangay": "Lico-an",
+      "municipality": "Maria",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 400
+      },
+      "residential": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "commercial": {
+        "count": 1,
+        "min": 400,
+        "median": 400,
+        "max": 400
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806104011": {
+      "psgc": "1806104011",
+      "barangay": "Lilo-an",
+      "municipality": "Maria",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      },
+      "residential": {
+        "count": 3,
+        "min": 235,
+        "median": 280,
+        "max": 285
+      },
+      "commercial": {
+        "count": 3,
+        "min": 500,
+        "median": 600,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      }
+    },
+    "1806104012": {
+      "psgc": "1806104012",
+      "barangay": "Looc",
+      "municipality": "Maria",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      },
+      "residential": {
+        "count": 3,
+        "min": 235,
+        "median": 280,
+        "max": 285
+      },
+      "commercial": {
+        "count": 3,
+        "min": 500,
+        "median": 600,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      }
+    },
+    "1806104013": {
+      "psgc": "1806104013",
+      "barangay": "Logucan",
+      "municipality": "Maria",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 400
+      },
+      "residential": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "commercial": {
+        "count": 1,
+        "min": 400,
+        "median": 400,
+        "max": 400
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806104014": {
+      "psgc": "1806104014",
+      "barangay": "Minalulan",
+      "municipality": "Maria",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      },
+      "residential": {
+        "count": 3,
+        "min": 235,
+        "median": 280,
+        "max": 285
+      },
+      "commercial": {
+        "count": 3,
+        "min": 500,
+        "median": 600,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      }
+    },
+    "1806104015": {
+      "psgc": "1806104015",
+      "barangay": "Nabutay",
+      "municipality": "Maria",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      },
+      "residential": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "commercial": {
+        "count": 1,
+        "min": 400,
+        "median": 400,
+        "max": 400
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      }
+    },
+    "1806104016": {
+      "psgc": "1806104016",
+      "barangay": "Olang",
+      "municipality": "Maria",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      },
+      "residential": {
+        "count": 3,
+        "min": 235,
+        "median": 280,
+        "max": 285
+      },
+      "commercial": {
+        "count": 3,
+        "min": 500,
+        "median": 600,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      }
+    },
+    "1806104017": {
+      "psgc": "1806104017",
+      "barangay": "Pisong A",
+      "municipality": "Maria",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 400
+      },
+      "residential": {
+        "count": 1,
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "commercial": {
+        "count": 1,
+        "min": 400,
+        "median": 400,
+        "max": 400
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 110
+      }
+    },
+    "1806104021": {
+      "psgc": "1806104021",
+      "barangay": "Saguing",
+      "municipality": "Maria",
+      "entryCount": 36,
+      "overall": {
+        "count": 36,
+        "min": 8,
+        "median": 10,
+        "max": 700
+      },
+      "residential": {
+        "count": 3,
+        "min": 235,
+        "median": 280,
+        "max": 285
+      },
+      "commercial": {
+        "count": 3,
+        "min": 500,
+        "median": 600,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 150
+      }
+    },
+    "1806104022": {
+      "psgc": "1806104022",
+      "barangay": "Sawang",
+      "municipality": "Maria",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      },
+      "residential": {
+        "count": 3,
+        "min": 235,
+        "median": 280,
+        "max": 285
+      },
+      "commercial": {
+        "count": 3,
+        "min": 500,
+        "median": 600,
+        "max": 700
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 950
+      }
+    },
+    "1806105001": {
+      "psgc": "1806105001",
+      "barangay": "Canasagan",
+      "municipality": "San Juan",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 10,
+        "max": 350
+      },
+      "residential": {
+        "count": 2,
+        "min": 160,
+        "median": 192.5,
+        "max": 225
+      },
+      "commercial": {
+        "count": 2,
+        "min": 230,
+        "median": 290,
+        "max": 350
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806105002": {
+      "psgc": "1806105002",
+      "barangay": "Candura",
+      "municipality": "San Juan",
+      "entryCount": 31,
+      "overall": {
+        "count": 31,
+        "min": 8,
+        "median": 10,
+        "max": 280
+      },
+      "residential": {
+        "count": 1,
+        "min": 280,
+        "median": 280,
+        "max": 280
+      },
+      "commercial": null,
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806105003": {
+      "psgc": "1806105003",
+      "barangay": "Cangmunag",
+      "municipality": "San Juan",
+      "entryCount": 40,
+      "overall": {
+        "count": 40,
+        "min": 8,
+        "median": 12,
+        "max": 650
+      },
+      "residential": {
+        "count": 4,
+        "min": 160,
+        "median": 225,
+        "max": 280
+      },
+      "commercial": {
+        "count": 4,
+        "min": 300,
+        "median": 415,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806105004": {
+      "psgc": "1806105004",
+      "barangay": "Cansayang",
+      "municipality": "San Juan",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 10,
+        "max": 550
+      },
+      "residential": {
+        "count": 2,
+        "min": 160,
+        "median": 220,
+        "max": 280
+      },
+      "commercial": {
+        "count": 2,
+        "min": 300,
+        "median": 425,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806105005": {
+      "psgc": "1806105005",
+      "barangay": "Catulayan",
+      "municipality": "San Juan",
+      "entryCount": 40,
+      "overall": {
+        "count": 40,
+        "min": 8,
+        "median": 12,
+        "max": 1405
+      },
+      "residential": {
+        "count": 4,
+        "min": 160,
+        "median": 237.5,
+        "max": 280
+      },
+      "commercial": {
+        "count": 4,
+        "min": 300,
+        "median": 437.5,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 1405
+      }
+    },
+    "1806105006": {
+      "psgc": "1806105006",
+      "barangay": "Lala-o",
+      "municipality": "San Juan",
+      "entryCount": 40,
+      "overall": {
+        "count": 40,
+        "min": 8,
+        "median": 12,
+        "max": 1405
+      },
+      "residential": {
+        "count": 4,
+        "min": 160,
+        "median": 345,
+        "max": 700
+      },
+      "commercial": {
+        "count": 4,
+        "min": 725,
+        "median": 870,
+        "max": 1255
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 1405
+      }
+    },
+    "1806105007": {
+      "psgc": "1806105007",
+      "barangay": "Maite",
+      "municipality": "San Juan",
+      "entryCount": 40,
+      "overall": {
+        "count": 40,
+        "min": 8,
+        "median": 12,
+        "max": 1405
+      },
+      "residential": {
+        "count": 4,
+        "min": 200,
+        "median": 215,
+        "max": 250
+      },
+      "commercial": {
+        "count": 4,
+        "min": 360,
+        "median": 407.5,
+        "max": 475
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 1405
+      }
+    },
+    "1806105008": {
+      "psgc": "1806105008",
+      "barangay": "Napo",
+      "municipality": "San Juan",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 10,
+        "max": 550
+      },
+      "residential": {
+        "count": 2,
+        "min": 160,
+        "median": 220,
+        "max": 280
+      },
+      "commercial": {
+        "count": 2,
+        "min": 300,
+        "median": 425,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806105009": {
+      "psgc": "1806105009",
+      "barangay": "Paliton",
+      "municipality": "San Juan",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 12,
+        "max": 1405
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 200,
+        "max": 250
+      },
+      "commercial": {
+        "count": 3,
+        "min": 300,
+        "median": 360,
+        "max": 475
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 1405
+      }
+    },
+    "1806105010": {
+      "psgc": "1806105010",
+      "barangay": "Poblacion",
+      "municipality": "San Juan",
+      "entryCount": 39,
+      "overall": {
+        "count": 39,
+        "min": 10,
+        "median": 800,
+        "max": 1405
+      },
+      "residential": {
+        "count": 15,
+        "min": 350,
+        "median": 485,
+        "max": 875
+      },
+      "commercial": {
+        "count": 13,
+        "min": 900,
+        "median": 1090,
+        "max": 1405
+      },
+      "agricultural": {
+        "count": 6,
+        "min": 10,
+        "median": 11,
+        "max": 13
+      }
+    },
+    "1806105011": {
+      "psgc": "1806105011",
+      "barangay": "Solangon",
+      "municipality": "San Juan",
+      "entryCount": 40,
+      "overall": {
+        "count": 40,
+        "min": 8,
+        "median": 12,
+        "max": 650
+      },
+      "residential": {
+        "count": 4,
+        "min": 200,
+        "median": 215,
+        "max": 280
+      },
+      "commercial": {
+        "count": 4,
+        "min": 360,
+        "median": 425,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806105012": {
+      "psgc": "1806105012",
+      "barangay": "Tag-ibo",
+      "municipality": "San Juan",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 12,
+        "max": 650
+      },
+      "residential": {
+        "count": 3,
+        "min": 200,
+        "median": 205,
+        "max": 250
+      },
+      "commercial": {
+        "count": 3,
+        "min": 360,
+        "median": 375,
+        "max": 475
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806105013": {
+      "psgc": "1806105013",
+      "barangay": "Tambisan",
+      "municipality": "San Juan",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 11.5,
+        "max": 650
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 200,
+        "max": 250
+      },
+      "commercial": {
+        "count": 3,
+        "min": 270,
+        "median": 300,
+        "max": 475
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806105014": {
+      "psgc": "1806105014",
+      "barangay": "Timbaon",
+      "municipality": "San Juan",
+      "entryCount": 40,
+      "overall": {
+        "count": 40,
+        "min": 8,
+        "median": 12,
+        "max": 650
+      },
+      "residential": {
+        "count": 4,
+        "min": 200,
+        "median": 227.5,
+        "max": 280
+      },
+      "commercial": {
+        "count": 4,
+        "min": 360,
+        "median": 425,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806105015": {
+      "psgc": "1806105015",
+      "barangay": "Tubod",
+      "municipality": "San Juan",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 12,
+        "max": 650
+      },
+      "residential": {
+        "count": 4,
+        "min": 160,
+        "median": 225,
+        "max": 280
+      },
+      "commercial": {
+        "count": 4,
+        "min": 290,
+        "median": 387.5,
+        "max": 550
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806106001": {
+      "psgc": "1806106001",
+      "barangay": "Banban",
+      "municipality": "Siquijor",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 650
+      }
+    },
+    "1806106002": {
+      "psgc": "1806106002",
+      "barangay": "Bolos",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106003": {
+      "psgc": "1806106003",
+      "barangay": "Caipilan",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106004": {
+      "psgc": "1806106004",
+      "barangay": "Caitican",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106005": {
+      "psgc": "1806106005",
+      "barangay": "Calalinan",
+      "municipality": "Siquijor",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106006": {
+      "psgc": "1806106006",
+      "barangay": "Cang-atuyom",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106007": {
+      "psgc": "1806106007",
+      "barangay": "Canal",
+      "municipality": "Siquijor",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106008": {
+      "psgc": "1806106008",
+      "barangay": "Candanay Norte",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106009": {
+      "psgc": "1806106009",
+      "barangay": "Candanay Sur",
+      "municipality": "Siquijor",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 1,
+        "min": 275,
+        "median": 275,
+        "max": 275
+      },
+      "commercial": {
+        "count": 1,
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106010": {
+      "psgc": "1806106010",
+      "barangay": "Cang-adieng",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106011": {
+      "psgc": "1806106011",
+      "barangay": "Cang-agong",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106012": {
+      "psgc": "1806106012",
+      "barangay": "Cang-alwang",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106013": {
+      "psgc": "1806106013",
+      "barangay": "Cang-asa",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106014": {
+      "psgc": "1806106014",
+      "barangay": "Cang-inte",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106015": {
+      "psgc": "1806106015",
+      "barangay": "Cang-isad",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106016": {
+      "psgc": "1806106016",
+      "barangay": "Canghunoghunog",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106017": {
+      "psgc": "1806106017",
+      "barangay": "Cangmatnog",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106018": {
+      "psgc": "1806106018",
+      "barangay": "Cangmohao",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106019": {
+      "psgc": "1806106019",
+      "barangay": "Cantabon",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106020": {
+      "psgc": "1806106020",
+      "barangay": "Caticugan",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106021": {
+      "psgc": "1806106021",
+      "barangay": "Dumanhog",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106022": {
+      "psgc": "1806106022",
+      "barangay": "Ibabao",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106023": {
+      "psgc": "1806106023",
+      "barangay": "Lambojon",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106024": {
+      "psgc": "1806106024",
+      "barangay": "Luyang",
+      "municipality": "Siquijor",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106025": {
+      "psgc": "1806106025",
+      "barangay": "Luzong",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106026": {
+      "psgc": "1806106026",
+      "barangay": "Olo",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106027": {
+      "psgc": "1806106027",
+      "barangay": "Pangi",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106028": {
+      "psgc": "1806106028",
+      "barangay": "Panlautan",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106029": {
+      "psgc": "1806106029",
+      "barangay": "Pasihagon",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106030": {
+      "psgc": "1806106030",
+      "barangay": "Pili",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106031": {
+      "psgc": "1806106031",
+      "barangay": "Poblacion",
+      "municipality": "Siquijor",
+      "entryCount": 36,
+      "overall": {
+        "count": 36,
+        "min": 50,
+        "median": 362.5,
+        "max": 1275
+      },
+      "residential": {
+        "count": 19,
+        "min": 155,
+        "median": 300,
+        "max": 425
+      },
+      "commercial": {
+        "count": 10,
+        "min": 450,
+        "median": 887.5,
+        "max": 1275
+      },
+      "agricultural": {
+        "count": 4,
+        "min": 50,
+        "median": 270,
+        "max": 650
+      }
+    },
+    "1806106032": {
+      "psgc": "1806106032",
+      "barangay": "Polangyuta",
+      "municipality": "Siquijor",
+      "entryCount": 36,
+      "overall": {
+        "count": 36,
+        "min": 8,
+        "median": 10,
+        "max": 300
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 150
+      }
+    },
+    "1806106033": {
+      "psgc": "1806106033",
+      "barangay": "Ponong",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106034": {
+      "psgc": "1806106034",
+      "barangay": "Sabang",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106035": {
+      "psgc": "1806106035",
+      "barangay": "San Antonio",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106036": {
+      "psgc": "1806106036",
+      "barangay": "Songculan",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106037": {
+      "psgc": "1806106037",
+      "barangay": "Tacdog",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106038": {
+      "psgc": "1806106038",
+      "barangay": "Tacloban",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106039": {
+      "psgc": "1806106039",
+      "barangay": "Tambisan",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106040": {
+      "psgc": "1806106040",
+      "barangay": "Tebjong",
+      "municipality": "Siquijor",
+      "entryCount": 32,
+      "overall": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 200
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 30,
+        "min": 8,
+        "median": 10,
+        "max": 100
+      }
+    },
+    "1806106041": {
+      "psgc": "1806106041",
+      "barangay": "Tinago",
+      "municipality": "Siquijor",
+      "entryCount": 38,
+      "overall": {
+        "count": 38,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 3,
+        "min": 160,
+        "median": 180,
+        "max": 200
+      },
+      "commercial": {
+        "count": 3,
+        "min": 250,
+        "median": 260,
+        "max": 300
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    },
+    "1806106042": {
+      "psgc": "1806106042",
+      "barangay": "Tongo",
+      "municipality": "Siquijor",
+      "entryCount": 34,
+      "overall": {
+        "count": 34,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      },
+      "residential": {
+        "count": 1,
+        "min": 150,
+        "median": 150,
+        "max": 150
+      },
+      "commercial": {
+        "count": 1,
+        "min": 200,
+        "median": 200,
+        "max": 200
+      },
+      "agricultural": {
+        "count": 32,
+        "min": 8,
+        "median": 10,
+        "max": 800
+      }
+    }
+  }
+}

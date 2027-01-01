@@ -41,6 +41,7 @@ import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
+import BuildingExposureSection from '../components/hazards/BuildingExposureSection';
 
 type HazardMode = 'landslide' | 'storm_surge' | 'combined' | 'flood';
 type SsaTier = 1 | 2 | 3 | 4;
@@ -1998,6 +1999,8 @@ export default function Hazards() {
               </table>
             </div>
           </section>
+
+          <BuildingExposureSection />
 
           {/* Methodology, Citations, Caveats & Open Downloads */}
           <details className="border-t border-gray-300 pt-6" open>

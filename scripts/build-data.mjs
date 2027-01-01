@@ -14,6 +14,7 @@ import { writeUpdates } from './lib/updates.mjs';
 import { writeProsielcoHistory } from './lib/prosielco-history.mjs';
 import { writeDataCatalog } from './lib/data-catalog.mjs';
 import { salaryCsv } from './lib/salaries.mjs';
+import { writeBetterGovExtracts } from './lib/bettergov-extracts.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const write = async (name, value) =>
@@ -29,6 +30,7 @@ writePointsOfInterestOsm();
 await writeNoahHazards();
 await writeTyphoonTracks();
 await writeProsielcoHistory();
+await writeBetterGovExtracts();
 writeCommunity();
 await writeUpdates();
 

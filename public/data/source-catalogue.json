@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-31",
-  "sourceCount": 220,
+  "reviewed": "2027-01-01",
+  "sourceCount": 237,
   "sources": [
     {
       "id": "unifast-colleges",
@@ -669,7 +669,7 @@
       "reviewed": "2026-12-25",
       "coverage": "Personal Services column of the provincial and municipal statements of income and expenses, Volume III-B. Reported thousands converted to pesos. See each entry for the PDF page.",
       "sourceType": "independent-extraction",
-      "localPages": ["/data?dataset=salaries"],
+      "localPages": ["/data?dataset=salaries", "/audits"],
       "localDocument": null
     },
     {
@@ -2722,6 +2722,210 @@
       "coverage": "Form heading and examination cycle only",
       "sourceType": "primary-government",
       "localPages": ["/services/education/scholarships"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-23-barangay-boundaries",
+      "name": "BetterGov.ph Dataset 23 — Philippine Barangay Boundaries (Hierarchical GeoJSON, Siquijor PH07061 Extract)",
+      "publisher": "Manuel Balmeo / NAMRIA / PSA via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/23",
+      "sourceDate": "2026-06-16",
+      "reviewed": "2027-01-01",
+      "coverage": "Siquijor Province (1 polygon), 6 municipalities, and all 134 barangays (100% matched to 2024 NIR PSGC 18061... while preserving upstream 2023 Region VII 07061... codes).",
+      "sourceType": "primary-government",
+      "localPages": ["/barangays"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-42-osm-pmtiles",
+      "name": "BetterGov.ph Dataset 42 — Philippines OpenStreetMap Vector Tiles (PMTiles, Siquijor z7–z14 Extract)",
+      "publisher": "BetterGov.ph / OpenStreetMap contributors / HOT",
+      "url": "https://data.bettergov.ph/datasets/42",
+      "sourceDate": "2026-10-13",
+      "reviewed": "2027-01-01",
+      "coverage": "73 Siquijor-bounded vector tiles across zooms 7–14 (3.24 MB, 12 HOT layers) extracted from ph_osm.pmtiles for offline-capable vector map rendering.",
+      "sourceType": "primary-government",
+      "localPages": ["/map"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-30-hotosm-cultural",
+      "name": "BetterGov.ph Dataset 30 — Cultural Places of Philippines (HOTOSM / OpenStreetMap, Siquijor PH07061 Extract)",
+      "publisher": "Humanitarian OpenStreetMap Team (HOT) via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/30",
+      "sourceDate": "2026-10-12",
+      "reviewed": "2027-01-01",
+      "coverage": "97 OpenStreetMap cultural, heritage, and religious site features inside Siquijor Province (adm2_pcode == PH07061).",
+      "sourceType": "primary-government",
+      "localPages": ["/places"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-32-hotosm-seaports",
+      "name": "BetterGov.ph Dataset 32 — Sea Ports of Philippines (HOTOSM / OpenStreetMap, Siquijor PH07061 Extract)",
+      "publisher": "Humanitarian OpenStreetMap Team (HOT) via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/32",
+      "sourceDate": "2026-10-12",
+      "reviewed": "2027-01-01",
+      "coverage": "9 OpenStreetMap seaport, pier, and ferry terminal features inside Siquijor Province (adm2_pcode == PH07061).",
+      "sourceType": "primary-government",
+      "localPages": ["/gateways"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-33-hotosm-airports",
+      "name": "BetterGov.ph Dataset 33 — Airports of Philippines (HOTOSM / OpenStreetMap, Siquijor PH07061 Extract)",
+      "publisher": "Humanitarian OpenStreetMap Team (HOT) via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/33",
+      "sourceDate": "2026-10-12",
+      "reviewed": "2027-01-01",
+      "coverage": "3 OpenStreetMap aeroway features for Siquijor Airport (IQR) inside Siquijor Province (adm2_pcode == PH07061).",
+      "sourceType": "primary-government",
+      "localPages": ["/gateways"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-34-hotosm-financial",
+      "name": "BetterGov.ph Dataset 34 — Financial Services of Philippines (HOTOSM / OpenStreetMap, Siquijor PH07061 Extract)",
+      "publisher": "Humanitarian OpenStreetMap Team (HOT) via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/34",
+      "sourceDate": "2026-10-12",
+      "reviewed": "2027-01-01",
+      "coverage": "19 OpenStreetMap bank, ATM, cooperative, and financial service locations inside Siquijor Province (adm2_pcode == PH07061).",
+      "sourceType": "primary-government",
+      "localPages": ["/essentials"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-35-hotosm-health",
+      "name": "BetterGov.ph Dataset 35 — Health Facilities of Philippines (HOTOSM / OpenStreetMap, Siquijor PH07061 Extract)",
+      "publisher": "Humanitarian OpenStreetMap Team (HOT) via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/35",
+      "sourceDate": "2026-10-12",
+      "reviewed": "2027-01-01",
+      "coverage": "85 OpenStreetMap health facility features (hospitals, RHUs, Barangay Health Stations, clinics, pharmacies) inside Siquijor Province (adm2_pcode == PH07061).",
+      "sourceType": "primary-government",
+      "localPages": ["/services/health/rural-health-units"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-26-critical-facilities",
+      "name": "BetterGov.ph Dataset 26 — Philippine Critical Facilities (Siquijor Extract)",
+      "publisher": "BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/26",
+      "sourceDate": "2026-11-12",
+      "reviewed": "2027-01-01",
+      "coverage": "58 critical facility points (schools, hospitals/BHS, police, fire) located inside Siquijor Province bounds, spatially joined to Dataset 23 barangay boundaries.",
+      "sourceType": "primary-government",
+      "localPages": ["/services/health/hospitals"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-40-hotosm-buildings-noah",
+      "name": "BetterGov.ph Dataset 40 — Buildings of Philippines Screened Against Project NOAH Hazards (Siquijor Extract)",
+      "publisher": "Humanitarian OpenStreetMap Team (HOT) & UP NOAH via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/40",
+      "sourceDate": "2026-10-12",
+      "reviewed": "2027-01-01",
+      "coverage": "11,399 OpenStreetMap building centroids in Siquijor (adm2_pcode == PH07061) screened against z14 Project NOAH landslide and storm surge polygons across 126 barangays.",
+      "sourceType": "primary-government",
+      "localPages": ["/hazards"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-19-dpwh-transparency",
+      "name": "BetterGov.ph Dataset 19 — DPWH Infrastructure Transparency Dataset (Siquijor Extract)",
+      "publisher": "Department of Public Works and Highways via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/19",
+      "sourceDate": "2025-11-29",
+      "reviewed": "2027-01-01",
+      "coverage": "762 Siquijor DPWH infrastructure projects (745 geocoded, 81 flood control/drainage) after excluding 8 non-Siquijor DEO false positives.",
+      "sourceType": "primary-government",
+      "localPages": ["/projects"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-2-flood-control",
+      "name": "BetterGov.ph Dataset 2 — Flood Control Projects Dashboard Data (Siquijor Cross-Reference)",
+      "publisher": "BetterGov.ph / DPWH",
+      "url": "https://data.bettergov.ph/datasets/2",
+      "sourceDate": "2025-09-21",
+      "reviewed": "2027-01-01",
+      "coverage": "4 Siquijor flood control projects (21H00029, 21H00030, 21H00044, 22HM0054) cross-referenced by contractId into DPWH projects without double counting.",
+      "sourceType": "primary-government",
+      "localPages": ["/projects"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-5-open-philgeps",
+      "name": "BetterGov.ph Dataset 5 — Open PhilGEPS Data (Siquijor Procurement Archive, 2002–2025)",
+      "publisher": "PhilGEPS via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/5",
+      "sourceDate": "2026-11-10",
+      "reviewed": "2027-01-01",
+      "coverage": "24,014 deduplicated bid notices and 12,048 deduplicated awards (10,532 local Siquijor procuring entities, 1,516 regional delivery) with ABC ceilings strictly separated from awarded contract amounts.",
+      "sourceType": "primary-government",
+      "localPages": ["/procurement"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-17-bir-zonal-values",
+      "name": "BetterGov.ph Dataset 17 — BIR Zonal Values Linked to PSGC (Siquijor Extract, 2026-12-07)",
+      "publisher": "Bureau of Internal Revenue via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/17",
+      "sourceDate": "2026-12-07",
+      "reviewed": "2027-01-01",
+      "coverage": "4,584 in-force BIR RDO 79 land zonal valuation entries across all 6 Siquijor municipalities and 127 PSGC-matched barangays (plus 189 combined/general zone rows).",
+      "sourceType": "primary-government",
+      "localPages": ["/zonal-values"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-8-bir-collections",
+      "name": "BetterGov.ph Dataset 8 — BIR Regional Collection Statistics (Negros Oriental & Siquijor RDO 79 Combined, 2005–Sep 2025)",
+      "publisher": "Bureau of Internal Revenue via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/8",
+      "sourceDate": "2025-10-21",
+      "reviewed": "2027-01-01",
+      "coverage": "Annual CY 2005–2024 and monthly Jan–Sep 2025 internal revenue collections for BIR's combined 'Negros Oriental and Siquijor' reporting unit (RDO 79).",
+      "sourceType": "primary-government",
+      "localPages": ["/audits"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-25-openhalalan",
+      "name": "BetterGov.ph Dataset 25 — OpenHalalan Philippine National & Local Election Dataset (Siquijor Extract, 2001–2025)",
+      "publisher": "Leung, R., Alejandro, A., Acuna, R., Buot, J., Go, C., & Nable, J. via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/25",
+      "sourceDate": "2026-07-15",
+      "reviewed": "2027-01-01",
+      "coverage": "618 Siquijor provincial and municipal election winners (2001–2025), 1,223 local/lone-district candidate vote count rows (2007–2025), and 30 presidential/vice-presidential top Siquijor summaries.",
+      "sourceType": "primary-government",
+      "localPages": ["/elections"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-3-apc-dynasties",
+      "name": "BetterGov.ph Dataset 3 — Ateneo Policy Center (APC) Political Dynasties & HDI/Poverty Dataset (Siquijor Extract, 1997–2013)",
+      "publisher": "Ateneo School of Government via BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/3",
+      "sourceDate": "2016",
+      "reviewed": "2027-01-01",
+      "coverage": "Siquijor provincial fat-dynasty share (2007–2013), Human Development Index (1997–2009), and poverty threshold/incidence series (2006–2012); mirrored in BetterGov Dataset 6.",
+      "sourceType": "primary-government",
+      "localPages": ["/elections"],
+      "localDocument": null
+    },
+    {
+      "id": "bettergov-4-open-congress",
+      "name": "BetterGov.ph Dataset 4 — Open Congress Data (Siquijor Bills & Measures, 8th–20th Congress)",
+      "publisher": "BetterGov.ph",
+      "url": "https://data.bettergov.ph/datasets/4",
+      "sourceDate": "2025-10-12",
+      "reviewed": "2027-01-01",
+      "coverage": "100 archived House and Senate legislative bills mentioning Siquijor across 13 Congresses with official PDF/permalink citations.",
+      "sourceType": "primary-government",
+      "localPages": ["/elections"],
       "localDocument": null
     }
   ]

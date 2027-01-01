@@ -1,0 +1,38 @@
+{
+  "reviewedAt": "2027-01-01",
+  "scope": "Comprehensive integration of Siquijor extracts from BetterGov.ph Open Data Portal (Datasets 2, 3, 4, 5, 6, 8, 17, 19, 23, 25, 26, 30, 32, 33, 34, 35, 40, 42, and 45), plus opt-in local XLSX importers for Datasets 9 (BLGF) and 15 (CSC) and an API freshness monitor.",
+  "methodology": [
+    "All extracts were generated from upstream BetterGov.ph / HuggingFace / GitHub / S3 / BIR releases via reproducible opt-in scripts (`scripts/import-*.mjs`) with SHA-256 checksums recorded.",
+    "Region VII (07061) vs. Negros Island Region (18061) PSGC transitions were handled explicitly by filtering on ADM2_PCODE PH07061, NIR/Region VII PSGC codes, or Siquijor island geometry rather than region labels alone."
+  ],
+  "dataQualityResolutions": [
+    {
+      "dataset": "Dataset 23 — Philippine Barangay Boundaries",
+      "finding": "Upstream uses 2023 Region VII PSGC codes (07061...) while BetterSiquijor census.json uses 2024 NIR codes (18061...). Filtering strictly by ADM2_PCODE == PH07061 yields an exact 1:1 match for 1 province, 6 municipalities, and all 134 barangays with zero missing or duplicate entries."
+    },
+    {
+      "dataset": "Dataset 45 — COA Annual Financial Reports",
+      "finding": "Canonicalized Enrique Villanueva (lgu_id 907 + 1858) and verified upstream PDF typo lgu_id 15702 ('Siqujor' in 2022/2024/2025 Volume II) as Municipality of Siquijor from audit text. Excluded non-Siquijor OCR artifacts (lgu_id 14601, 15637, 15641, 15871) and preserved two 2019 multi-municipality merged OCR blocks (lgu_id 14610, 14611) separately in combinedOcrNotes."
+    },
+    {
+      "dataset": "Datasets 19 & 2 — DPWH Infrastructure & Flood Control",
+      "finding": "Excluded 8 Zamboanga del Norte 1st DEO false positives that matched substring 'siquijor'. Cross-referenced all 4 Siquijor contracts from Dataset 2 (21H00029, 21H00030, 21H00044, 22HM0054) into Dataset 19 by contractId without double counting (762 total unique Siquijor projects)."
+    },
+    {
+      "dataset": "Dataset 5 — Open PhilGEPS Data",
+      "finding": "Deduplicated 82,679 raw line items into 24,014 unique bid notices (by bid_reference_no) and 12,048 unique awards (by award_reference_no) using max ABC/contract amount per reference so multi-line tenders are never double-counted. Separated local Siquijor procuring entities (10,532 awards) from regional offices delivering to Siquijor (1,516 awards)."
+    },
+    {
+      "dataset": "Datasets 17 & 8 — BIR Zonal Values & Collections",
+      "finding": "Matched 127 Siquijor barangays (including normalized 'CAN-ASAGAN' -> Canasagan) while preserving 189 combined/general zone rows (e.g. 'NORTH AND SOUTH POBLACION', 'ALL OTHER BARANGAYS') with null barangayCode. Preserved BIR Dataset 8's explicit combined reporting scope ('Negros Oriental and Siquijor', RDO 79) rather than misattributing figures to Siquijor alone."
+    },
+    {
+      "dataset": "Dataset 40 x Dataset 22 — Building Hazard Exposure",
+      "finding": "Screened 11,399 OSM building centroids in Siquijor against z14 Project NOAH MVT polygons using uppercase HAZ/Var properties (1,698 exposed: 633 landslide, 1,067 SSA 4 storm surge). Explicitly documented uneven OSM building mapping density across municipalities."
+    },
+    {
+      "dataset": "Datasets 9 (BLGF), 15 (CSC), and 41 (DepEd 2020)",
+      "finding": "blgf.gov.ph and csc.gov.ph returned HTTP 403 to automated VM fetches and Kaggle Dataset 41 requires sign-in (and is older than BetterSiquijor's Nov 2026 DepEd Siquijor export). No access controls were bypassed and no figures were fabricated; reproducible local XLSX importers (`scripts/import-blgf-local.mjs` and `scripts/import-csc-local.mjs`) were provided for browser-downloaded workbooks."
+    }
+  ]
+}

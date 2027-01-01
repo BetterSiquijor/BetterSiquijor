@@ -1,0 +1,48 @@
+{
+  "datasetId": "ph-osm-pmtiles-siquijor",
+  "bettergovDatasetId": 42,
+  "bettergovDatasetUrl": "https://data.bettergov.ph/datasets/42",
+  "title": "Philippines OpenStreetMap Vector Tiles — Siquijor Extract (z7–z14)",
+  "publisher": "BetterGov.ph / OpenStreetMap contributors / HOT",
+  "license": "ODC-ODbL 1.0",
+  "sourceUrl": "https://huggingface.co/datasets/bettergovph/ph-osm-pmtiles/resolve/main/ph_osm.pmtiles",
+  "extractedAt": "2027-01-01",
+  "vectorLayers": [
+    "airports",
+    "buildings",
+    "cultural_places",
+    "education_facilities",
+    "financial_services",
+    "health_facilities",
+    "points_of_interest",
+    "populated_places",
+    "railways",
+    "roads",
+    "sea_ports",
+    "waterways"
+  ],
+  "extractedArchive": {
+    "path": "data/geo/siquijor_osm_vector.pmtiles",
+    "bytes": 3396239,
+    "sha256": "ca9fedb4d107a29521f42efd1ed3a56a3b5d2cb389dcd9bf05be7dbb1b2d3520",
+    "minZoom": 7,
+    "maxZoom": 14,
+    "tileCount": 73,
+    "bbox": {
+      "minLon": 123.44,
+      "minLat": 9.08,
+      "maxLon": 123.75,
+      "maxLat": 9.32
+    },
+    "zoomTileCounts": {
+      "7": 2,
+      "8": 2,
+      "9": 4,
+      "10": 1,
+      "11": 4,
+      "12": 9,
+      "13": 15,
+      "14": 36
+    }
+  }
+}

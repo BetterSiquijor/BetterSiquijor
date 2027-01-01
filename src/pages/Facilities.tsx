@@ -5,6 +5,10 @@ import directory from '../../data/records/facilities.json';
 import sources from '../../data/sources/facility-sources.json';
 import facilityOsm from '../../data/records/facility-osm.json';
 import hotlinesData from '../../data/derived/hotlines.json';
+import osmLayers from '../../data/derived/osm-layers.json';
+import criticalFacilities from '../../data/records/critical-facilities.json';
+import { googleDirectionsUrl } from '../lib/geo';
+import { useLanguage } from '../hooks/useLanguage';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
@@ -223,6 +227,7 @@ const portFacilities: SimpleFacility[] = [
 ];
 
 export default function Facilities({ kind }: { kind: FacilityView }) {
+  const { copy } = useLanguage();
   const [params, setParams] = useSearchParams();
   const requestedView = params.get('view') as FacilityView | null;
   const activeView: FacilityView =
@@ -233,6 +238,79 @@ export default function Facilities({ kind }: { kind: FacilityView }) {
   const q = (params.get('q') || '').slice(0, 120);
   const municipality = params.get('municipality') || '';
   const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+
+  const osmHealthRows =
+    activeView === 'hospitals' || activeView === 'rhu'
+      ? osmLayers.healthFacilities.items.filter(
+          item =>
+            (!municipality || item.municipality === municipality) &&
+            words.every(word =>
+              [
+                item.name,
+                item.municipality,
+                item.barangay,
+                item.amenity,
+                item.healthcare,
+                item.healthcareSpeciality,
+                item.operator,
+              ]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase()
+                .includes(word)
+            )
+        )
+      : [];
+
+  const criticalHealthRows =
+    activeView === 'hospitals' || activeView === 'rhu'
+      ? criticalFacilities.facilities.filter(
+          item =>
+            item.type === 'hospital' &&
+            (!municipality || item.municipality === municipality) &&
+            words.every(word =>
+              [item.name, item.municipality, item.barangay, item.amenity]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase()
+                .includes(word)
+            )
+        )
+      : [];
+
+  const osmGatewayRows =
+    activeView === 'ports'
+      ? [
+          ...osmLayers.seaPorts.items.map(item => ({
+            ...item,
+            gatewayKind: 'Sea port / ferry feature',
+            datasetId: 32,
+          })),
+          ...osmLayers.airports.items.map(item => ({
+            ...item,
+            gatewayKind: 'Airport / aeroway feature',
+            datasetId: 33,
+          })),
+        ].filter(
+          item =>
+            (!municipality || item.municipality === municipality) &&
+            words.every(word =>
+              [
+                item.name,
+                item.municipality,
+                item.barangay,
+                item.amenity,
+                item.aeroway,
+                item.port,
+                item.gatewayKind,
+              ]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase()
+                .includes(word)
+            )
+        )
+      : [];
 
   function update(key: string, value: string) {
     const next = new URLSearchParams(params);
@@ -818,6 +896,250 @@ export default function Facilities({ kind }: { kind: FacilityView }) {
           </p>
         ) : null}
 
+        {(activeView === 'hospitals' || activeView === 'rhu') && (
+          <section className="mt-10 rounded-lg border border-gray-300 bg-surface p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <h2 className="text-lg font-bold text-gray-900">
+                  {copy(
+                    'Community-mapped clinics, pharmacies & barangay health stations',
+                    'Mga klinika, botika ug barangay health station sa OpenStreetMap'
+                  )}
+                </h2>
+                <p className="text-xs text-gray-600 mt-1">
+                  {copy(
+                    `HOTOSM Philippines Health Facilities (${osmLayers.healthFacilities.featureCount} mapped features, Dataset 35) · Philippine Critical Facilities health records (${criticalFacilities.metadata.typeCounts.hospital} features, Dataset 26). Showing ${osmHealthRows.length} OSM health features and ${criticalHealthRows.length} critical-facility entries matching your filter.`,
+                    `HOTOSM Philippines Health Facilities (${osmLayers.healthFacilities.featureCount} ka feature, Dataset 35) · Philippine Critical Facilities (${criticalFacilities.metadata.typeCounts.hospital} ka rekord sa panglawas, Dataset 26). Gipakita: ${osmHealthRows.length} ka OSM feature ug ${criticalHealthRows.length} ka kritikal nga pasilidad.`
+                  )}
+                </p>
+              </div>
+              <Link
+                to="/map"
+                className="text-xs font-semibold text-primary-700 underline shrink-0"
+              >
+                {copy('View on Island Map →', 'Tan-awa sa Mapa sa Isla →')}
+              </Link>
+            </div>
+            <p className="text-xs text-amber-950 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 mb-4">
+              {copy(
+                'Community-mapped OpenStreetMap & open-data extracts supplement the verified PhilHealth hospitals and PDRRMO RHU hotlines above. For urgent medical care, call 911 or the verified hospital/RHU numbers listed above.',
+                'Kini nga mga datos gikan sa OpenStreetMap ug open data nagdugang lang sa gisusi nga lista sa mga ospital ug RHU sa ibabaw. Alang sa emerhensiya, tawag sa 911 o sa verified nga numero sa ospital/RHU.'
+              )}
+            </p>
+            <details>
+              <summary className="cursor-pointer text-sm font-semibold text-primary-700">
+                {copy(
+                  `Browse ${osmHealthRows.length} HOTOSM health facilities (clinics, pharmacies, dentists, BHS)`,
+                  `Tan-awa ang ${osmHealthRows.length} ka HOTOSM pasilidad sa panglawas`
+                )}
+              </summary>
+              <div className="mt-4 overflow-x-auto border border-gray-200 rounded-md">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-gray-50 text-gray-800">
+                    <tr>
+                      <th scope="col" className="p-2.5">
+                        {copy('Facility', 'Pasilidad')}
+                      </th>
+                      <th scope="col" className="p-2.5">
+                        {copy('Type / Specialty', 'Matang')}
+                      </th>
+                      <th scope="col" className="p-2.5">
+                        {copy('Location', 'Lokasyon')}
+                      </th>
+                      <th scope="col" className="p-2.5">
+                        {copy('Maps', 'Mapa')}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {osmHealthRows.map(item => (
+                      <tr
+                        key={item.id}
+                        className="border-t border-gray-200 hover:bg-gray-50"
+                      >
+                        <td className="p-2.5 font-medium text-gray-900">
+                          {item.name ||
+                            (
+                              item.healthcare ||
+                              item.amenity ||
+                              'Health point'
+                            ).replace(/_/g, ' ')}
+                        </td>
+                        <td className="p-2.5 text-gray-700">
+                          {[
+                            item.amenity,
+                            item.healthcare,
+                            item.healthcareSpeciality,
+                          ]
+                            .filter(Boolean)
+                            .map(v => String(v).replace(/_/g, ' '))
+                            .join(' · ') || '—'}
+                        </td>
+                        <td className="p-2.5 text-gray-700">
+                          {item.barangay ? `Brgy. ${item.barangay}, ` : ''}
+                          {item.municipality || 'Siquijor'}
+                        </td>
+                        <td className="p-2.5 whitespace-nowrap">
+                          <a
+                            href={googleDirectionsUrl(item.lat, item.lon)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary-700 underline mr-3"
+                          >
+                            Google Maps
+                          </a>
+                          <a
+                            href={item.osmUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary-700 underline"
+                          >
+                            OSM
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <details className="mt-4">
+              <summary className="cursor-pointer text-sm font-semibold text-primary-700">
+                {copy(
+                  `Browse ${criticalHealthRows.length} Critical Facilities health & BHS records (BetterGov Dataset 26)`,
+                  `Tan-awa ang ${criticalHealthRows.length} ka Critical Facilities nga rekord (Dataset 26)`
+                )}
+              </summary>
+              <div className="mt-4 overflow-x-auto border border-gray-200 rounded-md">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-gray-50 text-gray-800">
+                    <tr>
+                      <th scope="col" className="p-2.5">
+                        {copy('Facility name', 'Ngalan sa pasilidad')}
+                      </th>
+                      <th scope="col" className="p-2.5">
+                        {copy('Municipality / Barangay', 'Lungsod / Barangay')}
+                      </th>
+                      <th scope="col" className="p-2.5">
+                        {copy('Directions', 'Direksyon')}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {criticalHealthRows.map((item, idx) => (
+                      <tr
+                        key={`${item.name}-${idx}`}
+                        className="border-t border-gray-200 hover:bg-gray-50"
+                      >
+                        <td className="p-2.5 font-medium text-gray-900">
+                          {item.name}
+                        </td>
+                        <td className="p-2.5 text-gray-700">
+                          {item.barangay ? `Brgy. ${item.barangay}, ` : ''}
+                          {item.municipality || 'Siquijor'}
+                        </td>
+                        <td className="p-2.5 whitespace-nowrap">
+                          <a
+                            href={googleDirectionsUrl(item.lat, item.lon)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary-700 underline"
+                          >
+                            Google Maps
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+        )}
+
+        {activeView === 'ports' && osmGatewayRows.length > 0 && (
+          <section className="mt-10 rounded-lg border border-gray-300 bg-surface p-6">
+            <h2 className="text-lg font-bold text-gray-900">
+              {copy(
+                'Mapped maritime terminals & airport aeroway features (HOTOSM)',
+                'Mga pantalan ug aeroway feature sa OpenStreetMap (HOTOSM)'
+              )}
+            </h2>
+            <p className="text-xs text-gray-600 mt-1 mb-4">
+              {copy(
+                `Supplemental OpenStreetMap geometry from BetterGov.ph Datasets 32 (Sea Ports, ${osmLayers.seaPorts.featureCount} features) and 33 (Airports, ${osmLayers.airports.featureCount} features). Always confirm active ferry sailings and flights against PPA, Coast Guard, and airline schedules.`,
+                `Dugang nga OpenStreetMap features gikan sa BetterGov.ph Dataset 32 (Sea Ports, ${osmLayers.seaPorts.featureCount}) ug Dataset 33 (Airports, ${osmLayers.airports.featureCount}). Kumpirmaha kanunay ang aktibong biyahe sa PPA, Coast Guard, ug airline.`
+              )}
+            </p>
+            <div className="overflow-x-auto border border-gray-200 rounded-md">
+              <table className="w-full text-xs text-left">
+                <thead className="bg-gray-50 text-gray-800">
+                  <tr>
+                    <th scope="col" className="p-2.5">
+                      {copy('Feature', 'Feature')}
+                    </th>
+                    <th scope="col" className="p-2.5">
+                      {copy('Tag', 'Matang')}
+                    </th>
+                    <th scope="col" className="p-2.5">
+                      {copy('Location', 'Lokasyon')}
+                    </th>
+                    <th scope="col" className="p-2.5">
+                      {copy('Maps', 'Mapa')}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {osmGatewayRows.map(item => (
+                    <tr
+                      key={item.id}
+                      className="border-t border-gray-200 hover:bg-gray-50"
+                    >
+                      <td className="p-2.5 font-medium text-gray-900">
+                        {item.name ||
+                          (
+                            item.aeroway ||
+                            item.amenity ||
+                            item.gatewayKind
+                          ).replace(/_/g, ' ')}
+                      </td>
+                      <td className="p-2.5 text-gray-700">
+                        {[item.amenity, item.aeroway, item.port]
+                          .filter(Boolean)
+                          .map(v => String(v).replace(/_/g, ' '))
+                          .join(' · ') || item.gatewayKind}
+                      </td>
+                      <td className="p-2.5 text-gray-700">
+                        {item.barangay ? `Brgy. ${item.barangay}, ` : ''}
+                        {item.municipality || 'Siquijor'}
+                      </td>
+                      <td className="p-2.5 whitespace-nowrap">
+                        <a
+                          href={googleDirectionsUrl(item.lat, item.lon)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary-700 underline mr-3"
+                        >
+                          Google Maps
+                        </a>
+                        <a
+                          href={item.osmUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary-700 underline"
+                        >
+                          OSM
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
         <details className="mt-10 border-t border-gray-300 pt-6">
           <summary className="cursor-pointer font-medium text-primary-700">
             Directory information and downloads
@@ -829,8 +1151,9 @@ export default function Facilities({ kind }: { kind: FacilityView }) {
               follow PhilHealth’s 30 September 2026 list. RHU, Fire Station, and
               Coast Guard hotline numbers come from the undated user-supplied
               PDRRMO hotline directory. Map coordinates come from OpenStreetMap
-              (queried 21 November 2026, ODbL 1.0); unmapped facilities are
-              omitted from the map. Phone numbers have not been call-tested.
+              (ODbL 1.0) and BetterGov.ph HOTOSM extracts; unmapped facilities
+              are omitted from the primary map. Phone numbers have not been
+              call-tested.
             </p>
             <p className="flex flex-wrap gap-x-4 gap-y-2">
               <a
@@ -854,6 +1177,42 @@ export default function Facilities({ kind }: { kind: FacilityView }) {
               >
                 Download emergency hotlines (JSON)
               </a>
+              {(activeView === 'hospitals' || activeView === 'rhu') && (
+                <>
+                  <a
+                    className="text-primary-600 underline"
+                    href="/data/health-facilities-osm.geojson"
+                    download
+                  >
+                    HOTOSM health facilities (GeoJSON)
+                  </a>
+                  <a
+                    className="text-primary-600 underline"
+                    href="/data/critical-facilities.json"
+                    download
+                  >
+                    Critical facilities (JSON)
+                  </a>
+                </>
+              )}
+              {activeView === 'ports' && (
+                <>
+                  <a
+                    className="text-primary-600 underline"
+                    href="/data/sea-ports-osm.geojson"
+                    download
+                  >
+                    HOTOSM sea ports (GeoJSON)
+                  </a>
+                  <a
+                    className="text-primary-600 underline"
+                    href="/data/airports-osm.geojson"
+                    download
+                  >
+                    HOTOSM airports (GeoJSON)
+                  </a>
+                </>
+              )}
             </p>
             {activeView === 'hospitals' ? (
               <p>

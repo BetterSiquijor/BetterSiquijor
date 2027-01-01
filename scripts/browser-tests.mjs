@@ -370,6 +370,61 @@ async function boundaries() {
   await ctx.close();
   console.log('Manila midnight transitions passed.');
 }
+async function bettergovExplorers() {
+  for (const [width, lang, theme] of [
+    [1280, 'en', 'light'],
+    [390, 'ceb', 'dark'],
+  ]) {
+    const ctx = await context(width, lang, theme);
+    const page = await ctx.newPage();
+    const tag = width + '-' + lang + '-' + theme;
+
+    for (const [path, waitPattern] of [
+      ['/audits', /COA|Audit/i],
+      ['/projects', /762|DPWH/i],
+      ['/procurement', /12,048|PhilGEPS/i],
+      ['/zonal-values', /4,584|Zonal/i],
+      ['/elections', /618|Congress|Kongreso/i],
+      ['/barangays', /134/],
+      ['/hazards', /11,399/],
+      ['/essentials', /HOTOSM|ATM/i],
+      ['/services/health/hospitals', /HOTOSM/i],
+      ['/gateways', /HOTOSM/i],
+      ['/government/municipalities/compare', /Enrique Villanueva/],
+    ]) {
+      await page.goto(path);
+      await page.locator('#main-content h1').first().waitFor();
+      await page
+        .locator('#main-content')
+        .getByText(waitPattern)
+        .first()
+        .waitFor({ timeout: 10000 });
+      assert(
+        !(await page.getByText('This view could not be loaded').count()),
+        'Failed to load ' + path
+      );
+      await layout(page, path.replace(/\W+/g, '_') + '-' + tag);
+    }
+
+    // Verify new boundary overlay and DPWH layer toggle on /map
+    await page.goto('/map');
+    await page.locator('#island-map-boundaries').selectOption('municipal');
+    await page.locator('#island-map-boundaries').selectOption('barangay');
+    const dpwhBtn = page.getByRole('button', { name: /DPWH/i });
+    await dpwhBtn.click();
+    await page
+      .locator('button[aria-pressed=true]')
+      .filter({ hasText: /DPWH.*[0-9]/ })
+      .first()
+      .waitFor();
+    await layout(page, 'map-upgraded-' + tag);
+
+    await ctx.close();
+  }
+  console.log(
+    'BetterGov explorers, boundaries, building exposure, and map upgrades passed.'
+  );
+}
 try {
   server = await preview({
     preview: { host: '127.0.0.1', port: 48132, strictPort: false },
@@ -378,6 +433,7 @@ try {
   await boundaries();
   await exceptions();
   await mapTest();
+  await bettergovExplorers();
   for (const args of [
     [390, 'en', 'light'],
     [360, 'ceb', 'dark'],

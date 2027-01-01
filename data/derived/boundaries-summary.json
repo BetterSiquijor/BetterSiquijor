@@ -1,0 +1,1559 @@
+{
+  "metadata": {
+    "bettergovDatasetId": 23,
+    "bettergovDatasetUrl": "https://data.bettergov.ph/datasets/23",
+    "license": "MIT",
+    "provinceAreaSqKm": 319.578,
+    "municipalityCount": 6,
+    "barangayCount": 134,
+    "extractedAt": "2027-01-01"
+  },
+  "municipalities": [
+    {
+      "psgc": "1806101000",
+      "upstreamPsgc2023": "0706101000",
+      "adm3Pcode": "PH0706101",
+      "name": "Enrique Villanueva",
+      "slug": "enrique-villanueva",
+      "barangayCount": 14,
+      "population2024": 6965,
+      "areaSqKm": 26.298,
+      "densityPerSqKm": 264.9,
+      "validOn": "2023-11-06",
+      "bbox": [123.60807, 9.22219, 123.66241, 9.30052],
+      "centroidLon": 123.63496,
+      "centroidLat": 9.26147,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [123.66241, 9.23557],
+            [123.64129, 9.22219],
+            [123.62738, 9.23308],
+            [123.60807, 9.30052],
+            [123.62575, 9.29975],
+            [123.64442, 9.28243],
+            [123.66241, 9.23557]
+          ]
+        ]
+      }
+    },
+    {
+      "psgc": "1806102000",
+      "upstreamPsgc2023": "0706102000",
+      "adm3Pcode": "PH0706102",
+      "name": "Larena",
+      "slug": "larena",
+      "barangayCount": 23,
+      "population2024": 14933,
+      "areaSqKm": 41.084,
+      "densityPerSqKm": 363.5,
+      "validOn": "2023-11-06",
+      "bbox": [123.56922, 9.18797, 123.6415, 9.30052],
+      "centroidLon": 123.6056,
+      "centroidLat": 9.23928,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [123.60807, 9.30052],
+            [123.62356, 9.24111],
+            [123.6415, 9.2208],
+            [123.62253, 9.2124],
+            [123.61179, 9.18797],
+            [123.56922, 9.2399],
+            [123.592, 9.25109],
+            [123.59707, 9.29078],
+            [123.60807, 9.30052]
+          ]
+        ]
+      }
+    },
+    {
+      "psgc": "1806103000",
+      "upstreamPsgc2023": "0706103000",
+      "adm3Pcode": "PH0706103",
+      "name": "Lazi",
+      "slug": "lazi",
+      "barangayCount": 18,
+      "population2024": 23092,
+      "areaSqKm": 70.473,
+      "densityPerSqKm": 327.7,
+      "validOn": "2023-11-06",
+      "bbox": [123.55962, 9.09467, 123.67069, 9.19549],
+      "centroidLon": 123.60593,
+      "centroidLat": 9.13843,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [123.60217, 9.19549],
+            [123.67069, 9.11811],
+            [123.6572, 9.11514],
+            [123.63993, 9.12615],
+            [123.62137, 9.10151],
+            [123.58833, 9.09467],
+            [123.55962, 9.10115],
+            [123.5789, 9.16398],
+            [123.58516, 9.16228],
+            [123.58184, 9.19226],
+            [123.60217, 9.19549]
+          ]
+        ]
+      }
+    },
+    {
+      "psgc": "1806104000",
+      "upstreamPsgc2023": "0706104000",
+      "adm3Pcode": "PH0706104",
+      "name": "Maria",
+      "slug": "maria",
+      "barangayCount": 22,
+      "population2024": 15146,
+      "areaSqKm": 56.643,
+      "densityPerSqKm": 267.4,
+      "validOn": "2023-11-06",
+      "bbox": [123.61179, 9.12047, 123.70191, 9.23557],
+      "centroidLon": 123.65587,
+      "centroidLat": 9.17803,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [123.67171, 9.12047],
+            [123.61179, 9.18797],
+            [123.62253, 9.2124],
+            [123.66241, 9.23557],
+            [123.68733, 9.21633],
+            [123.66741, 9.21098],
+            [123.65793, 9.18396],
+            [123.67398, 9.16048],
+            [123.69862, 9.15902],
+            [123.70191, 9.14598],
+            [123.69283, 9.12894],
+            [123.67171, 9.12047]
+          ]
+        ]
+      }
+    },
+    {
+      "psgc": "1806105000",
+      "upstreamPsgc2023": "0706105000",
+      "adm3Pcode": "PH0706105",
+      "name": "San Juan",
+      "slug": "san-juan",
+      "barangayCount": 15,
+      "population2024": 17291,
+      "areaSqKm": 40.243,
+      "densityPerSqKm": 429.7,
+      "validOn": "2023-11-06",
+      "bbox": [123.45272, 9.10199, 123.57181, 9.19367],
+      "centroidLon": 123.5192,
+      "centroidLat": 9.15157,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [123.45272, 9.19367],
+            [123.54187, 9.16688],
+            [123.55523, 9.1337],
+            [123.57181, 9.12905],
+            [123.5604, 9.10199],
+            [123.46198, 9.17717],
+            [123.45272, 9.19367]
+          ]
+        ]
+      }
+    },
+    {
+      "psgc": "1806106000",
+      "upstreamPsgc2023": "0706106000",
+      "adm3Pcode": "PH0706106",
+      "name": "Siquijor",
+      "slug": "siquijor",
+      "barangayCount": 42,
+      "population2024": 30215,
+      "areaSqKm": 84.837,
+      "densityPerSqKm": 356.2,
+      "validOn": "2023-11-06",
+      "bbox": [123.4528, 9.12905, 123.60217, 9.23981],
+      "centroidLon": 123.53685,
+      "centroidLat": 9.19251,
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [123.60217, 9.19549],
+              [123.58184, 9.19226],
+              [123.58516, 9.16228],
+              [123.5789, 9.16398],
+              [123.57181, 9.12905],
+              [123.55523, 9.1337],
+              [123.54187, 9.16688],
+              [123.45318, 9.19309],
+              [123.46196, 9.19896],
+              [123.45778, 9.21092],
+              [123.46549, 9.22266],
+              [123.51125, 9.21402],
+              [123.52419, 9.22573],
+              [123.55764, 9.22532],
+              [123.56927, 9.23981],
+              [123.60217, 9.19549]
+            ]
+          ],
+          [
+            [
+              [123.45309, 9.19373],
+              [123.45286, 9.1932],
+              [123.4528, 9.19386],
+              [123.45309, 9.19373]
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "barangaysByPsgc": {
+    "1806101001": {
+      "psgc": "1806101001",
+      "name": "Balolong",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 1.9595,
+      "densityPerSqKm": 75.5,
+      "centroidLat": 9.25991,
+      "centroidLon": 123.62706,
+      "bbox": [123.62023, 9.25015, 123.6358, 9.26703]
+    },
+    "1806101002": {
+      "psgc": "1806101002",
+      "name": "Bino-ongan",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 0.6552,
+      "densityPerSqKm": 780,
+      "centroidLat": 9.27056,
+      "centroidLon": 123.64726,
+      "bbox": [123.6419, 9.26628, 123.65199, 9.27574]
+    },
+    "1806101003": {
+      "psgc": "1806101003",
+      "name": "Bitaug",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 2.0191,
+      "densityPerSqKm": 502.2,
+      "centroidLat": 9.29495,
+      "centroidLon": 123.61716,
+      "bbox": [123.60813, 9.28521, 123.62605, 9.30003]
+    },
+    "1806101004": {
+      "psgc": "1806101004",
+      "name": "Bolot",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 1.1196,
+      "densityPerSqKm": 183.1,
+      "centroidLat": 9.26709,
+      "centroidLon": 123.63907,
+      "bbox": [123.63256, 9.26288, 123.64583, 9.27275]
+    },
+    "1806101005": {
+      "psgc": "1806101005",
+      "name": "Camogao",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 1.2966,
+      "densityPerSqKm": 285.4,
+      "centroidLat": 9.26194,
+      "centroidLon": 123.64446,
+      "bbox": [123.63454, 9.25813, 123.65387, 9.26658]
+    },
+    "1806101006": {
+      "psgc": "1806101006",
+      "name": "Cangmangki",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 3.2523,
+      "densityPerSqKm": 141.1,
+      "centroidLat": 9.24028,
+      "centroidLon": 123.6415,
+      "bbox": [123.62398, 9.23308, 123.65819, 9.24837]
+    },
+    "1806101007": {
+      "psgc": "1806101007",
+      "name": "Libo",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 2.9136,
+      "densityPerSqKm": 318.5,
+      "centroidLat": 9.28734,
+      "centroidLon": 123.62468,
+      "bbox": [123.61572, 9.27646, 123.63499, 9.29959]
+    },
+    "1806101008": {
+      "psgc": "1806101008",
+      "name": "Lomangcapan",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 1.9491,
+      "densityPerSqKm": 392.5,
+      "centroidLat": 9.25277,
+      "centroidLon": 123.64781,
+      "bbox": [123.641, 9.24494, 123.65533, 9.25997]
+    },
+    "1806101009": {
+      "psgc": "1806101009",
+      "name": "Lotloton",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 3.5926,
+      "densityPerSqKm": 145.9,
+      "centroidLat": 9.23294,
+      "centroidLon": 123.64701,
+      "bbox": [123.63138, 9.22562, 123.66241, 9.24165]
+    },
+    "1806101010": {
+      "psgc": "1806101010",
+      "name": "Manan-ao",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 2.0459,
+      "densityPerSqKm": 90.4,
+      "centroidLat": 9.27213,
+      "centroidLon": 123.62692,
+      "bbox": [123.61918, 9.26743, 123.64083, 9.27646]
+    },
+    "1806101011": {
+      "psgc": "1806101011",
+      "name": "Olave",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 1.9182,
+      "densityPerSqKm": 108.4,
+      "centroidLat": 9.24614,
+      "centroidLon": 123.63159,
+      "bbox": [123.62219, 9.24049, 123.64011, 9.25236]
+    },
+    "1806101012": {
+      "psgc": "1806101012",
+      "name": "Parian",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 1.3467,
+      "densityPerSqKm": 161.1,
+      "centroidLat": 9.25197,
+      "centroidLon": 123.63131,
+      "bbox": [123.62219, 9.24628, 123.64479, 9.25603]
+    },
+    "1806101013": {
+      "psgc": "1806101013",
+      "name": "Poblacion",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 0.8724,
+      "densityPerSqKm": 653.4,
+      "centroidLat": 9.2773,
+      "centroidLon": 123.64176,
+      "bbox": [123.63299, 9.27275, 123.6488, 9.28243]
+    },
+    "1806101014": {
+      "psgc": "1806101014",
+      "name": "Tulapos",
+      "municipality": "Enrique Villanueva",
+      "areaSqKm": 1.3568,
+      "densityPerSqKm": 634.6,
+      "centroidLat": 9.28292,
+      "centroidLon": 123.63513,
+      "bbox": [123.62615, 9.2799, 123.64425, 9.28626]
+    },
+    "1806102001": {
+      "psgc": "1806102001",
+      "name": "Bagacay",
+      "municipality": "Larena",
+      "areaSqKm": 1.7237,
+      "densityPerSqKm": 358,
+      "centroidLat": 9.2555,
+      "centroidLon": 123.60398,
+      "bbox": [123.59171, 9.24515, 123.61829, 9.26468]
+    },
+    "1806102002": {
+      "psgc": "1806102002",
+      "name": "Balolang",
+      "municipality": "Larena",
+      "areaSqKm": 1.6194,
+      "densityPerSqKm": 213.7,
+      "centroidLat": 9.25391,
+      "centroidLon": 123.61835,
+      "bbox": [123.61215, 9.24515, 123.62209, 9.26453]
+    },
+    "1806102003": {
+      "psgc": "1806102003",
+      "name": "Basac",
+      "municipality": "Larena",
+      "areaSqKm": 1.5959,
+      "densityPerSqKm": 639.1,
+      "centroidLat": 9.21817,
+      "centroidLon": 123.62029,
+      "bbox": [123.61151, 9.21185, 123.63008, 9.22546]
+    },
+    "1806102004": {
+      "psgc": "1806102004",
+      "name": "Bintangan",
+      "municipality": "Larena",
+      "areaSqKm": 3.4744,
+      "densityPerSqKm": 102.2,
+      "centroidLat": 9.2258,
+      "centroidLon": 123.62642,
+      "bbox": [123.61243, 9.21735, 123.64047, 9.232]
+    },
+    "1806102005": {
+      "psgc": "1806102005",
+      "name": "Bontod",
+      "municipality": "Larena",
+      "areaSqKm": 0.9089,
+      "densityPerSqKm": 646.9,
+      "centroidLat": 9.23913,
+      "centroidLon": 123.59945,
+      "bbox": [123.59342, 9.23476, 123.60581, 9.24421]
+    },
+    "1806102006": {
+      "psgc": "1806102006",
+      "name": "Cabulihan",
+      "municipality": "Larena",
+      "areaSqKm": 1.6935,
+      "densityPerSqKm": 188.4,
+      "centroidLat": 9.28105,
+      "centroidLon": 123.61172,
+      "bbox": [123.60462, 9.2758, 123.61886, 9.28788]
+    },
+    "1806102007": {
+      "psgc": "1806102007",
+      "name": "Calunasan",
+      "municipality": "Larena",
+      "areaSqKm": 2.3382,
+      "densityPerSqKm": 175.3,
+      "centroidLat": 9.22813,
+      "centroidLon": 123.60122,
+      "bbox": [123.59171, 9.21725, 123.61243, 9.23768]
+    },
+    "1806102008": {
+      "psgc": "1806102008",
+      "name": "Candigum",
+      "municipality": "Larena",
+      "areaSqKm": 1.8835,
+      "densityPerSqKm": 244.2,
+      "centroidLat": 9.21007,
+      "centroidLon": 123.59949,
+      "bbox": [123.5887, 9.20036, 123.60717, 9.21745]
+    },
+    "1806102009": {
+      "psgc": "1806102009",
+      "name": "Cang-allas",
+      "municipality": "Larena",
+      "areaSqKm": 2.5565,
+      "densityPerSqKm": 161.9,
+      "centroidLat": 9.22959,
+      "centroidLon": 123.58804,
+      "bbox": [123.57635, 9.21725, 123.59708, 9.23842]
+    },
+    "1806102010": {
+      "psgc": "1806102010",
+      "name": "Cang-apa",
+      "municipality": "Larena",
+      "areaSqKm": 1.8535,
+      "densityPerSqKm": 233.6,
+      "centroidLat": 9.20104,
+      "centroidLon": 123.60068,
+      "bbox": [123.58897, 9.18797, 123.61179, 9.21411]
+    },
+    "1806102011": {
+      "psgc": "1806102011",
+      "name": "Cangbagsa",
+      "municipality": "Larena",
+      "areaSqKm": 1.0015,
+      "densityPerSqKm": 1044.4,
+      "centroidLat": 9.24223,
+      "centroidLon": 123.58794,
+      "bbox": [123.58108, 9.23704, 123.59371, 9.24736]
+    },
+    "1806102012": {
+      "psgc": "1806102012",
+      "name": "Cangmalalag",
+      "municipality": "Larena",
+      "areaSqKm": 0.84,
+      "densityPerSqKm": 601.2,
+      "centroidLat": 9.27867,
+      "centroidLon": 123.60031,
+      "bbox": [123.59653, 9.27489, 123.60715, 9.28326]
+    },
+    "1806102013": {
+      "psgc": "1806102013",
+      "name": "Canlambo",
+      "municipality": "Larena",
+      "areaSqKm": 2.1589,
+      "densityPerSqKm": 370.1,
+      "centroidLat": 9.26325,
+      "centroidLon": 123.60775,
+      "bbox": [123.59657, 9.2543, 123.61473, 9.2707]
+    },
+    "1806102014": {
+      "psgc": "1806102014",
+      "name": "Canlasog",
+      "municipality": "Larena",
+      "areaSqKm": 2.2694,
+      "densityPerSqKm": 145.4,
+      "centroidLat": 9.23519,
+      "centroidLon": 123.616,
+      "bbox": [123.60573, 9.22755, 123.62738, 9.24239]
+    },
+    "1806102015": {
+      "psgc": "1806102015",
+      "name": "Catamboan",
+      "municipality": "Larena",
+      "areaSqKm": 4.27,
+      "densityPerSqKm": 115.9,
+      "centroidLat": 9.21026,
+      "centroidLon": 123.60927,
+      "bbox": [123.59556, 9.18997, 123.6214, 9.22527]
+    },
+    "1806102016": {
+      "psgc": "1806102016",
+      "name": "Helen",
+      "municipality": "Larena",
+      "areaSqKm": 3.5753,
+      "densityPerSqKm": 385.7,
+      "centroidLat": 9.24596,
+      "centroidLon": 123.6074,
+      "bbox": [123.59193, 9.23635, 123.62356, 9.25665]
+    },
+    "1806102017": {
+      "psgc": "1806102017",
+      "name": "Nonoc",
+      "municipality": "Larena",
+      "areaSqKm": 1.1357,
+      "densityPerSqKm": 1079.5,
+      "centroidLat": 9.24082,
+      "centroidLon": 123.57663,
+      "bbox": [123.56927, 9.23603, 123.5835, 9.24694]
+    },
+    "1806102018": {
+      "psgc": "1806102018",
+      "name": "North Poblacion",
+      "municipality": "Larena",
+      "areaSqKm": 0.2167,
+      "densityPerSqKm": 4761.9,
+      "centroidLat": 9.24804,
+      "centroidLon": 123.59194,
+      "bbox": [123.58827, 9.24519, 123.59421, 9.24985]
+    },
+    "1806102019": {
+      "psgc": "1806102019",
+      "name": "South Poblacion",
+      "municipality": "Larena",
+      "areaSqKm": 1.3231,
+      "densityPerSqKm": 637.9,
+      "centroidLat": 9.26975,
+      "centroidLon": 123.61625,
+      "bbox": [123.60949, 9.26176, 123.62225, 9.276]
+    },
+    "1806102020": {
+      "psgc": "1806102020",
+      "name": "Ponong",
+      "municipality": "Larena",
+      "areaSqKm": 1.1324,
+      "densityPerSqKm": 272,
+      "centroidLat": 9.22271,
+      "centroidLon": 123.58505,
+      "bbox": [123.57613, 9.21414, 123.59031, 9.23332]
+    },
+    "1806102021": {
+      "psgc": "1806102021",
+      "name": "Sabang",
+      "municipality": "Larena",
+      "areaSqKm": 2.3079,
+      "densityPerSqKm": 209.7,
+      "centroidLat": 9.29137,
+      "centroidLon": 123.60354,
+      "bbox": [123.59653, 9.28326, 123.61311, 9.30086]
+    },
+    "1806102022": {
+      "psgc": "1806102022",
+      "name": "Sandugan",
+      "municipality": "Larena",
+      "areaSqKm": 0.2144,
+      "densityPerSqKm": 5237,
+      "centroidLat": 9.24552,
+      "centroidLon": 123.59081,
+      "bbox": [123.58783, 9.2435, 123.59243, 9.24658]
+    },
+    "1806102023": {
+      "psgc": "1806102023",
+      "name": "Taculing",
+      "municipality": "Larena",
+      "areaSqKm": 0.9916,
+      "densityPerSqKm": 403.4,
+      "centroidLat": 9.27194,
+      "centroidLon": 123.60197,
+      "bbox": [123.59726, 9.26948, 123.61134, 9.27489]
+    },
+    "1806103001": {
+      "psgc": "1806103001",
+      "name": "Campalanas",
+      "municipality": "Lazi",
+      "areaSqKm": 3.8099,
+      "densityPerSqKm": 597.7,
+      "centroidLat": 9.10857,
+      "centroidLon": 123.57178,
+      "bbox": [123.55962, 9.09914, 123.58102, 9.11936]
+    },
+    "1806103002": {
+      "psgc": "1806103002",
+      "name": "Cangclaran",
+      "municipality": "Lazi",
+      "areaSqKm": 3.4771,
+      "densityPerSqKm": 177.2,
+      "centroidLat": 9.14668,
+      "centroidLon": 123.61263,
+      "bbox": [123.59588, 9.13878, 123.62665, 9.15626]
+    },
+    "1806103003": {
+      "psgc": "1806103003",
+      "name": "Cangomantong",
+      "municipality": "Lazi",
+      "areaSqKm": 9.7889,
+      "densityPerSqKm": 115.7,
+      "centroidLat": 9.17978,
+      "centroidLon": 123.59479,
+      "bbox": [123.58184, 9.15324, 123.61179, 9.19547]
+    },
+    "1806103004": {
+      "psgc": "1806103004",
+      "name": "Capalasanan",
+      "municipality": "Lazi",
+      "areaSqKm": 5.6671,
+      "densityPerSqKm": 232.4,
+      "centroidLat": 9.16572,
+      "centroidLon": 123.62296,
+      "bbox": [123.61236, 9.14999, 123.63838, 9.18638]
+    },
+    "1806103005": {
+      "psgc": "1806103005",
+      "name": "Catamboan",
+      "municipality": "Lazi",
+      "areaSqKm": 2.1965,
+      "densityPerSqKm": 830,
+      "centroidLat": 9.12604,
+      "centroidLon": 123.62705,
+      "bbox": [123.61917, 9.11637, 123.63602, 9.13569]
+    },
+    "1806103006": {
+      "psgc": "1806103006",
+      "name": "Gabayan",
+      "municipality": "Lazi",
+      "areaSqKm": 5.3124,
+      "densityPerSqKm": 406.4,
+      "centroidLat": 9.1141,
+      "centroidLon": 123.61736,
+      "bbox": [123.60732, 9.10019, 123.62858, 9.13159]
+    },
+    "1806103007": {
+      "psgc": "1806103007",
+      "name": "Kimba",
+      "municipality": "Lazi",
+      "areaSqKm": 4.6871,
+      "densityPerSqKm": 187.3,
+      "centroidLat": 9.14714,
+      "centroidLon": 123.58404,
+      "bbox": [123.57175, 9.13351, 123.59662, 9.16398]
+    },
+    "1806103008": {
+      "psgc": "1806103008",
+      "name": "Kinamandagan",
+      "municipality": "Lazi",
+      "areaSqKm": 3.8654,
+      "densityPerSqKm": 269.8,
+      "centroidLat": 9.14332,
+      "centroidLon": 123.60366,
+      "bbox": [123.58889, 9.1314, 123.6212, 9.15598]
+    },
+    "1806103009": {
+      "psgc": "1806103009",
+      "name": "Lower Cabangcalan",
+      "municipality": "Lazi",
+      "areaSqKm": 2.5302,
+      "densityPerSqKm": 422.5,
+      "centroidLat": 9.10317,
+      "centroidLon": 123.58779,
+      "bbox": [123.57732, 9.09586, 123.59658, 9.11043]
+    },
+    "1806103010": {
+      "psgc": "1806103010",
+      "name": "Nagerong",
+      "municipality": "Lazi",
+      "areaSqKm": 3.0953,
+      "densityPerSqKm": 537.3,
+      "centroidLat": 9.1362,
+      "centroidLon": 123.6467,
+      "bbox": [123.63541, 9.12694, 123.65975, 9.14491]
+    },
+    "1806103011": {
+      "psgc": "1806103011",
+      "name": "Po-o",
+      "municipality": "Lazi",
+      "areaSqKm": 4.4195,
+      "densityPerSqKm": 172.4,
+      "centroidLat": 9.16031,
+      "centroidLon": 123.61233,
+      "bbox": [123.59884, 9.14564, 123.63017, 9.17931]
+    },
+    "1806103012": {
+      "psgc": "1806103012",
+      "name": "Simacolong",
+      "municipality": "Lazi",
+      "areaSqKm": 4.0592,
+      "densityPerSqKm": 559,
+      "centroidLat": 9.12652,
+      "centroidLon": 123.65602,
+      "bbox": [123.64005, 9.11596, 123.66825, 9.13773]
+    },
+    "1806103013": {
+      "psgc": "1806103013",
+      "name": "Tagmanocan",
+      "municipality": "Lazi",
+      "areaSqKm": 3.4302,
+      "densityPerSqKm": 283.7,
+      "centroidLat": 9.14332,
+      "centroidLon": 123.63498,
+      "bbox": [123.62356, 9.13267, 123.64625, 9.15354]
+    },
+    "1806103014": {
+      "psgc": "1806103014",
+      "name": "Talayong",
+      "municipality": "Lazi",
+      "areaSqKm": 3.0205,
+      "densityPerSqKm": 223.1,
+      "centroidLat": 9.1067,
+      "centroidLon": 123.60318,
+      "bbox": [123.59392, 9.09775, 123.61155, 9.11748]
+    },
+    "1806103015": {
+      "psgc": "1806103015",
+      "name": "Tigbawan",
+      "municipality": "Lazi",
+      "areaSqKm": 0.9237,
+      "densityPerSqKm": 1782,
+      "centroidLat": 9.13011,
+      "centroidLon": 123.63238,
+      "bbox": [123.6212, 9.12256, 123.63821, 9.13563]
+    },
+    "1806103016": {
+      "psgc": "1806103016",
+      "name": "Tignao",
+      "municipality": "Lazi",
+      "areaSqKm": 3.87,
+      "densityPerSqKm": 248.1,
+      "centroidLat": 9.12583,
+      "centroidLon": 123.60081,
+      "bbox": [123.59409, 9.11062, 123.61325, 9.13969]
+    },
+    "1806103017": {
+      "psgc": "1806103017",
+      "name": "Upper Cabangcalan",
+      "municipality": "Lazi",
+      "areaSqKm": 3.0192,
+      "densityPerSqKm": 256.4,
+      "centroidLat": 9.11998,
+      "centroidLon": 123.58948,
+      "bbox": [123.58217, 9.11043, 123.59659, 9.13335]
+    },
+    "1806103018": {
+      "psgc": "1806103018",
+      "name": "Ytaya",
+      "municipality": "Lazi",
+      "areaSqKm": 3.3011,
+      "densityPerSqKm": 319.9,
+      "centroidLat": 9.1298,
+      "centroidLon": 123.58062,
+      "bbox": [123.5696, 9.11779, 123.59662, 9.13998]
+    },
+    "1806104001": {
+      "psgc": "1806104001",
+      "name": "Bogo",
+      "municipality": "Maria",
+      "areaSqKm": 3.1439,
+      "densityPerSqKm": 289.8,
+      "centroidLat": 9.226,
+      "centroidLon": 123.6653,
+      "bbox": [123.65259, 9.21964, 123.68551, 9.23557]
+    },
+    "1806104002": {
+      "psgc": "1806104002",
+      "name": "Bonga",
+      "municipality": "Maria",
+      "areaSqKm": 1.778,
+      "densityPerSqKm": 325.1,
+      "centroidLat": 9.21246,
+      "centroidLon": 123.63835,
+      "bbox": [123.62679, 9.20659, 123.64761, 9.21853]
+    },
+    "1806104003": {
+      "psgc": "1806104003",
+      "name": "Cabal-asan",
+      "municipality": "Maria",
+      "areaSqKm": 1.0019,
+      "densityPerSqKm": 393.2,
+      "centroidLat": 9.20736,
+      "centroidLon": 123.65057,
+      "bbox": [123.64501, 9.20116, 123.6573, 9.21161]
+    },
+    "1806104004": {
+      "psgc": "1806104004",
+      "name": "Calunasan",
+      "municipality": "Maria",
+      "areaSqKm": 3.5432,
+      "densityPerSqKm": 181.8,
+      "centroidLat": 9.19252,
+      "centroidLon": 123.63051,
+      "bbox": [123.61265, 9.18638, 123.65253, 9.19642]
+    },
+    "1806104005": {
+      "psgc": "1806104005",
+      "name": "Candaping A",
+      "municipality": "Maria",
+      "areaSqKm": 2.2945,
+      "densityPerSqKm": 312.9,
+      "centroidLat": 9.16828,
+      "centroidLon": 123.65227,
+      "bbox": [123.64068, 9.15918, 123.66248, 9.17507]
+    },
+    "1806104006": {
+      "psgc": "1806104006",
+      "name": "Candaping B",
+      "municipality": "Maria",
+      "areaSqKm": 2.0567,
+      "densityPerSqKm": 380.2,
+      "centroidLat": 9.16042,
+      "centroidLon": 123.66438,
+      "bbox": [123.65544, 9.14981, 123.67378, 9.17165]
+    },
+    "1806104007": {
+      "psgc": "1806104007",
+      "name": "Cantaroc A",
+      "municipality": "Maria",
+      "areaSqKm": 1.0303,
+      "densityPerSqKm": 469.8,
+      "centroidLat": 9.18505,
+      "centroidLon": 123.64437,
+      "bbox": [123.63714, 9.18263, 123.65713, 9.18648]
+    },
+    "1806104008": {
+      "psgc": "1806104008",
+      "name": "Cantaroc B",
+      "municipality": "Maria",
+      "areaSqKm": 2.259,
+      "densityPerSqKm": 249.7,
+      "centroidLat": 9.17909,
+      "centroidLon": 123.64834,
+      "bbox": [123.63717, 9.17435, 123.65757, 9.18486]
+    },
+    "1806104009": {
+      "psgc": "1806104009",
+      "name": "Cantugbas",
+      "municipality": "Maria",
+      "areaSqKm": 4.4415,
+      "densityPerSqKm": 95.7,
+      "centroidLat": 9.17804,
+      "centroidLon": 123.62971,
+      "bbox": [123.61265, 9.16335, 123.64111, 9.18648]
+    },
+    "1806104010": {
+      "psgc": "1806104010",
+      "name": "Lico-an",
+      "municipality": "Maria",
+      "areaSqKm": 2.3146,
+      "densityPerSqKm": 243.2,
+      "centroidLat": 9.22009,
+      "centroidLon": 123.64905,
+      "bbox": [123.64158, 9.21283, 123.65685, 9.22992]
+    },
+    "1806104011": {
+      "psgc": "1806104011",
+      "name": "Lilo-an",
+      "municipality": "Maria",
+      "areaSqKm": 5.9578,
+      "densityPerSqKm": 246.2,
+      "centroidLat": 9.14534,
+      "centroidLon": 123.69096,
+      "bbox": [123.67717, 9.12865, 123.70196, 9.16107]
+    },
+    "1806104012": {
+      "psgc": "1806104012",
+      "name": "Looc",
+      "municipality": "Maria",
+      "areaSqKm": 4.8666,
+      "densityPerSqKm": 103.2,
+      "centroidLat": 9.15585,
+      "centroidLon": 123.64787,
+      "bbox": [123.63272, 9.13911, 123.66159, 9.16996]
+    },
+    "1806104013": {
+      "psgc": "1806104013",
+      "name": "Logucan",
+      "municipality": "Maria",
+      "areaSqKm": 0.3382,
+      "densityPerSqKm": 1960.4,
+      "centroidLat": 9.19263,
+      "centroidLon": 123.65451,
+      "bbox": [123.64929, 9.18869, 123.65791, 9.19592]
+    },
+    "1806104014": {
+      "psgc": "1806104014",
+      "name": "Minalulan",
+      "municipality": "Maria",
+      "areaSqKm": 3.2153,
+      "densityPerSqKm": 279.3,
+      "centroidLat": 9.1286,
+      "centroidLon": 123.67743,
+      "bbox": [123.66501, 9.12047, 123.69218, 9.13559]
+    },
+    "1806104015": {
+      "psgc": "1806104015",
+      "name": "Nabutay",
+      "municipality": "Maria",
+      "areaSqKm": 2.8981,
+      "densityPerSqKm": 377.8,
+      "centroidLat": 9.15315,
+      "centroidLon": 123.67707,
+      "bbox": [123.66214, 9.14635, 123.68862, 9.1614]
+    },
+    "1806104016": {
+      "psgc": "1806104016",
+      "name": "Olang",
+      "municipality": "Maria",
+      "areaSqKm": 3.6976,
+      "densityPerSqKm": 203.6,
+      "centroidLat": 9.2152,
+      "centroidLon": 123.67021,
+      "bbox": [123.65684, 9.20636, 123.68514, 9.2229]
+    },
+    "1806104017": {
+      "psgc": "1806104017",
+      "name": "Pisong A",
+      "municipality": "Maria",
+      "areaSqKm": 2.7584,
+      "densityPerSqKm": 136.7,
+      "centroidLat": 9.20027,
+      "centroidLon": 123.63989,
+      "bbox": [123.62908, 9.1942, 123.64972, 9.20747]
+    },
+    "1806104018": {
+      "psgc": "1806104018",
+      "name": "Pisong B",
+      "municipality": "Maria",
+      "areaSqKm": 2.8735,
+      "densityPerSqKm": 90.1,
+      "centroidLat": 9.2019,
+      "centroidLon": 123.6258,
+      "bbox": [123.61379, 9.19327, 123.63548, 9.21185]
+    },
+    "1806104019": {
+      "psgc": "1806104019",
+      "name": "Poblacion Norte",
+      "municipality": "Maria",
+      "areaSqKm": 1.3909,
+      "densityPerSqKm": 858.5,
+      "centroidLat": 9.20281,
+      "centroidLon": 123.65725,
+      "bbox": [123.64939, 9.19334, 123.66464, 9.21141]
+    },
+    "1806104020": {
+      "psgc": "1806104020",
+      "name": "Poblacion Sur",
+      "municipality": "Maria",
+      "areaSqKm": 0.3096,
+      "densityPerSqKm": 2057.6,
+      "centroidLat": 9.19511,
+      "centroidLon": 123.65415,
+      "bbox": [123.64929, 9.19329, 123.65791, 9.19613]
+    },
+    "1806104021": {
+      "psgc": "1806104021",
+      "name": "Saguing",
+      "municipality": "Maria",
+      "areaSqKm": 3.4647,
+      "densityPerSqKm": 224,
+      "centroidLat": 9.14046,
+      "centroidLon": 123.6674,
+      "bbox": [123.6534, 9.13123, 123.68011, 9.14944]
+    },
+    "1806104022": {
+      "psgc": "1806104022",
+      "name": "Sawang",
+      "municipality": "Maria",
+      "areaSqKm": 1.0082,
+      "densityPerSqKm": 458.3,
+      "centroidLat": 9.17487,
+      "centroidLon": 123.6541,
+      "bbox": [123.64053, 9.17078, 123.66238, 9.1811]
+    },
+    "1806105001": {
+      "psgc": "1806105001",
+      "name": "Canasagan",
+      "municipality": "San Juan",
+      "areaSqKm": 2.339,
+      "densityPerSqKm": 349.7,
+      "centroidLat": 9.1709,
+      "centroidLon": 123.50008,
+      "bbox": [123.49276, 9.16315, 123.50892, 9.1806]
+    },
+    "1806105002": {
+      "psgc": "1806105002",
+      "name": "Candura",
+      "municipality": "San Juan",
+      "areaSqKm": 2.8858,
+      "densityPerSqKm": 178.8,
+      "centroidLat": 9.16774,
+      "centroidLon": 123.51513,
+      "bbox": [123.50629, 9.1592, 123.52547, 9.17645]
+    },
+    "1806105003": {
+      "psgc": "1806105003",
+      "name": "Cangmunag",
+      "municipality": "San Juan",
+      "areaSqKm": 3.04,
+      "densityPerSqKm": 438.2,
+      "centroidLat": 9.11486,
+      "centroidLon": 123.56286,
+      "bbox": [123.55377, 9.10131, 123.57096, 9.13004]
+    },
+    "1806105004": {
+      "psgc": "1806105004",
+      "name": "Cansayang",
+      "municipality": "San Juan",
+      "areaSqKm": 3.4741,
+      "densityPerSqKm": 167.5,
+      "centroidLat": 9.16029,
+      "centroidLon": 123.52625,
+      "bbox": [123.51367, 9.14931, 123.54029, 9.1715]
+    },
+    "1806105005": {
+      "psgc": "1806105005",
+      "name": "Catulayan",
+      "municipality": "San Juan",
+      "areaSqKm": 4.4396,
+      "densityPerSqKm": 480.2,
+      "centroidLat": 9.13255,
+      "centroidLon": 123.54562,
+      "bbox": [123.53317, 9.11568, 123.5573, 9.1499]
+    },
+    "1806105006": {
+      "psgc": "1806105006",
+      "name": "Lala-o",
+      "municipality": "San Juan",
+      "areaSqKm": 1.3681,
+      "densityPerSqKm": 689.3,
+      "centroidLat": 9.17051,
+      "centroidLon": 123.49086,
+      "bbox": [123.48354, 9.15987, 123.49741, 9.18273]
+    },
+    "1806105007": {
+      "psgc": "1806105007",
+      "name": "Maite",
+      "municipality": "San Juan",
+      "areaSqKm": 2.3717,
+      "densityPerSqKm": 507.7,
+      "centroidLat": 9.15462,
+      "centroidLon": 123.50593,
+      "bbox": [123.49497, 9.14478, 123.51592, 9.16266]
+    },
+    "1806105008": {
+      "psgc": "1806105008",
+      "name": "Napo",
+      "municipality": "San Juan",
+      "areaSqKm": 5.0603,
+      "densityPerSqKm": 192.5,
+      "centroidLat": 9.15096,
+      "centroidLon": 123.53449,
+      "bbox": [123.52342, 9.13769, 123.54187, 9.16496]
+    },
+    "1806105009": {
+      "psgc": "1806105009",
+      "name": "Paliton",
+      "municipality": "San Juan",
+      "areaSqKm": 1.5243,
+      "densityPerSqKm": 630.4,
+      "centroidLat": 9.18062,
+      "centroidLon": 123.47023,
+      "bbox": [123.46198, 9.17482, 123.47733, 9.18836]
+    },
+    "1806105010": {
+      "psgc": "1806105010",
+      "name": "Poblacion",
+      "municipality": "San Juan",
+      "areaSqKm": 1.0223,
+      "densityPerSqKm": 902.9,
+      "centroidLat": 9.1613,
+      "centroidLon": 123.50056,
+      "bbox": [123.49497, 9.15587, 123.5059, 9.16463]
+    },
+    "1806105011": {
+      "psgc": "1806105011",
+      "name": "Solangon",
+      "municipality": "San Juan",
+      "areaSqKm": 2.9479,
+      "densityPerSqKm": 541.7,
+      "centroidLat": 9.17705,
+      "centroidLon": 123.48211,
+      "bbox": [123.47179, 9.16639, 123.49192, 9.1865]
+    },
+    "1806105012": {
+      "psgc": "1806105012",
+      "name": "Tag-ibo",
+      "municipality": "San Juan",
+      "areaSqKm": 1.6621,
+      "densityPerSqKm": 622.7,
+      "centroidLat": 9.13449,
+      "centroidLon": 123.53076,
+      "bbox": [123.51901, 9.12777, 123.54121, 9.13863]
+    },
+    "1806105013": {
+      "psgc": "1806105013",
+      "name": "Tambisan",
+      "municipality": "San Juan",
+      "areaSqKm": 2.392,
+      "densityPerSqKm": 596.6,
+      "centroidLat": 9.1871,
+      "centroidLon": 123.46359,
+      "bbox": [123.45262, 9.17782, 123.476, 9.19386]
+    },
+    "1806105014": {
+      "psgc": "1806105014",
+      "name": "Timbaon",
+      "municipality": "San Juan",
+      "areaSqKm": 3.0624,
+      "densityPerSqKm": 530.3,
+      "centroidLat": 9.12227,
+      "centroidLon": 123.55599,
+      "bbox": [123.54309, 9.11224, 123.56796, 9.13322]
+    },
+    "1806105015": {
+      "psgc": "1806105015",
+      "name": "Tubod",
+      "municipality": "San Juan",
+      "areaSqKm": 2.6537,
+      "densityPerSqKm": 460.9,
+      "centroidLat": 9.14324,
+      "centroidLon": 123.51953,
+      "bbox": [123.50702, 9.137, 123.5297, 9.15043]
+    },
+    "1806106001": {
+      "psgc": "1806106001",
+      "name": "Banban",
+      "municipality": "Siquijor",
+      "areaSqKm": 0.6522,
+      "densityPerSqKm": 1278.7,
+      "centroidLat": 9.2235,
+      "centroidLon": 123.56093,
+      "bbox": [123.55547, 9.21961, 123.56684, 9.22836]
+    },
+    "1806106002": {
+      "psgc": "1806106002",
+      "name": "Bolos",
+      "municipality": "Siquijor",
+      "areaSqKm": 0.9412,
+      "densityPerSqKm": 291.1,
+      "centroidLat": 9.19191,
+      "centroidLon": 123.51075,
+      "bbox": [123.50383, 9.18767, 123.51797, 9.19831]
+    },
+    "1806106003": {
+      "psgc": "1806106003",
+      "name": "Caipilan",
+      "municipality": "Siquijor",
+      "areaSqKm": 3.8665,
+      "densityPerSqKm": 318.9,
+      "centroidLat": 9.1966,
+      "centroidLon": 123.48464,
+      "bbox": [123.47488, 9.18495, 123.49668, 9.20854]
+    },
+    "1806106004": {
+      "psgc": "1806106004",
+      "name": "Caitican",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.8034,
+      "densityPerSqKm": 333.8,
+      "centroidLat": 9.19658,
+      "centroidLon": 123.50177,
+      "bbox": [123.49595, 9.18896, 123.5092, 9.20372]
+    },
+    "1806106005": {
+      "psgc": "1806106005",
+      "name": "Calalinan",
+      "municipality": "Siquijor",
+      "areaSqKm": 0.8981,
+      "densityPerSqKm": 1050,
+      "centroidLat": 9.20973,
+      "centroidLon": 123.50219,
+      "bbox": [123.49749, 9.20372, 123.50698, 9.21456]
+    },
+    "1806106006": {
+      "psgc": "1806106006",
+      "name": "Cang-atuyom",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.8612,
+      "densityPerSqKm": 218.7,
+      "centroidLat": 9.15197,
+      "centroidLon": 123.56979,
+      "bbox": [123.55962, 9.1429, 123.57801, 9.15656]
+    },
+    "1806106007": {
+      "psgc": "1806106007",
+      "name": "Canal",
+      "municipality": "Siquijor",
+      "areaSqKm": 0.5169,
+      "densityPerSqKm": 1073.8,
+      "centroidLat": 9.21083,
+      "centroidLon": 123.50874,
+      "bbox": [123.50553, 9.20705, 123.51372, 9.21434]
+    },
+    "1806106008": {
+      "psgc": "1806106008",
+      "name": "Candanay Norte",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.3825,
+      "densityPerSqKm": 782.6,
+      "centroidLat": 9.21847,
+      "centroidLon": 123.53948,
+      "bbox": [123.53348, 9.20917, 123.54474, 9.22486]
+    },
+    "1806106009": {
+      "psgc": "1806106009",
+      "name": "Candanay Sur",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.4923,
+      "densityPerSqKm": 708.3,
+      "centroidLat": 9.21935,
+      "centroidLon": 123.52983,
+      "bbox": [123.52427, 9.21231, 123.53586, 9.22573]
+    },
+    "1806106010": {
+      "psgc": "1806106010",
+      "name": "Cang-adieng",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.7131,
+      "densityPerSqKm": 188.5,
+      "centroidLat": 9.18663,
+      "centroidLon": 123.49608,
+      "bbox": [123.48538, 9.18009, 123.50383, 9.1936]
+    },
+    "1806106011": {
+      "psgc": "1806106011",
+      "name": "Cang-agong",
+      "municipality": "Siquijor",
+      "areaSqKm": 5.1312,
+      "densityPerSqKm": 204,
+      "centroidLat": 9.20366,
+      "centroidLon": 123.58547,
+      "bbox": [123.57223, 9.19226, 123.60217, 9.21733]
+    },
+    "1806106012": {
+      "psgc": "1806106012",
+      "name": "Cang-alwang",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.1652,
+      "densityPerSqKm": 833.3,
+      "centroidLat": 9.2114,
+      "centroidLon": 123.46936,
+      "bbox": [123.46233, 9.20174, 123.47532, 9.21883]
+    },
+    "1806106013": {
+      "psgc": "1806106013",
+      "name": "Cang-asa",
+      "municipality": "Siquijor",
+      "areaSqKm": 4.6771,
+      "densityPerSqKm": 255.3,
+      "centroidLat": 9.14278,
+      "centroidLon": 123.56149,
+      "bbox": [123.54775, 9.12905, 123.57499, 9.15656]
+    },
+    "1806106014": {
+      "psgc": "1806106014",
+      "name": "Cang-inte",
+      "municipality": "Siquijor",
+      "areaSqKm": 2.2121,
+      "densityPerSqKm": 97.6,
+      "centroidLat": 9.19777,
+      "centroidLon": 123.55369,
+      "bbox": [123.54196, 9.19036, 123.56192, 9.20475]
+    },
+    "1806106015": {
+      "psgc": "1806106015",
+      "name": "Cang-isad",
+      "municipality": "Siquijor",
+      "areaSqKm": 0.9932,
+      "densityPerSqKm": 192.3,
+      "centroidLat": 9.20319,
+      "centroidLon": 123.5449,
+      "bbox": [123.54196, 9.19821, 123.55066, 9.20917]
+    },
+    "1806106016": {
+      "psgc": "1806106016",
+      "name": "Canghunoghunog",
+      "municipality": "Siquijor",
+      "areaSqKm": 3.9038,
+      "densityPerSqKm": 77.9,
+      "centroidLat": 9.19937,
+      "centroidLon": 123.5688,
+      "bbox": [123.55719, 9.19036, 123.58184, 9.21063]
+    },
+    "1806106017": {
+      "psgc": "1806106017",
+      "name": "Cangmatnog",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.8856,
+      "densityPerSqKm": 131,
+      "centroidLat": 9.16274,
+      "centroidLon": 123.57063,
+      "bbox": [123.56211, 9.15644, 123.5789, 9.16983]
+    },
+    "1806106018": {
+      "psgc": "1806106018",
+      "name": "Cangmohao",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.1232,
+      "densityPerSqKm": 217.2,
+      "centroidLat": 9.17923,
+      "centroidLon": 123.50699,
+      "bbox": [123.50154, 9.17594, 123.51745, 9.18276]
+    },
+    "1806106019": {
+      "psgc": "1806106019",
+      "name": "Cantabon",
+      "municipality": "Siquijor",
+      "areaSqKm": 4.8854,
+      "densityPerSqKm": 105.2,
+      "centroidLat": 9.18421,
+      "centroidLon": 123.56923,
+      "bbox": [123.55142, 9.17424, 123.58184, 9.19226]
+    },
+    "1806106020": {
+      "psgc": "1806106020",
+      "name": "Caticugan",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.1556,
+      "densityPerSqKm": 996.9,
+      "centroidLat": 9.21353,
+      "centroidLon": 123.48593,
+      "bbox": [123.48205, 9.20798, 123.49074, 9.22128]
+    },
+    "1806106021": {
+      "psgc": "1806106021",
+      "name": "Dumanhog",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.1471,
+      "densityPerSqKm": 663.4,
+      "centroidLat": 9.20898,
+      "centroidLon": 123.49387,
+      "bbox": [123.48915, 9.20169, 123.49817, 9.21528]
+    },
+    "1806106022": {
+      "psgc": "1806106022",
+      "name": "Ibabao",
+      "municipality": "Siquijor",
+      "areaSqKm": 2.5278,
+      "densityPerSqKm": 137.3,
+      "centroidLat": 9.20167,
+      "centroidLon": 123.5334,
+      "bbox": [123.52159, 9.19168, 123.54554, 9.21258]
+    },
+    "1806106023": {
+      "psgc": "1806106023",
+      "name": "Lambojon",
+      "municipality": "Siquijor",
+      "areaSqKm": 3.8094,
+      "densityPerSqKm": 82.7,
+      "centroidLat": 9.18595,
+      "centroidLon": 123.52388,
+      "bbox": [123.51375, 9.1715, 123.53342, 9.19412]
+    },
+    "1806106024": {
+      "psgc": "1806106024",
+      "name": "Luyang",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.9873,
+      "densityPerSqKm": 385.4,
+      "centroidLat": 9.22651,
+      "centroidLon": 123.57039,
+      "bbox": [123.56292, 9.21633, 123.57873, 9.23527]
+    },
+    "1806106025": {
+      "psgc": "1806106025",
+      "name": "Luzong",
+      "municipality": "Siquijor",
+      "areaSqKm": 2.0464,
+      "densityPerSqKm": 243.4,
+      "centroidLat": 9.16923,
+      "centroidLon": 123.57291,
+      "bbox": [123.56486, 9.16228, 123.58516, 9.17558]
+    },
+    "1806106026": {
+      "psgc": "1806106026",
+      "name": "Olo",
+      "municipality": "Siquijor",
+      "areaSqKm": 0.709,
+      "densityPerSqKm": 1211.6,
+      "centroidLat": 9.21838,
+      "centroidLon": 123.55494,
+      "bbox": [123.55127, 9.2137, 123.5602, 9.22421]
+    },
+    "1806106027": {
+      "psgc": "1806106027",
+      "name": "Pangi",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.1176,
+      "densityPerSqKm": 1668.8,
+      "centroidLat": 9.21696,
+      "centroidLon": 123.52157,
+      "bbox": [123.51568, 9.2113, 123.52594, 9.22321]
+    },
+    "1806106028": {
+      "psgc": "1806106028",
+      "name": "Panlautan",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.5875,
+      "densityPerSqKm": 179.5,
+      "centroidLat": 9.20734,
+      "centroidLon": 123.5374,
+      "bbox": [123.53077, 9.19821, 123.54196, 9.21546]
+    },
+    "1806106029": {
+      "psgc": "1806106029",
+      "name": "Pasihagon",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.8342,
+      "densityPerSqKm": 712,
+      "centroidLat": 9.20327,
+      "centroidLon": 123.46812,
+      "bbox": [123.46133, 9.19723, 123.4774, 9.21209]
+    },
+    "1806106030": {
+      "psgc": "1806106030",
+      "name": "Pili",
+      "municipality": "Siquijor",
+      "areaSqKm": 2.2402,
+      "densityPerSqKm": 198.6,
+      "centroidLat": 9.21334,
+      "centroidLon": 123.56262,
+      "bbox": [123.55336, 9.20475, 123.57311, 9.2212]
+    },
+    "1806106031": {
+      "psgc": "1806106031",
+      "name": "Poblacion",
+      "municipality": "Siquijor",
+      "areaSqKm": 0.3513,
+      "densityPerSqKm": 4033.8,
+      "centroidLat": 9.21305,
+      "centroidLon": 123.51459,
+      "bbox": [123.51113, 9.21049, 123.51791, 9.21462]
+    },
+    "1806106032": {
+      "psgc": "1806106032",
+      "name": "Polangyuta",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.8487,
+      "densityPerSqKm": 503.6,
+      "centroidLat": 9.20048,
+      "centroidLon": 123.51559,
+      "bbox": [123.50749, 9.19727, 123.52468, 9.20655]
+    },
+    "1806106033": {
+      "psgc": "1806106033",
+      "name": "Ponong",
+      "municipality": "Siquijor",
+      "areaSqKm": 4.3733,
+      "densityPerSqKm": 200.3,
+      "centroidLat": 9.16672,
+      "centroidLon": 123.55509,
+      "bbox": [123.54413, 9.15421, 123.56556, 9.18195]
+    },
+    "1806106034": {
+      "psgc": "1806106034",
+      "name": "Sabang",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.6421,
+      "densityPerSqKm": 308.8,
+      "centroidLat": 9.22673,
+      "centroidLon": 123.57778,
+      "bbox": [123.56959, 9.21633, 123.58566, 9.23939]
+    },
+    "1806106035": {
+      "psgc": "1806106035",
+      "name": "San Antonio",
+      "municipality": "Siquijor",
+      "areaSqKm": 5.0852,
+      "densityPerSqKm": 175,
+      "centroidLat": 9.17925,
+      "centroidLon": 123.53794,
+      "bbox": [123.52446, 9.16496, 123.55135, 9.19223]
+    },
+    "1806106036": {
+      "psgc": "1806106036",
+      "name": "Songculan",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.3659,
+      "densityPerSqKm": 231.3,
+      "centroidLat": 9.18431,
+      "centroidLon": 123.50847,
+      "bbox": [123.50197, 9.18121, 123.5196, 9.18896]
+    },
+    "1806106037": {
+      "psgc": "1806106037",
+      "name": "Tacdog",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.2718,
+      "densityPerSqKm": 463.1,
+      "centroidLat": 9.20496,
+      "centroidLon": 123.52069,
+      "bbox": [123.51461, 9.19763, 123.5276, 9.21334]
+    },
+    "1806106038": {
+      "psgc": "1806106038",
+      "name": "Tacloban",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.8936,
+      "densityPerSqKm": 382.3,
+      "centroidLat": 9.21367,
+      "centroidLon": 123.55102,
+      "bbox": [123.54498, 9.2022, 123.55719, 9.22454]
+    },
+    "1806106039": {
+      "psgc": "1806106039",
+      "name": "Tambisan",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.7645,
+      "densityPerSqKm": 430.7,
+      "centroidLat": 9.19456,
+      "centroidLon": 123.46658,
+      "bbox": [123.45286, 9.18895, 123.47851, 9.20055]
+    },
+    "1806106040": {
+      "psgc": "1806106040",
+      "name": "Tebjong",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.7138,
+      "densityPerSqKm": 132.5,
+      "centroidLat": 9.17117,
+      "centroidLon": 123.54777,
+      "bbox": [123.54413, 9.16006, 123.55135, 9.18884]
+    },
+    "1806106041": {
+      "psgc": "1806106041",
+      "name": "Tinago",
+      "municipality": "Siquijor",
+      "areaSqKm": 1.4857,
+      "densityPerSqKm": 881.1,
+      "centroidLat": 9.20993,
+      "centroidLon": 123.4777,
+      "bbox": [123.4737, 9.20031, 123.48297, 9.22153]
+    },
+    "1806106042": {
+      "psgc": "1806106042",
+      "name": "Tongo",
+      "municipality": "Siquijor",
+      "areaSqKm": 0.7748,
+      "densityPerSqKm": 1073.8,
+      "centroidLat": 9.21839,
+      "centroidLon": 123.47143,
+      "bbox": [123.46443, 9.21488, 123.4759, 9.22153]
+    }
+  }
+}

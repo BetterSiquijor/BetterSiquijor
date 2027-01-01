@@ -6,24 +6,32 @@ Find the government and institutional publications behind Siquijor’s service g
 
 - [Complete Open Data catalog manifest (JSON)](/data/data-catalog.json).
 - [All 134 barangay records (CSV)](/data/barangays.csv) and [full census JSON](/data/census.json).
+- [Administrative boundaries (GeoJSON): Province](/data/siquijor-province-boundary.geojson), [6 municipalities](/data/siquijor-municipalities.geojson), and [134 barangays](/data/siquijor-barangays.geojson).
+- [Self-contained Siquijor OSM offline vector tiles (PMTiles)](/data/siquijor-osm-vector.pmtiles) and [manifest (JSON)](/data/siquijor-osm-vector-manifest.json).
 - [71 officials (JSON)](/data/officials.json) and [officials sources (JSON)](/data/officials-sources.json).
 - [25 office contacts (JSON)](/data/offices.json).
 - [93 DepEd schools (JSON)](/data/schools.json) and [CSV](/data/schools.csv).
 - [Colleges (JSON)](/data/colleges.json) and [CSV](/data/colleges.csv).
 - [Education facilities map data (OpenStreetMap GeoJSON)](/data/education-facilities-osm.geojson) and [named facilities CSV](/data/education-facilities-osm.csv).
 - [9 hospitals & police facilities (JSON)](/data/facilities.json) and [CSV](/data/facilities.csv).
+- [HOTOSM supplemental layers (GeoJSON / CSV): health facilities](/data/health-facilities-osm.geojson) ([CSV](/data/health-facilities-osm.csv)), [financial services](/data/financial-services-osm.geojson) ([CSV](/data/financial-services-osm.csv)), [cultural places](/data/cultural-places-osm.geojson) ([CSV](/data/cultural-places-osm.csv)), [sea ports](/data/sea-ports-osm.geojson) ([CSV](/data/sea-ports-osm.csv)), [airports](/data/airports-osm.geojson) ([CSV](/data/airports-osm.csv)), and [critical facilities (JSON)](/data/critical-facilities.json) ([CSV](/data/critical-facilities.csv)).
 - [Emergency and disaster hotlines (JSON)](/data/emergency-hotlines.json) and [CSV](/data/emergency-hotlines.csv).
-- [Project NOAH Siquijor hazard vector tiles (PMTiles)](/data/siquijor-noah-hazards.pmtiles), [hazard area summary (JSON)](/data/noah-hazards-summary.json), and [facility & school screening table (CSV)](/data/noah-facility-exposure.csv).
+- [Project NOAH Siquijor hazard vector tiles (PMTiles)](/data/siquijor-noah-hazards.pmtiles), [hazard area summary (JSON)](/data/noah-hazards-summary.json), [facility & school screening table (CSV)](/data/noah-facility-exposure.csv), and [OSM building exposure analytics (JSON)](/data/noah-building-exposure.json) / [CSV](/data/noah-building-exposure.csv).
 - [Historical typhoon tracks, 1884–2026 (519 Visayas corridor / 77 within 100 km of Siquijor): GeoJSON](/data/typhoon-tracks-visayas.geojson), [summary CSV](/data/typhoon-tracks-summary.csv), [Siquijor ≤100 km JSON](/data/typhoon-tracks-siquijor-100km.json), [summary JSON](/data/typhoon-tracks-summary.json), and [compact track fixes JSON](/data/typhoon-tracks-points.json).
 - [Points of interest (1,056 OSM features, GeoJSON)](/data/points-of-interest-osm.geojson), [OSM CSV](/data/points-of-interest-osm.csv), and [local community overlay (1 place, JSON)](/data/points-of-interest-local.json).
 - [Waterways & water bodies (1,058 OSM features, GeoJSON)](/data/waterways-osm.geojson) and [CSV](/data/waterways-osm.csv).
 - [PROSIELCO 2023–2026 power outage & advisory history (JSON)](/data/prosielco-history.json), [spreadsheet (CSV)](/data/prosielco-history.csv), and [monthly summary (JSON)](/data/prosielco-history-summary.json).
 - [Provincial financial records (JSON)](/data/financial-records.json) and [financial sources (JSON)](/data/financial-sources.json).
+- [COA Annual Financial Reports, 2002–2025 (JSON)](/data/coa-audits.json), [LGU financials (CSV)](/data/coa-lgu-financials.csv), [audit opinions (CSV)](/data/coa-audit-opinions.csv), and [audit findings (CSV)](/data/coa-audit-findings.csv).
+- [DPWH infrastructure & flood control projects, 2016–2025 (JSON)](/data/dpwh-projects.json), [GeoJSON](/data/dpwh-projects.geojson), and [CSV](/data/dpwh-projects.csv).
+- [PhilGEPS procurement summary (JSON)](/data/procurement-summary.json), [contract awards (JSON)](/data/procurement-awards.json), and [CSV](/data/procurement-awards.csv).
+- [BIR real property zonal values — RDO 79 (JSON)](/data/zonal-values.json), [CSV](/data/zonal-values.csv), and [BIR regional tax collections — Negros Oriental & Siquijor (JSON)](/data/bir-collections.json) / [CSV](/data/bir-collections.csv).
+- [Siquijor elections archive, 2001–2025 (JSON)](/data/elections.json), [winners (CSV)](/data/election-winners.csv), [local votes (CSV)](/data/election-votes.csv), and [Siquijor bills in Congress (JSON)](/data/congress-bills.json) / [CSV](/data/congress-bills.csv).
 - [Salaries and allowances](/data?dataset=salaries) ([province and municipalities](/data/local-government-pay.json), [individual CSV](/data/salaries.csv), [itemized JSON](/data/salaries.json), [sources](/data/salary-sources.json)).
 - [Community directories (JSON)](/data/community.json) and [their sources](/data/community-sources.json).
 - [23 verified updates & advisories (JSON)](/data/updates.json) and [mapped locations & detours (JSON)](/data/update-maps.json).
 - [Service guides (JSON)](/data/service-guides.json), [business guides (JSON)](/data/business-service-guides.json), and [citizen guides (JSON)](/data/citizen-service-guides.json).
-- [Source catalogue (JSON)](/data/source-catalogue.json) and [CSV](/data/source-catalogue.csv).
+- [BetterGov.ph integrated source register (JSON)](/data/bettergov-sources.json), [full source catalogue (JSON)](/data/source-catalogue.json), and [CSV](/data/source-catalogue.csv).
 
 ## Source register
 
@@ -249,7 +257,24 @@ Find the government and institutional publications behind Siquijor’s service g
 | Philippine Information Agency | [TESDA Siquijor training and scholarships](https://pia.gov.ph/news/tesda-siquijor-expands-skills-training-brings-certification-closer-to-workers/) | [View information](/services/education/tesda) |
 | Philippine Information Agency | [Pisay Negros Island Region scholarship](https://pia.gov.ph/news/first-pisay-nir-to-rise-in-bacolod-offers-scholarship/) | [View information](/services/education/scholarships) |
 | Philippine Science High School System | [National Competitive Examination](https://pshs.edu.ph/wp-content/uploads/2026/04/2027-NCE-Application-Form.pdf#page=1) | [View information](/services/education/scholarships) |
+| Manuel Balmeo / NAMRIA / PSA via BetterGov.ph | [BetterGov.ph Dataset 23 — Philippine Barangay Boundaries (Hierarchical GeoJSON, Siquijor PH07061 Extract)](https://data.bettergov.ph/datasets/23) | [View information](/barangays) |
+| BetterGov.ph / OpenStreetMap contributors / HOT | [BetterGov.ph Dataset 42 — Philippines OpenStreetMap Vector Tiles (PMTiles, Siquijor z7–z14 Extract)](https://data.bettergov.ph/datasets/42) | [View information](/map) |
+| Humanitarian OpenStreetMap Team (HOT) via BetterGov.ph | [BetterGov.ph Dataset 30 — Cultural Places of Philippines (HOTOSM / OpenStreetMap, Siquijor PH07061 Extract)](https://data.bettergov.ph/datasets/30) | [View information](/places) |
+| Humanitarian OpenStreetMap Team (HOT) via BetterGov.ph | [BetterGov.ph Dataset 32 — Sea Ports of Philippines (HOTOSM / OpenStreetMap, Siquijor PH07061 Extract)](https://data.bettergov.ph/datasets/32) | [View information](/gateways) |
+| Humanitarian OpenStreetMap Team (HOT) via BetterGov.ph | [BetterGov.ph Dataset 33 — Airports of Philippines (HOTOSM / OpenStreetMap, Siquijor PH07061 Extract)](https://data.bettergov.ph/datasets/33) | [View information](/gateways) |
+| Humanitarian OpenStreetMap Team (HOT) via BetterGov.ph | [BetterGov.ph Dataset 34 — Financial Services of Philippines (HOTOSM / OpenStreetMap, Siquijor PH07061 Extract)](https://data.bettergov.ph/datasets/34) | [View information](/essentials) |
+| Humanitarian OpenStreetMap Team (HOT) via BetterGov.ph | [BetterGov.ph Dataset 35 — Health Facilities of Philippines (HOTOSM / OpenStreetMap, Siquijor PH07061 Extract)](https://data.bettergov.ph/datasets/35) | [View information](/services/health/rural-health-units) |
+| BetterGov.ph | [BetterGov.ph Dataset 26 — Philippine Critical Facilities (Siquijor Extract)](https://data.bettergov.ph/datasets/26) | [View information](/services/health/hospitals) |
+| Humanitarian OpenStreetMap Team (HOT) & UP NOAH via BetterGov.ph | [BetterGov.ph Dataset 40 — Buildings of Philippines Screened Against Project NOAH Hazards (Siquijor Extract)](https://data.bettergov.ph/datasets/40) | [View information](/hazards) |
+| Department of Public Works and Highways via BetterGov.ph | [BetterGov.ph Dataset 19 — DPWH Infrastructure Transparency Dataset (Siquijor Extract)](https://data.bettergov.ph/datasets/19) | [View information](/projects) |
+| BetterGov.ph / DPWH | [BetterGov.ph Dataset 2 — Flood Control Projects Dashboard Data (Siquijor Cross-Reference)](https://data.bettergov.ph/datasets/2) | [View information](/projects) |
+| PhilGEPS via BetterGov.ph | [BetterGov.ph Dataset 5 — Open PhilGEPS Data (Siquijor Procurement Archive, 2002–2025)](https://data.bettergov.ph/datasets/5) | [View information](/procurement) |
+| Bureau of Internal Revenue via BetterGov.ph | [BetterGov.ph Dataset 17 — BIR Zonal Values Linked to PSGC (Siquijor Extract, 2026-12-07)](https://data.bettergov.ph/datasets/17) | [View information](/zonal-values) |
+| Bureau of Internal Revenue via BetterGov.ph | [BetterGov.ph Dataset 8 — BIR Regional Collection Statistics (Negros Oriental & Siquijor RDO 79 Combined, 2005–Sep 2025)](https://data.bettergov.ph/datasets/8) | [View information](/audits) |
+| Leung, R., Alejandro, A., Acuna, R., Buot, J., Go, C., & Nable, J. via BetterGov.ph | [BetterGov.ph Dataset 25 — OpenHalalan Philippine National & Local Election Dataset (Siquijor Extract, 2001–2025)](https://data.bettergov.ph/datasets/25) | [View information](/elections) |
+| Ateneo School of Government via BetterGov.ph | [BetterGov.ph Dataset 3 — Ateneo Policy Center (APC) Political Dynasties & HDI/Poverty Dataset (Siquijor Extract, 1997–2013)](https://data.bettergov.ph/datasets/3) | [View information](/elections) |
+| BetterGov.ph | [BetterGov.ph Dataset 4 — Open Congress Data (Siquijor Bills & Measures, 8th–20th Congress)](https://data.bettergov.ph/datasets/4) | [View information](/elections) |
 
 ## Dates and attribution
 
-Catalogue review: **December 31, 2026**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.
+Catalogue review: **January 1, 2027**. The underlying records retain their census year, directory edition, financial year, publication date, and source status. PSA data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its published names and values have been reformatted as local tables and downloads. Source documents retain their original attribution.

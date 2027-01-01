@@ -897,6 +897,127 @@ export const QUERY_ALIASES: Record<string, string[]> = {
     'yzquile',
   ],
   portal: ['betterlazi', 'lazi', 'budget', 'municipality', 'civic'],
+  coa: [
+    'audit',
+    'audits',
+    'annual financial report',
+    'opinion',
+    'qualified',
+    'unmodified',
+    'findings',
+    'barangay',
+    'financial',
+    'rosa',
+  ],
+  audit: ['coa', 'audits', 'opinion', 'findings', 'financial', 'transparency'],
+  audits: ['coa', 'audit', 'opinion', 'findings', 'financial', 'transparency'],
+  zonal: [
+    'bir',
+    'zonal values',
+    'land value',
+    'property',
+    'yuta',
+    'rdo 79',
+    'real estate',
+    'amilyar',
+  ],
+  yuta: ['zonal', 'bir', 'land', 'property', 'real property tax', 'amilyar'],
+  bir: [
+    'zonal',
+    'zonal values',
+    'tax',
+    'collections',
+    'rdo 79',
+    'revenue',
+    'business',
+  ],
+  buwis: ['bir', 'tax', 'zonal', 'collections', 'amilyar', 'revenue'],
+  dpwh: [
+    'projects',
+    'infrastructure',
+    'flood control',
+    'contractor',
+    'roads',
+    'bridges',
+    'dumanhog',
+    'budget',
+  ],
+  contractor: ['dpwh', 'projects', 'philgeps', 'procurement', 'award', 'bid'],
+  kontratista: ['contractor', 'dpwh', 'projects', 'philgeps', 'procurement'],
+  philgeps: [
+    'procurement',
+    'bids',
+    'awards',
+    'subasta',
+    'abc',
+    'contract',
+    'supplier',
+    'tender',
+  ],
+  subasta: ['philgeps', 'procurement', 'bid', 'awards', 'tender', 'bidding'],
+  procurement: [
+    'philgeps',
+    'bids',
+    'awards',
+    'subasta',
+    'abc',
+    'supplier',
+    'contracts',
+  ],
+  bidding: ['philgeps', 'procurement', 'bids', 'awards', 'subasta'],
+  eleksyon: [
+    'elections',
+    'halalan',
+    'piniliay',
+    'winners',
+    'votes',
+    'congress',
+    'dynasty',
+  ],
+  piniliay: [
+    'elections',
+    'halalan',
+    'eleksyon',
+    'winners',
+    'votes',
+    'congress',
+    'governor',
+    'mayor',
+  ],
+  halalan: [
+    'elections',
+    'openhalalan',
+    'piniliay',
+    'eleksyon',
+    'winners',
+    'votes',
+  ],
+  elections: [
+    'halalan',
+    'piniliay',
+    'eleksyon',
+    'winners',
+    'votes',
+    'congress',
+    'bills',
+    'dynasty',
+  ],
+  congress: [
+    'kongreso',
+    'bills',
+    'balaudnon',
+    'house',
+    'senate',
+    'elections',
+    'legislation',
+  ],
+  kongreso: ['congress', 'bills', 'balaudnon', 'house', 'senate', 'elections'],
+  balaudnon: ['bills', 'congress', 'kongreso', 'house', 'senate', 'ordinance'],
+  utlanan: ['boundaries', 'boundary', 'barangay', 'geojson', 'map', 'psgc'],
+  boundaries: ['utlanan', 'barangay', 'municipality', 'geojson', 'map', 'psgc'],
+  kabilin: ['heritage', 'cultural', 'places', 'church', 'historic', 'map'],
+  cultural: ['heritage', 'kabilin', 'places', 'church', 'historic', 'osm'],
+  dynasty: ['elections', 'political', 'apc', 'poverty', 'hdi', 'governance'],
 };
 
 const documents = import.meta.glob('../../content/**/*.md', {
@@ -950,12 +1071,83 @@ const hubEntries: SearchEntry[] = [
     title: 'Local records & open data catalog',
     cebTitle: 'Mga lokal nga rekord ug open data',
     description:
-      'Browse and download every verified Siquijor dataset (CSV, JSON, GeoJSON, PMTiles, PDF): barangays, officials, offices, finances, salaries, PROSIELCO outage archives, ferries, hotlines, Project NOAH hazards, schools, colleges, OSM maps, and source registers.',
+      'Browse and download every verified Siquijor dataset (CSV, JSON, GeoJSON, PMTiles, PDF): barangay boundaries, census, COA audits, DPWH projects, PhilGEPS procurement, BIR zonal values, elections, officials, offices, finances, salaries, PROSIELCO outage archives, ferries, hotlines, Project NOAH hazards, schools, colleges, OSM maps, and source registers.',
     cebDescription:
-      'Tan-awa ug i-download ang tanang gisusi nga dataset sa Siquijor (CSV, JSON, GeoJSON, PMTiles, PDF): barangay, opisyal, opisina, panalapi, sweldo, arkibo sa PROSIELCO, barko, hotline, Project NOAH, eskwelahan, kolehiyo, mapa sa OSM, ug tinubdan.',
+      'Tan-awa ug i-download ang tanang gisusi nga dataset sa Siquijor (CSV, JSON, GeoJSON, PMTiles, PDF): utlanan sa barangay, sensus, audit sa COA, proyekto sa DPWH, PhilGEPS, BIR zonal values, piniliay, opisyal, opisina, panalapi, sweldo, arkibo sa PROSIELCO, barko, hotline, Project NOAH, eskwelahan, kolehiyo, mapa sa OSM, ug tinubdan.',
     type: 'tools',
     content:
-      'open data catalog datasets local records download csv json geojson pmtiles pdf datos rekord barangays census officials offices finances procurement coa salaries prosielco power history ferries hotlines hospitals police facilities project noah hazards schools colleges waterways points of interest poi places dataset 31 osm updates service guides source catalogue',
+      'open data catalog datasets local records download csv json geojson pmtiles pdf datos rekord barangays boundaries census officials offices finances procurement philgeps dpwh flood control bir zonal values elections congress coa audits salaries prosielco power history ferries hotlines hospitals police facilities project noah hazards building exposure schools colleges waterways points of interest poi places dataset 31 osm updates service guides source catalogue',
+  },
+  {
+    id: 'hub:/audits',
+    url: '/audits',
+    title:
+      'COA Audits, LGU Financials & BIR Collections — Siquijor (2002–2025)',
+    cebTitle: 'Audit sa COA, Panalapi sa LGU ug Koleksyon sa BIR (2002–2025)',
+    description:
+      '24 years of COA Annual Financial Reports for Siquijor Province and all 6 municipalities (166 LGU profiles, 47 audit opinions, 142 audit findings, 96 barangay aggregates) plus BIR RDO 79 Negros Oriental & Siquijor tax collections.',
+    cebDescription:
+      '24 ka tuig nga COA Annual Financial Reports para sa Probinsya ug 6 ka lungsod sa Siquijor (166 ka profile, 47 ka opinyon sa audit, 142 ka audit finding, 96 ka aggregate sa barangay) ug BIR RDO 79 collections.',
+    type: 'government',
+    content:
+      'coa commission on audit annual financial report afr opinion unmodified qualified adverse disclaimer findings assets liabilities equity income expenses barangay finances bir collections rdo 79 negros oriental siquijor bettergov dataset 45 dataset 8 enrique villanueva larena lazi maria san juan siquijor',
+  },
+  {
+    id: 'hub:/projects',
+    url: '/projects',
+    title:
+      'DPWH Infrastructure & Flood Control Projects — Siquijor (2016–2025)',
+    cebTitle: 'Mga Proyekto sa DPWH ug Flood Control sa Siquijor (2016–2025)',
+    description:
+      'Interactive map and explorer of 762 DPWH infrastructure contracts in Siquijor (745 geocoded, 81 flood control projects) with Project NOAH hazard overlay, contractor rankings, municipality breakdowns, and GeoJSON/CSV downloads.',
+    cebDescription:
+      'Mapa ug explorer sa 762 ka proyekto sa DPWH sa Siquijor (745 naay lokasyon, 81 flood control) uban sa Project NOAH hazard overlay, mga kontratista, ug GeoJSON/CSV download.',
+    type: 'government',
+    content:
+      'dpwh public works infrastructure flood control drainage roads bridges buildings contractors budget contract id siquijor deo bettergov dataset 19 dataset 2 project noah hazard overlay enrique villanueva larena lazi maria san juan siquijor',
+  },
+  {
+    id: 'hub:/procurement',
+    url: '/procurement',
+    title:
+      'PhilGEPS Public Procurement & Contract Awards — Siquijor (2002–2025)',
+    cebTitle:
+      'PhilGEPS Public Procurement ug mga Subasta sa Siquijor (2002–2025)',
+    description:
+      'Search 12,048 deduplicated PhilGEPS contract awards and 24,014 bid notices across Siquijor LGUs, schools, agencies, and suppliers (CY 2002–2025), separating ABC ceilings from awarded contract prices.',
+    cebDescription:
+      'Pangita sa 12,048 ka PhilGEPS contract award ug 24,014 ka bid notice alang sa mga LGU, eskwelahan, ahensya ug supplier sa Siquijor (2002–2025), nga naglain sa ABC ceiling ug kontrata.',
+    type: 'government',
+    content:
+      'philgeps procurement bids awards subasta bidding tenders abc approved budget contract awardee supplier procuring entity bettergov dataset 5 enrique villanueva larena lazi maria san juan siquijor',
+  },
+  {
+    id: 'hub:/zonal-values',
+    url: '/zonal-values',
+    title:
+      'BIR Zonal Values Lookup — Siquijor Real Property Valuations (RDO 79)',
+    cebTitle: 'BIR Zonal Values sa Yuta — Probinsya sa Siquijor (RDO 79)',
+    description:
+      'Look up 4,584 in-force BIR real property zonal valuations per square meter across all 6 Siquijor municipalities and 127 matched barangays by street, vicinity, and classification (residential, commercial, agricultural, industrial).',
+    cebDescription:
+      'Susiha ang 4,584 ka aktibong BIR zonal value kada metro kwadrado sa tanang 6 ka lungsod ug 127 ka barangay sa Siquijor pinaagi sa dalan, lugar, ug klasipikasyon sa yuta.',
+    type: 'services',
+    content:
+      'bir zonal values land value real property valuation per sqm residential commercial agricultural industrial rdo 79 dumaguete capital gains estate tax amilyar yuta bettergov dataset 17 enrique villanueva larena lazi maria san juan siquijor',
+  },
+  {
+    id: 'hub:/elections',
+    url: '/elections',
+    title: 'Siquijor Elections Archive (2001–2025) & Legislation in Congress',
+    cebTitle:
+      'Arkibo sa Piniliay sa Siquijor (2001–2025) ug mga Balaudnon sa Kongreso',
+    description:
+      'Explore 618 provincial and municipal election winners (2001–2025), 1,223 local candidate vote counts (2007–2025), 100 Siquijor House and Senate bills across 13 Congresses with PDF links, and APC dynasty/HDI historical context.',
+    cebDescription:
+      'Susiha ang 618 ka midaog sa piniliay (2001–2025), 1,223 ka ihap sa boto (2007–2025), 100 ka balaudnon sa Kongreso para sa Siquijor uban ang PDF, ug konteksto sa kasaysayan sa APC.',
+    type: 'government',
+    content:
+      'elections halalan openhalalan piniliay eleksyon winners vote counts governor vice governor congressman mayor vice mayor councilor congress bills balaudnon house senate republic act political dynasty apc hdi poverty bettergov dataset 25 dataset 3 dataset 6 dataset 4 enrique villanueva larena lazi maria san juan siquijor',
   },
   {
     id: 'hub:/data?dataset=salaries',
@@ -989,12 +1181,12 @@ const hubEntries: SearchEntry[] = [
     title: 'Unified Siquijor Island Map',
     cebTitle: 'Hiniusa nga mapa sa Siquijor',
     description:
-      'Combine hospitals, RHUs, police, fire stations, ports, Siquijor Airport (IQR), schools, waterways, Points of Interest (OSM), and Project NOAH hazard overlays on one map with Find Nearest GPS.',
+      'Combine hospitals, RHUs, police, fire stations, ports, Siquijor Airport (IQR), schools, waterways, banks & ATMs, cultural sites, DPWH projects, barangay boundaries, Points of Interest (OSM), Project NOAH hazards, and offline Siquijor OSM vector tiles on one map with Find Nearest GPS.',
     cebDescription:
-      'Hiniusa nga mapa sa mga ospital, RHU, pulis, bombero, pantalan, tugpahanan, eskwelahan, mga suba, mga lugar (OSM POI), ug Project NOAH hazard overlay sa Siquijor.',
+      'Hiniusa nga mapa sa mga ospital, RHU, pulis, bombero, pantalan, tugpahanan, eskwelahan, mga suba, bangko ug ATM, kultura, proyekto sa DPWH, utlanan sa barangay, mga lugar (OSM POI), Project NOAH hazard overlay, ug offline vector tiles sa Siquijor.',
     type: 'tools',
     content:
-      'unified island map nearest gps hospital rhu police fire port airport school waterfall river waterway poi places points of interest noah hazard overlay',
+      'unified island map nearest gps hospital rhu police fire port airport school waterfall river waterway poi places points of interest banks atm financial cultural heritage dpwh projects boundaries barangay offline vector pmtiles noah hazard overlay',
   },
   {
     id: 'hub:/places',
@@ -1013,12 +1205,12 @@ const hubEntries: SearchEntry[] = [
     title: 'Project NOAH Natural Hazard Maps — Siquijor',
     cebTitle: 'Mapa sa Peligro sa Kinaiyahan (Project NOAH) — Siquijor',
     description:
-      'Interactive Project NOAH landslide susceptibility and Storm Surge Advisory (SSA 1–4) vector maps for Siquijor, click-anywhere point hazard reports, flood dataset coverage notes, and facility/school screening.',
+      'Interactive Project NOAH landslide susceptibility and Storm Surge Advisory (SSA 1–4) vector maps for Siquijor, click-anywhere point hazard reports, 11,399 OSM building exposure analytics, flood dataset coverage notes, and facility/school screening.',
     cebDescription:
-      'Interactive nga mapa sa Project NOAH alang sa landslide ug Storm Surge Advisory (SSA 1–4) sa Siquijor, pagsusi sa bisan asang dapit sa mapa, ug talaan sa mga pasilidad ug eskwelahan.',
+      'Interactive nga mapa sa Project NOAH alang sa landslide ug Storm Surge Advisory (SSA 1–4) sa Siquijor, pagsusi sa bisan asang dapit sa mapa, 11,399 ka OSM building exposure analysis, ug talaan sa mga pasilidad ug eskwelahan.',
     type: 'tools',
     content:
-      'project noah hazard maps peligro katalagman landslide dahili debris flow storm surge daluyong ssa1 ssa2 ssa3 ssa4 flood baha up resilience institute dost pagasa nigs pmtiles port of lazi basac national high school enrique villanueva larena lazi maria san juan siquijor',
+      'project noah hazard maps peligro katalagman landslide dahili debris flow storm surge daluyong ssa1 ssa2 ssa3 ssa4 flood baha buildings exposure 11399 dataset 40 up resilience institute dost pagasa nigs pmtiles port of lazi basac national high school enrique villanueva larena lazi maria san juan siquijor',
   },
   {
     id: 'hub:/typhoons',
@@ -1080,12 +1272,12 @@ const hubEntries: SearchEntry[] = [
     title: 'Island Essentials & Utilities Hub',
     cebTitle: 'Mga batakang panginahanglan ug utility sa isla',
     description:
-      'PROSIELCO electricity, Metro Siquijor Water District, public markets, hospitals, ports, and live OpenStreetMap searches for ATMs, pharmacies, fuel, and Wi-Fi.',
+      'PROSIELCO electricity, Metro Siquijor Water District, mapped banks & ATMs (HOTOSM Dataset 34), public markets, hospitals, ports, and live OpenStreetMap searches for pharmacies, fuel, and Wi-Fi.',
     cebDescription:
-      'PROSIELCO, Metro Siquijor Water District, merkado, ospital, pantalan, ug pagpangita sa OSM alang sa ATM, botika, gasolina, ug Wi-Fi.',
+      'PROSIELCO, Metro Siquijor Water District, mga bangko ug ATM (HOTOSM Dataset 34), merkado, ospital, pantalan, ug pagpangita sa OSM alang sa botika, gasolina, ug Wi-Fi.',
     type: 'services',
     content:
-      'essentials utilities electricity prosielco water mswd atm bank pharmacy botika fuel gas station wifi coworking market',
+      'essentials utilities electricity prosielco water mswd atm bank bangko financial services dataset 34 pharmacy botika fuel gas station wifi coworking market',
   },
 ];
 

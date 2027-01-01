@@ -99,6 +99,19 @@ export async function writeDataCatalog() {
   const poiOsm = readJSON('data/derived/points-of-interest-osm.json');
   const guideExports = readJSON('data/guide-exports.json');
   const sourceCatalogue = readJSON('public/data/source-catalogue.json');
+  const boundariesSummary = readJSON('data/derived/boundaries-summary.json');
+  const osmVectorManifest = readJSON(
+    'data/geo/siquijor_osm_vector_manifest.json'
+  );
+  const osmLayers = readJSON('data/derived/osm-layers.json');
+  const bldgExposure = readJSON('data/hazards/siquijor_building_exposure.json');
+  const coaAudits = readJSON('data/records/coa-audits.json');
+  const dpwhSummary = readJSON('data/derived/dpwh-summary.json');
+  const zonalSummary = readJSON('data/derived/zonal-summary.json');
+  const birCollections = readJSON('data/records/bir-collections.json');
+  const procSummary = readJSON('data/records/procurement-summary.json');
+  const elections = readJSON('data/records/elections.json');
+  const congressBills = readJSON('data/records/congress-bills.json');
 
   const sre2024 = finances.records.find(
     r => r.recordType === 'statement-of-receipts-and-expenditures'
@@ -1669,6 +1682,13 @@ export async function writeDataCatalog() {
           'Manifest sa tanang datos (JSON)',
           'source'
         ),
+        download(
+          '/data/bettergov-sources.json',
+          'JSON',
+          'BetterGov.ph sources JSON',
+          'Mga tinubdan sa BetterGov.ph (JSON)',
+          'source'
+        ),
       ],
       keywords: [
         'source',
@@ -1682,6 +1702,738 @@ export async function writeDataCatalog() {
         'metadata',
         'methodology',
         'verify',
+      ],
+    },
+    {
+      id: 'admin-boundaries',
+      category: 'maps-geo',
+      titleEn: 'Provincial, Municipal & Barangay Boundaries (GeoJSON)',
+      titleCeb: 'Mga Utlanan sa Probinsya, Lungsod ug Barangay (GeoJSON)',
+      summaryEn:
+        'PSGC-matched administrative boundary polygons for Siquijor Province, all 6 municipalities, and all 134 barangays extracted from BetterGov.ph Dataset 23 (NAMRIA / PSA), enriched with 2024 NIR PSGC codes, land areas, and population densities.',
+      summaryCeb:
+        'Mga polygon sa utlanan sa Probinsya sa Siquijor, 6 ka lungsod, ug tanang 134 ka barangay gikan sa BetterGov.ph Dataset 23 (NAMRIA / PSA) lakip ang 2024 NIR PSGC code, gidak-on sa yuta, ug densidad sa populasyon.',
+      metricsEn: `1 province · 6 municipalities · ${fmt(boundariesSummary.metadata.barangayCount)} barangays · ${boundariesSummary.metadata.provinceAreaSqKm} km²`,
+      metricsCeb: `1 probinsya · 6 ka lungsod · ${fmt(boundariesSummary.metadata.barangayCount)} ka barangay · ${boundariesSummary.metadata.provinceAreaSqKm} km²`,
+      recordCount: boundariesSummary.metadata.barangayCount,
+      periodEn: 'BetterGov.ph Dataset 23 (v2026.4.13.0 · NAMRIA 2023-11-06)',
+      periodCeb: 'BetterGov.ph Dataset 23 (v2026.4.13.0 · NAMRIA 2023-11-06)',
+      reviewedAt: '2027-01-01',
+      publisher: 'Manuel Balmeo / NAMRIA / PSA via BetterGov.ph (Dataset 23)',
+      license: 'MIT',
+      viewer: {
+        path: '/barangays',
+        labelEn: 'Explore Barangay Boundary Maps',
+        labelCeb: 'Tan-awa ang Mapa sa mga Barangay',
+      },
+      relatedLinks: [
+        {
+          path: '/map',
+          labelEn: 'Toggle boundaries on Island Map',
+          labelCeb: 'Ipakita ang utlanan sa Mapa sa Isla',
+        },
+        {
+          path: '/government/municipalities/compare',
+          labelEn: 'Municipal Choropleth Comparison',
+          labelCeb: 'Pagtandi sa mga lungsod',
+        },
+      ],
+      downloads: [
+        download(
+          '/data/siquijor-barangays.geojson',
+          'GeoJSON',
+          '134 Barangay Boundaries GeoJSON',
+          'Utlanan sa 134 ka barangay (GeoJSON)'
+        ),
+        download(
+          '/data/siquijor-municipalities.geojson',
+          'GeoJSON',
+          '6 Municipality Boundaries GeoJSON',
+          'Utlanan sa 6 ka lungsod (GeoJSON)'
+        ),
+        download(
+          '/data/siquijor-province-boundary.geojson',
+          'GeoJSON',
+          'Province Boundary GeoJSON',
+          'Utlanan sa probinsya (GeoJSON)'
+        ),
+      ],
+      keywords: [
+        'boundary',
+        'boundaries',
+        'utlanan',
+        'polygon',
+        'barangay',
+        'municipality',
+        'psgc',
+        'namria',
+        'geojson',
+        'bettergov',
+        'dataset 23',
+      ],
+    },
+    {
+      id: 'osm-vector-basemap',
+      category: 'maps-geo',
+      titleEn: 'Offline Siquijor OpenStreetMap Vector Tiles (PMTiles)',
+      titleCeb:
+        'Offline nga Vector Map Tiles sa Siquijor (OpenStreetMap PMTiles)',
+      summaryEn:
+        'Self-contained Siquijor Province vector tile extract (z7–z14, 12 HOTOSM layers including roads, buildings, waterways, ports, and amenities) from BetterGov.ph Dataset 42 for fast offline-ready basemap rendering.',
+      summaryCeb:
+        'Vector tile archive sa Siquijor (z7–z14, 12 ka layer sa HOTOSM lakip dalan, bilding, suba, ug pantalan) gikan sa BetterGov.ph Dataset 42 para sa offline nga mapa.',
+      metricsEn: `${fmt(osmVectorManifest.extractedArchive.tileCount)} vector tiles (z7–z14) · 12 OSM layers`,
+      metricsCeb: `${fmt(osmVectorManifest.extractedArchive.tileCount)} ka vector tile (z7–z14) · 12 ka layer sa OSM`,
+      recordCount: osmVectorManifest.extractedArchive.tileCount,
+      periodEn: 'BetterGov.ph Dataset 42 · Snapshot 2026-10-13',
+      periodCeb: 'BetterGov.ph Dataset 42 · Snapshot 2026-10-13',
+      reviewedAt: '2027-01-01',
+      publisher: 'BetterGov.ph / OpenStreetMap contributors / HOT (Dataset 42)',
+      license: 'ODC-ODbL 1.0',
+      viewer: {
+        path: '/map',
+        labelEn: 'Open Island Map (Offline Layer)',
+        labelCeb: 'Ablihi ang Mapa sa Isla (Offline)',
+      },
+      relatedLinks: [
+        {
+          path: '/hazards',
+          labelEn: 'Project NOAH Hazard Maps',
+          labelCeb: 'Mapa sa Peligro (NOAH)',
+        },
+      ],
+      downloads: [
+        download(
+          '/data/siquijor-osm-vector.pmtiles',
+          'PMTiles',
+          'Siquijor OSM Vector PMTiles',
+          'Siquijor OSM Vector (PMTiles)'
+        ),
+        download(
+          '/data/siquijor-osm-vector-manifest.json',
+          'JSON',
+          'OSM PMTiles manifest JSON',
+          'Manifest sa OSM PMTiles (JSON)',
+          'source'
+        ),
+      ],
+      keywords: [
+        'pmtiles',
+        'offline map',
+        'vector tiles',
+        'basemap',
+        'osm',
+        'openstreetmap',
+        'roads',
+        'bettergov',
+        'dataset 42',
+      ],
+    },
+    {
+      id: 'osm-civic-complements',
+      category: 'maps-geo',
+      titleEn:
+        'HOTOSM Civic Layers — Financial, Cultural, Health, Ports & Critical Facilities',
+      titleCeb:
+        'Mga Layer sa HOTOSM — Bangko/ATM, Kultura, Panglawas, Pantalan ug Pasilidad',
+      summaryEn:
+        'Siquijor Province (PH07061) extracts from BetterGov.ph Datasets 26, 30, 32, 33, 34, and 35 covering banks & ATMs, cultural/heritage places, Barangay Health Stations & clinics, sea ports, Siquijor Airport aeroway features, and critical facilities.',
+      summaryCeb:
+        'Mga extract para sa Siquijor (PH07061) gikan sa BetterGov.ph Datasets 26, 30, 32, 33, 34, ug 35 alang sa bangko ug ATM, simbahan ug kultura, health station, pantalan, tugpahanan, ug kritikal nga pasilidad.',
+      metricsEn: `${fmt(osmLayers.financialServices.featureCount)} banks/ATMs · ${fmt(osmLayers.culturalPlaces.featureCount)} cultural · ${fmt(osmLayers.healthFacilities.featureCount)} health · ${fmt(osmLayers.seaPorts.featureCount + osmLayers.airports.featureCount)} ports/air · ${fmt(osmLayers.criticalFacilities.recordCount)} critical`,
+      metricsCeb: `${fmt(osmLayers.financialServices.featureCount)} bangko/ATM · ${fmt(osmLayers.culturalPlaces.featureCount)} kultura · ${fmt(osmLayers.healthFacilities.featureCount)} panglawas · ${fmt(osmLayers.seaPorts.featureCount + osmLayers.airports.featureCount)} pantalan/air · ${fmt(osmLayers.criticalFacilities.recordCount)} kritikal`,
+      recordCount:
+        osmLayers.financialServices.featureCount +
+        osmLayers.culturalPlaces.featureCount +
+        osmLayers.healthFacilities.featureCount +
+        osmLayers.seaPorts.featureCount +
+        osmLayers.airports.featureCount +
+        osmLayers.criticalFacilities.recordCount,
+      periodEn: 'HOTOSM 2026-10-12 & Critical Facilities 2026-11-12',
+      periodCeb: 'HOTOSM 2026-10-12 ug Critical Facilities 2026-11-12',
+      reviewedAt: '2027-01-01',
+      publisher:
+        'Humanitarian OpenStreetMap Team (HOT) & BetterGov.ph (Datasets 26, 30, 32–35)',
+      license: 'ODC-ODbL 1.0',
+      viewer: {
+        path: '/map',
+        labelEn: 'Explore on Island Map',
+        labelCeb: 'Tan-awa sa Mapa sa Isla',
+      },
+      relatedLinks: [
+        {
+          path: '/essentials',
+          labelEn: 'Banks & ATMs in Essentials',
+          labelCeb: 'Mga Bangko ug ATM',
+        },
+        {
+          path: '/services/health/rural-health-units',
+          labelEn: 'Health Facilities & BHS',
+          labelCeb: 'Mga Health Station',
+        },
+        {
+          path: '/gateways',
+          labelEn: 'Ports & Airport Map',
+          labelCeb: 'Mga Pantalan ug Tugpahanan',
+        },
+      ],
+      downloads: [
+        download(
+          '/data/financial-services-osm.geojson',
+          'GeoJSON',
+          'Banks & ATMs GeoJSON',
+          'Bangko ug ATM (GeoJSON)'
+        ),
+        download(
+          '/data/cultural-places-osm.geojson',
+          'GeoJSON',
+          'Cultural Places GeoJSON',
+          'Kultura ug Simbahan (GeoJSON)'
+        ),
+        download(
+          '/data/health-facilities-osm.geojson',
+          'GeoJSON',
+          'Health Facilities GeoJSON',
+          'Mga Health Facility (GeoJSON)'
+        ),
+        download(
+          '/data/financial-services-osm.csv',
+          'CSV',
+          'Banks & ATMs CSV',
+          'Bangko ug ATM (CSV)',
+          'extra'
+        ),
+        download(
+          '/data/cultural-places-osm.csv',
+          'CSV',
+          'Cultural Places CSV',
+          'Kultura ug Simbahan (CSV)',
+          'extra'
+        ),
+        download(
+          '/data/health-facilities-osm.csv',
+          'CSV',
+          'Health Facilities CSV',
+          'Mga Health Facility (CSV)',
+          'extra'
+        ),
+        download(
+          '/data/sea-ports-osm.geojson',
+          'GeoJSON',
+          'Sea Ports GeoJSON',
+          'Mga Pantalan (GeoJSON)',
+          'extra'
+        ),
+        download(
+          '/data/sea-ports-osm.csv',
+          'CSV',
+          'Sea Ports CSV',
+          'Mga Pantalan (CSV)',
+          'extra'
+        ),
+        download(
+          '/data/airports-osm.geojson',
+          'GeoJSON',
+          'Airport Aeroway GeoJSON',
+          'Tugpahanan (GeoJSON)',
+          'extra'
+        ),
+        download(
+          '/data/airports-osm.csv',
+          'CSV',
+          'Airport Aeroway CSV',
+          'Tugpahanan (CSV)',
+          'extra'
+        ),
+        download(
+          '/data/critical-facilities.json',
+          'JSON',
+          'Critical Facilities JSON',
+          'Kritikal nga Pasilidad (JSON)',
+          'extra'
+        ),
+        download(
+          '/data/critical-facilities.csv',
+          'CSV',
+          'Critical Facilities CSV',
+          'Kritikal nga Pasilidad (CSV)',
+          'extra'
+        ),
+      ],
+      keywords: [
+        'bank',
+        'atm',
+        'financial',
+        'cultural',
+        'church',
+        'heritage',
+        'health',
+        'bhs',
+        'barangay health station',
+        'seaport',
+        'airport',
+        'critical facilities',
+        'hotosm',
+        'bettergov',
+      ],
+    },
+    {
+      id: 'noah-building-exposure',
+      category: 'safety-health',
+      titleEn:
+        'Building-Level Project NOAH Hazard Exposure (OSM Buildings × NOAH)',
+      titleCeb:
+        'Exposure sa mga Bilding sa Peligro sa Project NOAH (OSM × NOAH)',
+      summaryEn:
+        'Barangay- and municipality-level hazard exposure counts computed by intersecting 11,399 OpenStreetMap Siquijor building centroids (BetterGov.ph Dataset 40) against Project NOAH z14 landslide and Storm Surge Advisory (SSA 1–4) polygons.',
+      summaryCeb:
+        'Ihap sa mga namapa nga bilding sa matag barangay ug lungsod nga nahimutang sa landslide ug Storm Surge Advisory (SSA 1–4) sa Project NOAH gikan sa 11,399 ka bilding sa OpenStreetMap (BetterGov.ph Dataset 40).',
+      metricsEn: `${fmt(bldgExposure.province.totalBuildings)} OSM buildings screened · ${fmt(bldgExposure.province.anyHazard)} (${bldgExposure.province.pctAnyHazard}%) in NOAH zones · ${fmt(bldgExposure.province.ssa4)} SSA 4`,
+      metricsCeb: `${fmt(bldgExposure.province.totalBuildings)} ka bilding gisusi · ${fmt(bldgExposure.province.anyHazard)} (${bldgExposure.province.pctAnyHazard}%) sa NOAH zone · ${fmt(bldgExposure.province.ssa4)} sa SSA 4`,
+      recordCount: bldgExposure.province.totalBuildings,
+      periodEn: 'HOTOSM Buildings 2026-10-12 × Project NOAH Dataset 22',
+      periodCeb: 'HOTOSM Buildings 2026-10-12 × Project NOAH Dataset 22',
+      reviewedAt: '2027-01-01',
+      publisher:
+        'HOTOSM & Project NOAH via BetterGov.ph (Datasets 40, 22 & 23)',
+      license: 'ODC-ODbL 1.0',
+      viewer: {
+        path: '/hazards',
+        labelEn: 'Explore Building Hazard Exposure',
+        labelCeb: 'Tan-awa ang Exposure sa mga Bilding',
+      },
+      relatedLinks: [
+        {
+          path: '/barangays',
+          labelEn: 'Barangay Hazard Profiles',
+          labelCeb: 'Profile sa matag barangay',
+        },
+        {
+          path: '/projects',
+          labelEn: 'DPWH Flood Control Projects',
+          labelCeb: 'Mga Proyekto sa Flood Control',
+        },
+      ],
+      downloads: [
+        download(
+          '/data/noah-building-exposure.csv',
+          'CSV',
+          'Building exposure by barangay CSV',
+          'Exposure sa bilding matag barangay (CSV)'
+        ),
+        download(
+          '/data/noah-building-exposure.json',
+          'JSON',
+          'Building exposure summary JSON',
+          'Sumada sa exposure sa bilding (JSON)'
+        ),
+      ],
+      keywords: [
+        'building',
+        'buildings',
+        'exposure',
+        'noah',
+        'landslide',
+        'storm surge',
+        'ssa4',
+        'barangay',
+        'hazard',
+        'bettergov',
+        'dataset 40',
+      ],
+    },
+    {
+      id: 'coa-audits',
+      category: 'governance',
+      titleEn:
+        'COA LGU Annual Financial Reports, Audit Opinions & Findings (2002–2025)',
+      titleCeb:
+        'COA Annual Financial Reports, Audit Opinions ug Findings sa Siquijor (2002–2025)',
+      summaryEn:
+        'Multi-year COA Annual Financial Reports for Siquijor Province and all 6 municipalities (assets, liabilities, equity, revenue, expenses, surplus), aggregated barangay finances (2010–2025), COA audit opinions (2009–2025), and 142 itemized audit findings (2017–2025), plus BIR RDO 79 tax collection trends.',
+      summaryCeb:
+        'Tinuig nga taho sa panalapi sa COA alang sa Probinsya sa Siquijor ug 6 ka lungsod (2002–2025), hiniusang panalapi sa mga barangay (2010–2025), mga audit opinion (2009–2025), ug 142 ka audit finding (2017–2025), uban sa koleksyon sa buhis sa BIR RDO 79.',
+      metricsEn: `${fmt(coaAudits.metadata.financialProfileCount)} LGU profiles · ${fmt(coaAudits.metadata.barangayProfileCount)} barangay aggregates · ${fmt(coaAudits.metadata.auditOpinionCount)} opinions · ${fmt(coaAudits.metadata.auditFindingCount)} findings`,
+      metricsCeb: `${fmt(coaAudits.metadata.financialProfileCount)} ka rekord sa LGU · ${fmt(coaAudits.metadata.barangayProfileCount)} ka sumada sa barangay · ${fmt(coaAudits.metadata.auditOpinionCount)} ka opinion · ${fmt(coaAudits.metadata.auditFindingCount)} ka finding`,
+      recordCount: coaAudits.metadata.auditFindingCount,
+      periodEn: `CY ${coaAudits.metadata.financialYearRange[0]}–${coaAudits.metadata.financialYearRange[1]} · BIR 2005–Sep 2025`,
+      periodCeb: `CY ${coaAudits.metadata.financialYearRange[0]}–${coaAudits.metadata.financialYearRange[1]} · BIR 2005–Sep 2025`,
+      reviewedAt: '2027-01-01',
+      publisher: 'Commission on Audit & BIR via BetterGov.ph (Datasets 45 & 8)',
+      license: 'CC0 1.0 Universal',
+      viewer: {
+        path: '/audits',
+        labelEn: 'Open COA Audits & LGU Finance Tracker',
+        labelCeb: 'Ablihi ang COA Audits ug Panalapi sa LGU',
+      },
+      relatedLinks: [
+        {
+          path: '/government/municipalities/compare',
+          labelEn: 'Compare municipalities',
+          labelCeb: 'Itandi ang mga lungsod',
+        },
+        {
+          path: '/data?dataset=finances',
+          labelEn: 'Provincial SRE Records',
+          labelCeb: 'Rekord sa Panalapi sa Probinsya',
+        },
+      ],
+      downloads: [
+        download(
+          '/data/coa-audits.json',
+          'JSON',
+          'Full COA Audits & Financials JSON',
+          'Kompletong COA Audits ug Panalapi (JSON)'
+        ),
+        download(
+          '/data/coa-audit-findings.csv',
+          'CSV',
+          'COA Audit Findings CSV',
+          'Mga Audit Finding sa COA (CSV)'
+        ),
+        download(
+          '/data/coa-audit-opinions.csv',
+          'CSV',
+          'COA Audit Opinions CSV',
+          'Mga Audit Opinion sa COA (CSV)'
+        ),
+        download(
+          '/data/coa-lgu-financials.csv',
+          'CSV',
+          'LGU Multi-Year Financials CSV',
+          'Tinuig nga Panalapi sa LGU (CSV)',
+          'extra'
+        ),
+        download(
+          '/data/bir-collections.json',
+          'JSON',
+          'BIR RDO 79 Collections JSON',
+          'Koleksyon sa BIR RDO 79 (JSON)',
+          'extra'
+        ),
+        download(
+          '/data/bir-collections.csv',
+          'CSV',
+          'BIR RDO 79 Collections CSV',
+          'Koleksyon sa BIR RDO 79 (CSV)',
+          'extra'
+        ),
+      ],
+      keywords: [
+        'coa',
+        'audit',
+        'opinion',
+        'findings',
+        'qualified',
+        'unqualified',
+        'lgu finance',
+        'barangay finance',
+        'assets',
+        'revenue',
+        'bir',
+        'tax collection',
+        'rdo 79',
+        'bettergov',
+        'dataset 45',
+        'dataset 8',
+      ],
+    },
+    {
+      id: 'dpwh-projects',
+      category: 'governance',
+      titleEn: 'DPWH Infrastructure & Flood Control Projects Tracker',
+      titleCeb: 'Tracker sa mga Proyekto sa DPWH ug Flood Control sa Siquijor',
+      summaryEn:
+        'Geocoded archive of Siquijor DPWH infrastructure projects (roads, bridges, buildings, water supply, and flood control) from BetterGov.ph Dataset 19, cross-referenced without double-counting against BetterGov.ph Dataset 2 (Flood Control Projects Dashboard).',
+      summaryCeb:
+        'Arkibo nga may mapa sa mga proyekto sa DPWH sa Siquijor (dalan, tulay, bilding, tubig, ug flood control) gikan sa BetterGov.ph Dataset 19 ug gi-cross-reference sa Dataset 2 (Flood Control Dashboard).',
+      metricsEn: `${fmt(dpwhSummary.metadata.projectCount)} projects (${fmt(dpwhSummary.metadata.mappedProjectCount)} mapped) · ${fmt(dpwhSummary.metadata.floodControlCount)} flood control · ₱${(dpwhSummary.metadata.totalBudgetPhp / 1e9).toFixed(2)}B total budget`,
+      metricsCeb: `${fmt(dpwhSummary.metadata.projectCount)} ka proyekto (${fmt(dpwhSummary.metadata.mappedProjectCount)} sa mapa) · ${fmt(dpwhSummary.metadata.floodControlCount)} flood control · ₱${(dpwhSummary.metadata.totalBudgetPhp / 1e9).toFixed(2)}B badyet`,
+      recordCount: dpwhSummary.metadata.projectCount,
+      periodEn: `FY ${dpwhSummary.metadata.yearRange[0]}–${dpwhSummary.metadata.yearRange[1]} · BetterGov Datasets 19 & 2`,
+      periodCeb: `FY ${dpwhSummary.metadata.yearRange[0]}–${dpwhSummary.metadata.yearRange[1]} · BetterGov Datasets 19 ug 2`,
+      reviewedAt: '2027-01-01',
+      publisher: 'DPWH via BetterGov.ph (Datasets 19 & 2)',
+      license: 'CC0 1.0 Universal',
+      viewer: {
+        path: '/projects',
+        labelEn: 'Open DPWH Projects Map & Tracker',
+        labelCeb: 'Ablihi ang Mapa ug Tracker sa DPWH',
+      },
+      relatedLinks: [
+        {
+          path: '/government/transparency/infrastructure',
+          labelEn: 'Curated Infrastructure Notes',
+          labelCeb: 'Mga proyekto sa imprastraktura',
+        },
+        {
+          path: '/hazards',
+          labelEn: 'Compare with Project NOAH Hazards',
+          labelCeb: 'Itandi sa Project NOAH',
+        },
+      ],
+      downloads: [
+        download(
+          '/data/dpwh-projects.csv',
+          'CSV',
+          'DPWH Projects CSV',
+          'Mga proyekto sa DPWH (CSV)'
+        ),
+        download(
+          '/data/dpwh-projects.geojson',
+          'GeoJSON',
+          'Mapped DPWH Projects GeoJSON',
+          'Mapa sa mga proyekto sa DPWH (GeoJSON)'
+        ),
+        download(
+          '/data/dpwh-projects.json',
+          'JSON',
+          'Full DPWH Projects JSON',
+          'Kompletong datos sa DPWH (JSON)'
+        ),
+      ],
+      keywords: [
+        'dpwh',
+        'infrastructure',
+        'imprastraktura',
+        'roads',
+        'bridges',
+        'flood control',
+        'contractor',
+        'projects',
+        'proyekto',
+        'bettergov',
+        'dataset 19',
+        'dataset 2',
+      ],
+    },
+    {
+      id: 'philgeps-procurement',
+      category: 'governance',
+      titleEn: 'Open PhilGEPS Siquijor Procurement Archive (2002–2025)',
+      titleCeb:
+        'Arkibo sa Subasta ug Kontrata sa PhilGEPS sa Siquijor (2002–2025)',
+      summaryEn:
+        'Deduplicated Siquijor public procurement notices and awarded contracts from BetterGov.ph Dataset 5 covering the Provincial Government, all 6 municipalities, DPWH Siquijor DEO, DepEd, SSC, MSWD, and regional deliveries, keeping ABC ceilings strictly separate from awarded contract amounts.',
+      summaryCeb:
+        'Mga pahibalo sa subasta ug gi-award nga kontrata sa PhilGEPS sa Siquijor gikan sa BetterGov.ph Dataset 5 alang sa probinsya, 6 ka lungsod, DPWH, DepEd, SSC, ug MSWD.',
+      metricsEn: `${fmt(procSummary.metadata.uniqueNoticeCount)} notices · ${fmt(procSummary.metadata.uniqueAwardCount)} awards (${fmt(procSummary.metadata.localEntityAwardCount)} local entities)`,
+      metricsCeb: `${fmt(procSummary.metadata.uniqueNoticeCount)} ka subasta · ${fmt(procSummary.metadata.uniqueAwardCount)} ka gi-award (${fmt(procSummary.metadata.localEntityAwardCount)} lokal nga opisina)`,
+      recordCount: procSummary.metadata.uniqueAwardCount,
+      periodEn: `${procSummary.metadata.dateRange[0]} to ${procSummary.metadata.dateRange[1]}`,
+      periodCeb: `${procSummary.metadata.dateRange[0]} hangtod ${procSummary.metadata.dateRange[1]}`,
+      reviewedAt: '2027-01-01',
+      publisher: 'PhilGEPS via BetterGov.ph (Dataset 5)',
+      license: 'CC0 1.0 Universal',
+      viewer: {
+        path: '/procurement',
+        labelEn: 'Open PhilGEPS Procurement Explorer',
+        labelCeb: 'Ablihi ang Explorer sa PhilGEPS',
+      },
+      relatedLinks: [
+        {
+          path: '/government/transparency/procurement',
+          labelEn: 'Verified Procurement Notices Guide',
+          labelCeb: 'Giya sa pagpamalit ug subasta',
+        },
+        {
+          path: '/audits',
+          labelEn: 'COA Audits & LGU Finance',
+          labelCeb: 'COA Audits ug Panalapi',
+        },
+      ],
+      downloads: [
+        download(
+          '/data/procurement-summary.json',
+          'JSON',
+          'Procurement Analytics Summary JSON',
+          'Sumada sa PhilGEPS (JSON)'
+        ),
+        download(
+          '/data/procurement-awards.csv',
+          'CSV',
+          'All Siquijor Awards CSV',
+          'Tanang gi-award nga kontrata (CSV)'
+        ),
+        download(
+          '/data/procurement-awards.json',
+          'JSON',
+          'All Siquijor Awards JSON',
+          'Tanang gi-award nga kontrata (JSON)'
+        ),
+      ],
+      keywords: [
+        'philgeps',
+        'procurement',
+        'bidding',
+        'subasta',
+        'tender',
+        'award',
+        'contractor',
+        'supplier',
+        'abc',
+        'contract',
+        'bettergov',
+        'dataset 5',
+      ],
+    },
+    {
+      id: 'bir-zonal-values',
+      category: 'governance',
+      titleEn: 'BIR Land Zonal Values by Street & Barangay (PSGC-Linked)',
+      titleCeb: 'BIR Zonal Values sa Yuta matag Dalan ug Barangay (PSGC)',
+      summaryEn:
+        'In-force Bureau of Internal Revenue (RDO 79) land zonal valuation schedules in PHP per square meter across all 6 Siquijor municipalities and 127 PSGC-matched barangays, searchable by street, vicinity, and residential/commercial/agricultural classification.',
+      summaryCeb:
+        'Kasamtangang BIR RDO 79 zonal value sa yuta (₱ matag metro kwadrado) sa tanang 6 ka lungsod ug 127 ka barangay sa Siquijor, mapangita sumala sa dalan, lugar, ug klase sa yuta.',
+      metricsEn: `${fmt(zonalSummary.metadata.entryCount)} valuation rows · 6 municipalities · ${fmt(zonalSummary.metadata.matchedBarangayCount)} matched barangays`,
+      metricsCeb: `${fmt(zonalSummary.metadata.entryCount)} ka rekord sa balor · 6 ka lungsod · ${fmt(zonalSummary.metadata.matchedBarangayCount)} ka barangay`,
+      recordCount: zonalSummary.metadata.entryCount,
+      periodEn: `BIR Snapshot ${zonalSummary.metadata.snapshotDate} (${zonalSummary.metadata.departmentOrders.join(', ')})`,
+      periodCeb: `BIR Snapshot ${zonalSummary.metadata.snapshotDate} (${zonalSummary.metadata.departmentOrders.join(', ')})`,
+      reviewedAt: '2027-01-01',
+      publisher: 'Bureau of Internal Revenue via BetterGov.ph (Dataset 17)',
+      license: 'CC0 1.0 Universal',
+      viewer: {
+        path: '/zonal-values',
+        labelEn: 'Open Land Zonal Value Lookup',
+        labelCeb: 'Ablihi ang Land Zonal Value Lookup',
+      },
+      relatedLinks: [
+        {
+          path: '/barangays',
+          labelEn: 'View by Barangay Profile',
+          labelCeb: 'Tan-awa matag barangay',
+        },
+        {
+          path: '/services/business',
+          labelEn: 'Business & Property Guides',
+          labelCeb: 'Giya sa negosyo ug yuta',
+        },
+      ],
+      downloads: [
+        download(
+          '/data/zonal-values.csv',
+          'CSV',
+          'BIR Zonal Values CSV',
+          'BIR Zonal Values (CSV)'
+        ),
+        download(
+          '/data/zonal-values.json',
+          'JSON',
+          'BIR Zonal Values JSON',
+          'BIR Zonal Values (JSON)'
+        ),
+      ],
+      keywords: [
+        'bir',
+        'zonal value',
+        'zonal values',
+        'land value',
+        'yuta',
+        'real property',
+        'amilyar',
+        'capital gains',
+        'sqm',
+        'rdo 79',
+        'bettergov',
+        'dataset 17',
+      ],
+    },
+    {
+      id: 'elections-and-congress',
+      category: 'governance',
+      titleEn:
+        'Siquijor Election Results (2001–2025), Dynasty Indicators & Congress Bills',
+      titleCeb:
+        'Resulta sa Eleksyon sa Siquijor (2001–2025) ug mga Balaudnon sa Kongreso',
+      summaryEn:
+        'Historical Siquijor provincial and municipal election winners (2001–2025) and local candidate vote counts (2007–2025) from OpenHalalan (Dataset 25), APC political dynasty & HDI series (Dataset 3), and 100 Siquijor House & Senate bills from Open Congress Data (Dataset 4).',
+      summaryCeb:
+        'Kasaysayan sa mga midaog sa eleksyon sa Siquijor (2001–2025) ug ihap sa boto (2007–2025) gikan sa OpenHalalan (Dataset 25), mga datos sa APC (Dataset 3), ug 100 ka balaudnon sa Kongreso para sa Siquijor (Dataset 4).',
+      metricsEn: `${fmt(elections.metadata.winnerCount)} winners (2001–2025) · ${fmt(elections.metadata.localVoteRowCount)} local vote rows · ${fmt(congressBills.metadata.billCount)} Congress bills`,
+      metricsCeb: `${fmt(elections.metadata.winnerCount)} ka midaog (2001–2025) · ${fmt(elections.metadata.localVoteRowCount)} ka rekord sa boto · ${fmt(congressBills.metadata.billCount)} ka balaudnon`,
+      recordCount:
+        elections.metadata.winnerCount + congressBills.metadata.billCount,
+      periodEn: `Elections 2001–2025 · Congress 8th–20th · APC 1997–2013`,
+      periodCeb: `Eleksyon 2001–2025 · 8th–20th Congress · APC 1997–2013`,
+      reviewedAt: '2027-01-01',
+      publisher:
+        'OpenHalalan, Ateneo Policy Center & BetterGov.ph (Datasets 25, 3, 4 & 6)',
+      license: 'ODbL v1.0 / CC0 1.0',
+      viewer: {
+        path: '/elections',
+        labelEn: 'Open Elections & Congress Tracker',
+        labelCeb: 'Ablihi ang Eleksyon ug Kongreso',
+      },
+      relatedLinks: [
+        {
+          path: '/data?dataset=officials',
+          labelEn: 'Current 2025–2028 Officials',
+          labelCeb: 'Kasamtangang Opisyal (2025–2028)',
+        },
+        {
+          path: '/government/transparency/ordinances',
+          labelEn: 'Local Ordinances Library',
+          labelCeb: 'Mga Lokal nga Ordinansa',
+        },
+      ],
+      downloads: [
+        download(
+          '/data/election-winners.csv',
+          'CSV',
+          'Election Winners 2001–2025 CSV',
+          'Mga Midaog sa Eleksyon (CSV)'
+        ),
+        download(
+          '/data/election-votes.csv',
+          'CSV',
+          'Local Candidate Votes 2007–2025 CSV',
+          'Ihap sa Boto 2007–2025 (CSV)'
+        ),
+        download(
+          '/data/congress-bills.csv',
+          'CSV',
+          'Siquijor Congress Bills CSV',
+          'Mga Balaudnon sa Kongreso (CSV)'
+        ),
+        download(
+          '/data/elections.json',
+          'JSON',
+          'Full Elections & APC JSON',
+          'Kompletong Datos sa Eleksyon (JSON)',
+          'extra'
+        ),
+        download(
+          '/data/congress-bills.json',
+          'JSON',
+          'Siquijor Congress Bills JSON',
+          'Mga Balaudnon sa Kongreso (JSON)',
+          'extra'
+        ),
+      ],
+      keywords: [
+        'election',
+        'elections',
+        'eleksyon',
+        'piniliay',
+        'halalan',
+        'openhalalan',
+        'comelec',
+        'votes',
+        'boto',
+        'mayor',
+        'governor',
+        'dynasty',
+        'congress',
+        'kongreso',
+        'bills',
+        'balaudnon',
+        'house bill',
+        'senate bill',
+        'bettergov',
+        'dataset 25',
+        'dataset 4',
       ],
     },
   ];

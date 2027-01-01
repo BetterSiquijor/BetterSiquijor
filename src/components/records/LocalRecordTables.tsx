@@ -589,12 +589,51 @@ export default function LocalRecordTables({ dataset }: { dataset: string }) {
         </a>
       </div>
 
-      <p className="text-gray-700 mb-5 max-w-3xl">
+      <p className="text-gray-700 mb-4 max-w-3xl">
         {copy(
           `Showing all ${finances.records.length} verified provincial records: the FY 2024 complete Statement of Receipts & Expenditures (${statement2024?.metrics?.length ?? 50} measures), the FY 2025 page-1 cash & receipts extract (${extract2025?.metrics?.length ?? 24} measures), ${notices.length} PhilGEPS procurement notices, and ${audits.length} COA audit catalogue entry.`,
           `Gipakita ang tanang ${finances.records.length} ka gisusi nga rekord sa panalapi sa probinsya: kompletong taho sa FY 2024 (${statement2024?.metrics?.length ?? 50} ka sukdanan), FY 2025 page-1 extract (${extract2025?.metrics?.length ?? 24} ka sukdanan), ${notices.length} ka pahibalo sa subasta sa PhilGEPS, ug ${audits.length} ka katalogo sa audit sa COA.`
         )}
       </p>
+
+      <div className="flex flex-wrap gap-2 mb-5 text-xs">
+        <Link
+          to="/audits"
+          className="rounded-full border border-primary-300 bg-primary-50 px-3 py-1 font-semibold text-primary-800 hover:bg-primary-100"
+        >
+          {copy(
+            'Full COA Audits & Multi-Year LGU Financials (2002–2025) →',
+            'Kompletong Audit sa COA ug Panalapi (2002–2025) →'
+          )}
+        </Link>
+        <Link
+          to="/procurement"
+          className="rounded-full border border-primary-300 bg-primary-50 px-3 py-1 font-semibold text-primary-800 hover:bg-primary-100"
+        >
+          {copy(
+            'Full PhilGEPS Procurement Archive (12,048 awards) →',
+            'Kompletong Arkibo sa PhilGEPS (12,048 ka award) →'
+          )}
+        </Link>
+        <Link
+          to="/projects"
+          className="rounded-full border border-primary-300 bg-primary-50 px-3 py-1 font-semibold text-primary-800 hover:bg-primary-100"
+        >
+          {copy(
+            'DPWH Projects & Flood Control (762) →',
+            'Mga Proyekto sa DPWH (762) →'
+          )}
+        </Link>
+        <Link
+          to="/zonal-values"
+          className="rounded-full border border-primary-300 bg-primary-50 px-3 py-1 font-semibold text-primary-800 hover:bg-primary-100"
+        >
+          {copy(
+            'BIR Zonal Values (4,584 zones) →',
+            'BIR Zonal Values (4,584 ka zona) →'
+          )}
+        </Link>
+      </div>
 
       {/* Period switcher for SRE statements */}
       <div

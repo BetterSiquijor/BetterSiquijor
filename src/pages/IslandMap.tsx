@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import {
   Layers,
+  Map as MapIcon,
   MapPin,
   Mountain,
   Route,
@@ -16,6 +17,8 @@ import schoolData from '../../data/derived/schools.json';
 import educationOsm from '../../data/derived/education-osm.json';
 import waterwaysOsm from '../../data/derived/waterways-osm.json';
 import poiSummary from '../../data/derived/points-of-interest-osm.json';
+import osmLayers from '../../data/derived/osm-layers.json';
+import dpwhSummary from '../../data/derived/dpwh-summary.json';
 import { UPDATE_LOCATIONS } from '../lib/updateMaps';
 import { googleDirectionsUrl } from '../lib/geo';
 import {
@@ -31,6 +34,7 @@ import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
 import FacilityMap, {
+  type BoundaryOverlayMode,
   type FacilityMapPin,
   type TyphoonOverlayPreset,
 } from '../components/maps/FacilityMap';
@@ -56,7 +60,11 @@ type LayerId =
   | 'gateways'
   | 'schools'
   | 'waterways'
-  | 'poi';
+  | 'poi'
+  | 'financial'
+  | 'cultural'
+  | 'healthOsm'
+  | 'dpwh';
 
 type OsmCoord = {
   lat: number;
@@ -65,6 +73,27 @@ type OsmCoord = {
   osmName: string;
   osmUrl: string;
   googleMapsUrl: string;
+};
+
+type DpwhGeoJson = {
+  features: Array<{
+    properties: {
+      contractId: string;
+      infraYear: number | null;
+      municipality: string | null;
+      barangay: string | null;
+      category: string | null;
+      status: string | null;
+      budgetPhp: number | null;
+      contractor: string | null;
+      isFloodControl: boolean;
+      description: string | null;
+    };
+    geometry: {
+      type: 'Point';
+      coordinates: [number, number];
+    };
+  }>;
 };
 
 const MUNICIPALITIES = [
@@ -132,6 +161,34 @@ const LAYER_META: {
     color: '#9333ea',
     to: '/places',
   },
+  {
+    id: 'financial',
+    en: 'Banks & ATMs (OSM)',
+    ceb: 'Mga Bangko ug ATM (OSM)',
+    color: '#16a34a',
+    to: '/essentials',
+  },
+  {
+    id: 'cultural',
+    en: 'Cultural & Heritage (OSM)',
+    ceb: 'Kultura ug Kabilin (OSM)',
+    color: '#db2777',
+    to: '/places',
+  },
+  {
+    id: 'healthOsm',
+    en: 'Clinics, Pharmacies & BHS (OSM)',
+    ceb: 'Klinika, Botika ug BHS (OSM)',
+    color: '#0d9488',
+    to: '/services/health/rural-health-units',
+  },
+  {
+    id: 'dpwh',
+    en: 'DPWH Projects (2016–2025)',
+    ceb: 'Mga Proyekto sa DPWH (2016–2025)',
+    color: '#ea580c',
+    to: '/projects',
+  },
 ];
 
 const osmById = facilityOsm.byId as Record<string, OsmCoord>;
@@ -146,6 +203,11 @@ const schoolsOsmById = educationOsm.schoolsById as Record<
     googleMapsUrl: string;
   }
 >;
+
+function formatTagLabel(value: string | null | undefined, fallback: string) {
+  if (!value) return fallback;
+  return value.replace(/_/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+}
 
 function buildAllLayerPins(): Record<LayerId, FacilityMapPin[]> {
   const health: FacilityMapPin[] = [];
@@ -241,6 +303,79 @@ function buildAllLayerPins(): Record<LayerId, FacilityMapPin[]> {
     googleMapsUrl: w.googleMapsUrl,
   }));
 
+  const financial: FacilityMapPin[] = osmLayers.financialServices.items.map(
+    item => {
+      const kind = formatTagLabel(item.amenity, 'Financial service');
+      const displayName =
+        item.name || (item.operator ? `${item.operator} (${kind})` : kind);
+      return {
+        id: `fin-${item.id}`,
+        targetId: item.id,
+        name: displayName,
+        municipality: item.municipality || 'Siquijor',
+        badgeLabel: `${kind} · HOTOSM`,
+        subtitle: `${item.barangay ? `Barangay ${item.barangay}, ` : ''}${item.municipality || 'Siquijor'}${item.operator && item.name ? ` · ${item.operator}` : ''}`,
+        color: '#16a34a',
+        lat: item.lat,
+        lon: item.lon,
+        osmId: item.id,
+        osmName: displayName,
+        osmUrl: item.osmUrl,
+        googleMapsUrl: googleDirectionsUrl(item.lat, item.lon),
+      };
+    }
+  );
+
+  const cultural: FacilityMapPin[] = osmLayers.culturalPlaces.items.map(
+    item => {
+      const kind = formatTagLabel(
+        item.historic || item.tourism || item.amenity,
+        'Cultural site'
+      );
+      const displayName = item.name || `${kind} (unnamed in OSM)`;
+      return {
+        id: `cult-${item.id}`,
+        targetId: item.id,
+        name: displayName,
+        municipality: item.municipality || 'Siquijor',
+        badgeLabel: `${kind} · HOTOSM`,
+        subtitle: `${item.barangay ? `Barangay ${item.barangay}, ` : ''}${item.municipality || 'Siquijor'}`,
+        color: '#db2777',
+        lat: item.lat,
+        lon: item.lon,
+        osmId: item.id,
+        osmName: displayName,
+        osmUrl: item.osmUrl,
+        googleMapsUrl: googleDirectionsUrl(item.lat, item.lon),
+      };
+    }
+  );
+
+  const healthOsm: FacilityMapPin[] = osmLayers.healthFacilities.items.map(
+    item => {
+      const kind = formatTagLabel(
+        item.healthcare || item.amenity,
+        'Health facility'
+      );
+      const displayName = item.name || `${kind} (unnamed in OSM)`;
+      return {
+        id: `hosm-${item.id}`,
+        targetId: item.id,
+        name: displayName,
+        municipality: item.municipality || 'Siquijor',
+        badgeLabel: `${kind} · HOTOSM`,
+        subtitle: `${item.barangay ? `Barangay ${item.barangay}, ` : ''}${item.municipality || 'Siquijor'}${item.healthcareSpeciality ? ` · ${item.healthcareSpeciality}` : ''}`,
+        color: '#0d9488',
+        lat: item.lat,
+        lon: item.lon,
+        osmId: item.id,
+        osmName: displayName,
+        osmUrl: item.osmUrl,
+        googleMapsUrl: googleDirectionsUrl(item.lat, item.lon),
+      };
+    }
+  );
+
   return {
     advisories: [],
     health,
@@ -249,6 +384,10 @@ function buildAllLayerPins(): Record<LayerId, FacilityMapPin[]> {
     schools,
     waterways,
     poi: [],
+    financial,
+    cultural,
+    healthOsm,
+    dpwh: [],
   };
 }
 
@@ -293,9 +432,17 @@ export default function IslandMap() {
     schools: false,
     waterways: false,
     poi: false,
+    financial: false,
+    cultural: false,
+    healthOsm: false,
+    dpwh: false,
   });
   const [poiPins, setPoiPins] = useState<FacilityMapPin[] | null>(null);
   const [poiLoading, setPoiLoading] = useState(false);
+  const [dpwhPins, setDpwhPins] = useState<FacilityMapPin[] | null>(null);
+  const [dpwhLoading, setDpwhLoading] = useState(false);
+  const [boundaryOverlay, setBoundaryOverlay] =
+    useState<BoundaryOverlayMode>('off');
   const [noahPreset, setNoahPreset] = useState<NoahOverlayPreset>('off');
   const [typhoonPreset, setTyphoonPreset] =
     useState<TyphoonOverlayPreset>('off');
@@ -363,6 +510,58 @@ export default function IslandMap() {
     };
   }, [activeLayers.poi, poiPins, bisaya]);
 
+  useEffect(() => {
+    if (!activeLayers.dpwh || dpwhPins !== null) return;
+    let cancelled = false;
+    fetch('/data/dpwh-projects.geojson')
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<DpwhGeoJson>;
+      })
+      .then(data => {
+        if (cancelled) return;
+        const pins: FacilityMapPin[] = data.features.map(f => {
+          const p = f.properties;
+          const [lon, lat] = f.geometry.coordinates;
+          const budget =
+            typeof p.budgetPhp === 'number' && p.budgetPhp > 0
+              ? `₱${(p.budgetPhp / 1_000_000).toFixed(2)}M`
+              : null;
+          const desc = p.description
+            ? p.description.length > 110
+              ? `${p.description.slice(0, 107)}…`
+              : p.description
+            : p.contractId;
+          return {
+            id: `dpwh-${p.contractId}`,
+            targetId: p.contractId,
+            name: `${p.contractId}${p.infraYear ? ` (${p.infraYear})` : ''}`,
+            municipality: p.municipality || 'Siquijor',
+            badgeLabel: `${p.isFloodControl ? 'Flood Control · ' : ''}${p.category || 'DPWH'}${p.status ? ` · ${p.status}` : ''}`,
+            subtitle: [budget, p.barangay ? `Brgy. ${p.barangay}` : null, desc]
+              .filter(Boolean)
+              .join(' · '),
+            color: p.isFloodControl ? '#0369a1' : '#ea580c',
+            lat,
+            lon,
+            osmId: null,
+            osmName: p.contractId,
+            osmUrl: null,
+            sourceLabel: 'DPWH Transparency Portal via BetterGov.ph',
+            googleMapsUrl: googleDirectionsUrl(lat, lon),
+          };
+        });
+        setDpwhPins(pins);
+        setDpwhLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) setDpwhLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLayers.dpwh, dpwhPins]);
+
   const noahOverlayConfig = useMemo<NoahCanvasRenderConfig | null>(() => {
     if (noahPreset === 'off') return null;
     const layers: { layerId: NoahLayerId }[] =
@@ -378,6 +577,7 @@ export default function IslandMap() {
 
   function toggleLayer(id: LayerId) {
     if (id === 'poi') setPoiLoading(!activeLayers.poi && poiPins === null);
+    if (id === 'dpwh') setDpwhLoading(!activeLayers.dpwh && dpwhPins === null);
     setActiveLayers(prev => ({ ...prev, [id]: !prev[id] }));
   }
 
@@ -392,7 +592,12 @@ export default function IslandMap() {
     const out: FacilityMapPin[] = [];
     for (const meta of LAYER_META) {
       if (!activeLayers[meta.id]) continue;
-      const sourcePins = meta.id === 'poi' ? poiPins || [] : layers[meta.id];
+      const sourcePins =
+        meta.id === 'poi'
+          ? poiPins || []
+          : meta.id === 'dpwh'
+            ? dpwhPins || []
+            : layers[meta.id];
       for (const pin of sourcePins) {
         if (!municipality || pin.municipality === municipality) {
           out.push(pin);
@@ -400,15 +605,15 @@ export default function IslandMap() {
       }
     }
     return out;
-  }, [activeLayers, municipality, poiPins, layers]);
+  }, [activeLayers, municipality, poiPins, dpwhPins, layers]);
 
   return (
     <>
       <SEO
         title={copy('Siquijor island map', 'Hiniusa nga mapa sa Siquijor')}
         description={copy(
-          'Explore hospitals, Rural Health Units, police and fire stations, seaports, Siquijor Airport (IQR), schools, waterways, and Points of Interest together on one interactive OpenStreetMap.',
-          'Tan-awa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan (IQR), eskwelahan, mga suba, ug mga lugar sa Siquijor.'
+          'Explore hospitals, Rural Health Units, police and fire stations, seaports, Siquijor Airport (IQR), schools, waterways, banks, cultural sites, DPWH projects, administrative boundaries, and Points of Interest together on one interactive map.',
+          'Tan-awa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan (IQR), eskwelahan, mga suba, bangko, kultura, proyekto sa DPWH, utlanan sa barangay, ug mga lugar sa Siquijor.'
         )}
       />
       <main>
@@ -419,8 +624,8 @@ export default function IslandMap() {
           </Heading>
           <p className="text-gray-700 mb-6 max-w-3xl">
             {copy(
-              'Choose a town and the places you want to see. “Find nearest to me” measures straight-line distance from your location.',
-              'Ihiusa sa usa ka mapa ang mga ospital, RHU, estasyon sa pulis ug bombero, pantalan, tugpahanan, eskwelahan, mga suba/busay, ug mga lugar. Gamita ang “Pangitaa ang pinakaduol” aron makita ang pinakaduol kanimo.'
+              'Choose a town and the places you want to see. Switch to “Offline Vector (Siquijor)” in the map’s layer menu to use self-contained OSM vector tiles offline. “Find nearest to me” measures straight-line distance from your location.',
+              'Pilia ang lungsod ug mga layer nga gusto nimong makita. Pwede usab mopili og “Offline Vector (Siquijor)” sa menu sa mapa para sa offline vector tiles. Gamita ang “Pangitaa ang pinakaduol” aron makita ang pinakaduol kanimo.'
             )}
           </p>
 
@@ -479,10 +684,24 @@ export default function IslandMap() {
                           m => m.municipality === municipality
                         )?.named ?? 0)
                       : poiSummary.metadata.namedFeatureCount
-                    : layers[layer.id].filter(
-                        p => !municipality || p.municipality === municipality
-                      ).length;
+                    : layer.id === 'dpwh'
+                      ? dpwhPins
+                        ? dpwhPins.filter(
+                            p =>
+                              !municipality || p.municipality === municipality
+                          ).length
+                        : municipality
+                          ? (dpwhSummary.summary.byMunicipality.find(
+                              m => m.municipality === municipality
+                            )?.count ?? 0)
+                          : dpwhSummary.metadata.mappedProjectCount
+                      : layers[layer.id].filter(
+                          p => !municipality || p.municipality === municipality
+                        ).length;
                 const on = activeLayers[layer.id];
+                const isLoading =
+                  (layer.id === 'poi' && poiLoading) ||
+                  (layer.id === 'dpwh' && dpwhLoading);
                 return (
                   <button
                     key={layer.id}
@@ -502,11 +721,68 @@ export default function IslandMap() {
                     />
                     <span>{copy(layer.en, layer.ceb)}</span>
                     <span className="opacity-80 tabular-nums">
-                      ({layer.id === 'poi' && poiLoading ? '…' : count})
+                      ({isLoading ? '…' : count})
                     </span>
                   </button>
                 );
               })}
+            </div>
+
+            {/* Administrative Boundaries Overlay Selector */}
+            <div className="pt-3 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+                <label
+                  htmlFor="island-map-boundaries"
+                  className="text-xs font-semibold text-gray-900 inline-flex items-center gap-1.5"
+                >
+                  <MapIcon
+                    className="w-3.5 h-3.5 text-primary-600"
+                    aria-hidden="true"
+                  />
+                  {copy(
+                    'Administrative Boundaries Overlay:',
+                    'Utlanan sa Lungsod ug Barangay:'
+                  )}
+                </label>
+                <select
+                  id="island-map-boundaries"
+                  value={boundaryOverlay}
+                  onChange={e =>
+                    setBoundaryOverlay(e.target.value as BoundaryOverlayMode)
+                  }
+                  className="w-full min-w-0 rounded-md border border-gray-300 bg-surface px-2.5 py-1.5 text-sm font-medium sm:w-auto"
+                >
+                  <option value="off">
+                    {copy('Off (hide boundary lines)', 'Patay (walay utlanan)')}
+                  </option>
+                  <option value="municipal">
+                    {copy(
+                      '6 Municipalities (GeoJSON)',
+                      '6 ka Lungsod (GeoJSON)'
+                    )}
+                  </option>
+                  <option value="barangay">
+                    {copy(
+                      '134 Barangays (GeoJSON)',
+                      '134 ka Barangay (GeoJSON)'
+                    )}
+                  </option>
+                </select>
+              </div>
+              <Link
+                to={
+                  municipality
+                    ? `/barangays?municipality=${encodeURIComponent(municipality)}`
+                    : '/barangays'
+                }
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary-700 underline"
+              >
+                {copy(
+                  'Open interactive Barangay Directory & Map',
+                  'Ablihi ang Direktoryo ug Mapa sa Barangay'
+                )}{' '}
+                →
+              </Link>
             </div>
 
             {/* Project NOAH Hazard Vector Overlay Selector */}
@@ -747,6 +1023,7 @@ export default function IslandMap() {
             totalFilteredCount={visiblePins.length}
             noahOverlayConfig={noahOverlayConfig}
             typhoonOverlayPreset={typhoonPreset}
+            boundaryOverlay={boundaryOverlay}
           />
 
           {/* Links to detailed directories */}

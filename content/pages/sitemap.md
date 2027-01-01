@@ -76,6 +76,11 @@
 - [Officials](/data?dataset=officials)
 - [Office contacts](/data?dataset=offices)
 - [Financial records](/data?dataset=finances)
+- [COA audits, LGU financials & BIR collections](/audits)
+- [DPWH infrastructure & flood control projects](/projects)
+- [PhilGEPS public procurement & contract awards](/procurement)
+- [BIR zonal values lookup](/zonal-values)
+- [Elections archive & legislation in Congress](/elections)
 - [Salaries and allowances](/data?dataset=salaries)
 - [Sources and updates](/government/sources)
 

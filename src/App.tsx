@@ -33,6 +33,11 @@ const Readiness = lazy(() => import('./pages/Readiness'));
 const VerifyData = lazy(() => import('./pages/VerifyData'));
 const Essentials = lazy(() => import('./pages/Essentials'));
 const Updates = lazy(() => import('./pages/Updates'));
+const Audits = lazy(() => import('./pages/Audits'));
+const Projects = lazy(() => import('./pages/Projects'));
+const Procurement = lazy(() => import('./pages/Procurement'));
+const ZonalValues = lazy(() => import('./pages/ZonalValues'));
+const Elections = lazy(() => import('./pages/Elections'));
 
 function App() {
   const { copy } = useLanguage();
@@ -120,6 +125,11 @@ function App() {
                     <Route path={paths.verify} element={<VerifyData />} />
                     <Route path={paths.essentials} element={<Essentials />} />
                     <Route path={paths.updates} element={<Updates />} />
+                    <Route path={paths.audits} element={<Audits />} />
+                    <Route path={paths.projects} element={<Projects />} />
+                    <Route path={paths.procurement} element={<Procurement />} />
+                    <Route path={paths.zonalValues} element={<ZonalValues />} />
+                    <Route path={paths.elections} element={<Elections />} />
                     <Route
                       path={paths.gateways}
                       element={<Facilities kind="ports" />}

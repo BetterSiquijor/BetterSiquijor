@@ -20,6 +20,7 @@ import {
   NoahCanvasGridLayer,
   type NoahCanvasRenderConfig,
 } from '../../lib/noahPmTiles';
+import { attachSiquijorBaseLayers } from '../../lib/leafletTiles';
 import {
   CATEGORY_ORDER,
   CATEGORY_STYLE,
@@ -32,6 +33,46 @@ import {
   type TyphoonCategory,
   type TyphoonStormRecord,
 } from '../../lib/typhoonTracks';
+
+export type BoundaryOverlayMode = 'off' | 'municipal' | 'barangay';
+
+type BoundaryGeoJson = {
+  type: 'FeatureCollection';
+  features: Array<{
+    type: 'Feature';
+    properties: {
+      name: string;
+      municipality?: string;
+      population2024?: number | null;
+      areaSqKm?: number | null;
+      barangayCount?: number | null;
+    };
+    geometry: GeoJSON.Geometry;
+  }>;
+};
+
+const boundaryCache: Partial<
+  Record<'municipal' | 'barangay', Promise<BoundaryGeoJson>>
+> = {};
+
+function loadBoundaryGeoJson(
+  mode: 'municipal' | 'barangay'
+): Promise<BoundaryGeoJson> {
+  if (!boundaryCache[mode]) {
+    const url =
+      mode === 'municipal'
+        ? '/data/siquijor-municipalities.geojson'
+        : '/data/siquijor-barangays.geojson';
+    boundaryCache[mode] = fetch(url).then(r => {
+      if (!r.ok) {
+        delete boundaryCache[mode];
+        throw new Error(`HTTP ${r.status}`);
+      }
+      return r.json() as Promise<BoundaryGeoJson>;
+    });
+  }
+  return boundaryCache[mode]!;
+}
 
 export type TyphoonOverlayPreset =
   | 'off'
@@ -107,6 +148,7 @@ type FacilityMapProps = {
   onJumpToItem?: (targetId: string) => void;
   noahOverlayConfig?: NoahCanvasRenderConfig | null;
   typhoonOverlayPreset?: TyphoonOverlayPreset;
+  boundaryOverlay?: BoundaryOverlayMode;
 };
 
 const SIQUIJOR_BOUNDS: L.LatLngBoundsExpression = [
@@ -128,6 +170,7 @@ export default function FacilityMap({
   onJumpToItem,
   noahOverlayConfig = null,
   typhoonOverlayPreset = 'off',
+  boundaryOverlay = 'off',
 }: FacilityMapProps) {
   const { copy } = useLanguage();
   const [showMap, setShowMap] = useState(initiallyOpen);
@@ -143,6 +186,7 @@ export default function FacilityMap({
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
+  const boundaryLayerRef = useRef<L.GeoJSON | null>(null);
   const noahLayerRef = useRef<NoahCanvasGridLayer | null>(null);
   const typhoonLayerRef = useRef<L.LayerGroup | null>(null);
   const typhoonCanvasRef = useRef<L.Canvas | null>(null);
@@ -182,45 +226,7 @@ export default function FacilityMap({
       maxZoom: 19,
     });
 
-    const osmLayer = L.tileLayer(
-      'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',
-      {
-        subdomains: 'abc',
-        maxZoom: 20,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors · Tiles by <a href="https://www.openstreetmap.fr/" target="_blank" rel="noopener noreferrer">OSM France</a>',
-      }
-    );
-
-    const esriStreetLayer = L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-      {
-        maxZoom: 19,
-        attribution: 'Tiles &copy; Esri &mdash; World Street Map',
-      }
-    );
-
-    const satelliteLayer = L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      {
-        maxZoom: 19,
-        attribution:
-          'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community',
-      }
-    );
-
-    osmLayer.addTo(map);
-    L.control
-      .layers(
-        {
-          OpenStreetMap: osmLayer,
-          'Street & relief (Esri)': esriStreetLayer,
-          Satellite: satelliteLayer,
-        },
-        undefined,
-        { position: 'topright' }
-      )
-      .addTo(map);
+    attachSiquijorBaseLayers(map);
 
     map.fitBounds(SIQUIJOR_BOUNDS, { padding: [16, 16] });
     const group = L.layerGroup().addTo(map);
@@ -233,11 +239,102 @@ export default function FacilityMap({
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;
+      boundaryLayerRef.current = null;
       noahLayerRef.current = null;
       typhoonLayerRef.current = null;
       typhoonCanvasRef.current = null;
     };
   }, [showMap]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !showMap) return;
+
+    if (boundaryLayerRef.current) {
+      map.removeLayer(boundaryLayerRef.current);
+      boundaryLayerRef.current = null;
+    }
+
+    if (boundaryOverlay === 'off') return;
+
+    let cancelled = false;
+    loadBoundaryGeoJson(boundaryOverlay)
+      .then(geojson => {
+        if (cancelled || mapRef.current !== map) return;
+        const isMunicipal = boundaryOverlay === 'municipal';
+        const baseStyle: L.PathOptions = isMunicipal
+          ? {
+              color: '#1d4ed8',
+              weight: 2,
+              dashArray: '6 3',
+              fillColor: '#3b82f6',
+              fillOpacity: 0.06,
+            }
+          : {
+              color: '#0f766e',
+              weight: 1.25,
+              fillColor: '#14b8a6',
+              fillOpacity: 0.05,
+            };
+
+        const layer = L.geoJSON(geojson as GeoJSON.GeoJsonObject, {
+          style: () => baseStyle,
+          onEachFeature: (feature, poly) => {
+            const props = (feature.properties || {}) as {
+              name?: string;
+              municipality?: string;
+              population2024?: number | null;
+              areaSqKm?: number | null;
+              barangayCount?: number | null;
+            };
+            const popText =
+              typeof props.population2024 === 'number'
+                ? `${props.population2024.toLocaleString('en-PH')} residents`
+                : '';
+            const areaText =
+              typeof props.areaSqKm === 'number'
+                ? `${props.areaSqKm.toFixed(isMunicipal ? 1 : 2)} km²`
+                : '';
+            const metaParts = [
+              popText,
+              areaText,
+              isMunicipal && typeof props.barangayCount === 'number'
+                ? `${props.barangayCount} brgys`
+                : '',
+            ].filter(Boolean);
+            const titleText = isMunicipal
+              ? props.name || 'Municipality'
+              : `Brgy. ${props.name || ''}${props.municipality ? ` (${props.municipality})` : ''}`;
+            poly.bindTooltip(
+              `<strong>${titleText}</strong>${metaParts.length ? ` · ${metaParts.join(' · ')}` : ''}`,
+              { sticky: true }
+            );
+            poly.on({
+              mouseover: () => {
+                if ('setStyle' in poly) {
+                  (poly as L.Path).setStyle({
+                    weight: isMunicipal ? 3 : 2.2,
+                    fillOpacity: 0.16,
+                  });
+                }
+              },
+              mouseout: () => {
+                layer.resetStyle(poly);
+              },
+            });
+          },
+        }).addTo(map);
+        layer.bringToBack();
+        boundaryLayerRef.current = layer;
+      })
+      .catch(() => {
+        // Ignore transient network errors for optional overlay
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [boundaryOverlay, showMap]);
 
   useEffect(() => {
     const map = mapRef.current;

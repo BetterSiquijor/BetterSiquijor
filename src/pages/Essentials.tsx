@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { power, listings } from '../../data/records/community.json';
 import poiSummary from '../../data/derived/points-of-interest-osm.json';
+import osmLayers from '../../data/derived/osm-layers.json';
 import { useLanguage } from '../hooks/useLanguage';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
@@ -410,6 +411,83 @@ export default function Essentials() {
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        {/* Banks, ATMs & Financial Services (BetterGov.ph Dataset 34) */}
+        <section className="mt-10 border-t border-gray-200 pt-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <Heading level={2} className="mb-0">
+              {copy(
+                `Mapped Banks, ATMs & Financial Services (${osmLayers.financialServices.featureCount})`,
+                `Mga Bangko, ATM ug Financial Services sa Mapa (${osmLayers.financialServices.featureCount})`
+              )}
+            </Heading>
+            <Link
+              to="/zonal-values"
+              className="text-sm font-semibold text-primary-700 underline"
+            >
+              {copy(
+                'BIR Land Zonal Value Lookup →',
+                'BIR Zonal Values sa Yuta →'
+              )}
+            </Link>
+          </div>
+          <p className="text-sm text-gray-700 mb-4 max-w-3xl">
+            {copy(
+              'Direct Siquijor extract from BetterGov.ph Dataset 34 (HOTOSM Financial Services, ODbL 1.0). Call ahead or check live hours before travelling, as ATM cash availability can change quickly on the island.',
+              'Direktang extract alang sa Siquijor gikan sa BetterGov.ph Dataset 34 (HOTOSM Financial Services, ODbL 1.0). Susiha daan ang oras sa opisina ug cash sa ATM.'
+            )}
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {osmLayers.financialServices.items.map(item => (
+              <article
+                key={item.id || `${item.lat}-${item.lon}`}
+                className="rounded-lg border border-gray-200 bg-surface p-3.5 text-xs flex flex-col justify-between gap-2"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-bold text-gray-900 text-sm">
+                      {item.name ||
+                        (item.amenity === 'atm'
+                          ? copy('Unnamed ATM', 'ATM nga walay ngalan')
+                          : copy('Financial service', 'Bangko / Financial'))}
+                    </h3>
+                    <span className="rounded bg-primary-50 px-2 py-0.5 font-mono uppercase text-[10px] font-semibold text-primary-800">
+                      {item.amenity || 'financial'}
+                    </span>
+                  </div>
+                  <p className="text-gray-600 mt-1">
+                    {item.barangay ? `Brgy. ${item.barangay}, ` : ''}
+                    {item.municipality || 'Siquijor'}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3 pt-2 border-t border-gray-100 font-medium">
+                  {item.lat !== null && item.lon !== null && (
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lon}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-primary-700 underline"
+                    >
+                      Google Maps
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  )}
+                  {item.osmUrl && (
+                    <a
+                      href={item.osmUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-gray-700 underline"
+                    >
+                      OpenStreetMap
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
       </Section>

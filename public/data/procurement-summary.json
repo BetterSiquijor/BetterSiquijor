@@ -1,0 +1,819 @@
+{
+  "metadata": {
+    "bettergovDatasetId": 5,
+    "bettergovDatasetUrl": "https://data.bettergov.ph/datasets/5",
+    "title": "Open PhilGEPS Procurement Archive — Siquijor Province (2002–2025)",
+    "publisher": "PhilGEPS via BetterGov.ph (Dataset 5)",
+    "license": "CC0 1.0 Universal",
+    "extractedAt": "2027-01-01",
+    "sourceUrl": "https://huggingface.co/datasets/bettergovph/philgeps-v2/resolve/main/philgeps-2000-2025-typed.parquet?download=true",
+    "subsetSha256": "6450dab6de407ceeb7a177c63a09a3fac084084877d2a6446ea3e714540f1491",
+    "rawLineItemCount": 82679,
+    "uniqueNoticeCount": 24014,
+    "uniqueAwardCount": 12048,
+    "localEntityAwardCount": 10532,
+    "regionalDeliveryAwardCount": 1516,
+    "totalNoticeAbcPhp": 34814211627.04,
+    "totalAwardedPhp": 19380871837.3,
+    "dateRange": ["2005-12-14", "2025-09-24"],
+    "caveat": "Approved Budget for the Contract (ABC) values are procurement ceilings, not payments or final contract prices. Multi-line tenders are deduplicated by bid_reference_no (for notices) and award_reference_no (for awards) using each reference’s maximum reported ABC/contract amount so line items are not double-counted. Regional offices (such as DA Region VII or BFAR Region VII) delivering to Siquijor are tagged separately as regional-delivery."
+  },
+  "byYear": [
+    {
+      "year": 2002,
+      "noticeCount": 2,
+      "awardCount": 0,
+      "totalAbcPhp": 35000000,
+      "totalAwardedPhp": 0
+    },
+    {
+      "year": 2003,
+      "noticeCount": 3,
+      "awardCount": 0,
+      "totalAbcPhp": 15250000,
+      "totalAwardedPhp": 0
+    },
+    {
+      "year": 2004,
+      "noticeCount": 8,
+      "awardCount": 0,
+      "totalAbcPhp": 520650000,
+      "totalAwardedPhp": 0
+    },
+    {
+      "year": 2005,
+      "noticeCount": 34,
+      "awardCount": 1,
+      "totalAbcPhp": 13850000,
+      "totalAwardedPhp": 1456400
+    },
+    {
+      "year": 2006,
+      "noticeCount": 46,
+      "awardCount": 1,
+      "totalAbcPhp": 14545750,
+      "totalAwardedPhp": 1770000
+    },
+    {
+      "year": 2007,
+      "noticeCount": 34,
+      "awardCount": 0,
+      "totalAbcPhp": 612585914.46,
+      "totalAwardedPhp": 0
+    },
+    {
+      "year": 2008,
+      "noticeCount": 33,
+      "awardCount": 1,
+      "totalAbcPhp": 202797916,
+      "totalAwardedPhp": 4798297.13
+    },
+    {
+      "year": 2009,
+      "noticeCount": 131,
+      "awardCount": 4,
+      "totalAbcPhp": 442748472.17,
+      "totalAwardedPhp": 74173662.61
+    },
+    {
+      "year": 2010,
+      "noticeCount": 121,
+      "awardCount": 19,
+      "totalAbcPhp": 675126958.48,
+      "totalAwardedPhp": 159908927.71
+    },
+    {
+      "year": 2011,
+      "noticeCount": 227,
+      "awardCount": 26,
+      "totalAbcPhp": 874573510.89,
+      "totalAwardedPhp": 33627694.39
+    },
+    {
+      "year": 2012,
+      "noticeCount": 607,
+      "awardCount": 1132,
+      "totalAbcPhp": 1006688941.79,
+      "totalAwardedPhp": 313171845.72
+    },
+    {
+      "year": 2013,
+      "noticeCount": 633,
+      "awardCount": 1607,
+      "totalAbcPhp": 498905558.35,
+      "totalAwardedPhp": 195599224.21
+    },
+    {
+      "year": 2014,
+      "noticeCount": 721,
+      "awardCount": 1113,
+      "totalAbcPhp": 1062079973.1,
+      "totalAwardedPhp": 229056887.46
+    },
+    {
+      "year": 2015,
+      "noticeCount": 1387,
+      "awardCount": 1153,
+      "totalAbcPhp": 1699587486.68,
+      "totalAwardedPhp": 1032475845.44
+    },
+    {
+      "year": 2016,
+      "noticeCount": 1378,
+      "awardCount": 629,
+      "totalAbcPhp": 1787565910.05,
+      "totalAwardedPhp": 989791128.43
+    },
+    {
+      "year": 2017,
+      "noticeCount": 1561,
+      "awardCount": 521,
+      "totalAbcPhp": 3175277732.27,
+      "totalAwardedPhp": 1825401594.92
+    },
+    {
+      "year": 2018,
+      "noticeCount": 1751,
+      "awardCount": 526,
+      "totalAbcPhp": 2905959407.13,
+      "totalAwardedPhp": 2017305955.29
+    },
+    {
+      "year": 2019,
+      "noticeCount": 2463,
+      "awardCount": 1974,
+      "totalAbcPhp": 2345550695.91,
+      "totalAwardedPhp": 1091969640.52
+    },
+    {
+      "year": 2020,
+      "noticeCount": 1641,
+      "awardCount": 614,
+      "totalAbcPhp": 1615644304.54,
+      "totalAwardedPhp": 1525997968.53
+    },
+    {
+      "year": 2021,
+      "noticeCount": 1089,
+      "awardCount": 59,
+      "totalAbcPhp": 407164095.85,
+      "totalAwardedPhp": 73788084.19
+    },
+    {
+      "year": 2022,
+      "noticeCount": 2603,
+      "awardCount": 718,
+      "totalAbcPhp": 3260620634.41,
+      "totalAwardedPhp": 1412312785.41
+    },
+    {
+      "year": 2023,
+      "noticeCount": 2743,
+      "awardCount": 716,
+      "totalAbcPhp": 3763465542.74,
+      "totalAwardedPhp": 2203565406.75
+    },
+    {
+      "year": 2024,
+      "noticeCount": 2957,
+      "awardCount": 839,
+      "totalAbcPhp": 5436605929.2,
+      "totalAwardedPhp": 3645217796.57
+    },
+    {
+      "year": 2025,
+      "noticeCount": 1841,
+      "awardCount": 395,
+      "totalAbcPhp": 2441966893.02,
+      "totalAwardedPhp": 2549482692.02
+    }
+  ],
+  "topEntities": [
+    {
+      "entity": "DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS - SIQUIJOR DEO",
+      "scope": "local-entity",
+      "noticeCount": 1918,
+      "awardCount": 1116,
+      "totalAbcPhp": 16390886118.36,
+      "totalAwardedPhp": 10348237070.47
+    },
+    {
+      "entity": "PROVINCE OF SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 4253,
+      "awardCount": 2507,
+      "totalAbcPhp": 4614820055.5,
+      "totalAwardedPhp": 2670221583.39
+    },
+    {
+      "entity": "DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 36,
+      "awardCount": 26,
+      "totalAbcPhp": 2827980033.19,
+      "totalAwardedPhp": 1966755795.02
+    },
+    {
+      "entity": "DEPARTMENT OF AGRICULTURE - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 1353,
+      "awardCount": 942,
+      "totalAbcPhp": 2918294856.83,
+      "totalAwardedPhp": 1708378429.58
+    },
+    {
+      "entity": "SIQUIJOR STATE COLLEGE",
+      "scope": "local-entity",
+      "noticeCount": 1680,
+      "awardCount": 5915,
+      "totalAbcPhp": 1004438468.98,
+      "totalAwardedPhp": 544147759.01
+    },
+    {
+      "entity": "DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS ( REGIONAL OFFICE VI",
+      "scope": "regional-delivery",
+      "noticeCount": 4,
+      "awardCount": 4,
+      "totalAbcPhp": 453550000,
+      "totalAwardedPhp": 452760590.06
+    },
+    {
+      "entity": "PHILIPPINE PORTS AUTHORITY - PMO NEGROS ORIENTAL/SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 307,
+      "awardCount": 82,
+      "totalAbcPhp": 493657690.03,
+      "totalAwardedPhp": 357198895.59
+    },
+    {
+      "entity": "DEPARTMENT OF EDUCATION - DIVISION OF SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 1288,
+      "awardCount": 290,
+      "totalAbcPhp": 514042853.89,
+      "totalAwardedPhp": 252448253.44
+    },
+    {
+      "entity": "MUNICIPALITY OF LAZI, SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 527,
+      "awardCount": 188,
+      "totalAbcPhp": 352942707.78,
+      "totalAwardedPhp": 242352499.43
+    },
+    {
+      "entity": "BUREAU OF FISHERIES AND AQUATIC RESOURCES - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 507,
+      "awardCount": 183,
+      "totalAbcPhp": 420247688.6,
+      "totalAwardedPhp": 172484666.91
+    },
+    {
+      "entity": "NATIONAL IRRIGATION ADMINISTRATION REGION 7",
+      "scope": "regional-delivery",
+      "noticeCount": 49,
+      "awardCount": 35,
+      "totalAbcPhp": 147714853.39,
+      "totalAwardedPhp": 113478804.26
+    },
+    {
+      "entity": "DEPARTMENT OF EDUCATION - MAIN",
+      "scope": "regional-delivery",
+      "noticeCount": 2,
+      "awardCount": 18,
+      "totalAbcPhp": 119281400,
+      "totalAwardedPhp": 102220340
+    },
+    {
+      "entity": "NATIONAL IRRIGATION ADMINISTRATION - BOHOL",
+      "scope": "regional-delivery",
+      "noticeCount": 111,
+      "awardCount": 36,
+      "totalAbcPhp": 133720585.7,
+      "totalAwardedPhp": 75746924.57
+    },
+    {
+      "entity": "MUNICIPALITY OF SAN JUAN, SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 1823,
+      "awardCount": 24,
+      "totalAbcPhp": 537159409.94,
+      "totalAwardedPhp": 50241128.77
+    },
+    {
+      "entity": "PHILIPPINE PORTS AUTHORITY, PMO - NEGROS ORIENTAL/SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 20,
+      "awardCount": 10,
+      "totalAbcPhp": 47413604.09,
+      "totalAwardedPhp": 45204756.03
+    },
+    {
+      "entity": "DEPARTMENT OF TRANSPORTATION (DOTR) MAIN",
+      "scope": "regional-delivery",
+      "noticeCount": 1,
+      "awardCount": 1,
+      "totalAbcPhp": 29089496.5,
+      "totalAwardedPhp": 27862150.52
+    },
+    {
+      "entity": "COMMISSION ON AUDIT - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 5,
+      "awardCount": 1,
+      "totalAbcPhp": 26145479.38,
+      "totalAwardedPhp": 21831426.39
+    },
+    {
+      "entity": "DEPARTMENT OF SOCIAL WELFARE AND DEVELOPMENT - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 89,
+      "awardCount": 28,
+      "totalAbcPhp": 32539332.25,
+      "totalAwardedPhp": 21320989.93
+    },
+    {
+      "entity": "PHILIPPINE NATIONAL POLICE - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 6,
+      "awardCount": 5,
+      "totalAbcPhp": 25389872.1,
+      "totalAwardedPhp": 20438150.62
+    },
+    {
+      "entity": "MUNICIPALITY OF SIQUIJOR, SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 1635,
+      "awardCount": 25,
+      "totalAbcPhp": 617783383.67,
+      "totalAwardedPhp": 20077055.56
+    },
+    {
+      "entity": "DEPARTMENT OF ENVIRONMENT AND NATURAL RES. - PENRO-SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 317,
+      "awardCount": 21,
+      "totalAbcPhp": 87976068.54,
+      "totalAwardedPhp": 18357619.18
+    },
+    {
+      "entity": "NATIONAL POWER CORPORATION",
+      "scope": "regional-delivery",
+      "noticeCount": 25,
+      "awardCount": 5,
+      "totalAbcPhp": 96025648,
+      "totalAwardedPhp": 16646315.04
+    },
+    {
+      "entity": "DEPARTMENT OF TRANSPORTATION AND COMMUNICATIONS - MAIN",
+      "scope": "regional-delivery",
+      "noticeCount": 3,
+      "awardCount": 2,
+      "totalAbcPhp": 24475000,
+      "totalAwardedPhp": 14392560.13
+    },
+    {
+      "entity": "DEPARTMENT OF AGRARIAN REFORM - SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 199,
+      "awardCount": 220,
+      "totalAbcPhp": 38480070.86,
+      "totalAwardedPhp": 14265536.4
+    },
+    {
+      "entity": "LANDBANK OF THE PHILIPPINES - NEGROS ORIENTAL AND SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 99,
+      "awardCount": 18,
+      "totalAbcPhp": 54978595.4,
+      "totalAwardedPhp": 14118861.95
+    },
+    {
+      "entity": "LAND BANK OF THE PHILIPPINES - NEGROS ORIENTAL AND SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 24,
+      "awardCount": 5,
+      "totalAbcPhp": 18384953.9,
+      "totalAwardedPhp": 13113848.37
+    },
+    {
+      "entity": "DEPARTMENT OF HEALTH - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 50,
+      "awardCount": 15,
+      "totalAbcPhp": 18488030,
+      "totalAwardedPhp": 9985139.11
+    },
+    {
+      "entity": "LAZI TECHNICAL INSTITUTE",
+      "scope": "local-entity",
+      "noticeCount": 607,
+      "awardCount": 31,
+      "totalAbcPhp": 46109180.2,
+      "totalAwardedPhp": 8279749
+    },
+    {
+      "entity": "DEPARTMENT OF TRADE AND INDUSTRY - SIQUIJOR",
+      "scope": "local-entity",
+      "noticeCount": 126,
+      "awardCount": 58,
+      "totalAbcPhp": 19781084.14,
+      "totalAwardedPhp": 8225594.31
+    },
+    {
+      "entity": "AGRICULTURAL TRAINING INSTITUTE - REGIONAL TRAINING CENTER-R",
+      "scope": "regional-delivery",
+      "noticeCount": 117,
+      "awardCount": 54,
+      "totalAbcPhp": 15099323.56,
+      "totalAwardedPhp": 7603866
+    },
+    {
+      "entity": "DEPARTMENT OF THE INTERIOR AND LOCAL GOVERNMENT - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 3,
+      "awardCount": 3,
+      "totalAbcPhp": 5204957.5,
+      "totalAwardedPhp": 5021604.65
+    },
+    {
+      "entity": "PHILIPPINE STATISTICS AUTHORITY - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 115,
+      "awardCount": 65,
+      "totalAbcPhp": 26661940.57,
+      "totalAwardedPhp": 4695795
+    },
+    {
+      "entity": "CIVIL SERVICE COMMISSION - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 5,
+      "awardCount": 3,
+      "totalAbcPhp": 4989405,
+      "totalAwardedPhp": 4292015.84
+    },
+    {
+      "entity": "BUREAU OF FIRE PROTECTION - REGION VII",
+      "scope": "regional-delivery",
+      "noticeCount": 23,
+      "awardCount": 8,
+      "totalAbcPhp": 7181705.55,
+      "totalAwardedPhp": 3524680
+    },
+    {
+      "entity": "TOURISM INFRASTRUCTURE AND ENTERPRISE ZONE AUTHORITY",
+      "scope": "regional-delivery",
+      "noticeCount": 3,
+      "awardCount": 2,
+      "totalAbcPhp": 66019910.85,
+      "totalAwardedPhp": 2420600
+    }
+  ],
+  "topAwardees": [
+    {
+      "awardee": "WTG CONSTRUCTION AND DEVELOPMENT CORPORATION",
+      "awardCount": 36,
+      "entityCount": 3,
+      "totalAwardedPhp": 1481819899
+    },
+    {
+      "awardee": "VICENTE T. LAO CONSTRUCTION",
+      "awardCount": 20,
+      "entityCount": 3,
+      "totalAwardedPhp": 1232370488.14
+    },
+    {
+      "awardee": "MUAÑA CONSTRUCTION AND DEVELOPMENT CORP.",
+      "awardCount": 39,
+      "entityCount": 1,
+      "totalAwardedPhp": 909873651.81
+    },
+    {
+      "awardee": "KENNETH CONSTRUCTION AND GENERAL MERCHANDISE",
+      "awardCount": 80,
+      "entityCount": 4,
+      "totalAwardedPhp": 888448293.42
+    },
+    {
+      "awardee": "QUICKSILVER CONSTRUCTION SERVICES",
+      "awardCount": 260,
+      "entityCount": 16,
+      "totalAwardedPhp": 812742867.99
+    },
+    {
+      "awardee": "GONZALODO ENTERPRISES",
+      "awardCount": 25,
+      "entityCount": 2,
+      "totalAwardedPhp": 715315157.45
+    },
+    {
+      "awardee": "UY CONDEV CORPORATION",
+      "awardCount": 8,
+      "entityCount": 2,
+      "totalAwardedPhp": 631621002.09
+    },
+    {
+      "awardee": "VIKING CONSTRUCTION & SUPPLIES",
+      "awardCount": 27,
+      "entityCount": 2,
+      "totalAwardedPhp": 623000328.83
+    },
+    {
+      "awardee": "NALE CONSTRUCTION",
+      "awardCount": 99,
+      "entityCount": 10,
+      "totalAwardedPhp": 612211734.44
+    },
+    {
+      "awardee": "QUIRANTE CONSTRUCTION CORPORATION",
+      "awardCount": 15,
+      "entityCount": 2,
+      "totalAwardedPhp": 480065274.29
+    },
+    {
+      "awardee": "E.D. ANGAS CONSTRUCTION",
+      "awardCount": 147,
+      "entityCount": 6,
+      "totalAwardedPhp": 427054009.36
+    },
+    {
+      "awardee": "PREMIUM MEGASTRUCTURES INC.",
+      "awardCount": 1,
+      "entityCount": 1,
+      "totalAwardedPhp": 410442495.54
+    },
+    {
+      "awardee": "EASA PHARMA DISTRIBUTION",
+      "awardCount": 136,
+      "entityCount": 1,
+      "totalAwardedPhp": 408013327.54
+    },
+    {
+      "awardee": "A.C. RIVERO DEVELOPMENT CORPORATION",
+      "awardCount": 13,
+      "entityCount": 1,
+      "totalAwardedPhp": 349684810.57
+    },
+    {
+      "awardee": "PJMEPP CONSTRUCTIONS INC.",
+      "awardCount": 30,
+      "entityCount": 3,
+      "totalAwardedPhp": 331847889.59
+    },
+    {
+      "awardee": "TESAR BUILDERS",
+      "awardCount": 100,
+      "entityCount": 3,
+      "totalAwardedPhp": 292976387.61
+    },
+    {
+      "awardee": "VNCO CONSTRUCTION",
+      "awardCount": 60,
+      "entityCount": 2,
+      "totalAwardedPhp": 276675879.66
+    },
+    {
+      "awardee": "VENRAY CONSTRUCTION CORPORATION",
+      "awardCount": 8,
+      "entityCount": 2,
+      "totalAwardedPhp": 270428106.33
+    },
+    {
+      "awardee": "ALOJA BUILDERS AND REALTY",
+      "awardCount": 77,
+      "entityCount": 8,
+      "totalAwardedPhp": 248048052.17
+    },
+    {
+      "awardee": "MONTAÑO CONSTRUCTION & DEVELOPMENT CORPORATION",
+      "awardCount": 8,
+      "entityCount": 1,
+      "totalAwardedPhp": 242005442.21
+    },
+    {
+      "awardee": "QUIRANTE CONSTRUCTION",
+      "awardCount": 4,
+      "entityCount": 1,
+      "totalAwardedPhp": 232507243.8
+    },
+    {
+      "awardee": "JEDECO TRADING CORP.",
+      "awardCount": 19,
+      "entityCount": 1,
+      "totalAwardedPhp": 217823288
+    },
+    {
+      "awardee": "RJIR ENTERPRISES CORPORATION",
+      "awardCount": 2,
+      "entityCount": 1,
+      "totalAwardedPhp": 191069997.73
+    },
+    {
+      "awardee": "AMETHYST HORIZON BUILDERS AND GEN CONTRACTOR AND DEVELOPMENT CORP",
+      "awardCount": 2,
+      "entityCount": 1,
+      "totalAwardedPhp": 189621388.52
+    },
+    {
+      "awardee": "FIRST GRANDEUR BUILDERS",
+      "awardCount": 2,
+      "entityCount": 1,
+      "totalAwardedPhp": 187444830
+    },
+    {
+      "awardee": "LEGACY CONSTRUCTION",
+      "awardCount": 17,
+      "entityCount": 1,
+      "totalAwardedPhp": 183294449.02
+    },
+    {
+      "awardee": "GRACE CONSTRUCTION CORPORATION",
+      "awardCount": 1,
+      "entityCount": 1,
+      "totalAwardedPhp": 174792353.8
+    },
+    {
+      "awardee": "RKVT CONSTRUCTION",
+      "awardCount": 7,
+      "entityCount": 2,
+      "totalAwardedPhp": 160129928.19
+    },
+    {
+      "awardee": "W.GO CONSTRUCTION AND SUPPLY",
+      "awardCount": 5,
+      "entityCount": 3,
+      "totalAwardedPhp": 152556789.05
+    },
+    {
+      "awardee": "FROY J BUILDERS & SUPPLIES",
+      "awardCount": 8,
+      "entityCount": 1,
+      "totalAwardedPhp": 151153661.46
+    },
+    {
+      "awardee": "STA. CRUZ CONSTRUCTION AND GENERAL SERVICES",
+      "awardCount": 7,
+      "entityCount": 2,
+      "totalAwardedPhp": 147185864.03
+    },
+    {
+      "awardee": "MF CONSTRUCTION",
+      "awardCount": 41,
+      "entityCount": 9,
+      "totalAwardedPhp": 138703222.42
+    },
+    {
+      "awardee": "8G CONSTRUCTION AND GENERAL SERVICES",
+      "awardCount": 12,
+      "entityCount": 3,
+      "totalAwardedPhp": 133677329.23
+    },
+    {
+      "awardee": "SL AGRITECH CORPORATION",
+      "awardCount": 18,
+      "entityCount": 1,
+      "totalAwardedPhp": 132539000
+    },
+    {
+      "awardee": "TOPMOST DEVELOPMENT & MARKETING CORPORATION",
+      "awardCount": 5,
+      "entityCount": 1,
+      "totalAwardedPhp": 131925338.43
+    },
+    {
+      "awardee": "TEKNIBUILD CONSTRUCTION",
+      "awardCount": 36,
+      "entityCount": 3,
+      "totalAwardedPhp": 121890126.69
+    },
+    {
+      "awardee": "MODERN TIME ENTERPRISES INC.",
+      "awardCount": 26,
+      "entityCount": 1,
+      "totalAwardedPhp": 120992074.25
+    },
+    {
+      "awardee": "OCCIDENTAL ENTERPRISES",
+      "awardCount": 52,
+      "entityCount": 2,
+      "totalAwardedPhp": 120191505
+    },
+    {
+      "awardee": "LEADS AGRICULTURAL PRODUCTS CORPORATION",
+      "awardCount": 4,
+      "entityCount": 1,
+      "totalAwardedPhp": 117613705
+    },
+    {
+      "awardee": "FORD TRACTOR (PHILS.) INC.",
+      "awardCount": 14,
+      "entityCount": 1,
+      "totalAwardedPhp": 117199000
+    }
+  ],
+  "byClassification": [
+    {
+      "classification": "Civil Works",
+      "awardCount": 1563,
+      "totalAwardedPhp": 15460099461.54
+    },
+    {
+      "classification": "Goods",
+      "awardCount": 10146,
+      "totalAwardedPhp": 3777504666.26
+    },
+    {
+      "classification": "Goods - General Support Services",
+      "awardCount": 228,
+      "totalAwardedPhp": 106416689.33
+    },
+    {
+      "classification": "Consulting Services",
+      "awardCount": 109,
+      "totalAwardedPhp": 33624620.17
+    },
+    {
+      "classification": "Undefined",
+      "awardCount": 2,
+      "totalAwardedPhp": 3226400
+    }
+  ],
+  "byMode": [
+    {
+      "mode": "Shopping - Ordinary/Regular Office Supplies & Equipment (Sec. 52.1.b)",
+      "awardCount": 4763,
+      "totalAwardedPhp": 95986332.73
+    },
+    {
+      "mode": "Public Bidding",
+      "awardCount": 3743,
+      "totalAwardedPhp": 18628142009.3
+    },
+    {
+      "mode": "Negotiated Procurement - Small Value Procurement (Sec. 53.9)",
+      "awardCount": 2373,
+      "totalAwardedPhp": 321629438.95
+    },
+    {
+      "mode": "Shopping",
+      "awardCount": 560,
+      "totalAwardedPhp": 101163983.19
+    },
+    {
+      "mode": "Direct Contracting (Sec. 50)",
+      "awardCount": 190,
+      "totalAwardedPhp": 7780436.27
+    },
+    {
+      "mode": "Negotiated Procurement - Two Failed Biddings (Sec. 53.1)",
+      "awardCount": 152,
+      "totalAwardedPhp": 91514681.6
+    },
+    {
+      "mode": "Negotiated Procurement - Emergency Cases (Sec. 53.2)",
+      "awardCount": 101,
+      "totalAwardedPhp": 66174864.61
+    },
+    {
+      "mode": "Negotiated Procurement - Agency to Agency (Sec. 53.5)",
+      "awardCount": 82,
+      "totalAwardedPhp": 4239712
+    },
+    {
+      "mode": "Negotiated Procurement - Lease of Real Property (Sec. 53.10)",
+      "awardCount": 53,
+      "totalAwardedPhp": 8893410
+    },
+    {
+      "mode": "Shopping - Unforeseen Contingency (Sec. 52.1.a)",
+      "awardCount": 15,
+      "totalAwardedPhp": 2622826.65
+    },
+    {
+      "mode": "Negotiated Procurement - Community Participation (Sec. 53.12)",
+      "awardCount": 3,
+      "totalAwardedPhp": 1710000
+    },
+    {
+      "mode": "NP - Scientific, Scholarly/Artistic Work, Exclusive Tech. & Media Service (53.6)",
+      "awardCount": 3,
+      "totalAwardedPhp": 2130402.7
+    },
+    {
+      "mode": "Direct Retail Purchase of POL and Airline Tickets (Sec. 53.14)",
+      "awardCount": 3,
+      "totalAwardedPhp": 917920.95
+    },
+    {
+      "mode": "Selection based on Consultants Qualification",
+      "awardCount": 3,
+      "totalAwardedPhp": 10820200
+    },
+    {
+      "mode": "National Competitive Bidding",
+      "awardCount": 2,
+      "totalAwardedPhp": 34751918.35
+    }
+  ]
+}

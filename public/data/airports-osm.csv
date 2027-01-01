@@ -1,0 +1,4 @@
+"osm_id","name","municipality","barangay","amenity","healthcare","speciality","historic","tourism","aeroway","operator","lat","lon","osm_url"
+"relation/21257867","Siquijor Airport","Siquijor","Tongo","","","","","","aerodrome","","9.210207","123.468953","https://www.openstreetmap.org/relation/21257867"
+"way/274206005","","Siquijor","Tongo","","","","","","runway","","9.209245","123.467667","https://www.openstreetmap.org/way/274206005"
+"way/919101466","","Siquijor","Tongo","","","","","","terminal","","9.212826","123.472759","https://www.openstreetmap.org/way/919101466"

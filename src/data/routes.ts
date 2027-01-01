@@ -18,6 +18,11 @@ export const paths = {
   readiness: '/readiness',
   verify: '/verify',
   essentials: '/essentials',
+  audits: '/audits',
+  projects: '/projects',
+  procurement: '/procurement',
+  zonalValues: '/zonal-values',
+  elections: '/elections',
 };
 
 export const facilityRoutes = [

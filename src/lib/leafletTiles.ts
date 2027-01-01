@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import { createSiquijorOfflineVectorLayer } from './osmPmTiles';
 
 export const SIQUIJOR_ISLAND_BOUNDS: L.LatLngBoundsExpression = [
   [9.09, 123.45],
@@ -7,8 +8,8 @@ export const SIQUIJOR_ISLAND_BOUNDS: L.LatLngBoundsExpression = [
 
 /**
  * Attaches the standard BetterSiquijor base tile layers (OpenStreetMap France,
- * Esri World Street Map, and Esri World Imagery Satellite) and layer switcher
- * to a Leaflet map instance.
+ * Esri World Street Map, Esri World Imagery Satellite, and Offline Siquijor
+ * Vector Tiles from BetterGov Dataset 42) and layer switcher to a Leaflet map.
  */
 export function attachSiquijorBaseLayers(map: L.Map): void {
   const osmLayer = L.tileLayer(
@@ -38,11 +39,14 @@ export function attachSiquijorBaseLayers(map: L.Map): void {
     }
   );
 
+  const offlineVectorLayer = createSiquijorOfflineVectorLayer();
+
   osmLayer.addTo(map);
   L.control
     .layers(
       {
         OpenStreetMap: osmLayer,
+        'Offline Vector (Siquijor)': offlineVectorLayer,
         'Street & relief (Esri)': esriStreetLayer,
         Satellite: satelliteLayer,
       },

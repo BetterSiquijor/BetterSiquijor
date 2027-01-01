@@ -1,0 +1,155 @@
+{
+  "metadata": {
+    "bettergovDatasetId": 8,
+    "bettergovDatasetUrl": "https://data.bettergov.ph/datasets/8",
+    "title": "BIR Internal Revenue Collections — Negros Oriental & Siquijor (RDO 79 Combined, CY 2005–Sep 2025)",
+    "publisher": "Bureau of Internal Revenue via BetterGov.ph (Dataset 8)",
+    "license": "Public Domain",
+    "extractedAt": "2027-01-01",
+    "reportedAreaLabel": "Negros Oriental and Siquijor",
+    "unit": "PHP million",
+    "scopeCaveat": "BIR publishes internal revenue collections under Revenue District Office No. 79 (Dumaguete City) as a combined figure for \"Negros Oriental and Siquijor\". These amounts are NOT Siquijor Province alone and cannot be split between the two provinces from this publication.",
+    "sources": {
+      "annual2005To2024": {
+        "url": "https://bir-cdn.bir.gov.ph/BIR/pdf/20250331_Auunual_Collection_PSCG_2005_2024%20(U).xlsx",
+        "sha256": "d1eb717d5b3ccd3f5f3838e063e318e3804e1fe528cd0b748715ae83aec90d94",
+        "period": "CY 2005–2024"
+      },
+      "monthlyJanSep2025": {
+        "url": "https://bir-cdn.bir.gov.ph/BIR/pdf/20251021_toPSA_RegionalCollection_JanSep2025%20(D).xlsx",
+        "sha256": "b2d3308744a559fafed374a6d25de2c6dffb3c6a86161f9c3347bd34c0899d98",
+        "period": "Jan–Sep 2025"
+      }
+    }
+  },
+  "annualSeries": [
+    {
+      "year": 2005,
+      "amountPhpMillion": 753.5091
+    },
+    {
+      "year": 2006,
+      "amountPhpMillion": 832.6642
+    },
+    {
+      "year": 2007,
+      "amountPhpMillion": 804.6369
+    },
+    {
+      "year": 2008,
+      "amountPhpMillion": 949.9947
+    },
+    {
+      "year": 2009,
+      "amountPhpMillion": 939.7809
+    },
+    {
+      "year": 2010,
+      "amountPhpMillion": 1206.5174
+    },
+    {
+      "year": 2011,
+      "amountPhpMillion": 1215.6627
+    },
+    {
+      "year": 2012,
+      "amountPhpMillion": 1471.4714
+    },
+    {
+      "year": 2013,
+      "amountPhpMillion": 1578.3155
+    },
+    {
+      "year": 2014,
+      "amountPhpMillion": 1813.7421
+    },
+    {
+      "year": 2015,
+      "amountPhpMillion": 2050.1935
+    },
+    {
+      "year": 2016,
+      "amountPhpMillion": 2356.339
+    },
+    {
+      "year": 2017,
+      "amountPhpMillion": 2652.7931
+    },
+    {
+      "year": 2018,
+      "amountPhpMillion": 1973.8383
+    },
+    {
+      "year": 2019,
+      "amountPhpMillion": 2452.0635
+    },
+    {
+      "year": 2020,
+      "amountPhpMillion": 2293.8372
+    },
+    {
+      "year": 2021,
+      "amountPhpMillion": 2642.7427
+    },
+    {
+      "year": 2022,
+      "amountPhpMillion": 3078.4875
+    },
+    {
+      "year": 2023,
+      "amountPhpMillion": 3804.609
+    },
+    {
+      "year": 2024,
+      "amountPhpMillion": 4514.1964
+    }
+  ],
+  "monthly2025": [
+    {
+      "month": 1,
+      "label": "January",
+      "amountPhpMillion": 479.2186
+    },
+    {
+      "month": 2,
+      "label": "February",
+      "amountPhpMillion": 226.0357
+    },
+    {
+      "month": 3,
+      "label": "March",
+      "amountPhpMillion": 363.814
+    },
+    {
+      "month": 4,
+      "label": "April",
+      "amountPhpMillion": 496.0216
+    },
+    {
+      "month": 5,
+      "label": "May",
+      "amountPhpMillion": 432.8931
+    },
+    {
+      "month": 6,
+      "label": "June",
+      "amountPhpMillion": 624.379
+    },
+    {
+      "month": 7,
+      "label": "July",
+      "amountPhpMillion": 501.8706
+    },
+    {
+      "month": 8,
+      "label": "August",
+      "amountPhpMillion": 377.0893
+    },
+    {
+      "month": 9,
+      "label": "September",
+      "amountPhpMillion": 338.2023
+    }
+  ],
+  "ytd2025PhpMillion": 3839.5242
+}
