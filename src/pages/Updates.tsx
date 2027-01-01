@@ -1,3 +1,5 @@
+import { useClock } from '../hooks/useClock';
+import ShareUpdate from '../components/ShareUpdate';
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
 import {
@@ -13,6 +15,10 @@ import {
 import census from '../../data/records/census.json';
 import {
   ALL_UPDATES,
+  advisoryPeriod,
+  scheduledAdvisory,
+  periods,
+  periodLabel,
   UPDATE_CATEGORIES,
   UPDATES_REVIEWED_AT,
   formatEffectiveDate,
@@ -49,11 +55,19 @@ export default function Updates() {
 
   const [showMap, setShowMap] = useState(false);
   const activeCategory = get('category') as '' | UpdateCategoryId;
+  const now = useClock();
+  const period = Object.hasOwn(periods, get('period')) ? get('period') : '';
   const activeTown = get('town');
   const query = get('q').slice(0, 120);
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
 
   const filtered = ALL_UPDATES.filter(item => {
+    if (
+      period === 'scheduled'
+        ? !scheduledAdvisory(item, now)
+        : period && advisoryPeriod(item, now) !== period
+    )
+      return false;
     if (activeCategory && item.category !== activeCategory) return false;
     if (activeTown === 'island-wide') {
       if (item.towns.length > 0 && item.towns.length < 6) return false;
@@ -81,12 +95,16 @@ export default function Updates() {
       if (!terms.every(term => haystack.includes(term))) return false;
     }
     return true;
-  });
+  }).sort(
+    (a, b) =>
+      Number(advisoryPeriod(a, now) === 'past') -
+      Number(advisoryPeriod(b, now) === 'past')
+  );
 
   const advisoryCount = ALL_UPDATES.filter(
     item => item.urgency === 'advisory'
   ).length;
-  const hasFilters = Boolean(activeCategory || activeTown || query);
+  const hasFilters = Boolean(activeCategory || activeTown || query || period);
 
   function handleShowOnMap(updateId: string) {
     setSelectedMapUpdateId(updateId);
@@ -199,7 +217,7 @@ export default function Updates() {
             })}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-[1fr_14rem_auto] gap-3 items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_14rem_14rem_auto] gap-3 items-center">
             <div className="relative">
               <Search
                 className="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2"
@@ -246,6 +264,20 @@ export default function Updates() {
               ))}
             </select>
 
+            <select
+              id="updates-period"
+              value={period}
+              onChange={e => set('period', e.target.value)}
+              aria-label={copy('Advisory period', 'Panahon sa pahibalo')}
+              className="min-w-0 rounded-md border border-gray-300 bg-surface px-3 py-2 text-sm"
+            >
+              <option value="">{copy('All updates', 'Tanang balita')}</option>
+              {Object.entries(periods).map(([id, names]) => (
+                <option key={id} value={id}>
+                  {names[bisaya ? 1 : 0]}
+                </option>
+              ))}
+            </select>
             {hasFilters && (
               <button
                 type="button"
@@ -259,6 +291,12 @@ export default function Updates() {
           </div>
         </div>
 
+        <p className="mt-3 text-xs text-gray-600">
+          {copy(
+            'Periods follow published dates in Philippine time. A past notice does not confirm that service has resumed.',
+            'Gibase sa gipatik nga petsa ug oras sa Pilipinas. Ang paglabay sa takdang panahon dili pamatuod nga mibalik ang serbisyo.'
+          )}
+        </p>
         {/* Interactive updates & detour overview map */}
         <div className="mt-5">
           <button
@@ -369,7 +407,14 @@ export default function Updates() {
                   {/* Editorial card */}
                   <div className="rounded-xl border border-gray-200 bg-surface p-5 sm:p-6 shadow-xs">
                     <div className="flex flex-wrap items-center gap-2 text-xs mb-3">
-                      <UrgencyBadge urgency={item.urgency} bisaya={bisaya} />
+                      {advisoryPeriod(item, now) !== 'past' && (
+                        <UrgencyBadge urgency={item.urgency} bisaya={bisaya} />
+                      )}
+                      {item.urgency === 'advisory' && (
+                        <span className="rounded-full bg-primary-50 px-2.5 py-1 text-primary-700 font-semibold">
+                          {periodLabel(item, now, bisaya)}
+                        </span>
+                      )}
                       <CategoryPill category={item.category} bisaya={bisaya} />
                     </div>
 
@@ -451,6 +496,7 @@ export default function Updates() {
                         />
                       </a>
                     </div>
+                    <ShareUpdate item={item} />
                   </div>
                 </article>
               );

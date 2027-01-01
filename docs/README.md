@@ -41,3 +41,9 @@ Run `npm run build` and test the affected page, filters and downloads on desktop
 ## Historical material
 
 The [starter-kit archive](starter-kit/) preserves the upstream guides and sample translations. The setup wizard, YAML conversion command and external search indexer belong to that template. The portal already has its own branding and searches in the browser.
+
+## Offline access and browser tests
+
+Run `npm run build` to create a production preview. The build reads Vite’s manifest, follows shared imports and creates a versioned service worker for the homepage, hotlines, barangays, community tools, updates, search and readiness pages. The first online visit must finish installing the worker. Map imagery and live feeds still need a connection. Cached schedules may be out of date.
+
+Run `npx playwright install chromium` once, then `npm run test:browser` after a production build. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use an installed Chromium browser. The tests start their own local preview, simulate external feed failures, and capture sharing and clipboard requests inside an isolated browser. They also check the first offline visit, phone and desktop layouts, both languages, saved routes, Philippine date changes and PNG downloads.

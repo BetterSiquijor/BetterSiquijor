@@ -276,6 +276,22 @@ assert.equal(
   'Update IDs are unique'
 );
 for (const u of updatesFeed.updates) {
+  if (u.endsOn !== undefined) {
+    assert(
+      u.urgency === 'advisory' &&
+        /^\d{4}-\d\d-\d\d$/.test(u.endsOn) &&
+        new Date(u.endsOn).toISOString().slice(0, 10) === u.endsOn &&
+        (!u.effectiveDate || u.endsOn >= u.effectiveDate.slice(0, 10)),
+      'Check advisory end date: ' + u.id
+    );
+  }
+  if (u.startsAt || u.endsAt) {
+    assert(
+      [u.startsAt, u.endsAt].every(t => t?.endsWith('+08:00')) &&
+        Date.parse(u.startsAt) < Date.parse(u.endsAt),
+      'Check advisory times: ' + u.id
+    );
+  }
   assert(/^\d{4}-\d\d-\d\d$/.test(u.publishedAt), `Valid update date: ${u.id}`);
   assert(updateCategoryIds.has(u.category), `Valid update category: ${u.id}`);
   assert(

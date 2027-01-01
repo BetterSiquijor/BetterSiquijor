@@ -1,6 +1,7 @@
+import { formatEffectiveDate } from '../../lib/updates';
 import IslandScenery from './IslandScenery';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import {
   MapPin,
   Mountain,
@@ -29,8 +30,10 @@ function cleanTel(phone: string) {
 }
 
 export default function MyAreaCard() {
-  const { copy } = useLanguage();
-  const { homeArea, setHomeArea, clearHomeArea } = useHomeArea();
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+  const { copy, bisaya } = useLanguage();
+  const { homeArea, setHomeArea, clearHomeArea, storageError } = useHomeArea();
   const [editing, setEditing] = useState(false);
   const [townDraft, setTownDraft] = useState(homeArea?.municipality || '');
   const [barangayDraft, setBarangayDraft] = useState(
@@ -67,16 +70,30 @@ export default function MyAreaCard() {
     e.preventDefault();
     if (!townDraft) return;
     const brgy = draftTownObj?.barangays.find(b => b.psgc === barangayDraft);
-    setHomeArea({
+    const saved = setHomeArea({
       municipality: townDraft,
       barangayPsgc: brgy?.psgc || '',
       barangayName: brgy?.name || '',
     });
+    if (!saved) return;
     setEditing(false);
+    if (hash === '#my-area') navigate('/#today-heading', { replace: true });
   }
 
   return (
-    <section className="min-w-0 rounded-2xl border border-primary-100 bg-primary-50 p-5 sm:p-6">
+    <section
+      id="my-area"
+      tabIndex={-1}
+      className="scroll-mt-24 min-w-0 rounded-2xl border border-primary-100 bg-primary-50 p-5 sm:p-6"
+    >
+      {storageError && (
+        <p role="alert" className="mb-2 text-sm text-red-700">
+          {copy(
+            'Could not save changes. Check browser storage.',
+            'Wala ma-save ang kausaban. Susiha ang storage sa browser.'
+          )}
+        </p>
+      )}
       {!homeArea || editing ? (
         <div>
           <div className="mb-5 flex items-center justify-between gap-3">
@@ -279,7 +296,10 @@ export default function MyAreaCard() {
             >
               <Zap className="w-4 h-4" aria-hidden="true" />
               {copy('Brownouts & rates', 'Brownout ug presyo')}
-              {latestRate ? ` (₱${latestRate.rates[0]}/kWh)` : ''} →
+              {latestRate
+                ? ` (${copy('Residential', 'Panimalay')} · ${formatEffectiveDate(latestRate.month, bisaya)} · ₱${latestRate.rates[0]}/kWh)`
+                : ''}{' '}
+              →
             </Link>
             <Link
               to={`/updates?town=${encodeURIComponent(homeArea.municipality)}`}

@@ -517,7 +517,7 @@
           "format": "JSON",
           "labelEn": "Community & schedules JSON",
           "labelCeb": "Datos sa komunidad ug iskedyul (JSON)",
-          "sizeBytes": 127281,
+          "sizeBytes": 127527,
           "kind": "primary"
         },
         {
@@ -587,7 +587,7 @@
           "format": "JSON",
           "labelEn": "Updates feed JSON",
           "labelCeb": "Feed sa mga balita (JSON)",
-          "sizeBytes": 66731,
+          "sizeBytes": 66851,
           "kind": "primary"
         },
         {
@@ -1410,7 +1410,7 @@
           "format": "JSON",
           "labelEn": "All community records JSON",
           "labelCeb": "Tanang rekord sa komunidad (JSON)",
-          "sizeBytes": 127281,
+          "sizeBytes": 127527,
           "kind": "primary"
         },
         {

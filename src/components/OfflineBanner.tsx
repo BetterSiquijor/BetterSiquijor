@@ -74,8 +74,8 @@ export default function OfflineBanner() {
             <WifiOff className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>
               {copy(
-                'You are offline. Cached emergency hotlines, barangays, and ferry schedules remain available.',
-                'Offline ka karon. Magamit gihapon ang na-save nga mga hotline, barangay, ug iskedyul sa barko.'
+                'Offline. Saved schedules and notices may be outdated. Check again when connected.',
+                'Offline ka. Basin karaan na ang na-save nga iskedyul ug pahibalo. Susiha pag-usab kon may koneksyon na.'
               )}
             </span>
           </div>

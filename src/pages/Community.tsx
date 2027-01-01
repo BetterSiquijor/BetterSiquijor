@@ -1,3 +1,4 @@
+import Calendar from '../components/community/Calendar';
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router';
 import pages from '../data/community.json';
@@ -44,7 +45,9 @@ export default function Community({ slug }: { slug: keyof typeof pages }) {
         />
         <Heading>{title}</Heading>
         <p className="text-gray-700 mb-6">{intro}</p>
-        {slug === 'brownouts' ? (
+        {slug === 'events' ? (
+          <Calendar />
+        ) : slug === 'brownouts' ? (
           <Power />
         ) : slug === 'ferries' ? (
           <Ferries />

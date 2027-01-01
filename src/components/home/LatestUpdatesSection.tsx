@@ -1,7 +1,12 @@
+import { useClock } from '../../hooks/useClock';
+import { useHomeArea } from '../../hooks/useHomeArea';
 import { Link } from 'react-router';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import {
   ALL_UPDATES,
+  advisoryPeriod,
+  coversTown,
+  periodLabel,
   formatIsoDate,
   formatTownScope,
   getCategoryLabel,
@@ -11,7 +16,19 @@ import { useLanguage } from '../../hooks/useLanguage';
 
 export default function LatestUpdatesSection() {
   const { bisaya, copy, label } = useLanguage();
-  if (!ALL_UPDATES.length) return null;
+  const now = useClock();
+  const { homeArea } = useHomeArea();
+  const town = homeArea?.municipality || '';
+  const items = ALL_UPDATES.filter(
+    item => coversTown(item.towns, town) && advisoryPeriod(item, now) !== 'past'
+  );
+  const priority = (item: (typeof items)[number]) =>
+    advisoryPeriod(item, now) === 'current'
+      ? 0
+      : advisoryPeriod(item, now) === 'upcoming'
+        ? 1
+        : 2;
+  items.sort((a, b) => priority(a) - priority(b));
 
   return (
     <section id="latest-updates" className="min-w-0">
@@ -22,11 +39,19 @@ export default function LatestUpdatesSection() {
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
+      {town && (
+        <p className="text-sm text-gray-700">
+          {copy(town + ' and island-wide updates', town + ' ug tibuok isla')}
+        </p>
+      )}
+      {!items.length && (
+        <p>{copy('No matching updates.', 'Walay nagtugmang balita.')}</p>
+      )}
       <ul className="divide-y divide-gray-200">
-        {ALL_UPDATES.slice(0, 4).map(item => (
+        {items.slice(0, 4).map(item => (
           <li key={item.id}>
             <Link
-              to={item.to}
+              to={item.urgency === 'advisory' ? '/updates#' + item.id : item.to}
               className="group flex items-center justify-between gap-3 py-5 sm:gap-5"
             >
               <div className="flex-1">
@@ -45,6 +70,11 @@ export default function LatestUpdatesSection() {
                       bisaya={bisaya}
                       compact
                     />
+                  )}
+                  {item.urgency === 'advisory' && (
+                    <span className="font-semibold">
+                      {periodLabel(item, now, bisaya)}
+                    </span>
                   )}
                   <time
                     dateTime={item.publishedAt}

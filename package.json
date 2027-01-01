@@ -21,7 +21,8 @@
     "data:import:salaries": "node scripts/import-salaries.mjs",
     "data:import:hazards": "node scripts/import-noah-hazards.mjs",
     "data:import:poi": "node scripts/import-points-of-interest.mjs",
-    "data:import:typhoons": "node scripts/import-typhoon-tracks.mjs"
+    "data:import:typhoons": "node scripts/import-typhoon-tracks.mjs",
+    "test:browser": "node scripts/browser-tests.mjs"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
@@ -71,6 +72,7 @@
     "husky": "^9.1.7",
     "hyparquet": "^1.35.3",
     "lint-staged": "^17.2.0",
+    "playwright": "^1.65.1",
     "postcss": "^8.5.6",
     "prettier": "^3.6.2",
     "tailwindcss": "^4.0.0",

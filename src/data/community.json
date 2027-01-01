@@ -30,9 +30,9 @@
   "events": {
     "category": "services/tourism",
     "title": "Local Events Calendar",
-    "description": "Browse festivals, commemorations and past events by month.",
+    "description": "Browse events, scholarship dates, power notices and ferry advisories by month.",
     "cebTitle": "Kalendaryo sa mga kalihokan",
-    "cebDescription": "Tan-awa ang mga pista, handumanan ug nangaging kalihokan matag bulan."
+    "cebDescription": "Tan-awa ang mga kalihokan, petsa sa scholarship ug pahibalo sa kuryente ug barko matag bulan."
   },
   "scholarships": {
     "category": "services/education",

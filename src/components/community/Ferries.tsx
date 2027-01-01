@@ -1,3 +1,13 @@
+import { isDay, manilaDay, manilaMinutes, shiftDay } from '../../lib/manila';
+import {
+  listedOn,
+  needsConfirmation,
+  nextDeparture,
+  nextTimeFor,
+  specialPortDates,
+  timeToMinutes,
+} from '../../lib/ferries';
+import SavedRoutes from './SavedRoutes';
 import { useState } from 'react';
 import {
   AlertTriangle,
@@ -30,13 +40,6 @@ import {
 
 const origins = [...new Set(ferries.map(f => f.from))];
 const destinations = [...new Set(ferries.map(f => f.to))];
-const specialPortDates = [
-  ...new Set(
-    ferries
-      .filter(f => 'mode' in f && f.mode === 'port-board-special')
-      .flatMap(f => f.dates)
-  ),
-].sort();
 const weekday = [
   'Sunday',
   'Monday',
@@ -47,28 +50,6 @@ const weekday = [
   'Saturday',
 ];
 
-function timeToMinutes(hhmm: string) {
-  const [h, m] = hhmm.split(':').map(Number);
-  return h * 60 + m;
-}
-
-function getManilaClock(nowMs: number) {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Manila',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).formatToParts(nowMs);
-  const byType = Object.fromEntries(parts.map(p => [p.type, p.value]));
-  const today = `${byType.year}-${byType.month}-${byType.day}`;
-  const hour = Number(byType.hour) % 24;
-  const minute = Number(byType.minute);
-  return { today, minutesNow: hour * 60 + minute };
-}
-
 function formatCountdown(diffMinutes: number, bisaya: boolean) {
   if (diffMinutes <= 0) return bisaya ? 'Karon na' : 'Now';
   const h = Math.floor(diffMinutes / 60);
@@ -76,12 +57,6 @@ function formatCountdown(diffMinutes: number, bisaya: boolean) {
   if (h === 0) return bisaya ? `sulod sa ${m} min` : `in ${m}m`;
   if (m === 0) return bisaya ? `sulod sa ${h} oras` : `in ${h}h`;
   return bisaya ? `sulod sa ${h} oras ${m} min` : `in ${h}h ${m}m`;
-}
-
-function addOneDay(isoDate: string) {
-  const dt = new Date(isoDate + 'T00:00:00Z');
-  dt.setUTCDate(dt.getUTCDate() + 1);
-  return dt.toISOString().slice(0, 10);
 }
 
 type FerryAdvisory = (typeof ferryAdvisories)[number];
@@ -236,15 +211,10 @@ export default function Ferries() {
   const from = get('from');
   const to = get('to');
   const nowMs = useClock();
-  const { today, minutesNow } = getManilaClock(nowMs);
-  const date =
-    /^\d{4}-\d\d-\d\d$/.test(get('date')) &&
-    Number.isFinite(Date.parse(get('date'))) &&
-    new Date(get('date')).toISOString().slice(0, 10) === get('date')
-      ? get('date')
-      : today;
+  const today = manilaDay(nowMs);
+  const minutesNow = manilaMinutes(nowMs);
+  const date = isDay(get('date')) ? get('date') : today;
   const isToday = date === today;
-  const day = new Date(date + 'T00:00:00Z').getUTCDay();
   const hasSpecialPortBoard = specialPortDates.includes(date);
   const upcomingSpecialDate =
     specialPortDates.find(d => d >= today && d !== date) || null;
@@ -252,16 +222,12 @@ export default function Ferries() {
   const rows = ferries
     .filter(
       f =>
-        (!from || f.from === from) &&
-        (!to || f.to === to) &&
-        (!hasSpecialPortBoard || !('mode' in f && f.mode === 'port-board')) &&
-        (!f.days.length || f.days.some(d => d === day)) &&
-        (!f.dates.length || f.dates.some(d => d === date))
+        (!from || f.from === from) && (!to || f.to === to) && listedOn(f, date)
     )
     .sort((a, b) => {
       if (isToday) {
-        const aNext = a.times.find(t => timeToMinutes(t) > minutesNow);
-        const bNext = b.times.find(t => timeToMinutes(t) > minutesNow);
+        const aNext = nextTimeFor(a, date, minutesNow);
+        const bNext = nextTimeFor(b, date, minutesNow);
         if (aNext && !bNext) return -1;
         if (!aNext && bNext) return 1;
         if (aNext && bNext) return aNext.localeCompare(bNext);
@@ -269,23 +235,12 @@ export default function Ferries() {
       return a.times[0].localeCompare(b.times[0]);
     });
 
-  // Compute earliest upcoming departure across filtered routes when viewing today
-  const upcomingGlobal = isToday
-    ? rows
-        .flatMap(f =>
-          f.times
-            .filter(t => timeToMinutes(t) > minutesNow)
-            .map(time => ({
-              time,
-              diff: timeToMinutes(time) - minutesNow,
-              from: f.from,
-              to: f.to,
-              operator: f.operator,
-            }))
-        )
-        .sort((a, b) => a.diff - b.diff)[0] || null
-    : null;
-
+  const upcomingGlobal = isToday ? nextDeparture({ from, to }, nowMs) : null;
+  const caution = rows.some(f =>
+    f.times.some(
+      t => timeToMinutes(t) > minutesNow && needsConfirmation(f, t, date)
+    )
+  );
   const activeAdvisories = (ferryAdvisories || []).filter(
     adv =>
       adv.dates.includes(date) && advisoryMatchesFilter(adv, from, to, rows)
@@ -363,6 +318,13 @@ export default function Ferries() {
           />
         </label>
       </FilterBar>
+      <SavedRoutes from={from} to={to} />
+      {date < today && (
+        <p className="mb-4 font-bold text-gray-700">
+          {copy('Past timetable', 'Milabay nga iskedyul')} ·{' '}
+          {formatIsoDate(date, bisaya)}
+        </p>
+      )}
 
       {/* Active Coast Guard / operator sea travel cancellation advisories */}
       {activeAdvisories.map(adv => {
@@ -440,12 +402,12 @@ export default function Ferries() {
           </div>
           <button
             type="button"
-            onClick={() => set('date', addOneDay(date))}
+            onClick={() => set('date', shiftDay(date, 1))}
             className="rounded-md border border-warning-400 bg-surface px-3 py-2 text-xs font-semibold text-warning-900 hover:bg-warning-100 cursor-pointer"
           >
             {copy(
-              `View regular schedule (${formatIsoDate(addOneDay(date), false)})`,
-              `Tan-awa ang regular nga iskedyul (${formatIsoDate(addOneDay(date), true)})`
+              `View regular schedule (${formatIsoDate(shiftDay(date, 1), false)})`,
+              `Tan-awa ang regular nga iskedyul (${formatIsoDate(shiftDay(date, 1), true)})`
             )}{' '}
             →
           </button>
@@ -572,8 +534,12 @@ export default function Ferries() {
               <div>
                 <p className="font-semibold">
                   {copy(
-                    'All listed departures for today have already passed.',
-                    'Nahuman na ang tanang nalista nga biyahe karong adlawa.'
+                    caution
+                      ? 'Check the cancellation notice before travelling.'
+                      : 'All listed departures for today have already passed.',
+                    caution
+                      ? 'Susiha ang pahibalo sa kanselasyon sa dili pa mobiyahe.'
+                      : 'Nahuman na ang tanang nalista nga biyahe karong adlawa.'
                   )}
                 </p>
                 <p className="text-xs mt-0.5">
@@ -588,7 +554,7 @@ export default function Ferries() {
           {!upcomingGlobal && (
             <button
               type="button"
-              onClick={() => set('date', addOneDay(today))}
+              onClick={() => set('date', shiftDay(today, 1))}
               className="rounded-md bg-primary-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-primary-700"
             >
               {copy('View tomorrow’s sailings', 'Tan-awa ang biyahe ugma')} →
@@ -686,7 +652,7 @@ export default function Ferries() {
               ? f.days.map(day => label(weekday[day])).join(', ')
               : copy('Daily', 'Matag adlaw');
           const nextTime = isToday
-            ? f.times.find(t => timeToMinutes(t) > minutesNow) || null
+            ? nextTimeFor(f, date, minutesNow) || null
             : null;
           return (
             <article
@@ -807,6 +773,11 @@ export default function Ferries() {
                           </span>
                         )}
                       </div>
+                      {needsConfirmation(f, time, date) && (
+                        <span className="text-xs font-bold text-error-700">
+                          {copy('Check advisory', 'Susiha ang pahibalo')}
+                        </span>
+                      )}
                       {sailing && hasVaryingVessels && sailing.vessel && (
                         <div
                           className={`text-[11px] leading-tight mt-0.5 ${

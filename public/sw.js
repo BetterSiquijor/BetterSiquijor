@@ -1,99 +1,91 @@
-const CACHE_NAME = 'bettersiquijor-v3';
-
-const PRECACHE_URLS = [
-  '/',
-  '/manifest.webmanifest',
-  '/better-siquijor.svg',
-  '/better-siquijor.png',
-  '/locales/en/common.json',
-  '/locales/ceb/common.json',
-  '/data/emergency-hotlines.json',
-  '/data/census.json',
-  '/data/community.json',
-  '/data/facilities.json',
-  '/data/offices.json',
-];
+// The production build replaces both placeholders in scripts/spa-pages.mjs.
+const CACHE_NAME = 'bettersiquijor-__VERSION__';
+const PRECACHE_URLS = '__ASSETS__';
 
 self.addEventListener('install', event => {
+  // A partial install must never replace the last usable offline copy.
   event.waitUntil(
     caches
       .open(CACHE_NAME)
       .then(cache =>
-        Promise.allSettled(
-          PRECACHE_URLS.map(url =>
-            cache.add(new Request(url, { cache: 'reload' }))
-          )
+        cache.addAll(
+          PRECACHE_URLS.map(url => new Request(url, { cache: 'reload' }))
         )
       )
-      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches
-      .keys()
-      .then(keys =>
-        Promise.all(
-          keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-        )
-      )
-      .then(() => self.clients.claim())
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter(
+            key => key.startsWith('bettersiquijor-') && key !== CACHE_NAME
+          )
+          .map(key => caches.delete(key))
+      );
+      await self.clients.claim();
+    })()
   );
 });
 
 self.addEventListener('fetch', event => {
   const { request } = event;
-  if (request.method !== 'GET') return;
-  if (request.headers.has('range')) return;
-
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (
+    request.method !== 'GET' ||
+    request.headers.has('range') ||
+    url.origin !== self.location.origin
+  )
+    return;
 
-  // Navigation requests: network-first with cached app shell fallback
   if (request.mode === 'navigate') {
+    // Reuse the installed shell for deep links, without storing search terms.
     event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          if (cached) return cached;
-          const root = await caches.match('/');
-          return (
-            root ||
-            new Response(
-              'Offline — open BetterSiquijor once online to cache.',
-              {
-                status: 503,
-                headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-              }
-            )
-          );
-        })
+      fetch(request).catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        return (
+          (await cache.match(request)) ||
+          (!url.pathname.includes('.') && (await cache.match('/'))) ||
+          new Response('Offline · Walay koneksyon', { status: 503 })
+        );
+      })
     );
     return;
   }
 
-  // Same-origin assets, locales, and data: stale-while-revalidate
+  const immutable = url.pathname.startsWith('/assets/');
   event.respondWith(
-    caches.match(request).then(cached => {
-      const networkFetch = fetch(request)
-        .then(response => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
-    })
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      // Static same-origin files can have Vary: Origin. Module requests
+      // and the install fetch can send different Origin headers.
+      const cached = await cache.match(request, {
+        ignoreVary: immutable || url.pathname.startsWith('/locales/'),
+      });
+      if (immutable && cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (
+          response.ok &&
+          (immutable ||
+            cached ||
+            url.pathname.startsWith('/data/') ||
+            url.pathname.startsWith('/siquijor-beach-'))
+        ) {
+          await cache.put(request, response.clone()).catch(() => {});
+        }
+        return response;
+      } catch {
+        if (!cached && url.pathname === '/siquijor-beach-1800.webp') {
+          return (
+            (await cache.match('/siquijor-beach-900.webp')) || Response.error()
+          );
+        }
+        return cached || Response.error();
+      }
+    })()
   );
 });

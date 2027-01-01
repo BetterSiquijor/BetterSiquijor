@@ -1,3 +1,4 @@
+import { useClock } from '../../hooks/useClock';
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -12,9 +13,10 @@ export default function Suggestions({
   searchUrl: string;
 }) {
   const { bisaya, copy } = useLanguage();
+  const now = useClock();
   const hits = useMemo(
-    () => runPortalSearch({ query, bisaya }).slice(0, 5),
-    [query, bisaya]
+    () => runPortalSearch({ now, query, bisaya }).slice(0, 5),
+    [query, bisaya, now]
   );
   return (
     <div className="absolute top-full inset-x-0 z-20 mt-2 max-h-[45dvh] overflow-y-auto rounded-xl border border-gray-200 bg-surface p-1.5 text-sm shadow-lg">

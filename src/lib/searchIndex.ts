@@ -9,7 +9,15 @@ import officesData from '../../data/records/offices.json';
 import localPoiData from '../../data/records/points-of-interest-local.json';
 import poiSummary from '../../data/derived/points-of-interest-osm.json';
 import { MUNICIPAL_PORTALS } from '../data/municipalPortals';
-import { ALL_UPDATES } from './updates';
+import { routeUrl, listedOn } from './ferries';
+import { isDay, manilaDay, shiftDay } from './manila';
+import { formatTime } from './formatTime';
+import {
+  ALL_UPDATES,
+  advisoryPeriod,
+  formatIsoDate,
+  periodLabel,
+} from './updates';
 
 export type SearchEntryType =
   | 'services'
@@ -32,6 +40,9 @@ export type SearchEntry = {
   type: SearchEntryType;
   municipality?: string;
   content: string;
+  ferry?: (typeof communityData.ferries)[number];
+  noticeDates?: string[];
+  update?: (typeof ALL_UPDATES)[number];
 };
 
 export const MUNICIPALITIES = [
@@ -1142,12 +1153,13 @@ const ferryRecordEntries: SearchEntry[] = communityData.ferries.map((f, i) => {
         ? 'Siquijor'
         : undefined;
   return {
+    ferry: f,
     id: `ferry:${i}:${f.from}-${f.to}-${f.operator}${singleDate ? `-${singleDate}` : ''}`,
     url: `/services/tourism/ferries?from=${encodeURIComponent(f.from)}&to=${encodeURIComponent(f.to)}${singleDate ? `&date=${encodeURIComponent(singleDate)}` : ''}`,
     title: `${f.from} → ${f.to}${via ? ` (via ${via})` : ''} · ${f.operator}${vessel ? ` (${vessel})` : ''}${singleDate ? ` · ${singleDate}` : ''}`,
     cebTitle: `${f.from} → ${f.to}${via ? ` (agi sa ${via})` : ''} · ${f.operator}${vessel ? ` (${vessel})` : ''}${singleDate ? ` · ${singleDate}` : ''}`,
-    description: `${isSpecialBoard ? 'Special holiday ferry schedule' : 'Ferry schedule'} (${f.times.length} listed departure${f.times.length === 1 ? '' : 's'}): ${f.times.join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
-    cebDescription: `${isSpecialBoard ? 'Espesyal nga holiday nga iskedyul sa barko' : 'Iskedyul sa barko'} (${f.times.length} ka biyahe): ${f.times.join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
+    description: `${isSpecialBoard ? 'Special holiday ferry schedule' : 'Ferry schedule'} (${f.times.length} listed departure${f.times.length === 1 ? '' : 's'}): ${f.times.map(formatTime).join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
+    cebDescription: `${isSpecialBoard ? 'Espesyal nga holiday nga iskedyul sa barko' : 'Iskedyul sa barko'} (${f.times.length} ka biyahe): ${f.times.map(formatTime).join(', ')}${f.phone ? ` · ${f.phone}` : ''}`,
     type: 'tools' as const,
     municipality,
     content: [
@@ -1192,6 +1204,7 @@ const ferryAdvisoryEntries: SearchEntry[] = (
       ? adv.counterpartPorts
       : [];
   return {
+    noticeDates: adv.dates,
     id: `ferry-advisory:${adv.id}`,
     url: `/services/tourism/ferries${params.toString() ? `?${params.toString()}` : ''}`,
     title: `${adv.advisoryNumber} · ${adv.vessel} (${adv.route})`,
@@ -1371,6 +1384,7 @@ const hotlineEntries: SearchEntry[] = hotlinesData.municipalDirectories.map(
 );
 
 const updateRecordEntries: SearchEntry[] = ALL_UPDATES.map(u => ({
+  update: u,
   id: `update:${u.id}`,
   url: `/updates#${u.id}`,
   title: u.title,
@@ -1502,59 +1516,291 @@ export const ALL_SEARCH_ENTRIES: SearchEntry[] = [
   ...barangayEntries,
 ];
 
+const portNames = [
+  ...new Set(communityData.ferries.flatMap(f => [f.from, f.to])),
+];
+const filler = new Set([
+  'to',
+  'from',
+  'pa',
+  'padulong',
+  'paingon',
+  'gikan',
+  'sa',
+  'ang',
+  'og',
+  'ug',
+  'nga',
+  'na',
+  'the',
+  'for',
+  'of',
+  'is',
+  'on',
+  'a',
+  'at',
+]);
+const normalize = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^\p{L}\d:-]+/gu, ' ')
+    .trim();
+
+// Fold both languages once when search loads, including accented place names.
+const searchable = ALL_SEARCH_ENTRIES.map(entry => ({
+  entry,
+  text: normalize(
+    [
+      entry.title,
+      entry.cebTitle,
+      entry.description,
+      entry.cebDescription,
+      entry.content,
+    ].join(' ')
+  ),
+}));
+
+function ferryQuery(tokens: string[], today: string) {
+  const ports = tokens.flatMap((word, index) => {
+    const port = portNames.find(
+      p =>
+        p.toLowerCase() === word ||
+        (word === 'cebu' && p === 'Cebu City') ||
+        (word === 'tagbi' && p === 'Tagbilaran')
+    );
+    return port ? [{ port, index }] : [];
+  });
+  const requested = tokens.some(w =>
+    ['barko', 'ferry', 'ferries', 'roro'].includes(w)
+  );
+  if (!requested && ports.length !== 2) return null;
+  const custom = tokens.find(isDay);
+  const tomorrow = tokens.some(w => w === 'tomorrow' || w === 'ugma');
+  const dated =
+    !!custom || tomorrow || tokens.some(w => w === 'today' || w === 'karon');
+  const date = custom || (tomorrow ? shiftDay(today, 1) : today);
+  const [one, two] = ports;
+  const source =
+    one &&
+    tokens
+      .slice(Math.max(0, one.index - 2), one.index)
+      .some(t => ['from', 'gikan'].includes(t));
+  const reverse =
+    two &&
+    tokens
+      .slice(one.index + 1, two.index)
+      .some(t => ['from', 'gikan'].includes(t));
+  const from = two ? (reverse ? two.port : one.port) : source ? one.port : '';
+  const to = two
+    ? reverse
+      ? one.port
+      : two.port
+    : !source && one
+      ? one.port
+      : '';
+  // Don't discard a named operator, place or other specific keyword.
+  const simple = tokens.every(
+    (w, i) =>
+      ports.some(p => p.index === i) ||
+      filler.has(w) ||
+      w === custom ||
+      [
+        'barko',
+        'ferry',
+        'ferries',
+        'roro',
+        'schedule',
+        'schedules',
+        'iskedyul',
+        'biyahe',
+        'tomorrow',
+        'ugma',
+        'today',
+        'karon',
+        'city',
+        'next',
+        'sunod',
+        'trip',
+        'trips',
+        'when',
+        'kanus-a',
+      ].includes(w)
+  );
+  return { from, to, date, dated, simple };
+}
+
 export function runPortalSearch({
   query,
   typeFilter = '',
   municipality = '',
   bisaya = false,
+  now = Date.now(),
 }: {
   query: string;
   typeFilter?: string;
   municipality?: string;
   bisaya?: boolean;
+  now?: number;
 }): SearchEntry[] {
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  if (!words.length && !typeFilter && !municipality) return [];
+  const tokens = normalize(query).split(/\s+/).filter(Boolean);
+  if (!tokens.length && !typeFilter && !municipality) return [];
+  const today = manilaDay(now);
+  const journey = ferryQuery(tokens, today);
+  const date = journey?.date || tokens.find(isDay) || today;
+  const tripSearch =
+    journey?.simple && (journey.dated || journey.from || journey.to);
+  const terms = tokens.filter(
+    w =>
+      !filler.has(w) &&
+      !(
+        journey?.dated &&
+        ['today', 'karon', 'tomorrow', 'ugma', date].includes(w)
+      )
+  );
+  const words = terms.length ? terms : tokens;
+  const powerQuery = tokens.some(w =>
+    [
+      'brownout',
+      'brownouts',
+      'blackout',
+      'kuryente',
+      'outage',
+      'prosielco',
+    ].includes(w)
+  );
+  const town =
+    MUNICIPALITIES.find(t =>
+      (' ' + tokens.join(' ') + ' ').includes(' ' + t.toLowerCase() + ' ')
+    ) || municipality;
 
-  return ALL_SEARCH_ENTRIES.map(e => ({
-    ...e,
-    title: bisaya && e.cebTitle ? e.cebTitle : e.title,
-    description: bisaya && e.cebDescription ? e.cebDescription : e.description,
-  }))
-    .filter(e => {
-      if (typeFilter && e.type !== typeFilter) return false;
-      const haystack = `${e.title} ${e.description} ${e.content}`.toLowerCase();
-      if (municipality) {
-        if (e.municipality) {
-          if (e.municipality !== municipality) return false;
-        } else if (!haystack.includes(municipality.toLowerCase())) {
-          return false;
-        }
-      }
-      if (!words.length) return true;
-      return words.every(w => {
-        if (haystack.includes(w)) return true;
-        const aliases = Object.hasOwn(QUERY_ALIASES, w)
-          ? QUERY_ALIASES[w]
-          : undefined;
-        return aliases ? aliases.some(a => haystack.includes(a)) : false;
-      });
-    })
-    .sort((a, b) => {
-      const score = (item: SearchEntry) => {
-        const lowerTitle = item.title.toLowerCase();
-        let s = 0;
-        if (words.every(w => lowerTitle.includes(w))) s -= 10;
-        else if (words.some(w => lowerTitle.includes(w))) s -= 5;
-        if (
-          item.type === 'hotlines' ||
-          item.type === 'tools' ||
-          item.type === 'services'
-        ) {
-          s -= 2;
-        }
-        return s;
-      };
-      return score(a) - score(b);
+  const ranked: { result: SearchEntry; score: number }[] = [];
+  for (const { entry: e, text: haystack } of searchable) {
+    if (typeFilter && e.type !== typeFilter) continue;
+    const title = bisaya && e.cebTitle ? e.cebTitle : e.title;
+    const description =
+      bisaya && e.cebDescription ? e.cebDescription : e.description;
+    if (
+      municipality &&
+      (e.municipality
+        ? e.municipality !== municipality
+        : !haystack.includes(municipality.toLowerCase()))
+    )
+      continue;
+    if (
+      e.ferry &&
+      (e.ferry.dates.length ||
+        journey?.dated ||
+        e.ferry.mode === 'port-board') &&
+      !listedOn(e.ferry, date)
+    )
+      continue;
+    if (e.noticeDates && !e.noticeDates.includes(date)) continue;
+    if (tripSearch) {
+      if (
+        !e.ferry ||
+        (journey.from && journey.from !== e.ferry.from) ||
+        (journey.to && journey.to !== e.ferry.to)
+      )
+        continue;
+    } else if (
+      !words.every(
+        w =>
+          haystack.includes(w) ||
+          (Object.hasOwn(QUERY_ALIASES, w) &&
+            QUERY_ALIASES[w].some(a => haystack.includes(a)))
+      )
+    )
+      continue;
+
+    const lower = normalize(title);
+    let score = words.reduce(
+      (n, w) =>
+        n +
+        (lower === w
+          ? 30
+          : lower.includes(w)
+            ? 10
+            : haystack.includes(w)
+              ? 3
+              : 0),
+      0
+    );
+    if (['hotlines', 'tools', 'services'].includes(e.type)) score += 2;
+    if (e.municipality && e.municipality === town) score += 4;
+    let prefix = '';
+    if (e.update && advisoryPeriod(e.update, now) === 'past') {
+      score -= 40;
+      prefix = periodLabel(e.update, now, bisaya) + ' · ';
+    }
+    ranked.push({
+      result: {
+        ...e,
+        title: prefix + title,
+        description,
+        url:
+          e.ferry && (journey?.dated || e.ferry.dates.length)
+            ? routeUrl(e.ferry, date)
+            : e.url,
+      },
+      score,
     });
+  }
+  const results = ranked.sort((a, b) => b.score - a.score).map(h => h.result);
+  if (!typeFilter || typeFilter === 'tools') {
+    let direct: SearchEntry | undefined;
+    if (
+      journey?.simple &&
+      (!municipality ||
+        (!journey.from && !journey.to) ||
+        [journey.from, journey.to].includes(municipality))
+    ) {
+      const { from, to } = journey;
+      const direction =
+        from && to
+          ? from + ' → ' + to
+          : from
+            ? (bisaya ? 'Gikan sa ' : 'From ') + from
+            : to
+              ? (bisaya ? 'Padulong sa ' : 'To ') + to
+              : '';
+      direct = {
+        id: 'direct:ferries',
+        type: 'tools',
+        content: '',
+        url: routeUrl(journey, date),
+        title: [
+          bisaya ? pages.ferries.cebTitle : pages.ferries.title,
+          direction,
+          formatIsoDate(date, bisaya),
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        description: bisaya
+          ? 'Susiha ang mga biyahe ug pahibalo sa gipiling petsa.'
+          : 'Check listed departures and notices for this date.',
+      };
+    } else if (powerQuery && (!municipality || municipality === town)) {
+      direct = {
+        id: 'direct:power',
+        type: 'tools',
+        content: '',
+        url:
+          '/services/citizen-services/brownouts' +
+          (town ? '?town=' + encodeURIComponent(town) : ''),
+        title:
+          (bisaya ? pages.brownouts.cebTitle : pages.brownouts.title) +
+          (town ? ' · ' + town : ''),
+        description: bisaya
+          ? pages.brownouts.cebDescription
+          : pages.brownouts.description,
+      };
+    }
+    if (direct) {
+      const path = direct.url.split('?')[0];
+      return [direct, ...results.filter(r => r.url !== path)];
+    }
+  }
+  return results;
 }

@@ -48,7 +48,7 @@ function normalizeName(value: string) {
 
 export default function Barangays() {
   const { copy } = useLanguage();
-  const { homeArea, setHomeArea } = useHomeArea();
+  const { homeArea, setHomeArea, storageError } = useHomeArea();
   const [params, setParams] = useSearchParams();
   const q = (params.get('q') || '').slice(0, 120);
   const municipality = params.get('municipality') || '';
@@ -363,6 +363,14 @@ export default function Barangays() {
                 </button>
               </div>
 
+              {storageError && (
+                <p role="alert" className="text-sm text-red-700">
+                  {copy(
+                    'Could not save changes. Check browser storage.',
+                    'Wala ma-save ang kausaban. Susiha ang storage sa browser.'
+                  )}
+                </p>
+              )}
               {/* Population card */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="rounded-md bg-primary-50 border border-primary-200 p-4">

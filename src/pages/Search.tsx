@@ -1,3 +1,4 @@
+import { useClock } from '../hooks/useClock';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Search as SearchIcon } from 'lucide-react';
@@ -38,6 +39,7 @@ const TYPE_BADGE: Record<SearchEntryType, string> = {
 };
 
 export default function Search() {
+  const now = useClock();
   const { copy, label, bisaya } = useLanguage();
   const [params, setParams] = useSearchParams();
   const query = (params.get('q') || '').slice(0, 120);
@@ -61,14 +63,8 @@ export default function Search() {
   }
 
   const results = useMemo(
-    () =>
-      runPortalSearch({
-        query,
-        typeFilter,
-        municipality,
-        bisaya,
-      }),
-    [query, typeFilter, municipality, bisaya]
+    () => runPortalSearch({ now, query, typeFilter, municipality, bisaya }),
+    [query, typeFilter, municipality, bisaya, now]
   );
 
   return (

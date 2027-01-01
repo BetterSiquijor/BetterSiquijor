@@ -1,3 +1,4 @@
+import { useClock } from '../../hooks/useClock';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import L from 'leaflet';
@@ -28,7 +29,7 @@ import {
   UPDATE_LOCATIONS,
   type UpdateLocation,
 } from '../../lib/updateMaps';
-import { ALL_UPDATES, formatIsoDate } from '../../lib/updates';
+import { ALL_UPDATES, formatIsoDate, periodLabel } from '../../lib/updates';
 
 type UpdateLocationMapProps =
   | {
@@ -54,6 +55,7 @@ const UPDATE_BY_ID = Object.fromEntries(ALL_UPDATES.map(u => [u.id, u]));
  */
 export default function UpdateLocationMap(props: UpdateLocationMapProps) {
   const { bisaya, copy } = useLanguage();
+  const now = useClock();
   const [showMap, setShowMap] = useState(true);
   const [internalSelectedId, setInternalSelectedId] = useState<string | null>(
     props.mode === 'single' ? props.updateId : null
@@ -569,6 +571,11 @@ export default function UpdateLocationMap(props: UpdateLocationMapProps) {
                   {bisaya ? selectedLoc.cebName : selectedLoc.name}
                 </h3>
 
+                {selectedUpdate?.urgency === 'advisory' && (
+                  <p className="text-xs font-semibold text-primary-700">
+                    {periodLabel(selectedUpdate, now, bisaya)}
+                  </p>
+                )}
                 {selectedUpdate && props.mode === 'feed' && (
                   <p className="text-xs text-gray-600">
                     {copy('Posted', 'Gipatik')}{' '}

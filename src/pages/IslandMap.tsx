@@ -1,3 +1,5 @@
+import { useClock } from '../hooks/useClock';
+import { ALL_UPDATES, advisoryPeriod, periodLabel } from '../lib/updates';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import {
@@ -83,8 +85,8 @@ const LAYER_META: {
 }[] = [
   {
     id: 'advisories',
-    en: 'Active Advisories & Updates',
-    ceb: 'Mga Aktibong Pahibalo',
+    en: 'Advisories & updates',
+    ceb: 'Mga pahibalo ug balita',
     color: '#e11d48',
     to: '/updates',
   },
@@ -146,22 +148,6 @@ const schoolsOsmById = educationOsm.schoolsById as Record<
 >;
 
 function buildAllLayerPins(): Record<LayerId, FacilityMapPin[]> {
-  const advisories: FacilityMapPin[] = UPDATE_LOCATIONS.map(loc => ({
-    id: `advisory-${loc.updateId}`,
-    targetId: loc.updateId,
-    name: loc.name,
-    municipality: loc.municipality,
-    badgeLabel: 'Active Advisory / Update',
-    subtitle: loc.enPinSummary,
-    color: '#e11d48',
-    lat: loc.lat,
-    lon: loc.lon,
-    osmId: `Brgy. ${loc.barangay}`,
-    osmName: loc.name,
-    osmUrl: loc.osmUrl,
-    googleMapsUrl: googleDirectionsUrl(loc.lat, loc.lon),
-  }));
-
   const health: FacilityMapPin[] = [];
   const safety: FacilityMapPin[] = [];
   const gateways: FacilityMapPin[] = [];
@@ -255,7 +241,15 @@ function buildAllLayerPins(): Record<LayerId, FacilityMapPin[]> {
     googleMapsUrl: w.googleMapsUrl,
   }));
 
-  return { advisories, health, safety, gateways, schools, waterways, poi: [] };
+  return {
+    advisories: [],
+    health,
+    safety,
+    gateways,
+    schools,
+    waterways,
+    poi: [],
+  };
 }
 
 const ALL_LAYERS = buildAllLayerPins();
@@ -263,6 +257,32 @@ const ALL_LAYERS = buildAllLayerPins();
 export default function IslandMap() {
   const { copy, bisaya } = useLanguage();
   const { homeArea } = useHomeArea();
+  const now = useClock();
+  const layers = useMemo(() => {
+    const advisories: FacilityMapPin[] = [];
+    for (const loc of UPDATE_LOCATIONS) {
+      const update = ALL_UPDATES.find(item => item.id === loc.updateId);
+      if (!update || advisoryPeriod(update, now) === 'past') continue;
+      const name = bisaya ? loc.cebName : loc.name;
+      advisories.push({
+        id: 'advisory-' + loc.updateId,
+        targetId: loc.updateId,
+        name,
+        municipality: loc.municipality,
+        badgeLabel:
+          periodLabel(update, now, bisaya) || (bisaya ? 'Balita' : 'Update'),
+        subtitle: bisaya ? loc.cebPinSummary : loc.enPinSummary,
+        color: '#e11d48',
+        lat: loc.lat,
+        lon: loc.lon,
+        osmId: 'Brgy. ' + loc.barangay,
+        osmName: name,
+        osmUrl: loc.osmUrl,
+        googleMapsUrl: googleDirectionsUrl(loc.lat, loc.lon),
+      });
+    }
+    return { ...ALL_LAYERS, advisories };
+  }, [bisaya, now]);
   const [params, setParams] = useSearchParams();
   const municipality = params.get('municipality') || '';
   const [activeLayers, setActiveLayers] = useState<Record<LayerId, boolean>>({
@@ -283,7 +303,6 @@ export default function IslandMap() {
   useEffect(() => {
     if (!activeLayers.poi || poiPins !== null) return;
     let cancelled = false;
-    setPoiLoading(true);
     loadSiquijorPois()
       .then(parsed => {
         if (cancelled) return;
@@ -358,6 +377,7 @@ export default function IslandMap() {
   }, [noahPreset]);
 
   function toggleLayer(id: LayerId) {
+    if (id === 'poi') setPoiLoading(!activeLayers.poi && poiPins === null);
     setActiveLayers(prev => ({ ...prev, [id]: !prev[id] }));
   }
 
@@ -372,8 +392,7 @@ export default function IslandMap() {
     const out: FacilityMapPin[] = [];
     for (const meta of LAYER_META) {
       if (!activeLayers[meta.id]) continue;
-      const sourcePins =
-        meta.id === 'poi' ? poiPins || [] : ALL_LAYERS[meta.id];
+      const sourcePins = meta.id === 'poi' ? poiPins || [] : layers[meta.id];
       for (const pin of sourcePins) {
         if (!municipality || pin.municipality === municipality) {
           out.push(pin);
@@ -381,7 +400,7 @@ export default function IslandMap() {
       }
     }
     return out;
-  }, [activeLayers, municipality, poiPins]);
+  }, [activeLayers, municipality, poiPins, layers]);
 
   return (
     <>
@@ -460,7 +479,7 @@ export default function IslandMap() {
                           m => m.municipality === municipality
                         )?.named ?? 0)
                       : poiSummary.metadata.namedFeatureCount
-                    : ALL_LAYERS[layer.id].filter(
+                    : layers[layer.id].filter(
                         p => !municipality || p.municipality === municipality
                       ).length;
                 const on = activeLayers[layer.id];

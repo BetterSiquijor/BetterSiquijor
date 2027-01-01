@@ -1,3 +1,4 @@
+import { useClock } from '../hooks/useClock';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Search as SearchIcon, X, ArrowRight } from 'lucide-react';
@@ -26,6 +27,7 @@ const BADGE_LABEL: Record<SearchEntryType, string> = {
 };
 
 export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
+  const now = useClock();
   const { copy, label, bisaya } = useLanguage();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
@@ -34,8 +36,8 @@ export default function QuickSearchModal({ onClose }: { onClose: () => void }) {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const results = useMemo(
-    () => runPortalSearch({ query, bisaya }).slice(0, 10),
-    [query, bisaya]
+    () => runPortalSearch({ now, query, bisaya }).slice(0, 10),
+    [query, bisaya, now]
   );
 
   useEffect(() => {

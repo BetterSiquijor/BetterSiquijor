@@ -2080,7 +2080,8 @@
         "en": "Thursday, 24 December 2026 is declared an Additional Special (Non-Working) Day nationwide under Proclamation No. 1006, s. 2025 (signed 3 September 2025), ahead of Christmas Day (25 Dec, Regular Holiday), Rizal Day (30 Dec, Regular Holiday), and Last Day of the Year (31 Dec, Special Non-Working Day). Under DOLE Labor Advisory No. 25, s. 2026, “no work, no pay” applies unless company policy or CBA provides otherwise, and work earns 130% (150% on a rest day).",
         "ceb": "Gideklarar ang Huwebes, 24 Disyembre 2026 (Christmas Eve) isip Additional Special (Non-Working) Day sa tibuok nasod ubos sa Proclamation No. 1006, s. 2025 (gipirmahan 3 Septiyembre 2025), sa dili pa ang Adlaw sa Pasko (25 Dis., Regular Holiday), Rizal Day (30 Dis., Regular Holiday), ug Kataposang Adlaw sa Tuig (31 Dis., Special Non-Working Day). Ubos sa DOLE Labor Advisory No. 25, s. 2026, “no work, no pay” gawas kon lahi ang polisiya sa kompanya o CBA, ug 130% ang sweldo kon motrabaho (150% kon rest day).",
         "months": [12],
-        "sourceIds": ["sq-proc-1006-2025", "sq-dole-la-25-2026"]
+        "sourceIds": ["sq-proc-1006-2025", "sq-dole-la-25-2026"],
+        "eventStart": "2026-12-24"
       },
       {
         "id": "holy",
@@ -2100,7 +2101,9 @@
         "en": "29–31 May 2025 · Agricultural trade fair.",
         "ceb": "29–31 Mayo 2025 · Pamaligya sa abot sa uma.",
         "months": [5],
-        "sourceIds": ["sq-fair"]
+        "sourceIds": ["sq-fair"],
+        "eventStart": "2025-05-29",
+        "eventEnd": "2025-05-31"
       },
       {
         "id": "capital",
@@ -2110,7 +2113,8 @@
         "en": "12 September 2026 · 54th anniversary of Siquijor as the provincial capital.",
         "ceb": "12 Septiyembre 2026 · Ika-54 nga anibersaryo sa Siquijor isip kapital sa probinsya.",
         "months": [9],
-        "sourceIds": ["sq-capital"]
+        "sourceIds": ["sq-capital"],
+        "eventStart": "2026-09-12"
       },
       {
         "id": "founding",
@@ -2130,7 +2134,9 @@
         "en": "20–21 October 2025 · Secondary school mural competition.",
         "ceb": "20–21 Oktubre 2025 · Kompetisyon sa pagpintal og mural sa mga hayskul.",
         "months": [10],
-        "sourceIds": ["sq-mural"]
+        "sourceIds": ["sq-mural"],
+        "eventStart": "2025-10-20",
+        "eventEnd": "2025-10-21"
       }
     ],
     "scholarships": [
@@ -2191,7 +2197,8 @@
         "deadline": "2026-11-07",
         "en": "The Grade 7 scholarship call invited Grade 6 students nationwide. The October announcement scheduled the exam for 30 January 2027. Check your exam permit for details.",
         "ceb": "Ang tawag sa scholarship sa Grade 7 para sa mga Grade 6 sa tibuok nasod. Sa pahibalo sa Oktubre, 30 Enero 2027 ang iskedyul sa eksaminasyon. Susiha ang imong permit.",
-        "sourceIds": ["sq-pisay", "sq-nce"]
+        "sourceIds": ["sq-pisay", "sq-nce"],
+        "examDate": "2027-01-30"
       },
       {
         "id": "merit",

@@ -1,8 +1,8 @@
 # Local Events Calendar
 
-Browse festivals, commemorations and past events by month.
+Browse events, scholarship dates, power notices and ferry advisories by month.
 
-Kalendaryo sa mga kalihokan · Tan-awa ang mga pista, handumanan ug nangaging kalihokan matag bulan.
+Kalendaryo sa mga kalihokan · Tan-awa ang mga kalihokan, petsa sa scholarship ug pahibalo sa kuryente ug barko matag bulan.
 
 St. Francis of Assisi Parish (Siquijor) · Schedule of Daily & Sunday Masses · Parish schedule · Siquijor · 2026-12-25 · Diocese of Dumaguete — St. Francis of Assisi Parish (Poblacion, Siquijor): Daily Mass Mon–Sat 6:00 AM; Saturday Anticipated Mass 5:00 PM at St. Joseph Chapel (Candanay Norte); Sunday Masses 6:00 AM, 8:00 AM & 6:00 PM at St. Francis of Assisi Parish (with LIVE indicator), 10:00 AM at San Antonio de Padua Chapel (San Antonio), and 4:00 PM at Sto. Niño Chapel (Cang-alwang). · Diocese of Dumaguete — St. Francis of Assisi Parish (Poblacion, Siquijor): Adlaw-adlaw nga Misa Lun–Sab 6:00 AM; Anticipated Mass Sabado 5:00 PM sa St. Joseph Chapel (Candanay Norte); Misa sa Domingo 6:00 AM, 8:00 AM ug 6:00 PM sa St. Francis of Assisi Parish (may LIVE nga timaan), 10:00 AM sa San Antonio de Padua Chapel (San Antonio), ug 4:00 PM sa Sto. Niño Chapel (Cang-alwang). (sq-st-francis-mass-2026)
 

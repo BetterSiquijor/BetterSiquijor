@@ -52,6 +52,13 @@ for (const [key, rows] of Object.entries(listings)) {
   for (const r of rows) {
     assert(r.title && r.en && r.ceb && r.sourceIds.length);
     if (r.town) assert(towns.has(r.town));
+    if (r.eventStart || r.eventEnd) {
+      assert(key === 'events' && validDate(r.eventStart));
+      assert(
+        !r.eventEnd || (validDate(r.eventEnd) && r.eventEnd >= r.eventStart)
+      );
+    }
+    if (r.examDate) assert(key === 'scholarships' && validDate(r.examDate));
     if (key === 'barangay-officials')
       assert(
         r.asOf &&

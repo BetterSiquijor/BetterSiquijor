@@ -1,7 +1,7 @@
 import CommunityLinks from '../components/home/CommunityLinks';
 import Hero from '../components/home/Hero';
 import KnowSiquijorSection from '../components/home/KnowSiquijorSection';
-import LiveIslandBar from '../components/home/LiveIslandBar';
+import Today from '../components/home/Today';
 import LatestUpdatesSection from '../components/home/LatestUpdatesSection';
 import MyAreaCard from '../components/home/MyAreaCard';
 import QuickHubsSection from '../components/home/QuickHubsSection';
@@ -18,12 +18,12 @@ export default function Home() {
       />
       <main className="home">
         <Hero />
+        <Today />
         <QuickHubsSection />
         <div className="container mx-auto grid items-start gap-7 pb-12 lg:grid-cols-[minmax(0,1.85fr)_minmax(340px,1fr)] lg:gap-14">
           <LatestUpdatesSection />
           <aside className="grid gap-5 min-w-0">
             <MyAreaCard />
-            <LiveIslandBar />
           </aside>
         </div>
         <CommunityLinks />

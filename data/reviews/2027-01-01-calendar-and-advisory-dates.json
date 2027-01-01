@@ -1,0 +1,75 @@
+{
+  "reviewDate": "2027-01-01",
+  "scope": "Calendar and advisory display metadata transcribed from bilingual records already in BetterSiquijor.",
+  "checks": [
+    {
+      "sourceId": "sq-cgs-advisory-02-2026-12-31",
+      "publisher": "Philippine Coast Guard — Coast Guard Station Siquijor",
+      "url": "https://www.facebook.com/cgssiquijor/posts/sea-travel-advisory-nr-02-as-of-31-december-2026/1491693229812761/",
+      "sourceDate": "2026-12-31",
+      "record": "updates / cgs-siquijor-aleson-cancelled-2027-01-01",
+      "period": "2027-01-01"
+    },
+    {
+      "sourceId": "sq-cgs-advisory-2026-12-31",
+      "publisher": "Philippine Coast Guard — Coast Guard Station Siquijor",
+      "url": "https://www.facebook.com/cgssiquijor/posts/sea-travel-advisory-nr-01-as-of-31-december-2026/1491571436491607/",
+      "sourceDate": "2026-12-31",
+      "record": "updates / cgs-siquijor-mv-martin-8-cancelled-2027-01-01",
+      "period": "2027-01-01"
+    },
+    {
+      "sourceId": "sq-port-siquijor-2027-01-01",
+      "publisher": "Siquijor Traveler's Lounge and Ticketing Office (Port of Siquijor)",
+      "url": "https://www.facebook.com/100091515630723/posts/1119610987766079/",
+      "sourceDate": "2026-12-31",
+      "record": "updates / port-siquijor-new-years-day-schedule-2027-01-01",
+      "period": "2027-01-01"
+    },
+    {
+      "sourceId": "sq-proc-1006-2025",
+      "publisher": "Office of the President of the Philippines (Malacañang Records Office)",
+      "url": "https://www.pdic.gov.ph/files/Proclamation%20No.%201006..pdf",
+      "sourceDate": "2025-09-03",
+      "record": "events / christmas-eve-2026 and updates / christmas-eve-holiday-proclamation-1006-2026",
+      "period": "2026-12-24"
+    },
+    {
+      "sourceId": "sq-fair",
+      "publisher": "National Irrigation Administration, Region VII",
+      "url": "https://region7.nia.gov.ph/content/beneficiaries-nia-projects-siquijor-join-kadiwa-trade-fair-lazi",
+      "sourceDate": "2025-06-11",
+      "record": "events / fair",
+      "period": "2025-05-29 to 2025-05-31"
+    },
+    {
+      "sourceId": "sq-capital",
+      "publisher": "Philippine Information Agency",
+      "url": "https://pia.gov.ph/news/president-marcos-declares-special-non-working-days-in-four-municipalities-and-one-city/",
+      "sourceDate": "2026-08-25",
+      "record": "events / capital",
+      "period": "2026-09-12"
+    },
+    {
+      "sourceId": "sq-mural",
+      "publisher": "Philippine Information Agency",
+      "url": "https://pia.gov.ph/news/deped-siquijor-holds-mural-contest-to-promote-mental-health-awareness/",
+      "sourceDate": "2025-10-29",
+      "record": "events / mural",
+      "period": "2025-10-20 to 2025-10-21"
+    },
+    {
+      "sourceId": "sq-pisay",
+      "publisher": "Philippine Information Agency",
+      "url": "https://pia.gov.ph/news/first-pisay-nir-to-rise-in-bacolod-offers-scholarship/",
+      "sourceDate": "2026-10-22",
+      "record": "scholarships / pisay (advertised exam)",
+      "period": "2027-01-30"
+    }
+  ],
+  "limitations": [
+    "This check only compared the existing records and source register. It does not verify new editions or change the source review dates.",
+    "The end of a cancellation notice does not establish resumption. The Larena advisory names Liloan, while the recurring schedule names Samboan. Keep the recurring listing and flag affected connections for confirmation.",
+    "The exam date comes from the October announcement. Students should check their permits. Annual and variable dates remain in the events directory unless a specific edition has published dates."
+  ]
+}

@@ -1,3 +1,4 @@
+import { municipalities } from '../../data/records/census.json';
 import { useCallback, useEffect, useState } from 'react';
 
 export interface HomeArea {
@@ -14,22 +15,21 @@ function readStoredArea(): HomeArea | null {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<HomeArea>;
-    if (typeof parsed.municipality === 'string' && parsed.municipality) {
-      return {
-        municipality: parsed.municipality,
-        barangayPsgc:
-          typeof parsed.barangayPsgc === 'string' ? parsed.barangayPsgc : '',
-        barangayName:
-          typeof parsed.barangayName === 'string' ? parsed.barangayName : '',
-      };
-    }
-    return null;
+    const town = municipalities.find(m => m.name === parsed?.municipality);
+    if (!town) return null;
+    const barangay = town.barangays.find(b => b.psgc === parsed.barangayPsgc);
+    return {
+      municipality: town.name,
+      barangayPsgc: barangay?.psgc || '',
+      barangayName: barangay?.name || '',
+    };
   } catch {
     return null;
   }
 }
 
 export function useHomeArea() {
+  const [storageError, setStorageError] = useState(false);
   const [homeArea, setHomeAreaState] = useState<HomeArea | null>(() =>
     typeof window !== 'undefined' ? readStoredArea() : null
   );
@@ -54,15 +54,17 @@ export function useHomeArea() {
         window.localStorage.removeItem(STORAGE_KEY);
       }
     } catch {
-      // Ignore storage quota or private-browsing errors.
+      setStorageError(true);
+      return false;
     }
-    setHomeAreaState(next && next.municipality ? next : null);
+    setStorageError(false);
     window.dispatchEvent(new Event(CHANGE_EVENT));
+    return true;
   }, []);
 
   const clearHomeArea = useCallback(() => {
     setHomeArea(null);
   }, [setHomeArea]);
 
-  return { homeArea, setHomeArea, clearHomeArea };
+  return { homeArea, setHomeArea, clearHomeArea, storageError };
 }

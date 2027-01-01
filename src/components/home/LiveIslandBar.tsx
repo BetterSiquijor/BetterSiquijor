@@ -205,7 +205,9 @@ export default function LiveIslandBar() {
     ? describeWeatherCode(activeWeather.weatherCode, activeWeather.isDay)
     : null;
   const observedLabel = activeWeather?.observedAt
-    ? formatObservedTime(activeWeather.observedAt)
+    ? formatShortRateDate(activeWeather.observedAt.slice(0, 10), bisaya) +
+      ' · ' +
+      formatObservedTime(activeWeather.observedAt)
     : '';
   const fxDateLabel = fx?.rateDate
     ? formatShortRateDate(fx.rateDate, bisaya)

@@ -247,12 +247,13 @@ export default function Places() {
     mapRef.current = map;
     layerGroupRef.current = group;
     lastFitKeyRef.current = '';
+    const layersById = layerByIdRef.current;
 
     return () => {
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;
-      layerByIdRef.current.clear();
+      layersById.clear();
     };
   }, []);
 
